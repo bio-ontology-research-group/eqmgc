@@ -35,10 +35,8 @@ if [ "${N}" -eq 0 ]; then
     exit 1
 fi
 
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate gtdbtk
-
-export GTDBTK_DATA_PATH="${GTDBTK_DB}"
+module purge
+module load gtdb-tk/2.6.1
 
 gtdbtk classify_wf \
     --genome_dir "${REPS_DIR}" \

@@ -92,7 +92,7 @@ else:
     print(f"inputs.tsv updated: {GENOME_ID} → {new_status}")
 
 # ── 4. Append to all_qc_results.tsv (every genome, regardless of quality) ────
-ALL_QC_FIELDS = ["genome_id","batch","genome_path","completeness","contamination",
+ALL_QC_FIELDS = ["genome_id","batch","completeness","contamination",
                  "busco_complete","busco_duplicated","has_16S","has_23S","has_5S",
                  "n_trnas","taxonomy","quality_tier"]
 
@@ -110,7 +110,6 @@ else:
     all_qc_row = {
         "genome_id":       GENOME_ID,
         "batch":           batch,
-        "genome_path":     genome_path,
         "completeness":    completeness,
         "contamination":   contamination,
         "busco_complete":  row.get("busco_complete", ""),

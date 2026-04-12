@@ -8,21 +8,17 @@
 
 # ── Project root ─────────────────────────────────────────────
 # Absolute path to the directory containing this file.
-BASE_DIR="/path/to/eqmgc"
-
-# ── SLURM ────────────────────────────────────────────────────
-PARTITION="batch"
+export BASE_DIR="/ibex/scratch/projects/c2014/alelopezv/eqmgc"
 
 # ── Conda ────────────────────────────────────────────────────
-CONDA_BASE="/path/to/miniconda3"
+export CONDA_BASE="/home/velazqal/miniconda3"
 
 # ── Reference databases ──────────────────────────────────────
 
 # GTDB-Tk release r226 database
 # Download: https://gtdb.ecogenomic.org/downloads
-# For conda installs, set the GTDBTK_DATA environment variable to this path.
-GTDBTK_DB="/path/to/gtdb-tk/release226"
+export GTDBTK_DB="/ibex/reference/KSL/gtdb-tk/release226"
 
-# Kraken2 GTDB r226 database (651 GB — use --memory-mapping, never load into RAM)
+# Kraken2 GTDB r226 database
 # Download: https://benlangmead.github.io/aws-indexes/k2
-KRAKEN2_DB="/path/to/kraken2_dbs/gtdb"
+export KRAKEN2_DB="/ibex/reference/KSL/kraken2/kraken2_dbs/gtdb"
