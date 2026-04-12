@@ -1,0 +1,30 @@
+# Pipeline outputs (large, reproducible)
+results/
+logs/
+
+# Internal reports
+reports/
+
+# Validation (in progress)
+validation/
+
+# BUSCO lineage datasets and reference data
+resources/
+
+# Operational registry with site-specific paths (use inputs.tsv.example as template)
+inputs.tsv
+
+# Legacy data
+data/rep_genomes/
+data/rep_genomes.txt
+data/r1_list.txt
+data/r2_list.txt
+data/genomes.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store

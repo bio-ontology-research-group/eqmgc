@@ -1,0 +1,8 @@
+name: drep
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - drep>=3.4
+  - skani>=0.2

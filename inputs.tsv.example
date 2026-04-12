@@ -1,0 +1,4 @@
+genome_id	genome_path	batch	status
+sample1	/absolute/path/to/sample1.fa	batch1	pending
+sample2	/absolute/path/to/sample2.fa	batch1	pending
+sample3.1	/absolute/path/to/sample3/bin1.fa	batch1	pending
