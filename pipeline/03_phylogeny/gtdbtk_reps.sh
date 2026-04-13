@@ -2,10 +2,10 @@
 #SBATCH --job-name=gtdbtk_reps
 #SBATCH --output=logs/gtdbtk_reps_%j.out
 #SBATCH --error=logs/gtdbtk_reps_%j.err
-#SBATCH --time=48:00:00
+#SBATCH --time=12:00:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
-#SBATCH --mem=400G
+#SBATCH --mem=200G
 #SBATCH --partition=batch
 
 # Run GTDB-Tk on dRep representative genomes to produce the MSA for IQ-TREE.
@@ -35,8 +35,10 @@ if [ "${N}" -eq 0 ]; then
     exit 1
 fi
 
-module purge
-module load gtdb-tk/2.6.1
+source "${CONDA_BASE}/etc/profile.d/conda.sh"
+conda activate gtdbtk
+
+export GTDBTK_DATA_PATH="${GTDBTK_DB}"
 
 gtdbtk classify_wf \
     --genome_dir "${REPS_DIR}" \

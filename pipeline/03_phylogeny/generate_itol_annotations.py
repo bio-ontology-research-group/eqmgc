@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate iTOL annotation files for the EQMGC 167-representative phylogeny.
+"""Generate iTOL annotation files for the EQMGC representative phylogeny.
 
 Outputs (in results/phylogeny/iqtree/):
-  itol_phylum_colors.txt   — colored range/strip by phylum
-  itol_quality_labels.txt  — quality tier label (HQ/NC/MQ)
-  itol_batch_shape.txt     — symbol: enrichment vs isolate
+  itol_phylum_colors.txt   — colored strip by phylum
+  itol_novelty.txt         — novel vs known species strip
+  itol_novelty_symbols.txt — novel vs known species symbols
 
 Usage: python3 generate_itol_annotations.py
 """
@@ -12,10 +12,10 @@ Usage: python3 generate_itol_annotations.py
 import csv
 import os
 
-BASE_DIR = os.environ['BASE_DIR']
-GENOMES_TSV = os.path.join(BASE_DIR, "genomes.tsv")
-WDBCSV = os.path.join(BASE_DIR, "results/drep/data_tables/Wdb.csv")
-OUT_DIR = os.path.join(BASE_DIR, "results/phylogeny/iqtree")
+BASE_DIR    = os.environ['BASE_DIR']
+ALL_QC      = os.path.join(BASE_DIR, "data", "all_qc_results.tsv")
+WDBCSV      = os.path.join(BASE_DIR, "results/drep/data_tables/Wdb.csv")
+OUT_DIR     = os.path.join(BASE_DIR, "results/phylogeny/iqtree")
 
 # Phylum → color
 PHYLUM_COLORS = {
@@ -38,14 +38,14 @@ QUALITY_COLORS = {
 reps = set()
 with open(WDBCSV) as f:
     for row in csv.DictReader(f):
-        name = row["genome"].replace(".fa", "")
+        name = row["genome"].replace(".fa", "").replace("_assembly", "")
         reps.add(name)
 
 print(f"Representatives: {len(reps)}")
 
-# ── Load genomes.tsv ─────────────────────────────────────────────────────────
+# ── Load all_qc_results.tsv ──────────────────────────────────────────────────
 genomes = {}
-with open(GENOMES_TSV) as f:
+with open(ALL_QC) as f:
     for row in csv.DictReader(f, delimiter="\t"):
         gid = row["genome_id"].strip()
         if gid not in reps:
@@ -63,7 +63,7 @@ with open(GENOMES_TSV) as f:
             "taxonomy": tax,
         }
 
-print(f"Matched to genomes.tsv: {len(genomes)}")
+print(f"Matched to all_qc_results.tsv: {len(genomes)}")
 
 # ── 1. Phylum color strip ─────────────────────────────────────────────────────
 with open(os.path.join(OUT_DIR, "itol_phylum_colors.txt"), "w") as f:

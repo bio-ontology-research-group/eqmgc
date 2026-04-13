@@ -30,9 +30,12 @@ iqtree3 \
     -m LG+G+F \
     -B 1000 \
     -T AUTO \
-    --prefix "${OUT_DIR}/eqmgc_167reps" \
+    --prefix "${OUT_DIR}/eqmgc_reps" \
     --redo
 
+cp "${OUT_DIR}/eqmgc_reps.treefile" "${OUT_DIR}/eqmgc_reps.nwk"
+
 echo ""
-echo "Tree: ${OUT_DIR}/eqmgc_167reps.treefile"
-echo "Upload to iTOL or open in FigTree"
+echo "Tree: ${OUT_DIR}/eqmgc_reps.treefile"
+echo "iTOL: ${OUT_DIR}/eqmgc_reps.nwk"
+echo "Next: python3 ${BASE_DIR}/pipeline/03_phylogeny/generate_itol_annotations.py"
