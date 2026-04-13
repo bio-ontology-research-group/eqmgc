@@ -31,8 +31,7 @@ eqmgc/
 │
 ├── data/
 │   ├── all_qc_results.tsv       ← all 1301 processed genomes (pass + fail) with full metrics
-│   ├── metadata/                ← ANI clusters, genome summaries
-│   └── quality_summary.tsv      ← legacy QC summary (pre-pipeline batches)
+│   └── metadata/                ← sample metadata (culture conditions, etc.)
 │
 ├── pipeline/
 │   ├── 01_genome_qc/            ← QC assessment + catalogue maintenance
@@ -95,20 +94,17 @@ eqmgc/
 |---|---|
 | `genome_id` | Genome name (e.g. `C-1.1`, `D16_pb.5`) |
 | `source_sample` | Parent sample ID |
-| `bin_id` | Bin number (empty for whole assemblies) |
-| `genome_path` | Absolute path to the `.fa` file |
 | `batch` | Source batch |
-| `completeness` | CheckM2 completeness (%) |
-| `contamination` | CheckM2 contamination (%) |
+| `checkm2_completeness` | CheckM2 completeness (%) |
+| `checkm2_contamination` | CheckM2 contamination (%) |
 | `busco_complete` | BUSCO completeness (%) |
 | `busco_duplicated` | BUSCO duplicated (%) |
-| `taxonomy` | GTDB-Tk classification string |
+| `gtdb_taxonomy` | GTDB-Tk classification string |
 | `quality_tier` | `HQ`, `NC`, or `MQ` |
-| `status` | `qc_complete` |
 
-### `results/all_qc_results.tsv` — all processed genomes
+### `data/all_qc_results.tsv` — all processed genomes
 
-Same columns as catalogue.tsv plus LQ genomes. Use this for full QC statistics.
+Same columns as catalogue.tsv plus `has_16S`, `has_23S`, `has_5S`, `n_trnas`, and LQ genomes. Use this for full QC statistics.
 
 ---
 
@@ -138,7 +134,7 @@ NC (near-complete) genomes pass CheckM2 and BUSCO thresholds but are missing one
 
 2. Run the pipeline:
    ```bash
-   cd /ibex/scratch/projects/c2014/alelopezv/eqmgc_clean
+   cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
    bash pipeline/01_genome_qc/run_pipeline.sh
    ```
 
@@ -162,7 +158,7 @@ JOB2: gtdbtk_batch    ──┴─ JOB3: map_taxonomy ── JOB4: download_busc
 - **JOB4**: Downloads any missing BUSCO lineage datasets.
 - **JOB5 + JOB6**: BUSCO and rRNA/tRNA run in parallel as SLURM arrays (one task per genome).
 - **JOB7**: Combines all metrics and assigns quality tiers for every genome.
-- **JOB8**: Updates `inputs.tsv` (running → qc_complete/lq), appends to `results/all_qc_results.tsv`, and adds passing genomes to `catalogue.tsv`.
+- **JOB8**: Updates `inputs.tsv` (running → qc_complete/lq), appends to `data/all_qc_results.tsv`, and adds passing genomes to `catalogue.tsv`.
 
 Batch results are stored in `results/batches/batch_{timestamp}/`.
 
@@ -176,7 +172,7 @@ Run manually after accumulating new passing genomes in `catalogue.tsv`:
 sbatch pipeline/02_dereplication/drep.sh
 ```
 
-- Input: genome paths and quality metrics read directly from `catalogue.tsv`
+- Input: genome paths from `inputs.tsv` joined with quality metrics from `catalogue.tsv`
 - Output: `results/drep/dereplicated_genomes/` — symlinks to representative genomes
 - Settings: 95% ANI, skani, ignores genomes below MQ thresholds (comp 50, con 10)
 
@@ -196,7 +192,7 @@ sbatch pipeline/03_phylogeny/gtdbtk_reps.sh
 # Step 2 — IQ-TREE on MSA → phylogenetic tree
 sbatch pipeline/03_phylogeny/iqtree.sh
 # Input:  results/phylogeny/gtdbtk/align/gtdbtk.bac120.user_msa.fasta.gz
-# Output: results/phylogeny/iqtree/eqmgc_167reps.treefile
+# Output: results/phylogeny/iqtree/eqmgc_reps.treefile
 ```
 
 Model: LG+G+F, 1000 ultrafast bootstrap replicates.
@@ -244,31 +240,28 @@ JOB4=$(sbatch --parsable --dependency=afterok:${JOB1}:${JOB3} \
 sbatch --dependency=afterok:${JOB2}:${JOB4} 05_summarize.sh
 ```
 
-Key paths:
-```
-GTDB r226 DB:  /ibex/reference/KSL/kraken2/kraken2_dbs/gtdb
-Soil reads:    /ibex/scratch/projects/c2014/EmptyQuarter_Data/soil/wgs_assemblies_new/processed_reads/
-```
-> Always use `--memory-mapping` with the GTDB DB (651 GB — never load into RAM).
+> Always use `--memory-mapping` with the GTDB Kraken2 DB (651 GB — never load into RAM).
 
 ---
 
-## Tools and modules
+## Tools and environments
 
-| Tool | Version | Load |
+All tools run via conda environments defined in `envs/`.
+
+| Tool | Version | Conda env |
 |---|---|---|
-| CheckM2 | — | `module load checkm2` |
-| GTDB-Tk | 2.6.1 | `module load gtdb-tk/2.6.1` |
-| BUSCO | 5.8.3 | `module load busco/5.8.3` |
-| barrnap | 0.9 | `module load barrnap/0.9` |
-| tRNAscan-SE | 2.0.12 | `module load trnascan-se/2.0.12` |
-| dRep | — | `conda activate drep_env` |
-| IQ-TREE | 3.0.1 | `module load iq-tree/3.0.1` |
+| CheckM2 | — | `conda activate qc` |
+| GTDB-Tk | 2.6.1 | `conda activate gtdbtk` |
+| BUSCO | 5.8.3 | `conda activate busco` |
+| barrnap | 0.9 | `conda activate qc` |
+| tRNAscan-SE | 2.0.12 | `conda activate qc` |
+| dRep | — | `conda activate drep` |
+| IQ-TREE | 3.0.1 | `conda activate phylogeny` |
 | PPanGGOLiN | 2.2.6 | `conda activate ppanggolin` |
-| Kraken2 | 2.1.3 | `module load kraken2/2.1.3/gnu-12.2.0` |
-| Bracken | 2.8 | `module load bracken/2.8` |
+| Kraken2 | 2.1.3 | `conda activate kraken2` |
+| Bracken | 2.8 | `conda activate kraken2` |
 
-GTDB reference database: `/ibex/reference/KSL/gtdbtk_db/release220/`
+GTDB reference database: `/ibex/reference/KSL/gtdb-tk/release226/`
 
 ---
 
@@ -280,7 +273,7 @@ Prior processing of all existing batches (krish_2024, krish_2025, tiannyu_2024, 
 /ibex/scratch/projects/c2014/alelopezv/eq_atlas/
 ```
 
-Quality metrics from those runs have been extracted into `inputs.tsv`, `catalogue.tsv`, and `results/all_qc_results.tsv`. The raw QC outputs remain in `eq_atlas/` as reference.
+Quality metrics from those runs have been extracted into `inputs.tsv`, `catalogue.tsv`, and `data/all_qc_results.tsv`. The raw QC outputs remain in `eq_atlas/` as reference.
 
 ---
 

@@ -50,7 +50,7 @@ with open(ALL_QC) as f:
         gid = row["genome_id"].strip()
         if gid not in reps:
             continue
-        tax = row["taxonomy"].strip()
+        tax = row["gtdb_taxonomy"].strip()
         phylum = "Unknown"
         for part in tax.split(";"):
             if part.strip().startswith("p__"):
@@ -60,7 +60,7 @@ with open(ALL_QC) as f:
             "phylum":   phylum,
             "quality":  row["quality_tier"].strip(),
             "batch":    row["batch"].strip(),
-            "taxonomy": tax,
+            "gtdb_taxonomy": tax,
         }
 
 print(f"Matched to all_qc_results.tsv: {len(genomes)}")
@@ -98,7 +98,7 @@ with open(os.path.join(OUT_DIR, "itol_novelty.txt"), "w") as f:
     f.write("DATA\n")
     for gid, info in genomes.items():
         # Novel = species field is empty (ends with 's__' or 's__ ')
-        tax = info["taxonomy"]
+        tax = info["gtdb_taxonomy"]
         species = ""
         for part in tax.split(";"):
             if part.strip().startswith("s__"):
@@ -120,7 +120,7 @@ with open(os.path.join(OUT_DIR, "itol_novelty_symbols.txt"), "w") as f:
     f.write("LEGEND_LABELS\tNovel\tKnown\n")
     f.write("DATA\n")
     for gid, info in genomes.items():
-        tax = info["taxonomy"]
+        tax = info["gtdb_taxonomy"]
         species = ""
         for part in tax.split(";"):
             if part.strip().startswith("s__"):

@@ -26,16 +26,21 @@ echo "Catalogue: ${CATALOGUE}"
 echo "Started:   $(date)"
 echo "========================================"
 
-# Build genome_info.csv from catalogue.tsv (dRep format: genome,completeness,contamination)
-# Uses the actual genome_path column — no separate data/genomes/ dir needed
+# Build genome_info.csv (dRep format: genome,completeness,contamination)
+# Join catalogue.tsv (quality) with inputs.tsv (paths) on genome_id
+INPUTS="${BASE_DIR}/inputs.tsv"
+
 echo "genome,completeness,contamination" > "${GENOME_INFO}"
-awk -F'\t' 'NR>1 {print $4","$6","$7}' "${CATALOGUE}" >> "${GENOME_INFO}"
+awk -F'\t' '
+    NR==FNR { path[$1]=$2; next }
+    FNR>1   { if ($1 in path) print path[$1]","$4","$5 }
+' "${INPUTS}" "${CATALOGUE}" >> "${GENOME_INFO}"
 
 N_INPUT=$(tail -n +2 "${GENOME_INFO}" | wc -l)
 echo "Genomes in catalogue: ${N_INPUT}"
 
-# Collect genome paths directly from catalogue.tsv
-mapfile -t GENOME_PATHS < <(awk -F'\t' 'NR>1 {print $4}' "${CATALOGUE}")
+# Collect genome paths from genome_info.csv
+mapfile -t GENOME_PATHS < <(tail -n +2 "${GENOME_INFO}" | cut -d',' -f1)
 
 # Verify all files exist
 MISSING=0

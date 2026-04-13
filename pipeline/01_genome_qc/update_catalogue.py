@@ -92,9 +92,9 @@ else:
     print(f"inputs.tsv updated: {GENOME_ID} → {new_status}")
 
 # ── 4. Append to all_qc_results.tsv (every genome, regardless of quality) ────
-ALL_QC_FIELDS = ["genome_id","batch","completeness","contamination",
+ALL_QC_FIELDS = ["genome_id","batch","checkm2_completeness","checkm2_contamination",
                  "busco_complete","busco_duplicated","has_16S","has_23S","has_5S",
-                 "n_trnas","taxonomy","quality_tier"]
+                 "n_trnas","gtdb_taxonomy","quality_tier"]
 
 write_header = not os.path.exists(ALL_QC) or os.path.getsize(ALL_QC) == 0
 
@@ -110,15 +110,15 @@ else:
     all_qc_row = {
         "genome_id":       GENOME_ID,
         "batch":           batch,
-        "completeness":    completeness,
-        "contamination":   contamination,
+        "checkm2_completeness":    completeness,
+        "checkm2_contamination":   contamination,
         "busco_complete":  row.get("busco_complete", ""),
         "busco_duplicated":row.get("busco_duplicated", ""),
         "has_16S":         row.get("has_16S", ""),
         "has_23S":         row.get("has_23S", ""),
         "has_5S":          row.get("has_5S", ""),
         "n_trnas":         row.get("n_trnas", ""),
-        "taxonomy":        taxonomy,
+        "gtdb_taxonomy":        taxonomy,
         "quality_tier":    quality_tier,
     }
     os.makedirs(os.path.dirname(ALL_QC), exist_ok=True)
@@ -142,40 +142,28 @@ if GENOME_ID in existing:
     print(f"Already in catalogue.tsv — skipping append")
     sys.exit(0)
 
-# Derive source_sample and bin_id from genome_id
-# Conventions:
-#   enrichment/isolate bins:    {sample}.{bin_num}  → source_sample={sample}, bin_id={bin_num}
-#   soil bins:                  {sample}.{bin_num}  → same
-#   whole assemblies:           no dot (or _assembly stripped)
-if "." in GENOME_ID:
-    parts = GENOME_ID.rsplit(".", 1)
-    source_sample = parts[0]
-    bin_id = parts[1]
-else:
-    source_sample = GENOME_ID
-    bin_id = ""
+# Derive source_sample from genome_id
+source_sample = GENOME_ID.rsplit(".", 1)[0] if "." in GENOME_ID else GENOME_ID
 
 catalogue_row = {
-    "genome_id":       GENOME_ID,
-    "source_sample":   source_sample,
-    "bin_id":          bin_id,
-    "genome_path":     genome_path,
-    "batch":           batch,
-    "completeness":    completeness,
-    "contamination":   contamination,
-    "busco_complete":  busco_complete,
-    "busco_duplicated":busco_duplicated,
-    "taxonomy":        taxonomy,
-    "quality_tier":    quality_tier,
-    "status":          "qc_complete",
+    "genome_id":              GENOME_ID,
+    "source_sample":          source_sample,
+    "batch":                  batch,
+    "checkm2_completeness":   completeness,
+    "checkm2_contamination":  contamination,
+    "busco_complete":         busco_complete,
+    "busco_duplicated":       busco_duplicated,
+    "gtdb_taxonomy":          taxonomy,
+    "quality_tier":           quality_tier,
 }
 
 with open(CATALOGUE, "a", newline="") as f:
     writer = csv.DictWriter(
         f,
-        fieldnames=["genome_id","source_sample","bin_id","genome_path","batch",
-                    "completeness","contamination","busco_complete","busco_duplicated",
-                    "taxonomy","quality_tier","status"],
+        fieldnames=["genome_id","source_sample","batch",
+                    "checkm2_completeness","checkm2_contamination",
+                    "busco_complete","busco_duplicated",
+                    "gtdb_taxonomy","quality_tier"],
         delimiter="\t"
     )
     writer.writerow(catalogue_row)
