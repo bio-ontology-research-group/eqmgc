@@ -265,6 +265,14 @@ GTDB reference database: `/ibex/reference/KSL/gtdb-tk/release226/`
 
 ---
 
+## Utilities
+
+| Script | Description |
+|---|---|
+| `pipeline/utils/gtdb_to_ncbi_organism.py` | Convert GTDB taxonomy strings to NCBI-compatible organism names (majority vote + suffix stripping + genus fallback). Requires `resources/gtdb_mappings/bac120_metadata.tsv`. |
+
+---
+
 ## Archive
 
 Prior processing of all existing batches (krish_2024, krish_2025, tiannyu_2024, tiannyu_rounds, isolates, enrichment) is in:
