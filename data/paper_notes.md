@@ -1,0 +1,313 @@
+# EQMGC — Paper Notes
+## Empty Quarter Microbial Genome Catalogue
+
+> Working document for the data paper. Last updated: 2026-04-15.  
+> Ibex access unavailable until ~2026-04-22 — all figures/numbers current as of that date.
+
+---
+
+## 1. Overview
+
+The Empty Quarter Microbial Genome Catalogue (EQMGC) is a genome catalogue derived from cultured bacteria collected at desert oasis and saline pan sites in the Rub' al Khali (Empty Quarter), Saudi Arabia. The catalogue combines:
+
+- **Isolates** — pure cultures from surface water, sediment, soil, biofilm, and algae
+- **Enrichment MAGs** — metagenome-assembled genomes from selective enrichment cultures
+- **Thermophilic isolates** — pure cultures from desert soils incubated at 50°C
+
+**Catalogue total: 722 genomes** (521 HQ, 4 NC, 197 MQ) from 1,301 processed assemblies.
+
+---
+
+## 2. Field Collection
+
+### Sites
+
+| Site | Coordinates | Environment | Collection date |
+|---|---|---|---|
+| Site 59 | 20.65626 N, 54.635868 E | Desert oasis | 2023-03-20 |
+| Site 60 | 20.706374 N, 54.732106 E | Desert oasis | 2023-03-20 |
+| Site 41 | 20.539777 N, 51.946106 E | Saline pan | 2023-03-19 |
+
+All samples collected on Trip 1, March 2023 (Rub' al Khali field expedition).
+
+### Environmental samples (24 unique)
+
+| Material | Samples | Site |
+|---|---|---|
+| Surface water | 59-MR-WR1, 59-MR-WR2, 60-MR-WR, 60-A | 59, 60 |
+| Sediment | 59-MR-MD1, 59-MR-MD2, 60-MR-MD2–5 | 59, 60 |
+| Soil | 59-MR-SR1, 59-MR-SR2, S1-59-SR-22, S4-59-SR-28 | 59 |
+| Biofilm | 60-MR-BF1, 60-R, 60-R/G, 60-Gs, 60-Gm | 60 |
+| Algae | Algae-59-WR1-2, Algae-59-WR2-1 | 59 |
+| Mud | 60-M | 60 |
+| Saline sediment | 41-SSe | 41 |
+| Saline soil | 41-SSo | 41 |
+
+---
+
+## 3. Isolates
+
+**131 isolates** (pure cultures) sequenced with PacBio long reads.
+
+### Source breakdown
+
+| Material | Count |
+|---|---|
+| Sediment | 50 |
+| Soil | 33 |
+| Surface water | 26 |
+| Biofilm | 20 |
+| Algae | 2 |
+
+### Quality (131 genomes in catalogue)
+
+| Tier | Count |
+|---|---|
+| HQ (≥90% completeness, ≤5% contamination, full rRNA, ≥18 tRNAs) | 118 |
+| MQ (≥50% completeness, ≤10% contamination) | 13 |
+
+### Culture conditions
+
+- Media: R2A, LB, NBP, TSB, SIM, MB2216 — see `data/metadata/culture_conditions.tsv`
+- MICRO terms: R2A → MICRO:0000543, LB → MICRO:0000562, NBP → MICRO:0000082, others → MICRO:0000067
+- Organism names assigned via GTDB→NCBI majority vote (`pipeline/utils/gtdb_to_ncbi_organism.py`)
+
+### NCBI BioSamples
+
+- **131 BioSamples** (one per isolate)
+- Metadata: `data/metadata/metadata_isolates.tsv`
+- `derived_from`: to be filled post env-sample registration
+- Mixed cultures (high contamination or multi-bin): organism = `bacterium`
+
+---
+
+## 4. Enrichment Cultures
+
+**123 unique enrichment BioSamples** → **520 passing MAGs** in catalogue.
+
+### Source samples
+
+| Env sample | Material | Habitat | BioSamples |
+|---|---|---|---|
+| 60-A | Surface water | Desert oasis | 10 |
+| 60-M | Mud | Desert oasis | 17 |
+| 60-R | Biofilm | Desert oasis | 18 |
+| 60-R/G | Biofilm | Desert oasis | 11 |
+| 60-Gs | Biofilm | Desert oasis | 18 |
+| 60-Gm | Biofilm | Desert oasis | 18 |
+| 41-SSe | Saline sediment | Saline pan | 14 |
+| 41-SSo | Saline soil | Saline pan | 13 |
+| G (undefined) | — | — | 4 |
+
+### Enrichment substrates/conditions
+
+| Code | Condition | n BioSamples |
+|---|---|---|
+| Ht | LB-based halotolerant (40–200 g/L NaCl) | 38 |
+| Hp | H₂O₂-resistant | 17 |
+| Glu | Glucose M9 | 9 |
+| MO | Mineral oil M9 | 9 |
+| CO | Crude oil M9 | 8 |
+| NaB | Sodium benzoate M9 | 8 |
+| MO/P | Mineral oil + phenol M9 | 8 |
+| NaB/P | Sodium benzoate + phenol M9 | 8 |
+| Suc | Sucrose M9 | 7 |
+| Pyr | Pyruvate M9 | 7 |
+| Ac | Acetate M9 | 7 |
+| Star | Starch M9 | 7 |
+| G (undefined) | — | 4 |
+
+### D samples (re-sequencing runs)
+
+15 D-series cultures are re-sequencing runs of existing enrichments under the same condition. Each D sample shares a BioSample with its primary counterpart:
+
+| D sample | Primary BioSample | Enrichment |
+|---|---|---|
+| D1 | Ht-30 | 41-Ht-SSe-200/40 |
+| D3 | Ht-29 | 41-Ht-SSo-200/40 |
+| D8 | MO-1 | 60-MO-A |
+| D9 | MO-2 | 60-MO-M |
+| D10 | C-7 | 60-Glu-A |
+| D11 | C-14 | 60-Pyr-M |
+| D13 | C-9 | 60-Glu-R |
+| D14 | C-23 | 60-Ac-Gs |
+| D15 | C-10 | 60-Glu-R/G |
+| D16 | C-28 | 60-Star-R/G |
+| D21 | Ht-31 | 60-Ht-M-200/60 |
+| D23 | CO-5 | 60-CO-Gs |
+| D25 | C-2 | 60-Suc-M |
+| D26 | Hp-16 | 60-Hp-200-Gm |
+| D30 | NaB-1 | 60-NaB-A |
+
+> Note: D3's counterpart (Ht-29) had no assembly (2 contigs, ~49 kb total). D3 is registered as BioSample `Ht-29`.
+
+Some D cultures have both ONT and PacBio assemblies (D11, D16, D3, D8, D9, D13, D21, D23) — two SRA runs per BioSample.
+
+### MAG quality (520 enrichment bins)
+
+| Tier | Count |
+|---|---|
+| HQ | 336 |
+| NC | 4 |
+| MQ | 180 |
+
+### NCBI BioSamples
+
+- **123 BioSamples** (one per unique enrichment condition)
+- Metadata: `data/metadata/metadata_enrichments.tsv`
+- Organism: metagenome term by source material (freshwater/mud/biofilm/sediment/soil metagenome)
+- Generated by: `pipeline/utils/generate_enrichment_metadata.py`
+
+---
+
+## 5. Thermophilic Isolates
+
+**72 isolates** from desert soil samples incubated at 50°C on Nutrient Agar.
+
+### Source samples
+
+| Env sample | Sample type | Isolates |
+|---|---|---|
+| EQ-C1-D | Deep soil | 5 |
+| EQ-C1-R | Rhizosphere soil | 8 |
+| EQ-C1-S | Surface soil | 10 |
+| EQ-C2-D | Deep soil | 3 |
+| EQ-C2-R | Rhizosphere soil | 13 |
+| EQ-C2-S | Surface soil | 6 |
+| EQ-C3-D | Deep soil | 6 |
+| EQ-C3-S | Surface soil | 8 |
+| EQ-C4-D | Deep soil | 2 |
+| EQ-C4-R | Rhizosphere soil | 9 |
+| EQ-C4-S | Surface soil | 2 |
+
+- Culture conditions: `data/metadata/thermophilic_culture_conditions.tsv`
+- In catalogue as `soil` batch: 71 passing genomes (HQ: 67, MQ: 4)
+
+---
+
+## 6. Catalogue — Quality Summary
+
+| Batch | Total processed | HQ | NC | MQ | LQ (excluded) |
+|---|---|---|---|---|---|
+| Enrichment | 1,036 | 336 | 4 | 180 | 516 |
+| Isolate | 183 | 118 | 0 | 13 | 52 |
+| Soil/Thermophilic | 82 | 67 | 0 | 4 | 11 |
+| **Total** | **1,301** | **521** | **4** | **197** | **579** |
+
+### Quality thresholds (MIMAG + BUSCO)
+
+| Tier | CheckM2 completeness | CheckM2 contamination | BUSCO completeness | rRNA | tRNAs |
+|---|---|---|---|---|---|
+| HQ | ≥90% | ≤5% | ≥90% | 16S+23S+5S | ≥18 |
+| NC | ≥90% | ≤5% | ≥90% | incomplete | — |
+| MQ | ≥50% | ≤10% | ≥50% | — | — |
+
+---
+
+## 7. Taxonomy
+
+All taxonomy assigned by GTDB-Tk r226 (reference: `/ibex/reference/KSL/gtdb-tk/release226/`).  
+NCBI organism names converted via majority-vote mapping (`pipeline/utils/gtdb_to_ncbi_organism.py`).
+
+### Phylum distribution (722 catalogue genomes)
+
+| Phylum (GTDB) | Genomes |
+|---|---|
+| Bacillota | 359 |
+| Pseudomonadota | 292 |
+| Actinomycetota | 49 |
+| Bacteroidota | 15 |
+| Verrucomicrobiota | 5 |
+| Spirochaetota | 2 |
+
+---
+
+## 8. Dereplication (dRep at 95% ANI)
+
+- **171 representative genomes** (species-level clusters at 95% ANI)
+  - Enrichment: 108
+  - Isolate: 8
+  - Soil/Thermophilic: 55
+- Tool: dRep with skani
+- Output: `results/drep/dereplicated_genomes/`
+
+---
+
+## 9. Pipeline Steps
+
+| Step | Tool | Status |
+|---|---|---|
+| Genome QC | CheckM2, GTDB-Tk, BUSCO, barrnap, tRNAscan-SE | Complete |
+| Dereplication | dRep 95% ANI | Complete |
+| Phylogenetic tree | GTDB-Tk MSA → IQ-TREE (LG+G+F, 1000 UFBoot) | Complete |
+| Pangenome graph | PPanGGOLiN 2.2.6 | Complete |
+| Read classification benchmark | Kraken2 + Bracken (223 soil metagenomes) | Pending |
+| Functional annotation | Bakta + eggNOG + DRAM (external) | Separate folder |
+
+### Key output files
+
+| File | Description |
+|---|---|
+| `catalogue.tsv` | 722 passing genomes with full metrics |
+| `data/all_qc_results.tsv` | All 1,301 processed genomes |
+| `results/drep/dereplicated_genomes/` | 171 representative genome symlinks |
+| `results/phylogeny/iqtree/eqmgc_reps.treefile` | Phylogenetic tree |
+| `results/pangenome/global/pangenome.h5` | PPanGGOLiN graph |
+
+---
+
+## 10. NCBI Submission Status
+
+| Dataset | BioSamples | Metadata file | Status |
+|---|---|---|---|
+| Environmental source samples | 24 | `data/metadata/env_samples.tsv` | Ready to submit |
+| Isolates | 131 | `data/metadata/metadata_isolates.tsv` | Ready to submit |
+| Enrichment cultures | 123 | `data/metadata/metadata_enrichments.tsv` | Ready to submit |
+| Thermophilic isolates | 72 | `data/metadata/thermophilic_culture_conditions.tsv` | Needs metadata_thermophilic.tsv |
+
+**Submission order:**
+1. Submit env source samples → get BioSample accessions
+2. Fill `derived_from` in isolate and enrichment metadata
+3. Submit isolate and enrichment BioSamples
+4. Submit SRA runs (sequencing data) linked to BioSamples
+5. Submit genome assemblies (WGS) linked to BioSamples
+
+---
+
+## 11. Pending Tasks
+
+- [ ] Generate `metadata_thermophilic.tsv` (same column structure as `metadata_isolates.tsv`)
+- [ ] Define G-source samples (Hp-G, MO-G, NaB-G, P-G) — env_sample currently blank
+- [ ] Run Kraken2 benchmark (223 soil metagenomes)
+- [ ] Fill `derived_from` column post BioSample registration (all metadata files)
+- [ ] Verify IQ-TREE and PPanGGOLiN outputs for figures
+- [ ] Generate iTOL annotation files for phylogenetic tree (`pipeline/03_phylogeny/generate_itol_annotations.py`)
+- [ ] Draft paper figures (scripts in `analysis/`)
+
+---
+
+## 12. Key File Paths (Ibex)
+
+```
+Project root:   /ibex/scratch/projects/c2014/alelopezv/eqmgc/
+Raw data:       /ibex/scratch/projects/c2014/EmptyQuarter_Data/
+Archive:        /ibex/scratch/projects/c2014/alelopezv/eq_atlas/
+GTDB reference: /ibex/reference/KSL/gtdb-tk/release226/
+```
+
+---
+
+## 13. Citations
+
+| Tool | Reference |
+|---|---|
+| CheckM2 | Chklovski et al. 2023, *Nature Methods* 20:1203 |
+| GTDB-Tk v2 R226 | Chaumeil et al. 2022, *Bioinformatics* 38:5315 |
+| BUSCO | Manni et al. 2021, *Molecular Biology and Evolution* |
+| barrnap | Seemann, github.com/tseemann/barrnap |
+| tRNAscan-SE 2.0 | Chan et al. 2021, *Nucleic Acids Res* 49:9077 |
+| dRep | Olm et al. 2017, *ISME J* 11:2864 |
+| PPanGGOLiN | Gautreau et al. 2020, *PLOS Comput Biol* 16:e1007732 |
+| IQ-TREE 3 | Minh et al. 2020, *Mol Biol Evol* 37:1530 |
+| Kraken2 | Wood et al. 2019, *Genome Biology* 20:257 |
+| Bracken | Lu et al. 2017, *PeerJ Computer Science* 3:e104 |
