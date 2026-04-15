@@ -29,29 +29,28 @@ C-6	enrichment			60-Suc-Gm	M9 minimal medium supplemented with 20 mM sucrose
 C-7	enrichment			60-Glu-A	M9 minimal medium supplemented with 20 mM glucose
 C-8	enrichment			60-Glu-M	M9 minimal medium supplemented with 20 mM glucose
 C-9	enrichment			60-Glu-R	M9 minimal medium supplemented with 20 mM glucose
-CO-1	enrichment			60-CO-A	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 CO-2	enrichment			60-CO-M	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 CO-3	enrichment			60-CO-R	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-CO-4	enrichment			60-CO -R/G	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+CO-4	enrichment			60-CO-R/G	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 CO-5	enrichment			60-CO-Gs	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 CO-6	enrichment			60-CO-Gm	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 CO-7	enrichment			41-CO-SSo	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 CO-8	enrichment			41-CO-SSe	M9 minimal medium supplemented with 4-5% (v/v) crude oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-D1	enrichment			41-Ht-200/40-SSe	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
+D1	enrichment			41-Ht-SSe-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
 D10	enrichment			60-Glu-A	M9 minimal medium supplemented with 20-40 mM glucose and 10-20 g/L sodium chloride
-D11	enrichment			60-Py-M	M9 minimal medium supplemented with 20-40 mM pyruvate and 10-20 g/L sodium chloride
+D11	enrichment			60-Pyr-M	M9 minimal medium supplemented with 20-40 mM pyruvate and 10-20 g/L sodium chloride
 D13	enrichment			60-Glu-R	M9 minimal medium supplemented with 20-40 mM glucose and 10-20 g/L sodium chloride
 D14	enrichment			60-Ac-Gs	M9 minimal medium supplemented with 20-40 mM acetate and 10-20 g/L sodium chloride
 D15	enrichment			60-Glu-R/G	M9 minimal medium supplemented with 20-40 mM glucose and 10-20 g/L sodium chloride
 D16	enrichment			60-Star-R/G	M9 minimal medium supplemented with starch and 10-20 g/L sodium chloride
-D21	enrichment			60-Ht-200/60-M	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
-D23	enrichment			60-Co-Gs	M9 minimal medium supplemented with 4-5% (v/v) crude oil and 10-50 g/L sodium chloride
+D21	enrichment			60-Ht-M-200/60	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
+D23	enrichment			60-CO-Gs	M9 minimal medium supplemented with 4-5% (v/v) crude oil and 10-50 g/L sodium chloride
 D25	enrichment			60-Suc-M	M9 minimal medium supplemented with 20-40 mM sucrose and 10-20 g/L sodium chloride
 D26	enrichment			60-Hp-200-Gm	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
-D3	enrichment			41-Ht-200/40-SSo	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
-D30	enrichment			60-NaBenz-A	M9 minimal medium supplemented with 10 mM sodium benzoate and 10-50 g/L sodium chloride
-D8	enrichment			60-Mo-A	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10-50 g/L sodium chloride
-D9	enrichment			60-Mo-M	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10-50 g/L sodium chloride
+D3	enrichment			41-Ht-SSo-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
+D30	enrichment			60-NaB-A	M9 minimal medium supplemented with 10 mM sodium benzoate and 10-50 g/L sodium chloride
+D8	enrichment			60-MO-A	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10-50 g/L sodium chloride
+D9	enrichment			60-MO-M	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10-50 g/L sodium chloride
 Hp-1	enrichment			60-Hp-100-A	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100 g/L sodium chloride
 Hp-10	enrichment			60-Hp-150-R/G	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 150 g/L sodium chloride
 Hp-11	enrichment			60-Hp-150-Gs	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 150 g/L sodium chloride
@@ -90,7 +89,6 @@ Ht-25	enrichment			60-Ht-M-200/40	M9 minimal medium supplemented with 10% (v/v) 
 Ht-26	enrichment			60-Ht-R-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 40-200 g/L sodium chloride
 Ht-27	enrichment			60-Ht-Gs-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 40-200 g/L sodium chloride
 Ht-28	enrichment			60-Ht-Gm-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 40-200 g/L sodium chloride
-Ht-29	enrichment			41-Ht-SSo-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 40-200 g/L sodium chloride
 Ht-3	enrichment			60-Ht-Gs-100/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 40-100 g/L sodium chloride
 Ht-30	enrichment			41-Ht-SSe-200/40	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 40-200 g/L sodium chloride
 Ht-31	enrichment			60-Ht-M-200/60	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 60-200 g/L sodium chloride
@@ -106,21 +104,21 @@ Ht-7	enrichment			60-Ht-M-100/60	M9 minimal medium supplemented with 10% (v/v) L
 Ht-8	enrichment			60-Ht-R-100/60	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 60-100 g/L sodium chloride
 Ht-9	enrichment			60-Ht-Gs-100/60	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 60-100 g/L sodium chloride
 MO-1	enrichment			60-MO-A	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO-2	enrichment			60- MO-M	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO-3	enrichment			60- MO-R	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO-4	enrichment			60- MO-R/G	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO-5	enrichment			60- MO-Gs	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO-7	enrichment			41- MO-SSo	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO-8	enrichment			41- MO-SSe	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-2	enrichment			60-MO-M	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-3	enrichment			60-MO-R	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-4	enrichment			60-MO-R/G	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-5	enrichment			60-MO-Gs	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-7	enrichment			41-MO-SSo	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-8	enrichment			41-MO-SSe	M9 minimal medium supplemented with 4-5% (v/v) mineral oil (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 MO-G	enrichment			MO-G	Luria-Bertani broth supplemented with 4% (v/v) mineral oil
 MO-P-1	enrichment			60-MO/P-A	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-2	enrichment			60- MO/P-M	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-3	enrichment			60- MO/P-R	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-4	enrichment			60- MO/P-R/G	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-5	enrichment			60- MO/P-Gs	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-6	enrichment			60- MO/P-Gm	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-7	enrichment			41- MO/P-SSo	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-MO/P-8	enrichment			41- MO/P-SSe	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-2	enrichment			60-MO/P-M	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-3	enrichment			60-MO/P-R	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-4	enrichment			60-MO/P-R/G	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-5	enrichment			60-MO/P-Gs	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-6	enrichment			60-MO/P-Gm	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-7	enrichment			41-MO/P-SSo	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+MO-P-8	enrichment			41-MO/P-SSe	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 NaB-1	enrichment			60-NaB-A	M9 minimal medium supplemented with 10-20 mM sodium benzoate (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 NaB-2	enrichment			60-NaB-M	M9 minimal medium supplemented with 10-20 mM sodium benzoate (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 NaB-3	enrichment			60-NaB-R	M9 minimal medium supplemented with 10-20 mM sodium benzoate (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
@@ -129,14 +127,14 @@ NaB-6	enrichment			60-NaB-Gm	M9 minimal medium supplemented with 10-20 mM sodium
 NaB-7	enrichment			41-NaB-SSo	M9 minimal medium supplemented with 10-20 mM sodium benzoate (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 NaB-8	enrichment			41-NaB-SSe	M9 minimal medium supplemented with 10-20 mM sodium benzoate (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 NaB-G	enrichment			NaB-G	Luria-Bertani broth supplemented with 20 mM sodium benzoate
-NaB/P-1	enrichment			60-NaB/P-A	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-2	enrichment			60-NaB/P-M	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-3	enrichment			60-NaB/P-R	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-4	enrichment			60-NaB/P-R/G	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-5	enrichment			60-NaB/P-Gs	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-6	enrichment			60-NaB/P-Gm	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-7	enrichment			41-NaB/P-SSo	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
-NaB/P-8	enrichment			41-NaB/P-SSe	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-1	enrichment			60-NaB/P-A	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-2	enrichment			60-NaB/P-M	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-3	enrichment			60-NaB/P-R	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-4	enrichment			60-NaB/P-R/G	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-5	enrichment			60-NaB/P-Gs	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-6	enrichment			60-NaB/P-Gm	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-7	enrichment			41-NaB/P-SSo	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
+NaB-P-8	enrichment			41-NaB/P-SSe	M9 minimal medium supplemented with 10-20 mM sodium benzoate and 10 mM phenol (optionally supplemented with 5-10% (v/v) Luria-Bertani broth)
 P-G	enrichment			P-G	Luria-Bertani broth supplemented with 10 mM phenol
 MR59-1	isolate	59-MR-WR1	Surfacewater		Tryptic Soy Broth (TSB)
 MR59-10	isolate	59-MR-SR1	Soil		NB-Pyruvate (NBP)
