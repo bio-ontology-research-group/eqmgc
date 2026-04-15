@@ -1,17 +1,25 @@
 sample_id	site	material	collection_date	geo_loc_name	lat_lon	env_broad_scale	env_broad_scale_term	env_local_scale	env_local_scale_term	env_medium	env_medium_term
-59-MR-MD1	59	Sediment	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	sediment	ENVO:00002007
-59-MR-MD2	59	Sediment	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	sediment	ENVO:00002007
-59-MR-SR1	59	Soil	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	soil	ENVO:00001998
-59-MR-SR2	59	Soil	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	soil	ENVO:00001998
-59-MR-WR1	59	Surfacewater	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	surface layer of a water body	ENVO:01001554
-59-MR-WR2	59	Surfacewater	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	surface layer of a water body	ENVO:01001554
-60-MR-BF1	60	Biofilm	2024-02-21	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	biofilm	ENVO:00002034
-60-MR-MD2	60	Sediment	2024-02-21	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	sediment	ENVO:00002007
-60-MR-MD3	60	Sediment	2024-02-21	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	sediment	ENVO:00002007
-60-MR-MD4	60	Sediment	2024-02-21	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	sediment	ENVO:00002007
-60-MR-MD5	60	Sediment	2024-02-21	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	sediment	ENVO:00002007
-60-MR-WR	60	Surfacewater	2024-02-21	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	surface layer of a water body	ENVO:01001554
-Algae-59-WR1-2	59	Algae	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	surface layer of a water body	ENVO:01001554
-Algae-59-WR2-1	59	Algae	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	surface layer of a water body	ENVO:01001554
-S1-59-SR-22	59	Soil	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	soil	ENVO:00001998
-S4-59-SR-28	59	Soil	2024-02-21	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	oasis	ENVO:00000176	soil	ENVO:00001998
+59-MR-MD1	59	Sediment	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	sediment	ENVO:00002007
+59-MR-MD2	59	Sediment	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	sediment	ENVO:00002007
+59-MR-SR1	59	Soil	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	soil	ENVO:00001998
+59-MR-SR2	59	Soil	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	soil	ENVO:00001998
+59-MR-WR1	59	Surfacewater	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	surface layer of a water body	ENVO:01001554
+59-MR-WR2	59	Surfacewater	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	surface layer of a water body	ENVO:01001554
+60-MR-BF1	60	Biofilm	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	biofilm	ENVO:00002034
+60-MR-MD2	60	Sediment	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	sediment	ENVO:00002007
+60-MR-MD3	60	Sediment	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	sediment	ENVO:00002007
+60-MR-MD4	60	Sediment	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	sediment	ENVO:00002007
+60-MR-MD5	60	Sediment	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	sediment	ENVO:00002007
+60-MR-WR	60	Surfacewater	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	surface layer of a water body	ENVO:01001554
+Algae-59-WR1-2	59	Algae	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	surface layer of a water body	ENVO:01001554
+Algae-59-WR2-1	59	Algae	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	surface layer of a water body	ENVO:01001554
+S1-59-SR-22	59	Soil	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	soil	ENVO:00001998
+S4-59-SR-28	59	Soil	2023-03-20	Saudi Arabia: Rub' al Khali, Site 59	20.65626 N 54.635868 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	soil	ENVO:00001998
+41-SSo	41	Saline soil	2023-03-19	Saudi Arabia: Rub' al Khali, Site 41	20.539777 N 51.946106 E	desert biome	ENVO:01000179	saline pan	ENVO:00000279	salt contaminated soil	ENVO:00005775
+41-SSe	41	Saline sediment	2023-03-19	Saudi Arabia: Rub' al Khali, Site 41	20.539777 N 51.946106 E	desert biome	ENVO:01000179	saline pan	ENVO:00000279	sediment	ENVO:00002007
+60-A	60	Surfacewater	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	lake water	ENVO:04000007
+60-M	60	Mud	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	mud	ENVO:01000001
+60-R	60	Biofilm	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	biofilm material	ENVO:01000156
+60-R/G	60	Biofilm	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	biofilm material	ENVO:01000156
+60-Gs	60	Biofilm	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	biofilm material	ENVO:01000156
+60-Gm	60	Biofilm	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome	ENVO:01000179	desert oasis	ENVO:00000156	biofilm material	ENVO:01000156

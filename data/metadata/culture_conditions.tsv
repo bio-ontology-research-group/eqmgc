@@ -41,13 +41,13 @@ D1	enrichment			41-Ht-200/40-SSe	M9 minimal medium supplemented with 10% (v/v) L
 D10	enrichment			60-Glu-A	M9 minimal medium supplemented with 20-40 mM glucose and 10-20 g/L sodium chloride
 D11	enrichment			60-Py-M	M9 minimal medium supplemented with 20-40 mM pyruvate and 10-20 g/L sodium chloride
 D13	enrichment			60-Glu-R	M9 minimal medium supplemented with 20-40 mM glucose and 10-20 g/L sodium chloride
-D14	enrichment			60-Ac-Gi	M9 minimal medium supplemented with 20-40 mM acetate and 10-20 g/L sodium chloride
+D14	enrichment			60-Ac-Gs	M9 minimal medium supplemented with 20-40 mM acetate and 10-20 g/L sodium chloride
 D15	enrichment			60-Glu-R/G	M9 minimal medium supplemented with 20-40 mM glucose and 10-20 g/L sodium chloride
 D16	enrichment			60-Star-R/G	M9 minimal medium supplemented with starch and 10-20 g/L sodium chloride
 D21	enrichment			60-Ht-200/60-M	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
-D23	enrichment			60-Co-Gi	M9 minimal medium supplemented with 4-5% (v/v) crude oil and 10-50 g/L sodium chloride
+D23	enrichment			60-Co-Gs	M9 minimal medium supplemented with 4-5% (v/v) crude oil and 10-50 g/L sodium chloride
 D25	enrichment			60-Suc-M	M9 minimal medium supplemented with 20-40 mM sucrose and 10-20 g/L sodium chloride
-D26	enrichment			60-Hp-200-Gc	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
+D26	enrichment			60-Hp-200-Gm	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
 D3	enrichment			41-Ht-200/40-SSo	M9 minimal medium supplemented with 10% (v/v) Luria-Bertani broth and 100-200 g/L sodium chloride
 D30	enrichment			60-NaBenz-A	M9 minimal medium supplemented with 10 mM sodium benzoate and 10-50 g/L sodium chloride
 D8	enrichment			60-Mo-A	M9 minimal medium supplemented with 4-5% (v/v) mineral oil and 10-50 g/L sodium chloride
