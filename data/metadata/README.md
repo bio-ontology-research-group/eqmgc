@@ -5,27 +5,43 @@ Metadata files for cultured isolates, enrichment samples, and thermophilic isola
 - **Sites 41, 59, 60** — desert oasis and saline pan sites (March 2023)
 - **Sites 50, 52** — campground sites for thermophilic soil isolates (October 2025)
 
-Four files are maintained here. Isolate, enrichment, and thermophilic metadata share the same column structure.
+Four reference TSV files plus an `ena_submission/` subfolder for ENA submission spreadsheets and Webin receipts.
+
+---
+
+## ENA submission status
+
+All samples registered under ENA study **PRJEB111735** (`Empty Quarter Microbial Genome Catalogue`), child of umbrella **PRJEB104209** (`Rub' al Khali umbrella`).
+
+| Sample group | Count | ENA accessions |
+|---|---|---|
+| Environmental source samples | 36 | ERS29723896 — ERS29723931 |
+| Pure culture isolates | 131 | ERS29724490 — ERS29724620 |
+| Enrichment cultures | 123 | ERS29724651 — ERS29724784 |
+| Thermophilic soil isolates | 72 | (pending) |
+
+Each culture sample's `ena_accession` column in the reference TSVs holds its registered ERS accession. The `derived_from` column links each culture to its source environmental BioSample.
 
 ---
 
 ## Files
 
-### `env_samples.tsv` — Environmental source samples (35 rows)
+### `env_samples.tsv` — Environmental source samples (36 rows)
 
-One row per unique environmental sample. All culture-derived samples (isolates, enrichments, thermophilic) link back to this table via `env_sample_name`.
+One row per unique environmental sample. All culture-derived samples link back via `env_sample_name`.
 
 | Column | Description | Example |
 |---|---|---|
-| `sample_id` | Unique sample identifier | `59-MR-WR1`, `EQ-C1-D` |
+| `sample_id` | Unique sample identifier | `59-MR-WR1`, `EQ-C1-D`, `60-G` |
 | `site` | Collection site number | `59`, `50` |
-| `material` | Sample material type | `Surfacewater`, `Soil`, `Deep soil`, `Rhizosphere soil` |
-| `collection_date` | ISO 8601 date | `2023-03-20` |
+| `material` | Sample material type | `Surface water`, `Soil`, `Composite (water, mud, biofilm)` |
+| `collection_date` | ISO 8601 date | `2023-03-20`, `2025-10-14` |
 | `geo_loc_name` | NCBI-formatted location | `Saudi Arabia: Rub' al Khali, Site 59` |
-| `lat_lon` | Decimal degrees, NCBI format | `20.65626 N 54.635868 E` |
+| `lat_lon` | Decimal degrees, NCBI format | `20.656260 N 54.635868 E` |
 | `env_broad_scale` | MIxS biome with ENVO term | `desert biome [ENVO:01000179]` |
 | `env_local_scale` | MIxS habitat feature with ENVO term | `desert oasis [ENVO:00000156]` |
 | `env_medium` | MIxS material with ENVO term | `surface layer of a water body [ENVO:01001554]` |
+| `ena_accession` | ENA BioSample accession (assigned post-registration) | `ERS29723896` |
 
 **ENVO terms used:**
 
@@ -35,64 +51,67 @@ One row per unique environmental sample. All culture-derived samples (isolates, 
 | Feature | Oasis sites (59, 60) | desert oasis | ENVO:00000156 |
 | Feature | Saline pan (41) | saline pan | ENVO:00000279 |
 | Feature | Campground sites (50, 52) | campground | ENVO:01000935 |
-| Medium | Surfacewater / Algae | surface layer of a water body | ENVO:01001554 |
+| Medium | Surface water / Algae | surface layer of a water body | ENVO:01001554 |
 | Medium | Lake water (60-A) | lake water | ENVO:04000007 |
-| Medium | Soil | soil | ENVO:00001998 |
+| Medium | Soil / Saline soil | soil | ENVO:00001998 |
 | Medium | Sediment | sediment | ENVO:00002007 |
 | Medium | Biofilm (60-MR-BF1) | biofilm | ENVO:00002034 |
-| Medium | Biofilm material (60-R, etc.) | biofilm material | ENVO:01000156 |
+| Medium | Biofilm material (60-R, 60-RG, 60-Gs, 60-Gm) | biofilm material | ENVO:01000156 |
 | Medium | Mud | mud | ENVO:01000001 |
-| Medium | Saline soil | salt contaminated soil | ENVO:00005775 |
+| Medium | Composite (60-G, mixed) | (empty — heterogeneous) | — |
+
+**Site 60 phase samples:** 60-A (aqueous), 60-M (mud), 60-R (red biofilm), 60-RG (red/green interface), 60-Gs (green static biofilm), 60-Gm (green mixed biofilm), 60-G (composite of all phases). Note: 60-RG was originally "60-R/G" but slash removed for ENA alias compatibility.
 
 ---
 
 ### `metadata_isolates.tsv` — NCBI BioSample metadata for isolates (131 rows)
 
-One row per isolate culture. Ready for NCBI BioSample submission under the MIxS/MIMARKS package. The `derived_from` column is filled after BioSample accessions are assigned.
+One row per isolate culture. Submitted to ENA under checklist ERC000011 (default sample).
 
-| Column | NCBI field | Description |
+| Column | NCBI/ENA field | Description |
 |---|---|---|
-| `sample_name` | sample_name | Unique isolate ID (e.g. `MR59-1`) |
-| `organism` | organism | NCBI-compatible organism name (see below) |
-| `strain` | strain | Strain designation (same as sample_name); empty for LQ genomes |
-| `collection_date` | collection_date | ISO 8601: `2023-03-20` |
-| `geo_loc_name` | geo_loc_name | NCBI-formatted location |
+| `sample_name` | sample_alias | Unique isolate ID (e.g. `MR59-1`) |
+| `organism` | scientific_name | NCBI-compatible organism name |
+| `strain` | strain | Strain designation (same as sample_name); empty for `Bacterium` |
+| `collection_date` | collection date | ISO 8601: `2023-03-20` |
+| `geo_loc_name` | — | NCBI-formatted location (split into region/country for ENA) |
 | `lat_lon` | lat_lon | Decimal degrees, NCBI format |
 | `isolation_source` | isolation_source | Free text: material + habitat + region |
 | `env_sample_name` | — | Links to `env_samples.tsv` |
 | `enrichment_name` | — | Blank for isolates |
-| `env_broad_scale` | env_broad_scale | ENVO biome term |
-| `env_local_scale` | env_local_scale | ENVO habitat feature term |
-| `env_medium` | env_medium | ENVO material term |
+| `env_broad_scale` | — | ENVO biome term (kept for reference, not in ENA default checklist) |
+| `env_local_scale` | — | ENVO habitat feature term |
+| `env_medium` | — | ENVO material term |
 | `culture_medium` | — | Full culture medium name |
 | `culture_medium_term` | — | MICRO ontology term for culture medium |
-| `derived_from` | derived_from | BioSample accession of source env sample (fill post-registration) |
+| `derived_from` | sample_derived_from | ENA BioSample accession of source env sample |
+| `ena_accession` | — | ENA BioSample accession (assigned post-registration) |
 | `note` | — | Flags (e.g. possible mixed culture) |
 
 ---
 
 ### `metadata_enrichments.tsv` — NCBI BioSample metadata for enrichment cultures (123 rows)
 
-One row per unique enrichment BioSample. Columns are identical to `metadata_isolates.tsv`. Key differences:
+One row per unique enrichment BioSample. Same column structure as isolates. Key differences:
 
 | Column | Value |
 |---|---|
 | `sample_name` | Primary culture ID (non-D where a D duplicate exists; D3 registered as `Ht-29`) |
-| `organism` | NCBI metagenome term based on source material (see table below) |
+| `organism` | NCBI metagenome term based on source material (see below) |
 | `strain` | Empty — enrichments are not pure cultures |
 | `enrichment_name` | Enrichment condition code (e.g. `60-Suc-A`) |
-| `derived_from` | BioSample accession of source env sample (fill post-registration) |
+| `derived_from` | ENA BioSample accession of source env sample |
 
 **Organism terms by source:**
 
 | Source sample | organism |
 |---|---|
-| 60-A (surface water) | `freshwater metagenome` |
-| 60-M (mud) | `mud metagenome` |
-| 60-R, 60-R/G, 60-Gs, 60-Gm (biofilm) | `biofilm metagenome` |
+| 60-A (aqueous phase) | `freshwater metagenome` |
+| 60-M (mud phase) | `mud metagenome` |
+| 60-R, 60-RG, 60-Gs, 60-Gm (biofilm phases) | `biofilm metagenome` |
 | 41-SSe (saline sediment) | `sediment metagenome` |
 | 41-SSo (saline soil) | `soil metagenome` |
-| G (pooled environmental sample) | `metagenome` |
+| 60-G (composite of all phases) | `metagenome` |
 
 **D sample handling:**
 15 D samples are re-sequencing runs of existing cultures under the same enrichment condition. Each D sample shares a BioSample with its counterpart (non-D primary). D3 has no surviving counterpart (Ht-29 yielded no assembly) and is registered as `Ht-29`. The D genome IDs and their corresponding SRA runs link back to the primary BioSample.
@@ -101,7 +120,7 @@ One row per unique enrichment BioSample. Columns are identical to `metadata_isol
 
 ### `metadata_thermophilic.tsv` — NCBI BioSample metadata for thermophilic soil isolates (72 rows)
 
-One row per thermophilic isolate cultured at 50C on Nutrient Agar from desert soil. Columns are identical to `metadata_isolates.tsv`. Samples come from 4 collection points (C1-C4) around two campground sites.
+One row per thermophilic isolate cultured at 50°C on Nutrient Agar from desert soil. Same column structure as isolates. Samples come from 4 collection points (C1-C4) around two campground sites.
 
 | Site | Collection points | Collection date | Soil types |
 |---|---|---|---|
@@ -120,6 +139,29 @@ Note: C3 has no Rhizosphere samples (11 env samples total, not 12).
 
 ---
 
+## ENA submission spreadsheets — `ena_submission/`
+
+ENA-formatted TSVs and XML files used for sample registration via the Webin Submissions Portal.
+
+| File | Purpose |
+|---|---|
+| `env_samples_ena.tsv` | 36 environmental samples, GSC MIxS miscellaneous checklist (ERC000025) |
+| `isolates_ena.tsv` | 131 isolates, ENA default sample checklist (ERC000011) |
+| `enrichments_ena.tsv` | 123 enrichments, ENA default sample checklist (ERC000011) |
+| `thermophilic_ena.tsv` | 72 thermophilic isolates, ENA default sample checklist (ERC000011) |
+| `organism_taxid_map.tsv` | Mapping of organism names to NCBI tax IDs |
+| `*_update.submission.xml` + `*_update.sample.xml` | XML files for MODIFY submissions to update existing BioSamples |
+| `Webin-accessions-*.txt` | Receipts containing assigned ERS accessions per submission |
+| `Webin-receipt-*.xml` | Full ENA submission receipts |
+
+**Submission notes:**
+- Env samples use **GSC MIxS miscellaneous (ERC000025)** to capture structured ENVO context
+- Cultures use **ENA default sample checklist (ERC000011)** — proper category for cultured organisms
+- All cultures link to their source env sample via `sample_derived_from` (ENA accession)
+- For "X sp." organisms, the submittable taxid is `X sp. (in: firmicutes)` — NOT the genus taxid (which may resolve to non-bacterial homonyms like insect Bacillus)
+
+---
+
 ## Organism name assignment
 
 NCBI requires organism names from NCBI Taxonomy, not GTDB. Names are assigned using `pipeline/utils/gtdb_to_ncbi_organism.py`, which applies the following hierarchy:
@@ -132,6 +174,8 @@ NCBI requires organism names from NCBI Taxonomy, not GTDB. Names are assigned us
 Mixed cultures are flagged in the `note` column with CheckM2 contamination values. Multi-bin cultures (where assembly resolved >1 genome) are also assigned `"Bacterium"` since the BioSample represents the whole culture.
 
 LQ genomes with no reliable taxonomy are assigned `"Bacterium"` and have no strain designation.
+
+**Important: use submittable "X sp." taxids, not genus taxids.** ENA rejects genus-level taxa for sample registration. Use ENA taxonomy API to find the `submittable=true` entry for each "X sp." name.
 
 ---
 
