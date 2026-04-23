@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{authblk}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{lineno}
+\usepackage{microtype}
+\usepackage{setspace}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black,
+}
+
+\linenumbers
+\onehalfspacing
+
+% --- Title and authors ---
+\title{The Empty Quarter Microbial Genome Catalogue}
+
+\author[1]{Author One}
+\author[1]{Author Two}
+\affil[1]{King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\section{Introduction}
+\input{sections/01_intro}
+
+\section{Methods}
+\input{sections/02_methods}
+
+\section{Data Description}
+\input{sections/03_results}
+
+\section{Technical Validation}
+\input{sections/04_validation}
+
+\section{Data Availability}
+\input{sections/05_data_availability}
+
+\section*{Acknowledgements}
+\input{sections/06_acknowledgements}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

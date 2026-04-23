@@ -18,7 +18,7 @@ All samples registered under ENA study **PRJEB111735** (`Empty Quarter Microbial
 | Environmental source samples | 36 | ERS29723896 — ERS29723931 |
 | Pure culture isolates | 131 | ERS29724490 — ERS29724620 |
 | Enrichment cultures | 123 | ERS29724651 — ERS29724784 |
-| Thermophilic soil isolates | 72 | (pending) |
+| Thermophilic soil isolates | 72 | ERS29724805 — ERS29724876 |
 
 Each culture sample's `ena_accession` column in the reference TSVs holds its registered ERS accession. The `derived_from` column links each culture to its source environmental BioSample.
 
@@ -34,13 +34,13 @@ One row per unique environmental sample. All culture-derived samples link back v
 |---|---|---|
 | `sample_id` | Unique sample identifier | `59-MR-WR1`, `EQ-C1-D`, `60-G` |
 | `site` | Collection site number | `59`, `50` |
-| `material` | Sample material type | `Surface water`, `Soil`, `Composite (water, mud, biofilm)` |
+| `material` | Sample material type | `Pond water`, `Soil`, `Composite (water, mud, biofilm)` |
 | `collection_date` | ISO 8601 date | `2023-03-20`, `2025-10-14` |
 | `geo_loc_name` | NCBI-formatted location | `Saudi Arabia: Rub' al Khali, Site 59` |
 | `lat_lon` | Decimal degrees, NCBI format | `20.656260 N 54.635868 E` |
 | `env_broad_scale` | MIxS biome with ENVO term | `desert biome [ENVO:01000179]` |
 | `env_local_scale` | MIxS habitat feature with ENVO term | `desert oasis [ENVO:00000156]` |
-| `env_medium` | MIxS material with ENVO term | `surface layer of a water body [ENVO:01001554]` |
+| `env_medium` | MIxS material with ENVO term | `pond water [ENVO:00002228]` |
 | `ena_accession` | ENA BioSample accession (assigned post-registration) | `ERS29723896` |
 
 **ENVO terms used:**
@@ -51,16 +51,14 @@ One row per unique environmental sample. All culture-derived samples link back v
 | Feature | Oasis sites (59, 60) | desert oasis | ENVO:00000156 |
 | Feature | Saline pan (41) | saline pan | ENVO:00000279 |
 | Feature | Campground sites (50, 52) | campground | ENVO:01000935 |
-| Medium | Surface water / Algae | surface layer of a water body | ENVO:01001554 |
-| Medium | Lake water (60-A) | lake water | ENVO:04000007 |
+| Medium | Pond water (60-A, 60-MR-WR, 59-MR-WR1/WR2, algae samples) | pond water | ENVO:00002228 |
 | Medium | Soil / Saline soil | soil | ENVO:00001998 |
 | Medium | Sediment | sediment | ENVO:00002007 |
-| Medium | Biofilm (60-MR-BF1) | biofilm | ENVO:00002034 |
-| Medium | Biofilm material (60-R, 60-RG, 60-Gs, 60-Gm) | biofilm material | ENVO:01000156 |
+| Medium | Biofilm (60-MR-BF1, 60-R, 60-RG, 60-Gs, 60-Gm) | biofilm material | ENVO:01000156 |
 | Medium | Mud | mud | ENVO:01000001 |
 | Medium | Composite (60-G, mixed) | (empty — heterogeneous) | — |
 
-**Site 60 phase samples:** 60-A (aqueous), 60-M (mud), 60-R (red biofilm), 60-RG (red/green interface), 60-Gs (green static biofilm), 60-Gm (green mixed biofilm), 60-G (composite of all phases). Note: 60-RG was originally "60-R/G" but slash removed for ENA alias compatibility.
+**Site 60 samples:** 60-A is a pond water sample, 60-M is a mud sample, and 60-G is a composite sample pooling water, mud and biofilm material. The four biofilm phase samples (60-R, 60-RG, 60-Gs, 60-Gm) are visually distinct phases of a single biofilm collection (red, red/green interface, green static, green mixed). Note: 60-RG was originally "60-R/G" but slash removed for ENA alias compatibility.
 
 ---
 
@@ -106,12 +104,12 @@ One row per unique enrichment BioSample. Same column structure as isolates. Key 
 
 | Source sample | organism |
 |---|---|
-| 60-A (aqueous phase) | `freshwater metagenome` |
-| 60-M (mud phase) | `mud metagenome` |
-| 60-R, 60-RG, 60-Gs, 60-Gm (biofilm phases) | `biofilm metagenome` |
+| 60-A (pond water) | `freshwater metagenome` |
+| 60-M (mud) | `mud metagenome` |
+| 60-R, 60-RG, 60-Gs, 60-Gm (phases of Site 60 biofilm) | `biofilm metagenome` |
 | 41-SSe (saline sediment) | `sediment metagenome` |
 | 41-SSo (saline soil) | `soil metagenome` |
-| 60-G (composite of all phases) | `metagenome` |
+| 60-G (composite) | `metagenome` |
 
 **D sample handling:**
 15 D samples are re-sequencing runs of existing cultures under the same enrichment condition. Each D sample shares a BioSample with its counterpart (non-D primary). D3 has no surviving counterpart (Ht-29 yielded no assembly) and is registered as `Ht-29`. The D genome IDs and their corresponding SRA runs link back to the primary BioSample.

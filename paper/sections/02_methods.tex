@@ -1,0 +1,42 @@
+\subsection{Sample collection}
+
+Samples were collected during two of the five sampling expeditions conducted as part of a broader Rub' al Khali project spanning 2023--2025. Trip~1 (late winter; March~2023) included sites with visible desert oasis and saline pan features (primary sites 41, 59 and 60). Trip~5 (autumn; October~2025) included desert soils at primary sites 50 and 52, which coincided with designated desert campground areas, sampled following the project's standard three-compartment protocol (surface, deep and ectorhizosphere soils). In total, 36 environmental samples from these five sites were used to derive the cultures in this catalogue, encompassing pond water, sediment, mud, biofilm (including multiple visually distinct phases of a single oasis biofilm), algae, saline soil and saline sediment, and the three soil compartments above. Each environmental sample was annotated with ENVO terms describing its broad and local context and its environmental medium, following the MIxS standard. Sites, coordinates, collection dates and full environmental descriptors are listed in Supplementary Table~S1.
+
+\subsection{Cultivation}
+
+Three complementary cultivation strategies were used to maximise recoverable bacterial diversity.
+
+\emph{Pure culture isolation}~($n=131$): samples were inoculated on a panel of general-purpose, marine and custom saline media spanning tryptic soy broth (TSB), Reasoner's~2A (R2A), marine broth~2216, nutrient broth with pyruvate (NBP), Luria-Bertani broth (LB) and two custom simulated-desert media (SIM and SIM-A). Colonies were picked and re-streaked to purity.
+
+\emph{Selective enrichment cultures}~($n=123$): enrichments were established on M9 minimal medium (119~cultures), with the four enrichments derived from the Site~60 composite sample instead using Luria-Bertani broth as the base. M9-based media routinely included 5--10\%~(v/v) LB as a nitrogen supplement. Selective substrates targeted halotolerance (NaCl gradient, 40--200~g/L), halophilicity (fixed NaCl at 100, 150 and 200~g/L), hydrocarbon degradation (crude and mineral oils), aromatic compound degradation (phenol, sodium benzoate and combinations), and simple carbon sources (glucose, sucrose, pyruvate, acetate, starch).
+
+\emph{Thermophilic isolation}~($n=72$): desert soil inocula were plated on Nutrient Agar and incubated at 50~$^\circ$C; single colonies were picked and re-streaked.
+
+Culture media were annotated with MICRO ontology terms. Per-sample culture conditions, media, and MICRO mappings are provided in Supplementary Table~S2.
+
+\subsection{DNA extraction and sequencing}
+
+DNA was extracted with protocols matched to each cultivation track. Pure-culture isolates and thermophilic isolates were processed with the Nanobind HT CBB kit (Pacific Biosciences); thermophilic isolates were additionally pre-treated with lysozyme for 30~min at 37~$^\circ$C. Enrichment biomass was processed with the Monarch HMW DNA Extraction Kit for Tissue (New England Biolabs). Samples that failed the primary high-molecular-weight workflow were re-extracted with the Wizard HMW DNA Extraction Kit (Promega) or the DNeasy PowerSoil Pro Kit (QIAGEN), the latter providing bead-beating lysis. DNA concentration was measured with the Qubit HS dsDNA assay (Thermo Fisher Scientific), purity by Nanodrop spectrophotometry, and fragment-size distribution with an Agilent TapeStation~4200.
+
+All 326 cultures (131 isolates, 123 enrichments, 72 thermophilic isolates) were sequenced on the Oxford Nanopore Technologies (ONT) platform with R10.4.1 flow cells (FLO-PRO114M), using the Rapid Barcoding Kit~96~V14 (SQK-RBK114-96) or the Native Barcoding Kit (SQK-NBD114-24). Most samples were run on a PromethION instrument; four isolates (\texttt{sample11}, \texttt{sample12}, \texttt{sample14} and \texttt{sample31}) were run on a GridION. Basecalling used Guppy [TODO: confirm versions used for each track]; only reads with average quality~$>$~Q7 were retained. A subset of eight D-series enrichment cultures (Supplementary Table~S3) was additionally sequenced on a Pacific Biosciences Revio instrument with the SMRTbell prep kit~3.0 to complement the ONT data.
+
+\subsection{Genome assembly and quality assessment}
+
+Long-read sequences were assembled per cultivation track. Pure-culture and thermophilic isolate reads were assembled with hifiasm~[TODO: version]; enrichment reads were assembled with Flye~v2.9.3 in metagenome mode (\texttt{-{}-meta}). All enrichment assemblies, together with any isolate or thermophilic assemblies whose CheckM2 contamination exceeded 10\%, were binned into MAGs with MetaBAT2.
+
+Each resulting genome, single-organism assembly or MAG bin, was processed through a standardised quality-assessment pipeline (available in the EQMGC repository). Completeness and contamination were assessed with CheckM2~[TODO: version]. Taxonomic placement used GTDB-Tk~v2.6.1 against GTDB release~226. Lineage-specific single-copy gene completeness was evaluated with BUSCO~v5.8.3, using lineages selected per-genome from the GTDB-Tk assignment. Ribosomal RNA genes (5S, 16S, 23S) were detected with barrnap~v0.9, and transfer RNAs with tRNAscan-SE~v2.0.12.
+
+Genomes were classified into quality tiers following the MIMAG standard. Completeness was required to pass the tier threshold under both CheckM2 and BUSCO; contamination was evaluated with CheckM2 only. High-quality (HQ) genomes required completeness $\geq$90\%, contamination $\leq$5\%, a full rRNA complement (5S, 16S, 23S), and $\geq$18 tRNAs. Near-complete (NC) genomes met the same completeness and contamination thresholds but lacked a full rRNA complement or $\geq$18 tRNAs. Medium-quality (MQ) genomes required looser thresholds of completeness $\geq$50\% and contamination $\leq$10\%. Genomes below MQ thresholds were excluded from the catalogue.
+
+\subsection{Phylogenomic analysis}
+
+Catalogue genomes were first dereplicated at 95\% average nucleotide identity (ANI) using dRep with skani as the ANI estimator. GTDB-Tk was then run on the representatives to generate a concatenated bac120 marker alignment, from which a maximum-likelihood tree was inferred with IQ-TREE~3 under the LG+G+F substitution model and 1000 ultrafast bootstrap replicates.
+
+\subsection{Pangenome analysis}
+
+A global pangenome graph was constructed for all catalogue genomes with PPanGGOLiN~2.2.6, partitioning gene families into persistent, shell and cloud components based on graph connectivity.
+
+\subsection{Read classification benchmark}
+
+% TODO: Complete once Kraken2 run finishes
+A custom Kraken2 database built from the EQMGC genomes was used to classify reads from desert soil metagenomes, with abundance estimation by Bracken.

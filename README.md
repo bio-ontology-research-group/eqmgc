@@ -1,6 +1,6 @@
 # Empty Quarter Microbial Genome Catalogue (EQMGC)
 
-> **722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert**  
+> **723 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert**  
 > Data paper — genome catalogue, pangenome graph, and read-classification benchmark
 
 This repository is the **active pipeline** for processing new assemblies and maintaining the EQMGC catalogue. It is not a record of historical processing — existing results from prior batches are archived in `eq_atlas/`.
@@ -119,7 +119,7 @@ Same columns as catalogue.tsv plus `has_16S`, `has_23S`, `has_5S`, `n_trnas`, an
 
 NC (near-complete) genomes pass CheckM2 and BUSCO thresholds but are missing one or more rRNA genes or have fewer than 18 tRNAs. They are included in the catalogue alongside HQ and MQ genomes.
 
-**Current catalogue: 722 genomes — HQ: 521, NC: 4, MQ: 197**
+**Current catalogue: 723 genomes — HQ: 521, NC: 4, MQ: 198**
 
 ---
 
