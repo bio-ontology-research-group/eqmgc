@@ -315,11 +315,11 @@ All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0
 - **Empty sections**: Abstract, Introduction (blocked on companion-paper framing decision), Data Records (§03), Technical Validation (§04), Data Availability (§05), Acknowledgements (§06).
 - Three supplementary tables outlined in `paper/supplementary/supp_tables.tex` (S1–S4); need populating from TSVs at build time.
 
-### Sequencing summary xlsx for lab manager — awaiting input
-- `data/metadata/sequencing_summary_{isolates,enrichments,thermophilic}.xlsx` — 348 runs total (131 isolates + 145 enrichments + 72 thermophilic). Pre-filled with platform/flowcell/library-kit defaults per track.
-- Lab manager fills: `extraction_notes`, `basecaller_version`, `sequencing_date`, `fastq_path`, plus override `dna_extraction_kit` where the fallback (Wizard HMW Promega or DNeasy PowerSoil Pro QIAGEN) was used.
-- Generator script: `data/metadata/generate_sequencing_summary.py` — re-runnable if source TSVs change.
-- Note on Ht-29: primary ONT run produced no usable assembly (~49 kb total); only D3 re-sequencing data (ONT + PacBio) is usable. The failed primary is intentionally absent from the xlsx; Ht-29 BioSample is represented by `D3_ONT` and `D3_PacBio` rows only.
+### Per-run sequencing details — awaiting lab-manager input
+- 348 sequencing runs total (131 isolates + 145 enrichments including 15 D-series ONT re-sequencing and 8 D-series PacBio + 72 thermophilic). Run inventory can be derived from `data/all_qc_results.tsv` by stripping the `.N` bin suffix from `genome_id`.
+- For each run, need from lab manager: actual DNA extraction kit used (when different from the primary track default), any anomalous extraction notes (lysozyme / fallback / retries), Guppy basecaller version, sequencing date, and FASTQ path on Ibex.
+- Primary extraction kits per track: isolates and thermophilic → Nanobind HT CBB (Pacific Biosciences); enrichments → Monarch HMW DNA Extraction Kit for Tissue (NEB). Thermophilic additionally include 30 min lysozyme pre-treatment at 37 °C. Fallbacks (for both tracks): Wizard HMW DNA Extraction Kit (Promega) or DNeasy PowerSoil Pro Kit (QIAGEN).
+- Note on Ht-29: primary ONT run produced no usable assembly (~49 kb total); only D3 re-sequencing data (ONT + PacBio) is usable. The failed primary should be excluded from read submission; Ht-29 BioSample is represented by `D3_ONT` and `D3_PacBio` runs only.
 
 ### ENA submissions — waiting on Ibex
 - [ ] Submit raw reads (FASTQ) — primary platform ONT (PromethION, except sample11/12/14/31 on GridION); 8 D-series also have PacBio (Revio)
@@ -369,3 +369,34 @@ GTDB reference: /ibex/reference/KSL/gtdb-tk/release226/
 | Bracken | Lu et al. 2017, *PeerJ Computer Science* 3:e104 |
 | MICRO ontology | https://github.com/microbial-ontology/MicrO |
 | ENVO ontology | Buttigieg et al. 2016, *Journal of Biomedical Semantics* 7:57 |
+
+---
+
+## 14. Companion amplicon data paper (reference)
+
+Title: *"A formal knowledge base for metagenomics and geochemistry of the Rub' al Khali desert"*.
+
+- Umbrella ENA project: **PRJEB104209**
+- Amplicon child study: **PRJEB106069**
+- EQMGC child study: **PRJEB111735**
+- Five sampling expeditions 2023–2025 along a 1,043 km transect, 70 sites total (60 primary + 10 special). EQMGC uses Trips 1 and 5 only.
+- Trips: 1 (late winter / March 2023), 2 (summer 2023), 3 (winter 2024), 4 (summer 2024), 5 (autumn / October 2025).
+- Built a knowledge graph published at <https://rubalkhali.science> with SPARQL endpoint; uses SIO upper framework with ENVO + ChEBI + NCBI Taxonomy + PATO + UO annotations.
+- Relevant for Introduction framing decisions and for KG-interoperable metadata choices (see Decisions log).
+
+---
+
+## 15. Decisions log
+
+Things agreed on during working sessions that are not captured in the paper draft or other files.
+
+- **Companion paper framing** — user undecided. Do NOT lean on "companion to amplicon paper" narrative in EQMGC draft; cite `\citep{EQDataPaper}` for specific facts (shared transect, trips) only. User finalises framing later.
+- **Citations** — all `\citep{}` stripped from methods; `references.bib` empty. User will populate and re-cite at the end.
+- **BUSCO-duplicated as an additional tier threshold** — rejected. Adding >5% (HQ) / >10% (MQ) would shift ~10 genomes HQ→MQ, no effect on catalogue total; not worth the extra methods paragraph.
+- **§2.5 "Organism name assignment" removed** — submission-pipeline detail, not a scientific method. Organism names remain in BioSample records.
+- **§2.6 and §2.7 merged** — dereplication is now framed as the first step of phylogenomic analysis, not a standalone subsection.
+- **60-A / 60-M classified as independent samples** (not "phases"). Only 60-R / 60-RG / 60-Gs / 60-Gm are phases of a single physical biofilm.
+- **Ht-29 failed primary ONT run** dropped from the read-submission plan — only D3 (ONT + PacBio) re-sequencing data is usable; primary produced ~49 kb, not worth submitting.
+- **ChEBI IDs for enrichment substrates** — proposed for KG-interop consistency with companion paper; not applied. Optional follow-up.
+- **Knowledge graph** — decision: not extending the existing Rub' al Khali KG and not building a standalone one. Metadata uses the same controlled vocabularies (ENVO, MICRO, NCBI Taxonomy) so EQMGC is KG-interoperable without being integrated.
+
