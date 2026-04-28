@@ -1,0 +1,44 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+PREFIX sf:   <http://www.opengis.net/ont/sf#>
+PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
+
+# 1. Sampling site — GeoSPARQL coordinates required
+<#SamplingSiteShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000002] ;          # sampling site
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    sio:SIO_000008 @<#PointShape> ;       # hasAttribute → location
+}
+
+# 2. GeoSPARQL Point
+<#PointShape> IRI EXTRA rdf:type {
+    rdf:type [sf:Point] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    geo:asWKT xsd:string ;                # WKT literal (POINT(lon lat))
+}
+
+# 3. Environmental sample
+<#EnvSampleShape> IRI EXTRA rdf:type {
+    rdf:type [sio:SIO_001050] ;           # specimen
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    dc:identifier xsd:string + ;          # sample_id and/or ENA accession
+    sio:SIO_000244 @<#SamplingSiteShape> ; # isDerivedFrom → site
+    sio:SIO_000008 @<#ENVOTermShape> * ;  # hasAttribute → ENVO terms
+    dc:date xsd:date ? ;
+}
+
+# 4. ENVO annotation node (broad scale / local scale / medium)
+<#ENVOTermShape> IRI EXTRA rdf:type {
+    rdf:type IRI + ;                      # at least one ENVO class
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+}

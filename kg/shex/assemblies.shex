@@ -1,0 +1,48 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
+
+# 1. Genome assembly (covers both isolate assemblies and MAGs)
+<#GenomeAssemblyShape> IRI EXTRA rdf:type {
+    rdf:type [
+        rak:RAK_0000203     # genome assembly
+        rak:RAK_0000204     # metagenome-assembled genome
+    ] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    dc:identifier xsd:string ;             # genome_id
+    rak:RAK_2000103 xsd:string ;           # hasQualityTier (HQ / NC / MQ)
+    sio:SIO_000244 IRI ;                   # isDerivedFrom → culture sample
+    dc:description xsd:string ? ;          # GTDB taxonomy string
+}
+
+# 2. Genome quality assessment process (CheckM2 + BUSCO)
+<#QCProcessShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000206] ;           # genome quality assessment process
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    sio:SIO_000291 @<#GenomeAssemblyShape> ; # hasTarget → genome
+    sio:SIO_000229 @<#QCValueShape> + ;    # hasOutput → measurement values (1 or more)
+}
+
+# 3. Quality measurement values (completeness, contamination, BUSCO)
+<#QCValueShape> IRI EXTRA rdf:type {
+    rdf:type [
+        rak:RAK_0000207     # genome completeness measurement value
+        rak:RAK_0000208     # genome contamination measurement value
+        rak:RAK_0000209     # BUSCO completeness measurement value
+    ] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    sio:SIO_000221 [uo:0000187] ;          # hasUnit → percent
+    sio:SIO_000232 @<#QCProcessShape> ;    # isOutputOf → qc process
+    (   rak:RAK_2000100 xsd:double         # hasCompleteness
+      | rak:RAK_2000101 xsd:double         # hasContamination
+      | rak:RAK_2000102 xsd:double         # hasBUSCOCompleteness
+    ) ;
+}

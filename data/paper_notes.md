@@ -263,7 +263,7 @@ For ENA submission, generic "X sp." names use submittable species-level placehol
 | Dereplication | dRep 95% ANI | Complete |
 | Phylogenetic tree | GTDB-Tk MSA → IQ-TREE (LG+G+F, 1000 UFBoot) | Complete |
 | Pangenome graph | PPanGGOLiN 2.2.6 | Complete |
-| Read classification benchmark | Kraken2 + Bracken (223 soil metagenomes) | Pending |
+| Read classification benchmark | Kraken2 (554 soil metagenomes) | In progress |
 | Functional annotation | Bakta + eggNOG + DRAM (external) | Separate folder |
 
 ### Key output files
@@ -298,7 +298,7 @@ All samples submitted to **ENA** (mirrors to NCBI). Study: **PRJEB111735** (chil
 All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0 stale wording).
 
 **Remaining ENA steps:**
-1. Submit raw reads (FASTQ) via Webin-CLI — see `data/metadata/ena_submission/READS_SUBMISSION_PLAN.md` and the three `data/metadata/sequencing_summary_*.xlsx` files for lab-manager input
+1. Submit raw reads (FASTQ) via Webin-CLI — upload in progress (349 FASTQs, 86.3 GB via FTP curl; scripts at `data/metadata/ena_submission/`); manifest generation + Webin-CLI validate/submit pending
 2. Submit genome assemblies (WGS) linked to BioSamples
 3. Make submissions public after paper acceptance (currently PRIVATE, hold-until 2028)
 
@@ -311,7 +311,7 @@ All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0
 - §2.5 "Organism name assignment" removed (submission-pipeline detail, not science).
 - §2.6 and §2.7 merged into one "Phylogenomic analysis" subsection.
 - **Decision**: all `\citep{...}` calls stripped from methods — user handles citations at the end. `references.bib` stays empty for now.
-- **Inline TODOs remaining in §2.3–§2.4**: Guppy versions per track, hifiasm version, CheckM2 version, read QC + polishing details.
+- §2.3–§2.4 complete: Dorado (SUP mode), hifiasm v0.25.0, Flye v2.9.5, CheckM2 v1.0.2, GTDB-Tk v2.6.1, BUSCO v5.8.3 all filled in.
 - **Empty sections**: Abstract, Introduction (blocked on companion-paper framing decision), Data Records (§03), Technical Validation (§04), Data Availability (§05), Acknowledgements (§06).
 - Three supplementary tables outlined in `paper/supplementary/supp_tables.tex` (S1–S4); need populating from TSVs at build time.
 
@@ -322,19 +322,19 @@ All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0
 - Note on Ht-29: primary ONT run produced no usable assembly (~49 kb total); only D3 re-sequencing data (ONT + PacBio) is usable. The failed primary should be excluded from read submission; Ht-29 BioSample is represented by `D3_ONT` and `D3_PacBio` runs only.
 
 ### ENA submissions — waiting on Ibex
-- [ ] Submit raw reads (FASTQ) — primary platform ONT (PromethION, except sample11/12/14/31 on GridION); 8 D-series also have PacBio (Revio)
+- [ ] Submit raw reads (FASTQ) — upload in progress (FTP curl SLURM job); after upload: run `01_generate_manifests.py`, then `02_submit_webin.sh validate`, then `02_submit_webin.sh submit`
 - [ ] Submit genome assemblies (WGS) for all 723 catalogue genomes
 - [ ] Submit MAGs separately (520 enrichment MAGs) using MIMAGS checklist
 
 ### Analyses to finish
-- [ ] Run Kraken2 benchmark (223 soil metagenomes; §2.8 still stub)
+- [ ] Kraken2 benchmark (554 metagenomes): GTDB 554/554 done, EQ DB built (171 reps), EQ classification 552/554 done (2 OOM samples pending high-mem resubmit); merge + summary + report pending
 - [ ] Verify IQ-TREE and PPanGGOLiN outputs for figures
 - [ ] Generate iTOL annotation files for phylogenetic tree (`pipeline/03_phylogeny/generate_itol_annotations.py`)
 - [ ] Draft paper figures (scripts in `analysis/`)
 
 ### Paper writing — once info in
-- [ ] Fill Guppy / hifiasm / CheckM2 version TODOs in §2.3–§2.4
-- [ ] Fill read QC / polishing TODO in §2.4
+- [x] Fill Guppy / hifiasm / CheckM2 version TODOs in §2.3–§2.4
+- [x] Fill read QC / polishing TODO in §2.4
 - [ ] Draft Data Records (§03), Technical Validation (§04), Data Availability (§05)
 - [ ] Draft Introduction (§01) — decide companion-paper framing stance (memory: do NOT lean on "companion to amplicon paper" narrative)
 - [ ] Draft Abstract (§00) last

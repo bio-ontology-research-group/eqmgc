@@ -1,0 +1,40 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX rak:   <https://rubalkhali.science/kb/>
+PREFIX sio:   <http://semanticscience.org/resource/>
+PREFIX dc:    <http://purl.org/dc/elements/1.1/>
+PREFIX micro: <http://purl.obolibrary.org/obo/MICRO_>
+PREFIX obo:   <http://purl.obolibrary.org/obo/>
+
+# 1. Culture sample (supertype; covers isolations and enrichments)
+<#CultureSampleShape> IRI EXTRA rdf:type {
+    rdf:type [
+        rak:RAK_0000200     # culture sample
+        rak:RAK_0000201     # isolation culture
+        rak:RAK_0000202     # enrichment culture
+    ] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    dc:identifier xsd:string + ;           # sample_name and/or ENA accession
+    sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample
+    rak:RAK_2000104 @<#CultureMediumShape> ; # hasCultureMedium
+    sio:SIO_000008 @<#ENVOTermShape> * ;   # hasAttribute → ENVO terms
+    dc:date xsd:date ? ;
+    dc:description xsd:string ? ;          # isolation_source free text
+}
+
+# 2. Culture medium (MICRO ontology term)
+<#CultureMediumShape> IRI EXTRA rdf:type {
+    rdf:type IRI + ;                       # MICRO class (e.g. obo:MICRO_0000113)
+    rdf:type IRI * ;
+    rdfs:label xsd:string ? ;
+}
+
+# 3. ENVO annotation node
+<#ENVOTermShape> IRI EXTRA rdf:type {
+    rdf:type IRI + ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+}

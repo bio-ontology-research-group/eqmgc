@@ -54,7 +54,7 @@ eqmgc/
 │       └── ppanggolin.sh        ← PPanGGOLiN global pangenome graph
 │
 ├── validation/
-│   └── kraken2/                 ← read-classification benchmark (223 soil metagenomes)
+│   └── kraken2/                 ← read-classification benchmark (554 soil metagenomes)
 │
 ├── analysis/                    ← figure-generating scripts (paper results)
 │   └── generate_metadata.py
@@ -218,29 +218,28 @@ sbatch pipeline/04_pangenome/ppanggolin.sh data/all_genomes_gff3.tsv
 
 ### Kraken2 benchmark (validation)
 
-Validates catalogue utility by measuring improvement in read classification of 223 EQ soil metagenomes when the custom EQ database is used.
+Validates catalogue utility by measuring improvement in read classification of 554 Rub' al-Khali soil metagenomes when the custom EQ database is added. No Bracken — classification rate comparison only.
 
 ```bash
 cd validation/kraken2
 
-# Step 1: classify all reads against GTDB r226
-JOB1=$(sbatch --parsable --array=1-223 01_kraken2_gtdb.sh)
+# Steps 1 and 2 run in parallel
+JOB1=$(sbatch --parsable --array=1-554 01_kraken2_gtdb.sh)
+JOB2=$(sbatch --parsable 02_build_eq_db.sh)
 
-# Step 2: Bracken re-estimation (species + genus)
-JOB2=$(sbatch --parsable --dependency=afterok:${JOB1} 02_bracken_gtdb.sh)
+# After 01 and 02
+JOB3=$(sbatch --parsable --dependency=afterok:${JOB1}:${JOB2} --array=1-554 03_kraken2_eq.sh)
 
-# Step 3: build custom EQ Kraken2 database (parallel with steps 1-2)
-JOB3=$(sbatch --parsable 03_build_eq_kraken2_db.sh)
+# After 01 and 03 — dynamic array based on matched samples
+NSAMPLES=$(comm -12 \
+  <(ls results/validation/01_gtdb/*.kraken2.output | xargs -n1 basename | sed 's/.kraken2.output//' | sort) \
+  <(ls results/validation/02_eq/*.kraken2.output   | xargs -n1 basename | sed 's/.kraken2.output//' | sort) | wc -l)
+JOB4=$(sbatch --parsable --dependency=afterok:${JOB1}:${JOB3} --array=1-${NSAMPLES} 04_merge_perread.sh)
 
-# Step 4: classify unclassified reads against EQ database
-JOB4=$(sbatch --parsable --dependency=afterok:${JOB1}:${JOB3} \
-    --array=1-223 04_kraken2_eq.sh)
-
-# Step 5: summarise delta % classified
-sbatch --dependency=afterok:${JOB2}:${JOB4} 05_summarize.sh
+# After 04
+python3 validation/kraken2/05_collect_summary.py
+python3 validation/kraken2/06_html_report.py
 ```
-
-> Always use `--memory-mapping` with the GTDB Kraken2 DB (651 GB — never load into RAM).
 
 ---
 

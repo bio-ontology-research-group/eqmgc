@@ -28,3 +28,17 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Webin CLI binary (download from ENA releases)
+webin-cli.jar
+
+# LaTeX build artifacts (paper/ source is tracked)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.synctex.gz

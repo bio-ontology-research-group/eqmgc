@@ -1,0 +1,21 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+
+# 1. Sequencing run (ONT or PacBio)
+<#SequencingRunShape> IRI EXTRA rdf:type {
+    rdf:type [
+        rak:RAK_0000211     # sequencing run
+        rak:RAK_0000212     # ONT sequencing run
+        rak:RAK_0000213     # PacBio sequencing run
+    ] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    dc:identifier xsd:string + ;           # run_alias and/or ENA run accession
+    sio:SIO_000291 IRI ;                   # hasTarget → culture sample
+    dc:description xsd:string * ;          # platform/instrument, basecall model
+}
