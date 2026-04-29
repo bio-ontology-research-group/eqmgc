@@ -23,12 +23,16 @@ if [ -z "${WEBIN_PASS}" ]; then
     exit 1
 fi
 
-echo "run_alias	status	file" > "${LOG}"
+# Write header only on first run; preserve existing OK entries on resume
+[ -f "${LOG}" ] || echo "run_alias	status	file" > "${LOG}"
 
 total=0; success=0; failed=0
 
-while IFS=$'\t' read -r track sample_alias ena_accession run_alias platform instrument \
-        flow_cell library_kit library_source basecall_model fastq_path md5; do
+while IFS= read -r line; do
+    line="${line%$'\r'}"  # strip CRLF if present
+    run_alias=$(printf '%s' "$line" | cut -f4)
+    fastq_path=$(printf '%s' "$line" | cut -f11)
+
     [ "${run_alias}" = "run_alias" ] && continue  # skip header
 
     # Skip if already successfully uploaded

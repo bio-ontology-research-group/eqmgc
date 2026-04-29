@@ -31,13 +31,27 @@ Webin-CLI jar: `../../webin-cli.jar` (relative to this folder)
 
 ---
 
-## Current state (2026-04-28)
+## Current state (2026-04-29)
 
-- [x] `reads_runs.tsv` complete — 349 rows with all metadata + FASTQ paths + MD5s
-- [ ] FASTQ upload — **in progress** (SLURM job running, FTP curl)
+- [x] `reads_runs.tsv` complete — 349 rows with all metadata + FASTQ paths + MD5s (CRLF stripped)
+- [x] FASTQ upload — 341/349 done (all ONT files confirmed on ENA FTP; log rebuilt to reflect this)
+- [ ] FASTQ upload — 8 PacBio files still to upload (`D3_pb`, `D8_pb`, `D9_pb`, `D11_pb`, `D13_pb`, `D16_pb`, `D21_pb`, `D23_pb`)
 - [ ] Generate manifests — run after upload completes
 - [ ] Webin-CLI validate — run after manifests generated
 - [ ] Webin-CLI submit — run after validation passes
+
+### Bug fixed (2026-04-29)
+
+Two bugs in `00_upload_ftp.sh` caused the 8 PacBio runs to fail silently:
+
+1. **IFS collapsing empty fields** — `IFS=$'\t' read` treats tab as whitespace, collapsing the empty `flow_cell` field on PacBio rows. This shifted all subsequent fields left, so `fastq_path` received the MD5 value. Fixed by switching to `IFS= read -r line` + `cut -f4`/`cut -f11`.
+
+2. **Log overwrite on rerun** — the script used `>` to initialise the log, wiping all previous OK entries on every restart and defeating the skip logic. Fixed: log is only created if it does not already exist.
+
+To complete the upload (8 PacBio files only):
+```bash
+WEBIN_PASS='yourpassword' sbatch data/metadata/ena_submission/00_upload_ftp.sh
+```
 
 ---
 
