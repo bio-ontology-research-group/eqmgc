@@ -60,7 +60,7 @@ The companion paper uses up to `RAK_0000094` and `RAK_2000081`.
 | `output/eqmgc_tbox.ttl` | OWL class and property definitions |
 | `output/eqmgc_sites_env_samples.ttl` | Sampling sites + environmental samples |
 | `output/eqmgc_cultures.ttl` | 326 culture samples (isolates + enrichments + thermophilic) |
-| `output/eqmgc_assemblies.ttl` | 723 genome assemblies + 349 sequencing runs |
+| `output/eqmgc_assemblies.ttl` | 722 genome assemblies + 349 sequencing runs |
 | `output/eqmgc_drep_clusters.ttl` | 171 dRep species clusters |
 
 ## ShEx Validation Schemas

@@ -32,6 +32,12 @@ __pycache__/
 # Webin CLI binary (download from ENA releases)
 webin-cli.jar
 
+# ENA submission — large/generated/operational files
+data/metadata/ena_submission/assembly_fastas/
+data/metadata/ena_submission/coverage/
+data/metadata/ena_submission/manifests/
+data/metadata/ena_submission/webin_reports/
+
 # LaTeX build artifacts (paper/ source is tracked)
 paper/*.aux
 paper/*.bbl

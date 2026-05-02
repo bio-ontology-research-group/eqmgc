@@ -791,7 +791,7 @@ running the script.
 ## Module 3 — Genome Assemblies and Sequencing Runs
 
 **Script:** `kg/04_generate_assemblies.py`  
-**Input:** `catalogue.tsv` (723 rows), `reads_runs.tsv` (349 rows)  
+**Input:** `catalogue.tsv` (722 rows), `reads_runs.tsv` (349 rows)  
 **Output:** `kg/output/eqmgc_assemblies.ttl`
 
 Each genome is a `rak:RAK_0000203` (GenomeAssembly) or `rak:RAK_0000204` (MAG),
@@ -1210,7 +1210,7 @@ License: CC-BY 4.0. Record the DOI before paper submission.
 | TBox | `01_generate_tbox.py` | — | `eqmgc_tbox.ttl` | 14 classes, 6 props |
 | Sites + env samples | `02_generate_sites_env_samples.py` | `env_samples.tsv` | `eqmgc_sites_env_samples.ttl` | 36 env samples, 4 sites |
 | Culture samples | `03_generate_culture_samples.py` | 3 metadata TSVs | `eqmgc_cultures.ttl` | 326 cultures |
-| Assemblies + runs | `04_generate_assemblies.py` | `catalogue.tsv`, `reads_runs.tsv` | `eqmgc_assemblies.ttl` | 723 genomes, 349 runs |
+| Assemblies + runs | `04_generate_assemblies.py` | `catalogue.tsv`, `reads_runs.tsv` | `eqmgc_assemblies.ttl` | 722 genomes, 349 runs |
 | dRep clusters | `05_generate_drep_clusters.py` | `Cdb.csv`, `Wdb.csv` | `eqmgc_drep_clusters.ttl` | 171 clusters |
 
 ## Workflow Checklist

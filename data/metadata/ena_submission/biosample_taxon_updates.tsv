@@ -1,0 +1,65 @@
+sample_alias	ERS	category	gtdb_genus	gtdb_species	proposed_taxon_name	isolation_source	reason
+MR59-13	ERS29724501	genus_only	Domibacillus		Domibacillus sp. MR59-13	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Domibacillus
+MR59-14	ERS29724502	genus_only	Metabacillus		Metabacillus sp. MR59-14	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Metabacillus
+MR59-15	ERS29724503	genus_only	Metabacillus		Metabacillus sp. MR59-15	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Metabacillus
+MR59-28	ERS29724514	genus_only	Bacillus_AB		Bacillus sp. MR59-28	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Bacillus_AB
+MR59-3	ERS29724516	genus_only	Vreelandella		Vreelandella sp. MR59-3	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Vreelandella
+MR59-34	ERS29724520	genus_only	Paenibacillus_AE		Paenibacillus sp. MR59-34	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Paenibacillus_AE
+MR59-35	ERS29724521	genus_only	Paenibacillus_AE		Paenibacillus sp. MR59-35	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Paenibacillus_AE
+MR59-45	ERS29724528	genus_only	Bacillus_AZ		Mesobacillus sp. MR59-45	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Bacillus_AZ
+MR59-57	ERS29724541	genus_only	Vreelandella		Vreelandella sp. MR59-57	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Vreelandella
+MR59-6	ERS29724544	genus_only	Pontibacter		Pontibacter sp. MR59-6	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Pontibacter
+MR59-60	ERS29724545	genus_only	Vreelandella		Vreelandella sp. MR59-60	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Vreelandella
+MR59-7	ERS29724556	genus_only	Rossellomorea		Rossellomorea sp. MR59-7	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Rossellomorea
+MR59-71	ERS29724558	genus_only	Sediminibacillus_A		Sediminibacillus sp. MR59-71	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Sediminibacillus_A
+MR59-76	ERS29724563	genus_only	Idiomarina		Idiomarina sp. MR59-76	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Idiomarina
+MR59-77	ERS29724564	genus_only	Idiomarina		Idiomarina sp. MR59-77	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Idiomarina
+MR59-85	ERS29724572	genus_only	Modicisalibacter		Modicisalibacter sp. MR59-85	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Modicisalibacter
+MR59-92	ERS29724579	genus_only	Rossellomorea		Rossellomorea sp. MR59-92	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Rossellomorea
+MR59-96	ERS29724583	genus_only	Vreelandella		Vreelandella sp. MR59-96	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Vreelandella
+sample12	ERS29724588	genus_only	Vreelandella		Vreelandella sp. sample12	Algae from pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Vreelandella
+MR60-2	ERS29724602	genus_only	Allorhizobium		Allorhizobium sp. MR60-2	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Allorhizobium
+MR60-27	ERS29724609	genus_only	Rheinheimera		Rheinheimera sp. MR60-27	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Rheinheimera
+MR60-28	ERS29724610	genus_only	Allorhizobium		Allorhizobium sp. MR60-28	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Allorhizobium
+MR60-29	ERS29724611	genus_only	Allorhizobium		Allorhizobium sp. MR60-29	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Allorhizobium
+MR60-3	ERS29724612	genus_only	Arthrobacter_D		Arthrobacter sp. MR60-3	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Arthrobacter_D
+MR60-3-2	ERS29724613	genus_only	Arthrobacter_D		Arthrobacter sp. MR60-3-2	Pond water, desert oasis, Rub' al Khali	GTDB genus-level only: Arthrobacter_D
+MR60-30	ERS29724614	genus_only	Pseudomonas_E		Pseudomonas sp. MR60-30	Sediment, desert oasis, Rub' al Khali	GTDB genus-level only: Pseudomonas_E
+MR60-7	ERS29724618	genus_only	Rheinheimera		Rheinheimera sp. MR60-7	Soil, desert oasis, Rub' al Khali	GTDB genus-level only: Rheinheimera
+R1_6	ERS29724826	genus_only	Brevibacillus		Brevibacillus sp. R1_6	Rhizosphere soil, campground, Rub' al Khali	GTDB genus-level only: Brevibacillus
+R2_4	ERS29724836	genus_only	Ectobacillus		Ectobacillus sp. R2_4	Rhizosphere soil, campground, Rub' al Khali	GTDB genus-level only: Ectobacillus
+MR59-4	ERS29724525	mislabeled	Idiomarina	Idiomarina sp034422975	Idiomarina sp. MR59-4	Pond water, desert oasis, Rub' al Khali	Registered as Idiomarina sp. Sol25 (another lab's strain)
+MR59-53	ERS29724537	mislabeled	Idiomarina	Idiomarina sp034422975	Idiomarina sp. MR59-53	Pond water, desert oasis, Rub' al Khali	Registered as Idiomarina sp. Sol25 (another lab's strain)
+MR59-74	ERS29724561	mislabeled	Idiomarina	Idiomarina sp034422975	Idiomarina sp. MR59-74	Sediment, desert oasis, Rub' al Khali	Registered as Idiomarina sp. Sol25 (another lab's strain)
+MR59-79	ERS29724566	mislabeled	Idiomarina	Idiomarina sp034422975	Idiomarina sp. MR59-79	Sediment, desert oasis, Rub' al Khali	Registered as Idiomarina sp. Sol25 (another lab's strain)
+MR59-93	ERS29724580	mislabeled	Idiomarina	Idiomarina sp034422975	Idiomarina sp. MR59-93	Pond water, desert oasis, Rub' al Khali	Registered as Idiomarina sp. Sol25 (another lab's strain)
+sample11	ERS29724587	mislabeled	Idiomarina	Idiomarina sp034422975	Idiomarina sp. sample11	Algae from pond water, desert oasis, Rub' al Khali	Registered as Idiomarina sp. Sol25 (another lab's strain)
+MR59-49	ERS29724532	no_genus			Bacillaceae bacterium MR59-49	Soil, desert oasis, Rub' al Khali	No GTDB genus assignment — unclassified Bacillota
+MR60-18	ERS29724600	no_genus			Planococcaceae bacterium MR60-18	Biofilm, desert oasis, Rub' al Khali	No GTDB genus assignment — unclassified Bacillota
+MR59-100	ERS29724492	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. MR59-100	Soil, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+MR59-22	ERS29724508	sp_cluster	Cytobacillus	Cytobacillus sp017303275	Cytobacillus sp. MR59-22	Sediment, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Cytobacillus sp017303275
+MR59-89	ERS29724575	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. MR59-89	Soil, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+MR59-97	ERS29724584	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. MR59-97	Soil, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+MR60-10	ERS29724592	sp_cluster	Microbacterium	Microbacterium sp003293595	Microbacterium sp. MR60-10	Biofilm, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Microbacterium sp003293595
+MR60-20	ERS29724603	sp_cluster	Streptomyces	Streptomyces sp001865245	Streptomyces sp. MR60-20	Biofilm, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Streptomyces sp001865245
+MR60-21	ERS29724604	sp_cluster	Pararheinheimera	Pararheinheimera sp020217005	Rheinheimera sp. MR60-21	Biofilm, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Pararheinheimera sp020217005
+MR60-4	ERS29724615	sp_cluster	Pararheinheimera	Pararheinheimera sp020217005	Rheinheimera sp. MR60-4	Pond water, desert oasis, Rub' al Khali	GTDB unnamed species cluster: Pararheinheimera sp020217005
+D3_4	ERS29724816	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. D3_4	Deep soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+D3_6	ERS29724818	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. D3_6	Deep soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R1_1	ERS29724821	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R1_1	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R1_2	ERS29724822	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R1_2	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R1_4	ERS29724824	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R1_4	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R2_13	ERS29724833	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R2_13	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R2_3	ERS29724835	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R2_3	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R2_5	ERS29724837	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R2_5	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R2_7	ERS29724839	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R2_7	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R2_8	ERS29724840	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R2_8	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+R4_1	ERS29724842	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. R4_1	Rhizosphere soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S1_5	ERS29724856	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S1_5	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S2_3	ERS29724863	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S2_3	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S2_4	ERS29724864	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S2_4	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S2_6	ERS29724866	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S2_6	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S3_2	ERS29724868	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S3_2	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S3_7	ERS29724873	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S3_7	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S3_8	ERS29724874	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S3_8	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065
+S4_2	ERS29724876	sp_cluster	Bacillus	Bacillus sp026790065	Bacillus sp. S4_2	Surface soil, campground, Rub' al Khali	GTDB unnamed species cluster: Bacillus sp026790065

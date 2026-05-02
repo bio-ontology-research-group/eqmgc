@@ -27,7 +27,7 @@ Study: **PRJEB111735** | Webin: **Webin-65194**
 | `01_generate_manifests.py` | Generate one Webin-CLI manifest per run from `reads_runs.tsv`. |
 | `02_submit_webin.sh` | Validate or submit all manifests via Webin-CLI. |
 
-Webin-CLI jar: `../../webin-cli.jar` (relative to this folder)
+Webin-CLI jar: `../../../webin-cli.jar` (relative to this folder) — placed at eqmgc root
 
 ---
 

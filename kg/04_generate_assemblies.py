@@ -3,7 +3,7 @@
 Generate ABox triples for EQMGC genome assemblies and sequencing runs.
 
 Reads:
-  catalogue.tsv                              — 723 passing genomes
+  catalogue.tsv                              — 722 passing genomes
   data/metadata/ena_submission/reads_runs.tsv — 349 sequencing runs
 
 Output: kg/output/eqmgc_assemblies.ttl

@@ -14,7 +14,7 @@ The Empty Quarter Microbial Genome Catalogue (EQMGC) is a genome catalogue deriv
 - **Enrichment MAGs** — metagenome-assembled genomes from selective enrichment cultures
 - **Thermophilic isolates** — pure cultures from desert soils incubated at 50°C
 
-**Catalogue total: 723 genomes** (521 HQ, 4 NC, 198 MQ) from 1,301 processed assemblies.
+**Catalogue total: 722 genomes** (521 HQ, 4 NC, 197 MQ) from 1,301 processed assemblies.
 
 ---
 
@@ -200,7 +200,7 @@ Collected from two campground sites in the Rub' al Khali:
 Note: C3 has no rhizosphere sample (11 env samples total, not 12).
 
 - Metadata: `data/metadata/metadata_thermophilic.tsv`
-- In catalogue as `soil` batch: 72 passing genomes (HQ: 67, MQ: 5)
+- In catalogue as `soil` batch: 71 passing genomes (HQ: 67, MQ: 4)
 - ENA BioSamples: ERS29724805 – ERS29724876
 
 ---
@@ -231,7 +231,7 @@ NCBI organism names converted via majority-vote mapping (`pipeline/utils/gtdb_to
 
 For ENA submission, generic "X sp." names use submittable species-level placeholder taxids (verified via ENA taxonomy API with `submittable=true` filter), NOT genus-level taxids — genus taxids may resolve to non-bacterial homonyms (e.g., NCBI taxid 55087 = the insect Bacillus, not the bacterial genus).
 
-### Phylum distribution (723 catalogue genomes)
+### Phylum distribution (722 catalogue genomes)
 
 | Phylum (GTDB) | Genomes |
 |---|---|
@@ -263,14 +263,14 @@ For ENA submission, generic "X sp." names use submittable species-level placehol
 | Dereplication | dRep 95% ANI | Complete |
 | Phylogenetic tree | GTDB-Tk MSA → IQ-TREE (LG+G+F, 1000 UFBoot) | Complete |
 | Pangenome graph | PPanGGOLiN 2.2.6 | Complete |
-| Read classification benchmark | Kraken2 (554 soil metagenomes) | In progress |
+| Read classification benchmark | Kraken2 (554 soil metagenomes) | Complete |
 | Functional annotation | Bakta + eggNOG + DRAM (external) | Separate folder |
 
 ### Key output files
 
 | File | Description |
 |---|---|
-| `catalogue.tsv` | 723 passing genomes with full metrics |
+| `catalogue.tsv` | 722 passing genomes with full metrics |
 | `data/all_qc_results.tsv` | All 1,301 processed genomes |
 | `results/drep/dereplicated_genomes/` | 171 representative genome symlinks |
 | `results/phylogeny/iqtree/eqmgc_reps.treefile` | Phylogenetic tree |
@@ -298,9 +298,26 @@ All samples submitted to **ENA** (mirrors to NCBI). Study: **PRJEB111735** (chil
 All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0 stale wording).
 
 **Remaining ENA steps:**
-1. Submit raw reads (FASTQ) via Webin-CLI — upload in progress (349 FASTQs, 86.3 GB via FTP curl; scripts at `data/metadata/ena_submission/`); manifest generation + Webin-CLI validate/submit pending
-2. Submit genome assemblies (WGS) linked to BioSamples
+1. Submit raw reads (FASTQ) via Webin-CLI — SLURM job submitted 2026-04-29; C-10_ont already confirmed (ERX16536627 / ERR17153103); 348 remaining processing. Plan: `READS_SUBMISSION_PLAN.md`.
+2. Submit genome assemblies (WGS) via Webin-CLI — plan documented in `ASSEMBLIES_SUBMISSION_PLAN.md`. Two passes:
+   - **349 primary assemblies** (`assemblies.tsv`): 146 enrichment (primary metagenome) + 131 isolate + 72 thermophilic (clone or isolate). D-series mapped to culture ERS accessions.
+   - **548 bins** (`mags.tsv`): 520 enrichment + 22 isolate + 6 thermophilic (binned metagenome). Only multi-bin cultures; single-bin isolate/thermophilic genomes are represented by their primary assembly.
+   - Blocker: COVERAGE not yet calculated; RUN_REF needs ERR accessions from step 1.
 3. Make submissions public after paper acceptance (currently PRIVATE, hold-until 2028)
+
+**Assembly counts by batch:**
+
+| Batch | Primary assemblies | Bins (catalogue HQ+NC+MQ) | Notes |
+|---|---|---|---|
+| Enrichment ONT | 138 | 520 | Includes 15 D-series cultures (2 ONT assemblies each) |
+| Enrichment PacBio | 8 | (included above in 520) | D3/D8/D9/D11/D13/D16/D21/D23 |
+| Isolate | 131 | 22 | 22 = multi-bin cultures only; 109 genomes = primary assembly |
+| Thermophilic | 72 | 6 | 6 = multi-bin cultures only; 65 genomes = primary assembly |
+| **Total** | **349** | **548** | |
+
+**Ht-29 note:** assembly file exists (`Ht-29_assembly.fa`, assembled from ~49 kb low-yield run) and IS in assemblies.tsv. However no bins passed quality in all_qc_results.tsv — the assembly is too fragmented for binning. Bins exist only under `D3_ont.N` and `D3_pb.N`.
+
+*Note: earlier draft said "Ht-29 excluded from read submission" — user decision reversed; Ht-29_ont uploaded as low-yield data worth making available.*
 
 ---
 
@@ -319,15 +336,16 @@ All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0
 - 348 sequencing runs total (131 isolates + 145 enrichments including 15 D-series ONT re-sequencing and 8 D-series PacBio + 72 thermophilic). Run inventory can be derived from `data/all_qc_results.tsv` by stripping the `.N` bin suffix from `genome_id`.
 - For each run, need from lab manager: actual DNA extraction kit used (when different from the primary track default), any anomalous extraction notes (lysozyme / fallback / retries), Guppy basecaller version, sequencing date, and FASTQ path on Ibex.
 - Primary extraction kits per track: isolates and thermophilic → Nanobind HT CBB (Pacific Biosciences); enrichments → Monarch HMW DNA Extraction Kit for Tissue (NEB). Thermophilic additionally include 30 min lysozyme pre-treatment at 37 °C. Fallbacks (for both tracks): Wizard HMW DNA Extraction Kit (Promega) or DNeasy PowerSoil Pro Kit (QIAGEN).
-- Note on Ht-29: primary ONT run produced no usable assembly (~49 kb total); only D3 re-sequencing data (ONT + PacBio) is usable. The failed primary should be excluded from read submission; Ht-29 BioSample is represented by `D3_ONT` and `D3_PacBio` runs only.
+- Note on Ht-29: primary ONT run had very low yield (~49 kb total). Assembly file exists but is too fragmented for binning (no bins in all_qc_results.tsv). Ht-29_ont IS included in reads submission (user decision: low-yield data still worth making available). BioSample ERS29724679 has 3 runs: Ht-29_ont (low-yield), D3_ont, D3_pb. Bins only from D3_ont.N and D3_pb.N.
 
-### ENA submissions — waiting on Ibex
-- [ ] Submit raw reads (FASTQ) — upload in progress (FTP curl SLURM job); after upload: run `01_generate_manifests.py`, then `02_submit_webin.sh validate`, then `02_submit_webin.sh submit`
-- [ ] Submit genome assemblies (WGS) for all 723 catalogue genomes
-- [ ] Submit MAGs separately (520 enrichment MAGs) using MIMAGS checklist
+### ENA submissions
+- [ ] Raw reads — SLURM job 2026-04-29 running; confirm all 349 ERR accessions in submission_status_submit.log; record in reads_runs.tsv
+- [ ] Primary assemblies — fill COVERAGE column in assemblies.tsv; replace RUN_REF placeholders with ERR accessions; run Webin-CLI for all 349 rows
+- [ ] Bins — fill COVERAGE; fill parent_ena_assembly_accession after primary assemblies get ERZ; run Webin-CLI for all 548 rows in mags.tsv
+- Note: using `binned metagenome` type (NOT MIMAGS) to avoid registering 548 new BioSamples
 
 ### Analyses to finish
-- [ ] Kraken2 benchmark (554 metagenomes): GTDB 554/554 done, EQ DB built (171 reps), EQ classification 552/554 done (2 OOM samples pending high-mem resubmit); merge + summary + report pending
+- [x] Kraken2 benchmark (554 metagenomes): all steps complete — GTDB + EQ classification, merge (04), summary (05), HTML report (06). Results: +0.93 pp species-level gain, Wilcoxon p=9.6e-93. Report at `results/validation/report.html`.
 - [ ] Verify IQ-TREE and PPanGGOLiN outputs for figures
 - [ ] Generate iTOL annotation files for phylogenetic tree (`pipeline/03_phylogeny/generate_itol_annotations.py`)
 - [ ] Draft paper figures (scripts in `analysis/`)
@@ -398,5 +416,5 @@ Things agreed on during working sessions that are not captured in the paper draf
 - **60-A / 60-M classified as independent samples** (not "phases"). Only 60-R / 60-RG / 60-Gs / 60-Gm are phases of a single physical biofilm.
 - **Ht-29 failed primary ONT run** dropped from the read-submission plan — only D3 (ONT + PacBio) re-sequencing data is usable; primary produced ~49 kb, not worth submitting.
 - **ChEBI IDs for enrichment substrates** — proposed for KG-interop consistency with companion paper; not applied. Optional follow-up.
-- **Knowledge graph** — decision: not extending the existing Rub' al Khali KG and not building a standalone one. Metadata uses the same controlled vocabularies (ENVO, MICRO, NCBI Taxonomy) so EQMGC is KG-interoperable without being integrated.
+- **Knowledge graph** — standalone EQMGC KG built (2026-04-28). Five rdflib generator scripts + ShEx validation schemas committed to `kg/`. Uses same `rak:` namespace as companion paper (new classes RAK_0000200+, properties RAK_2000100+). Likely to be hosted at rubalkhali.science. Adds ~1 section to paper ("Semantic Data Resource").
 

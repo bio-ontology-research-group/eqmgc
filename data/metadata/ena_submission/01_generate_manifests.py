@@ -33,8 +33,6 @@ with open(TSV) as fh:
         library_kit  = row["library_kit"]
         fastq_path   = row["fastq_path"]
 
-        filename = os.path.basename(fastq_path)
-
         manifest_lines = [
             f"STUDY\t{STUDY}",
             f"SAMPLE\t{ena_accession}",
@@ -45,7 +43,7 @@ with open(TSV) as fh:
             f"LIBRARY_SOURCE\t{library_source}",
             f"LIBRARY_SELECTION\tRANDOM",
             f"LIBRARY_CONSTRUCTION_PROTOCOL\t{library_kit}",
-            f"FASTQ\t{filename}",
+            f"FASTQ\t{fastq_path}",
         ]
 
         manifest_path = os.path.join(OUT_DIR, f"{run_alias}.manifest")
