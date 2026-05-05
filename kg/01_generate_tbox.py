@@ -53,8 +53,9 @@ owl_class("RAK_0000201", "isolation culture",        str(RAK["RAK_0000200"]))
 owl_class("RAK_0000202", "enrichment culture",       str(RAK["RAK_0000200"]))
 
 # Genome assemblies (SIO_000089 = dataset)
-owl_class("RAK_0000203", "genome assembly",          str(SIO["SIO_000089"]))
+owl_class("RAK_0000203", "genome assembly",             str(SIO["SIO_000089"]))
 owl_class("RAK_0000204", "metagenome-assembled genome", str(RAK["RAK_0000203"]))
+owl_class("RAK_0000217", "metagenome assembly",         str(RAK["RAK_0000203"]))
 
 # Processes (RAK_0000070 = bioinformatic workflow)
 owl_class("RAK_0000205", "genome assembly process",         str(RAK["RAK_0000070"]))
@@ -62,11 +63,17 @@ owl_class("RAK_0000206", "genome quality assessment process", str(RAK["RAK_00000
 owl_class("RAK_0000211", "sequencing run",                  str(RAK["RAK_0000070"]))
 owl_class("RAK_0000212", "ONT sequencing run",              str(RAK["RAK_0000211"]))
 owl_class("RAK_0000213", "PacBio sequencing run",           str(RAK["RAK_0000211"]))
+owl_class("RAK_0000218", "binning process",                 str(RAK["RAK_0000070"]))
+
+# Cultivation and sequencing intermediate artefacts
+owl_class("RAK_0000214", "cultivation process",  str(SIO["SIO_000006"]))  # sio:process
+owl_class("RAK_0000215", "reads dataset",        str(SIO["SIO_000089"]))  # sio:dataset
 
 # Measurement values (SIO_000070 = measurement value)
 owl_class("RAK_0000207", "genome completeness measurement value", str(SIO["SIO_000070"]))
 owl_class("RAK_0000208", "genome contamination measurement value", str(SIO["SIO_000070"]))
 owl_class("RAK_0000209", "BUSCO completeness measurement value",  str(SIO["SIO_000070"]))
+owl_class("RAK_0000216", "coverage measurement value",            str(SIO["SIO_000070"]))
 
 # dRep species cluster (SIO_001096 = collection)
 owl_class("RAK_0000210", "dRep species cluster", str(SIO["SIO_001096"]))
@@ -81,6 +88,8 @@ datatype_prop("RAK_2000102", "hasBUSCOCompleteness",
               str(RAK["RAK_0000209"]), str(XSD.double))
 datatype_prop("RAK_2000103", "hasQualityTier",
               str(RAK["RAK_0000203"]), str(XSD.string))
+datatype_prop("RAK_2000106", "hasCoverage",
+              str(RAK["RAK_0000216"]), str(XSD.double))
 
 # ── Object Properties ─────────────────────────────────────────────────────────
 

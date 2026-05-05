@@ -6,7 +6,7 @@ PREFIX rak:  <https://rubalkhali.science/kb/>
 PREFIX sio:  <http://semanticscience.org/resource/>
 PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
-# 1. Sequencing run (ONT or PacBio)
+# 1. Sequencing run (ONT or PacBio): CultureSample → SequencingRun → ReadsDataset
 <#SequencingRunShape> IRI EXTRA rdf:type {
     rdf:type [
         rak:RAK_0000211     # sequencing run
@@ -16,6 +16,16 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
     rdf:type IRI * ;
     rdfs:label xsd:string ;
     dc:identifier xsd:string + ;           # run_alias and/or ENA run accession
-    sio:SIO_000291 IRI ;                   # hasTarget → culture sample
+    sio:SIO_000230 IRI ;                   # hasInput → culture sample
+    sio:SIO_000229 @<#ReadsDatasetShape> ; # hasOutput → reads dataset
     dc:description xsd:string * ;          # platform/instrument, basecall model
+}
+
+# 2. Reads dataset: output of a sequencing run, input to assembly
+<#ReadsDatasetShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000215] ;           # reads dataset
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    dc:identifier xsd:string ;             # run_alias
+    sio:SIO_000232 @<#SequencingRunShape> ; # isOutputOf → sequencing run
 }

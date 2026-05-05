@@ -66,6 +66,11 @@ def culture_sample_uri(sample_name):
     return RAK[f"cs_{safe}"]
 
 
+def cultivation_process_uri(sample_name):
+    safe = re.sub(r"[^A-Za-z0-9_\-]", "_", sample_name)
+    return RAK[f"cultproc_{safe}"]
+
+
 def env_sample_iri_by_accession(ena_acc, accession_map):
     """Look up env sample IRI by ENA accession."""
     return accession_map.get(ena_acc.strip())
@@ -88,8 +93,8 @@ def add_culture_sample(g, row, track, accession_map):
     sample_name = row["sample_name"].strip()
     cs = culture_sample_uri(sample_name)
 
-    # Class: isolate or enrichment/thermophilic
-    if track == "isolate":
+    # Class: isolates (including thermophilic) vs enrichments
+    if track in ("isolate", "thermophilic"):
         culture_class = RAK["RAK_0000201"]
         label_prefix = "Isolation culture"
     else:
@@ -113,12 +118,19 @@ def add_culture_sample(g, row, track, accession_map):
     if ena:
         g.add((cs, DC["identifier"], Literal(ena)))
 
-    # isDerivedFrom → env sample (via derived_from ENA accession)
+    # Cultivation process chain: EnvSample → CultivationProcess → CultureSample
     derived_from_ena = row.get("derived_from", "").strip()
     if derived_from_ena:
         env_iri = env_sample_iri_by_accession(derived_from_ena, accession_map)
         if env_iri:
-            g.add((cs, SIO["SIO_000244"], env_iri))  # isDerivedFrom
+            cp = cultivation_process_uri(sample_name)
+            g.add((cp, RDF.type, OWL.NamedIndividual))
+            g.add((cp, RDF.type, RAK["RAK_0000214"]))  # cultivation process
+            g.add((cp, RDFS.label, Literal(f"Cultivation process for {sample_name}", lang="en")))
+            g.add((cp, SIO["SIO_000230"], env_iri))   # hasInput → env sample
+            g.add((cp, SIO["SIO_000229"], cs))         # hasOutput → culture sample
+            g.add((cs, SIO["SIO_000232"], cp))         # isOutputOf
+            g.add((cs, SIO["SIO_000244"], env_iri))    # isDerivedFrom (shortcut)
 
     # Collection date
     date = row.get("collection_date", "").strip()

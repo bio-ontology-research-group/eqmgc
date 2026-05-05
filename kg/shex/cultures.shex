@@ -8,7 +8,16 @@ PREFIX dc:    <http://purl.org/dc/elements/1.1/>
 PREFIX micro: <http://purl.obolibrary.org/obo/MICRO_>
 PREFIX obo:   <http://purl.obolibrary.org/obo/>
 
-# 1. Culture sample (supertype; covers isolations and enrichments)
+# 1. Cultivation process: EnvSample → CultivationProcess → CultureSample
+<#CultivationProcessShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000214] ;           # cultivation process
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    sio:SIO_000230 IRI ;                   # hasInput → env sample
+    sio:SIO_000229 @<#CultureSampleShape> ; # hasOutput → culture sample
+}
+
+# 2. Culture sample (supertype; covers isolations and enrichments)
 <#CultureSampleShape> IRI EXTRA rdf:type {
     rdf:type [
         rak:RAK_0000200     # culture sample
@@ -18,7 +27,8 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdf:type IRI * ;
     rdfs:label xsd:string ;
     dc:identifier xsd:string + ;           # sample_name and/or ENA accession
-    sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample
+    sio:SIO_000232 @<#CultivationProcessShape> ; # isOutputOf → cultivation process
+    sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample (shortcut)
     rak:RAK_2000104 @<#CultureMediumShape> ; # hasCultureMedium
     sio:SIO_000008 @<#ENVOTermShape> * ;   # hasAttribute → ENVO terms
     dc:date xsd:date ? ;
