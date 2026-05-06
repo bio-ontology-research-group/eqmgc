@@ -31,14 +31,10 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
     rdf:type IRI * ;
     rdfs:label xsd:string ;
     dc:identifier xsd:string + ;          # sample_id and/or ENA accession
-    sio:SIO_000244 @<#SamplingSiteShape> ; # isDerivedFrom → site
-    sio:SIO_000008 @<#ENVOTermShape> * ;  # hasAttribute → ENVO terms
+    rdfs:seeAlso IRI ? ;                  # https://identifiers.org/biosample/{ERS}
+    sio:SIO_000244 IRI ;                  # isDerivedFrom → companion site (RAK_1000xxx)
+    rak:RAK_2000107 IRI ? ;               # hasEnvBroadScale → ENVO IRI
+    rak:RAK_2000108 IRI ? ;               # hasEnvLocalScale → ENVO IRI
+    rak:RAK_2000109 IRI ? ;               # hasEnvMedium → ENVO IRI
     dc:date xsd:date ? ;
-}
-
-# 4. ENVO annotation node (broad scale / local scale / medium)
-<#ENVOTermShape> IRI EXTRA rdf:type {
-    rdf:type IRI + ;                      # at least one ENVO class
-    rdf:type IRI * ;
-    rdfs:label xsd:string ;
 }

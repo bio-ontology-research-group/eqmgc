@@ -9,7 +9,6 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 # 1. Sequencing run (ONT or PacBio): CultureSample → SequencingRun → ReadsDataset
 <#SequencingRunShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000211     # sequencing run
         rak:RAK_0000212     # ONT sequencing run
         rak:RAK_0000213     # PacBio sequencing run
     ] ;

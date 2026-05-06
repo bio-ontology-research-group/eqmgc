@@ -38,6 +38,14 @@ header-includes:
 
 \newpage
 
+> **Verification status:** Class IRIs and SIO parent IDs were verified from:
+> - `/ibex/scratch/projects/c2014/alelopezv/empty-quarter/scripts/rdf/update_rubalkhali_ontology.groovy` (TBox)
+> - `data/processed/semantics/ontology/SCHEMA.md` and `shex/sra.shex` (RAK_0000065/0066, RAK_2000025)
+> - `scripts/rdf/generate_taxonomy_abox.groovy` (RAK_2000025)
+>
+> Classes still marked *(unverified)* (`RAK_0000074–0078`) are used in ABox scripts but
+> have no `subClassOf` axiom in any script and no label in the Groovy TBox source.
+
 # Overview
 
 The **Rub' al Khali Knowledge Base (RAK KB)** is a formal OWL 2 knowledge graph
@@ -92,7 +100,7 @@ imported as full URIs.
 | Prefix | URI | Purpose |
 |--------|-----|---------|
 | `rak:` | `https://rubalkhali.science/kb/` | All domain-specific classes and properties |
-| `sio:` | `http://semanticscience.org/resource/` | SIO upper ontology (processes, specimens, measurements) |
+| `sio:` | `http://semanticscience.org/resource/` | SIO upper ontology (processes, samples, measurements) |
 | `obo:` | `http://purl.obolibrary.org/obo/` | OBO ontologies base |
 | `envo:` | `http://purl.obolibrary.org/obo/ENVO_` | Environment Ontology (biomes, features, materials) |
 | `pato:` | `http://purl.obolibrary.org/obo/PATO_` | Phenotype and Trait Ontology (qualities) |
@@ -126,53 +134,55 @@ as parent classes, placing RAK-specific nodes within a global, interoperable hie
 
 | IRI | Label | Parent | Description |
 |-----|-------|--------|-------------|
-| `RAK_0000002` | sampling site | `sio:SIO_000087` (site) | A geographic location where samples were collected |
+| `RAK_0000002` | sampling site | `sio:SIO_000019` (site) | A geographic location where samples were collected |
 | `RAK_0000024` | sampling process | `sio:SIO_000006` (process) | Activity of physically collecting samples at a site |
 
 ## Sample Types
 
-All sample types inherit from SIO replicate or specimen classes.
+All sample types inherit from `sio:SIO_001050` (sample).
 
 | IRI | Label | Parent | Description |
 |-----|-------|--------|-------------|
-| `RAK_0000020` | surface soil sample | `sio:SIO_001418` (replicate) | 0–5 cm soil layer |
-| `RAK_0000021` | deep soil sample | `sio:SIO_001418` (replicate) | > 5 cm soil layer |
-| `RAK_0000022` | rhizosphere soil sample | `sio:SIO_001418` (replicate) | Soil associated with plant roots |
-| `RAK_0000023` | plant matter sample | `sio:SIO_001418` (replicate) | Plant tissue (shoots, roots) |
+| `RAK_0000020` | surface soil sample | `sio:SIO_001050` (sample) | 0–5 cm soil layer |
+| `RAK_0000021` | deep soil sample | `sio:SIO_001050` (sample) | > 5 cm soil layer |
+| `RAK_0000022` | rhizosphere sample | `sio:SIO_001050` (sample) | Soil associated with plant roots |
+| `RAK_0000023` | plant matter sample | `sio:SIO_001050` (sample) | Plant tissue (shoots, roots) |
 
 ## DNA Processing
 
 | IRI | Label | Parent | Description |
 |-----|-------|--------|-------------|
-| `RAK_0000040` | DNA extract | `sio:SIO_010054` (nucleic acid) | Product of DNA extraction from a soil/plant sample |
-| `RAK_0000041` | DNA concentration measurement process | `sio:SIO_000006` | Nanodrop quantification process |
-| `RAK_0000042` | Nanodrop device | `sio:SIO_000094` (device) | Spectrophotometer instrument |
-| `RAK_0000051` | PowerSoil DNA kit | `sio:SIO_000094` | Qiagen PowerSoil extraction reagent kit |
-| `RAK_0000052` | PowerSoil Pro DNA kit | `sio:SIO_000094` | Qiagen PowerSoil Pro extraction reagent kit |
+| `RAK_0000040` | DNA extract | `sio:SIO_001173` | Product of DNA extraction from a soil/plant sample |
+| `RAK_0000041` | DNA concentration measurement process | `sio:SIO_001054` (measuring) | Nanodrop quantification process |
+| `RAK_0000042` | Nanodrop device | `sio:SIO_001236` (instrument) | Spectrophotometer instrument |
+| `RAK_0000050` | DNA extraction kit | `sio:SIO_010462` | Abstract parent for extraction kits |
+| `RAK_0000051` | PowerSoil DNA Extraction Kit | `rak:RAK_0000050` | Qiagen PowerSoil extraction reagent kit |
+| `RAK_0000052` | PowerSoil Pro DNA Extraction Kit | `rak:RAK_0000050` | Qiagen PowerSoil Pro extraction reagent kit |
 
 ## Sequencing Infrastructure
 
 | IRI | Label | Parent | Description |
 |-----|-------|--------|-------------|
-| `RAK_0000060` | amplicon library | `sio:SIO_010054` | 16S PCR amplicon library |
-| `RAK_0000061` | forward primer | `sio:SIO_010054` | PCR forward primer (515F) |
-| `RAK_0000062` | reverse primer | `sio:SIO_010054` | PCR reverse primer (806R) |
-| `RAK_0000063` | FASTQ dataset | `sio:SIO_000089` (dataset) | Raw sequencing read file |
-| `RAK_0000065` | library preparation process | `sio:SIO_000006` | PCR amplification and library prep |
-| `RAK_0000066` | sequencing process | `sio:SIO_000006` | Illumina sequencing run |
+| `RAK_0000060` | 16S Amplicon Library | `rak:RAK_0000040` (DNA extract) | 16S PCR amplicon library |
+| `RAK_0000061` | Forward 16S Primer | `sio:SIO_010093` (primer) | PCR forward primer (515F) |
+| `RAK_0000062` | Reverse 16S Primer | `sio:SIO_010093` (primer) | PCR reverse primer (806R) |
+| `RAK_0000063` | FASTQ Dataset | `sio:SIO_000089` (dataset) | Raw sequencing read file |
+| `RAK_0000064` | Sequence Read | `sio:SIO_000069` | Individual sequence read |
+| `RAK_0000065` | library preparation process | `sio:SIO_000994` (experiment) | PCR amplification and library prep |
+| `RAK_0000066` | sequencing process | `sio:SIO_000994` (experiment) | Illumina sequencing run |
 
 ## Bioinformatics and Taxonomy
 
 | IRI | Label | Parent | Description |
 |-----|-------|--------|-------------|
-| `RAK_0000070` | bioinformatic workflow | `sio:SIO_000006` | Abstract parent for computational processes |
-| `RAK_0000071` | 16S amplicon processing workflow | `RAK_0000070` | QIIME2 / DADA2 workflow |
-| `RAK_0000072` | relative abundance quality | `pato:PATO_0001470` (proportion) | Abstract quality of relative abundance |
-| `RAK_0000073` | relative abundance value | `sio:SIO_000070` (measurement value) | Numeric relative abundance instance |
-| `RAK_0000074` | absolute abundance dataset | `sio:SIO_000089` (dataset) | Per-sample absolute count table |
-| `RAK_0000075` | relative abundance dataset | `sio:SIO_000089` | Per-sample relative frequency table |
-| `RAK_0000076` | absolute abundance value | `sio:SIO_000070` | Numeric read-count instance |
-| `RAK_0000078` | absolute abundance quality | `pato:PATO_0000070` (amount) | Abstract quality of absolute abundance |
+| `RAK_0000070` | bioinformatic workflow | `sio:SIO_000127` | Abstract parent for computational processes |
+| `RAK_0000071` | 16S amplicon processing workflow | `rak:RAK_0000070` | QIIME2 / DADA2 workflow |
+| `RAK_0000072` | taxon relative abundance quality | `sio:SIO_000651` | Abstract quality of relative abundance |
+| `RAK_0000073` | relative abundance measurement value | `sio:SIO_000070` (measurement value) | Numeric relative abundance instance |
+| `RAK_0000074` | absolute abundance dataset | *(unverified — not in Groovy TBox source)* | Per-sample absolute count table |
+| `RAK_0000075` | relative abundance dataset | *(unverified — not in Groovy TBox source)* | Per-sample relative frequency table |
+| `RAK_0000076` | absolute abundance value | *(unverified — not in Groovy TBox source)* | Numeric read-count instance |
+| `RAK_0000078` | absolute abundance quality | *(unverified — not in Groovy TBox source)* | Abstract quality of absolute abundance |
 
 \newpage
 
@@ -180,22 +190,42 @@ All sample types inherit from SIO replicate or specimen classes.
 
 ## RAK-Defined Object Properties
 
-| IRI | Label | Domain | Range | Used In |
-|-----|-------|--------|-------|---------|
-| `RAK_2000001` | hasBiome | `RAK_0000002` | ENVO class | Sites module |
-| `RAK_2000002` | hasEnvFeature | `RAK_0000002` | ENVO class | Sites module |
-| `RAK_2000014` | usesDNAExtractionKit | DNA extraction process | `RAK_0000051`/`0052` | DNA module |
-| `RAK_2000018` | usesFwdPrimer | `RAK_0000065` | `RAK_0000061` | SRA module |
-| `RAK_2000019` | usesRevPrimer | `RAK_0000065` | `RAK_0000062` | SRA module |
+Domain/range are not explicitly declared in the TBox; only sub-property chains are asserted.
+
+| IRI | Label | Parent prop | Used In |
+|-----|-------|-------------|---------|
+| `RAK_2000001` | has biome | — | Sites module |
+| `RAK_2000002` | has environmental feature | — | Sites module |
+| `RAK_2000014` | uses DNA extraction kit | `sio:SIO_000132` (has participant) | DNA module |
+| `RAK_2000016` | uses primer | `sio:SIO_000132` (has participant) | SRA module |
+| `RAK_2000018` | uses forward primer | `rak:RAK_2000016` | SRA module |
+| `RAK_2000019` | uses reverse primer | `rak:RAK_2000016` | SRA module |
 
 ## RAK-Defined Datatype Properties
 
-| IRI | Label | Domain | Range | Used In |
-|-----|-------|--------|-------|---------|
-| `RAK_2000015` | hasDNAConcentration | `RAK_0000040` | `xsd:double` | DNA module |
-| `RAK_2000020` | hasRelativeAbundanceValue | `RAK_0000073` | `xsd:double` | Taxonomy module |
-| `RAK_2000021` | hasAbsoluteAbundanceValue | `RAK_0000076` | `xsd:double` | Taxonomy module |
-| `RAK_2000025` | hasLineageString | `RAK_0000073`/`076` | `xsd:string` | Taxonomy module |
+Parent datatype property noted in parentheses where defined in TBox source.
+
+| IRI | Label | Note |
+|-----|-------|------|
+| `RAK_2000003` | has temperature value | |
+| `RAK_2000004` | has pressure value | |
+| `RAK_2000005` | has humidity value | |
+| `RAK_2000006` | has time value | |
+| `RAK_2000007` | has annual mean temperature value | |
+| `RAK_2000008` | has annual total precipitation value | |
+| `RAK_2000009` | has annual total rain value | |
+| `RAK_2000010` | has start time value | |
+| `RAK_2000011` | has end time value | |
+| `RAK_2000012` | has concentration value | |
+| `RAK_2000013` | has concentration error | |
+| `RAK_2000015` | has DNA concentration | sub-property of `sio:SIO_000300` |
+| `RAK_2000017` | has sequence value | sub-property of `sio:SIO_000300` |
+| `RAK_2000020` | has relative abundance value | sub-property of `sio:SIO_000070` |
+| `RAK_2000021` | has monthly mean temperature value | *(guide previously mislabeled as "hasAbsoluteAbundanceValue")* |
+| `RAK_2000022` | has monthly total precipitation value | |
+| `RAK_2000023` | has monthly total rain value | |
+| `RAK_2000024` | has monthly mean humidity value | |
+| `RAK_2000025` | has lineage string | sub-property of `sio:SIO_000300`; confirmed from `generate_taxonomy_abox.groovy` |
 
 ## SIO Properties Used (Core)
 
@@ -230,21 +260,28 @@ attributes, and relationships. All RAK classes are subclasses of SIO classes.
 
 | SIO term | Label | Role in RAK |
 |----------|-------|-------------|
-| `SIO_000006` | process | Parent for all experimental and computational processes |
-| `SIO_000087` | site | Parent for `RAK_0000002` (sampling site) |
-| `SIO_000089` | dataset | Parent for FASTQ datasets, abundance tables |
-| `SIO_000094` | device | Parent for Nanodrop, extraction kits |
-| `SIO_000070` | measurement value | Parent for all numeric measurement individuals |
-| `SIO_001050` | specimen | Used directly for environmental samples (companion paper uses replicates) |
-| `SIO_001418` | replicate | Sample replicate (used for soil/plant samples) |
-| `SIO_001419` | collection of replicates | Groups replicates from one site/trip/type |
-| `SIO_010054` | nucleic acid | Parent for DNA extracts, libraries, primers |
+| `SIO_000006` | process | Parent for `RAK_0000024` (sampling), `RAK_0000025` (XRF measuring), and other processes |
+| `SIO_000019` | site | Parent for `RAK_0000002` (sampling site) |
+| `SIO_000026` | quality | Parent for `RAK_0000001` (site quality) |
+| `SIO_000069` | sequence | Parent for `RAK_0000064` (sequence read) |
+| `SIO_000070` | measurement value | Parent for `RAK_0000073` (relative abundance value) and all numeric measurement values |
+| `SIO_000089` | dataset | Parent for `RAK_0000063` (FASTQ dataset) |
+| `SIO_000127` | software | Parent for `RAK_0000070` (bioinformatic workflow) |
+| `SIO_000620` | group | Parent for `RAK_0000016` (Rub al-Khali Expedition Team) |
+| `SIO_000651` | quality | Parent for `RAK_0000072` (taxon relative abundance quality) |
+| `SIO_001050` | sample | Parent for `RAK_0000020–0023` (soil and plant sample types) |
+| `SIO_001054` | measuring process | Parent for `RAK_0000041` (DNA concentration meas.), `RAK_0000008–009`, `RAK_0000025`, `RAK_0000034` |
+| `SIO_001173` | nucleic acid extract | Parent for `RAK_0000040` (DNA extract) |
+| `SIO_001236` | instrument | Parent for `RAK_0000042` (Nanodrop), `RAK_0000004` (barometer), `RAK_0000005` (thermometer) |
+| `SIO_001418` | replicate | Used in ABox as individual type for sample replicates (not a TBox parent) |
+| `SIO_001419` | collection of replicates | Used in ABox to group replicates from one site/trip/type |
+| `SIO_010093` | primer | Parent for `RAK_0000061` (fwd primer) and `RAK_0000062` (rev primer) |
+| `SIO_010462` | reagent | Parent for `RAK_0000050` (DNA extraction kit) |
 | `SIO_001080` | study | BioProject-level node |
 | `SIO_000012` | organization | Sequencing center (Corelabs) |
 | `SIO_000498` | person | DNA extractor (Marwa Abdelhakim) |
 | `SIO_000994` | experiment | DNA extraction process |
 | `SIO_001043` | experimental protocol | Describes extraction/library prep methods |
-| `SIO_001096` | collection | Used for taxonomic collections |
 | `SIO_000616` | collection | Base for organism collections in abundance model |
 
 ## ENVO — Environment Ontology
@@ -419,12 +456,12 @@ Sample          → isDerivedFrom → Site   (shortcut provenance link)
 | Class | IRI | Role |
 |-------|-----|------|
 | Sampling process | `RAK_0000024` | The act of collecting at a site on a trip |
-| Collection of replicates | `SIO_001419` | Groups 3–5 replicates from one event |
-| Replicate | `SIO_001418` | A single physical sample (tube/bag) |
-| Surface soil | `RAK_0000020` | Type assertion on surface replicates |
-| Deep soil | `RAK_0000021` | Type assertion on deep replicates |
-| Rhizosphere soil | `RAK_0000022` | Type assertion on rhizosphere replicates |
-| Plant matter | `RAK_0000023` | Type assertion on plant replicates |
+| Collection of replicates | `SIO_001419` | Groups 3–5 replicates from one event (ABox individual type) |
+| Replicate | `SIO_001418` | A single physical sample (ABox individual type; not TBox parent of RAK samples) |
+| Surface soil | `RAK_0000020` | Type assertion on surface replicates (subclass of SIO_001050) |
+| Deep soil | `RAK_0000021` | Type assertion on deep replicates (subclass of SIO_001050) |
+| Rhizosphere soil | `RAK_0000022` | Type assertion on rhizosphere replicates (subclass of SIO_001050) |
+| Plant matter | `RAK_0000023` | Type assertion on plant replicates (subclass of SIO_001050) |
 
 ## IRI Patterns
 

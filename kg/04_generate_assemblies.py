@@ -1,32 +1,49 @@
 #!/usr/bin/env python3
 """
-Generate ABox triples for EQMGC genome assemblies, sequencing runs, and QC.
+Generate ABox triples for EQMGC genome assemblies, sequencing runs, QC, and taxonomy.
 
 Reads:
-  data/metadata/ena_submission/assemblies.tsv  — primary assemblies (all 349)
-  data/metadata/ena_submission/mags.tsv        — MAGs with parent assembly link (543)
-  catalogue.tsv                                — 722 passing genomes with QC metrics
-  data/metadata/ena_submission/reads_runs.tsv  — 349 sequencing runs
+  kg/output/maps/culture_sample_map.tsv          — from 03_generate_culture_samples.py
+  data/metadata/ena_submission/assemblies.tsv    — primary assemblies (349)
+  data/metadata/ena_submission/mags.tsv          — MAGs (543)
+  catalogue.tsv                                  — 722 passing genomes with QC metrics
+  data/metadata/ena_submission/reads_runs.tsv    — 349 sequencing runs
 
-Output: kg/output/eqmgc_assemblies.ttl
+Output:
+  kg/output/eqmgc_assemblies.ttl
+  kg/output/maps/genome_map.tsv                  — genome_id → IRI (read by gen 05)
+
+IRI scheme (sequential, sorted by stable key; see IRI_REGISTRY.md):
+  Reads datasets:            RAK_7100001+  sorted by run_alias
+  ONT sequencing runs:       RAK_P501001+  sorted by run_alias, ONT only
+  PacBio sequencing runs:    RAK_P502001+  sorted by run_alias, PacBio only
+  Isolate genome assemblies: RAK_7200001+  sorted by ASSEMBLYNAME (clone-or-isolate)
+  Metagenome assemblies:     RAK_7300001+  sorted by ASSEMBLYNAME (primary metagenome)
+  MAGs:                      RAK_7400001+  sorted by genome_id
+  Genome assembly processes: RAK_P503001+  sorted by ASSEMBLYNAME (all assemblies)
+  Binning processes:         RAK_P504001+  sorted by parent_assembly_name
+  QC processes:              RAK_P505001+  sorted by genome_id from catalogue
+  QC completeness values:    RAK_4100001+  sorted by genome_id
+  QC contamination values:   RAK_4101001+  sorted by genome_id
+  QC BUSCO values:           RAK_4102001+  sorted by genome_id
+  Taxonomy processes:        RAK_P506001+  sorted by genome_id (only if gtdb_taxonomy present)
+  Taxonomy annotations:      RAK_4104001+  sorted by genome_id (only if gtdb_taxonomy present)
 
 Process chains:
+  Isolate / thermophilic (ASSEMBLY_TYPE = clone or isolate):
+    ReadsDataset → AssemblyProcess → GenomeAssembly (RAK_0000203)
+                                         → QCProcess → measurements
+                                         → TaxonomyProcess → TaxAnnotation (if GTDB present)
 
-  Isolate / thermophilic (ASSEMBLY_TYPE = "clone or isolate"):
-    ReadsDataset → AssemblyProcess → GenomeAssembly (RAK_0000203) → QCProcess → measurements
-
-  Enrichment / bad-quality isolate (ASSEMBLY_TYPE = "primary metagenome"):
+  Enrichment / bad-quality isolate (ASSEMBLY_TYPE = primary metagenome):
     ReadsDataset → AssemblyProcess → MetagenomeAssembly (RAK_0000217)
-                                          → BinningProcess (RAK_0000218)
-                                              → MAG (RAK_0000204) → QCProcess → measurements
-
-RAK_0000217 (metagenome assembly) is a subclass of RAK_0000203 (genome assembly);
-MAG (RAK_0000204) is also a subclass of RAK_0000203. Both share assembly provenance
-properties. Only RAK_0000203 direct instances and RAK_0000204 instances are QC targets.
+                                         → BinningProcess (RAK_0000218)
+                                             → MAG (RAK_0000204)
+                                                 → QCProcess → measurements
+                                                 → TaxonomyProcess → TaxAnnotation (if GTDB present)
 """
 
 import csv
-import re
 from collections import defaultdict
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef, Literal
@@ -36,61 +53,151 @@ RAK = Namespace("https://rubalkhali.science/kb/")
 SIO = Namespace("http://semanticscience.org/resource/")
 UO  = Namespace("http://purl.obolibrary.org/obo/UO_")
 
-REPO       = Path(__file__).parent.parent
-ASSEMBLIES = REPO / "data/metadata/ena_submission/assemblies.tsv"
-MAGS       = REPO / "data/metadata/ena_submission/mags.tsv"
-CATALOGUE  = REPO / "catalogue.tsv"
-READS_RUNS = REPO / "data/metadata/ena_submission/reads_runs.tsv"
-OUT        = Path(__file__).parent / "output" / "eqmgc_assemblies.ttl"
+REPO            = Path(__file__).parent.parent
+ASSEMBLIES      = REPO / "data/metadata/ena_submission/assemblies.tsv"
+MAGS            = REPO / "data/metadata/ena_submission/mags.tsv"
+CATALOGUE       = REPO / "catalogue.tsv"
+READS_RUNS      = REPO / "data/metadata/ena_submission/reads_runs.tsv"
+CULTURE_MAP_IN  = Path(__file__).parent / "output" / "maps" / "culture_sample_map.tsv"
+OUT             = Path(__file__).parent / "output" / "eqmgc_assemblies.ttl"
+GENOME_MAP_OUT  = Path(__file__).parent / "output" / "maps" / "genome_map.tsv"
+
+# Software individual IRIs (RAK_S000001–7; defined in TBox by gen 01)
+SW_FLYE     = RAK["RAK_S000001"]   # Flye 2.9.5
+SW_HIFIASM  = RAK["RAK_S000002"]   # hifiasm 0.25.0
+SW_METABAT2 = RAK["RAK_S000003"]   # MetaBat2 2.15.0
+SW_CHECKM2  = RAK["RAK_S000004"]   # CheckM2 1.0.2
+SW_BUSCO    = RAK["RAK_S000005"]   # BUSCO 5.8.3
+SW_GTDBTK   = RAK["RAK_S000006"]   # GTDB-Tk 2.6.1
 
 PROGRAM_TO_SOFTWARE = {
-    "Flye 2.9.5":     RAK["software_flye_2_9_5"],
-    "hifiasm 0.25.0": RAK["software_hifiasm_0_25_0"],
-    "metabat2 2.15.0": RAK["software_metabat2_2_15_0"],
+    "Flye 2.9.5":      SW_FLYE,
+    "hifiasm 0.25.0":  SW_HIFIASM,
+    "metabat2 2.15.0": SW_METABAT2,
 }
 
 
-def safe(s):
-    return re.sub(r"[^A-Za-z0-9_\-]", "_", s)
+def load_culture_map():
+    """Load culture_sample_map.tsv → {sample_name: URIRef}."""
+    m = {}
+    with open(CULTURE_MAP_IN, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            m[row["sample_name"].strip()] = URIRef(row["iri"].strip())
+    return m
 
 
-def genome_uri(genome_id):
-    return RAK[f"genome_{safe(genome_id)}"]
+def build_iri_maps():
+    """Pre-assign all IRIs by sorting inputs. Returns nested dict of maps."""
+    maps = {
+        "run":      {},   # run_alias → run_iri (process)
+        "reads":    {},   # run_alias → reads_iri (dataset)
+        "asm_proc": {},   # ASSEMBLYNAME → assembly_process_iri
+        "genome":   {},   # genome_id → genome_iri (isolates + MAGs)
+        "metasm":   {},   # ASSEMBLYNAME → metagenome_assembly_iri
+        "bin_proc": {},   # parent_assembly_name → binning_process_iri
+        "qc_proc":  {},   # genome_id → qc_process_iri
+        "qc_comp":  {},   # genome_id → completeness_value_iri
+        "qc_cont":  {},   # genome_id → contamination_value_iri
+        "qc_busco": {},   # genome_id → busco_value_iri
+        "cov":      {},   # genome_id → coverage_value_iri
+        "tax_proc": {},   # genome_id → taxonomy_process_iri
+        "tax_ann":  {},   # genome_id → taxonomy_annotation_iri
+    }
+
+    # Sequencing runs: sort by run_alias; separate counters for ONT and PacBio
+    with open(READS_RUNS, newline="", encoding="utf-8") as fh:
+        runs = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["run_alias"].strip())
+
+    ont_c = 501001
+    pac_c = 502001
+    rd_c  = 100001
+    for row in runs:
+        ra   = row["run_alias"].strip()
+        plat = row.get("platform", "").strip().upper()
+        maps["reads"][ra] = RAK[f"RAK_7{rd_c:06d}"]
+        rd_c += 1
+        if "PACBIO" in plat:
+            maps["run"][ra] = RAK[f"RAK_P{pac_c:06d}"]
+            pac_c += 1
+        else:
+            maps["run"][ra] = RAK[f"RAK_P{ont_c:06d}"]
+            ont_c += 1
+
+    # Primary assemblies: separate by type, sort each by ASSEMBLYNAME
+    isolate_rows = []
+    meta_rows    = []
+    with open(ASSEMBLIES, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if row["ASSEMBLY_TYPE"].strip() == "clone or isolate":
+                isolate_rows.append(row)
+            else:
+                meta_rows.append(row)
+    isolate_rows.sort(key=lambda r: r["ASSEMBLYNAME"].strip())
+    meta_rows.sort(key=lambda r:    r["ASSEMBLYNAME"].strip())
+
+    # Assembly process IRIs: all assemblies merged and re-sorted by ASSEMBLYNAME
+    asm_proc_c = 503001
+    for row in sorted(isolate_rows + meta_rows, key=lambda r: r["ASSEMBLYNAME"].strip()):
+        maps["asm_proc"][row["ASSEMBLYNAME"].strip()] = RAK[f"RAK_P{asm_proc_c:06d}"]
+        asm_proc_c += 1
+
+    iso_c = 200001
+    for row in isolate_rows:
+        maps["genome"][row["sample_alias"].strip()] = RAK[f"RAK_7{iso_c:06d}"]
+        iso_c += 1
+
+    meta_c = 300001
+    for row in meta_rows:
+        maps["metasm"][row["ASSEMBLYNAME"].strip()] = RAK[f"RAK_7{meta_c:06d}"]
+        meta_c += 1
+
+    # MAGs and binning processes
+    with open(MAGS, newline="", encoding="utf-8") as fh:
+        mag_rows = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["genome_id"].strip())
+
+    mag_c = 400001
+    for row in mag_rows:
+        maps["genome"][row["genome_id"].strip()] = RAK[f"RAK_7{mag_c:06d}"]
+        mag_c += 1
+
+    bin_c = 504001
+    for name in sorted(set(r["parent_assembly_name"].strip() for r in mag_rows)):
+        maps["bin_proc"][name] = RAK[f"RAK_P{bin_c:06d}"]
+        bin_c += 1
+
+    # QC and taxonomy IRIs: sort by genome_id from catalogue
+    with open(CATALOGUE, newline="", encoding="utf-8") as fh:
+        cat_rows = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["genome_id"].strip())
+
+    qc_proc_c  = 505001
+    qc_comp_c  = 100001
+    qc_cont_c  = 101001
+    qc_busco_c = 102001
+    cov_c      = 103001
+    tax_proc_c = 506001
+    tax_ann_c  = 104001
+    for row in cat_rows:
+        gid = row["genome_id"].strip()
+        maps["qc_proc"][gid]  = RAK[f"RAK_P{qc_proc_c:06d}"]
+        maps["qc_comp"][gid]  = RAK[f"RAK_4{qc_comp_c:06d}"]
+        maps["qc_cont"][gid]  = RAK[f"RAK_4{qc_cont_c:06d}"]
+        maps["qc_busco"][gid] = RAK[f"RAK_4{qc_busco_c:06d}"]
+        maps["cov"][gid]      = RAK[f"RAK_4{cov_c:06d}"]
+        qc_proc_c  += 1
+        qc_comp_c  += 1
+        qc_cont_c  += 1
+        qc_busco_c += 1
+        cov_c      += 1
+        if row.get("gtdb_taxonomy", "").strip():
+            maps["tax_proc"][gid] = RAK[f"RAK_P{tax_proc_c:06d}"]
+            maps["tax_ann"][gid]  = RAK[f"RAK_4{tax_ann_c:06d}"]
+            tax_proc_c += 1
+            tax_ann_c  += 1
+
+    return maps, runs
 
 
-def metasm_uri(assemblyname):
-    return RAK[f"metasm_{safe(assemblyname)}"]
-
-
-def culture_sample_uri(sample_name):
-    return RAK[f"cs_{safe(sample_name)}"]
-
-
-def run_uri(run_alias):
-    return RAK[f"run_{safe(run_alias)}"]
-
-
-def reads_dataset_uri(run_alias):
-    return RAK[f"reads_{safe(run_alias)}"]
-
-
-def assembly_process_uri(assemblyname):
-    return RAK[f"asmproc_{safe(assemblyname)}"]
-
-
-def binning_process_uri(parent_assemblyname):
-    return RAK[f"binproc_{safe(parent_assemblyname)}"]
-
-
-def qc_process_uri(genome_id):
-    return RAK[f"qcproc_{safe(genome_id)}"]
-
-
-def qc_value_uri(genome_id, metric):
-    return RAK[f"qcval_{safe(genome_id)}_{metric}"]
-
-
-def add_sequencing_run(g, row):
+def add_sequencing_run(g, row, maps, culture_map):
     run_alias   = row["run_alias"].strip()
     sample_name = row["sample_alias"].strip()
     platform    = row.get("platform", "").strip()
@@ -98,9 +205,9 @@ def add_sequencing_run(g, row):
     model       = row.get("basecall_model", "").strip()
     ena_run     = row.get("ena_run_accession", "").strip()
 
+    rn = maps["run"][run_alias]
     run_class = RAK["RAK_0000213"] if "PACBIO" in platform.upper() else RAK["RAK_0000212"]
 
-    rn = run_uri(run_alias)
     g.add((rn, RDF.type, OWL.NamedIndividual))
     g.add((rn, RDF.type, run_class))
     g.add((rn, RDFS.label, Literal(f"Sequencing run {run_alias}", lang="en")))
@@ -112,54 +219,55 @@ def add_sequencing_run(g, row):
     if model:
         g.add((rn, DC["description"], Literal(f"basecall model: {model}", lang="en")))
 
-    # Process chain: CultureSample → SequencingRun → ReadsDataset
-    g.add((rn, SIO["SIO_000230"], culture_sample_uri(sample_name)))  # hasInput
-    rd = reads_dataset_uri(run_alias)
+    cs = culture_map.get(sample_name)
+    if cs:
+        g.add((rn, SIO["SIO_000230"], cs))      # hasInput → culture sample
+
+    rd = maps["reads"][run_alias]
     g.add((rd, RDF.type, OWL.NamedIndividual))
     g.add((rd, RDF.type, RAK["RAK_0000215"]))
     g.add((rd, RDFS.label, Literal(f"Reads dataset from run {run_alias}", lang="en")))
     g.add((rd, DC["identifier"], Literal(run_alias)))
-    g.add((rn, SIO["SIO_000229"], rd))   # hasOutput → reads dataset
-    g.add((rd, SIO["SIO_000232"], rn))   # isOutputOf → sequencing run
+    if ena_run:
+        g.add((rd, RDFS.seeAlso, URIRef(f"https://identifiers.org/insdc.run/{ena_run}")))
+    g.add((rn, SIO["SIO_000229"], rd))          # hasOutput → reads dataset
+    g.add((rd, SIO["SIO_000232"], rn))          # isOutputOf → sequencing run
 
 
-def add_assembly_process(g, assemblyname, sample_alias, program, run_aliases, output_iri):
-    """Create AssemblyProcess with hasInput(reads) and hasOutput(assembly)."""
-    ap = assembly_process_uri(assemblyname)
+def add_assembly_process(g, assemblyname, program, run_aliases, output_iri, maps):
+    ap = maps["asm_proc"][assemblyname]
     g.add((ap, RDF.type, OWL.NamedIndividual))
     g.add((ap, RDF.type, RAK["RAK_0000205"]))
     g.add((ap, RDFS.label, Literal(f"Assembly process for {assemblyname}", lang="en")))
     g.add((ap, SIO["SIO_000229"], output_iri))   # hasOutput → assembly
     g.add((output_iri, SIO["SIO_000232"], ap))   # isOutputOf
     for run_alias in run_aliases:
-        g.add((ap, SIO["SIO_000230"], reads_dataset_uri(run_alias)))  # hasInput
+        if run_alias in maps["reads"]:
+            g.add((ap, SIO["SIO_000230"], maps["reads"][run_alias]))  # hasInput → reads
     sw = PROGRAM_TO_SOFTWARE.get(program)
     if sw:
         g.add((ap, SIO["SIO_000339"], sw))       # isSpecifiedBy → software
 
 
-def add_qc(g, genome_id, qc_row):
-    """Create QCProcess and measurement value nodes from catalogue row."""
-    gn = genome_uri(genome_id)
+def add_qc(g, genome_id, qc_row, genome_iri, maps):
     completeness  = qc_row.get("checkm2_completeness", "").strip()
     contamination = qc_row.get("checkm2_contamination", "").strip()
     busco_c       = qc_row.get("busco_complete", "").strip()
     quality_tier  = qc_row.get("quality_tier", "").strip()
-    gtdb_tax      = qc_row.get("gtdb_taxonomy", "").strip()
 
     if quality_tier:
-        g.add((gn, RAK["RAK_2000103"], Literal(quality_tier)))
-    if gtdb_tax:
-        g.add((gn, DC["description"], Literal(gtdb_tax, lang="en")))
+        g.add((genome_iri, RAK["RAK_2000103"], Literal(quality_tier)))
 
-    qp = qc_process_uri(genome_id)
+    qp = maps["qc_proc"][genome_id]
     g.add((qp, RDF.type, OWL.NamedIndividual))
     g.add((qp, RDF.type, RAK["RAK_0000206"]))
     g.add((qp, RDFS.label, Literal(f"Quality assessment of {genome_id}", lang="en")))
-    g.add((qp, SIO["SIO_000291"], gn))           # hasTarget → genome
+    g.add((qp, SIO["SIO_000291"], genome_iri))   # hasTarget → genome
+    g.add((qp, SIO["SIO_000339"], SW_CHECKM2))   # isSpecifiedBy CheckM2
+    g.add((qp, SIO["SIO_000339"], SW_BUSCO))     # isSpecifiedBy BUSCO
 
     if completeness:
-        cv = qc_value_uri(genome_id, "completeness")
+        cv = maps["qc_comp"][genome_id]
         g.add((cv, RDF.type, OWL.NamedIndividual))
         g.add((cv, RDF.type, RAK["RAK_0000207"]))
         g.add((cv, RDFS.label, Literal(f"CheckM2 completeness of {genome_id}", lang="en")))
@@ -169,7 +277,7 @@ def add_qc(g, genome_id, qc_row):
         g.add((qp, SIO["SIO_000229"], cv))
 
     if contamination:
-        contv = qc_value_uri(genome_id, "contamination")
+        contv = maps["qc_cont"][genome_id]
         g.add((contv, RDF.type, OWL.NamedIndividual))
         g.add((contv, RDF.type, RAK["RAK_0000208"]))
         g.add((contv, RDFS.label, Literal(f"CheckM2 contamination of {genome_id}", lang="en")))
@@ -179,7 +287,7 @@ def add_qc(g, genome_id, qc_row):
         g.add((qp, SIO["SIO_000229"], contv))
 
     if busco_c:
-        bv = qc_value_uri(genome_id, "busco")
+        bv = maps["qc_busco"][genome_id]
         g.add((bv, RDF.type, OWL.NamedIndividual))
         g.add((bv, RDF.type, RAK["RAK_0000209"]))
         g.add((bv, RDFS.label, Literal(f"BUSCO completeness of {genome_id}", lang="en")))
@@ -189,90 +297,128 @@ def add_qc(g, genome_id, qc_row):
         g.add((qp, SIO["SIO_000229"], bv))
 
 
-def add_isolate_assembly(g, row, sample_to_runs, qc_index):
-    """
-    Primary assembly for a clone-or-isolate sample.
-    Genome is typed RAK_0000203 and goes directly to QC.
-    genome_id in catalogue = sample_alias in assemblies.tsv.
-    """
-    sample_alias  = row["sample_alias"].strip()
-    assemblyname  = row["ASSEMBLYNAME"].strip()
-    program       = row.get("PROGRAM", "").strip()
-    coverage      = row.get("COVERAGE", "").strip()
-    ena_asm       = row.get("ena_assembly_accession", "").strip()
+def add_coverage(g, genome_id, coverage_str, maps):
+    if genome_id not in maps["cov"] or not coverage_str:
+        return
+    try:
+        cov = float(coverage_str)
+    except ValueError:
+        return
+    cv = maps["cov"][genome_id]
+    qp = maps["qc_proc"][genome_id]
+    g.add((cv, RDF.type, OWL.NamedIndividual))
+    g.add((cv, RDF.type, RAK["RAK_0000216"]))
+    g.add((cv, RDFS.label, Literal(f"Coverage of {genome_id}", lang="en")))
+    g.add((cv, RAK["RAK_2000106"], Literal(cov, datatype=XSD.double)))
+    g.add((cv, SIO["SIO_000232"], qp))    # isOutputOf → qc process
+    g.add((qp, SIO["SIO_000229"], cv))    # hasOutput → coverage value
 
-    gn = genome_uri(sample_alias)
+
+def add_taxonomy(g, genome_id, gtdb_taxonomy, genome_iri, maps):
+    if genome_id not in maps["tax_proc"]:
+        return
+    tp = maps["tax_proc"][genome_id]
+    ta = maps["tax_ann"][genome_id]
+
+    g.add((tp, RDF.type, OWL.NamedIndividual))
+    g.add((tp, RDF.type, RAK["RAK_0000221"]))
+    g.add((tp, RDFS.label, Literal(f"Taxonomy assignment for {genome_id}", lang="en")))
+    g.add((tp, SIO["SIO_000291"], genome_iri))   # hasTarget → genome
+    g.add((tp, SIO["SIO_000339"], SW_GTDBTK))    # isSpecifiedBy → GTDB-Tk
+    g.add((tp, SIO["SIO_000229"], ta))           # hasOutput → taxonomy annotation
+    g.add((ta, SIO["SIO_000232"], tp))           # isOutputOf → taxonomy process
+
+    g.add((ta, RDF.type, OWL.NamedIndividual))
+    g.add((ta, RDF.type, RAK["RAK_0000222"]))
+    g.add((ta, RDFS.label, Literal(gtdb_taxonomy, lang="en")))
+
+
+def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map):
+    sample_alias = row["sample_alias"].strip()
+    assemblyname = row["ASSEMBLYNAME"].strip()
+    program      = row.get("PROGRAM", "").strip()
+    ena_asm      = row.get("ena_assembly_accession", "").strip()
+    coverage     = row.get("COVERAGE", "").strip()
+
+    gn = maps["genome"][sample_alias]
     g.add((gn, RDF.type, OWL.NamedIndividual))
     g.add((gn, RDF.type, RAK["RAK_0000203"]))
     g.add((gn, RDFS.label, Literal(f"Genome assembly {sample_alias}", lang="en")))
     g.add((gn, DC["identifier"], Literal(sample_alias)))
     if ena_asm:
         g.add((gn, DC["identifier"], Literal(ena_asm)))
-    g.add((gn, SIO["SIO_000244"], culture_sample_uri(sample_alias)))  # isDerivedFrom
+        g.add((gn, RDFS.seeAlso, URIRef(f"https://identifiers.org/insdc/{ena_asm}")))
+    cs = culture_map.get(sample_alias)
+    if cs:
+        g.add((gn, SIO["SIO_000244"], cs))       # isDerivedFrom
 
-    add_assembly_process(g, assemblyname, sample_alias, program,
-                         sample_to_runs.get(sample_alias, []), gn)
+    add_assembly_process(g, assemblyname, program,
+                         sample_to_runs.get(sample_alias, []), gn, maps)
 
     if sample_alias in qc_index:
-        add_qc(g, sample_alias, qc_index[sample_alias])
+        add_qc(g, sample_alias, qc_index[sample_alias], gn, maps)
+        add_coverage(g, sample_alias, coverage, maps)
+        gtdb = qc_index[sample_alias].get("gtdb_taxonomy", "").strip()
+        if gtdb:
+            add_taxonomy(g, sample_alias, gtdb, gn, maps)
 
 
-def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index, qc_index):
-    """
-    Primary metagenome assembly for enrichment/bad-quality-isolate samples.
-    Assembly is typed RAK_0000217 (metagenome assembly, subclass of RAK_0000203).
-    A single BinningProcess takes the assembly and outputs each MAG (RAK_0000204).
-    Each MAG then gets its own QCProcess.
-    """
-    sample_alias  = row["sample_alias"].strip()
-    assemblyname  = row["ASSEMBLYNAME"].strip()
-    program       = row.get("PROGRAM", "").strip()
-    ena_asm       = row.get("ena_assembly_accession", "").strip()
+def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
+                             qc_index, maps, culture_map):
+    sample_alias = row["sample_alias"].strip()
+    assemblyname = row["ASSEMBLYNAME"].strip()
+    program      = row.get("PROGRAM", "").strip()
+    ena_asm      = row.get("ena_assembly_accession", "").strip()
 
-    # Primary metagenome assembly node
-    ma = metasm_uri(assemblyname)
+    ma = maps["metasm"][assemblyname]
     g.add((ma, RDF.type, OWL.NamedIndividual))
     g.add((ma, RDF.type, RAK["RAK_0000217"]))
     g.add((ma, RDFS.label, Literal(f"Metagenome assembly {assemblyname}", lang="en")))
     g.add((ma, DC["identifier"], Literal(assemblyname)))
     if ena_asm:
         g.add((ma, DC["identifier"], Literal(ena_asm)))
-    g.add((ma, SIO["SIO_000244"], culture_sample_uri(sample_alias)))  # isDerivedFrom
+        g.add((ma, RDFS.seeAlso, URIRef(f"https://identifiers.org/insdc/{ena_asm}")))
+    cs = culture_map.get(sample_alias)
+    if cs:
+        g.add((ma, SIO["SIO_000244"], cs))       # isDerivedFrom
 
-    add_assembly_process(g, assemblyname, sample_alias, program,
-                         sample_to_runs.get(sample_alias, []), ma)
+    add_assembly_process(g, assemblyname, program,
+                         sample_to_runs.get(sample_alias, []), ma, maps)
 
-    # Binning process: MetagenomeAssembly → BinningProcess → MAG(s)
     mags_for_asm = parent_to_mags.get(assemblyname, [])
     if not mags_for_asm:
         return
 
-    bp = binning_process_uri(assemblyname)
+    bp = maps["bin_proc"][assemblyname]
     g.add((bp, RDF.type, OWL.NamedIndividual))
     g.add((bp, RDF.type, RAK["RAK_0000218"]))
     g.add((bp, RDFS.label, Literal(f"Binning process for {assemblyname}", lang="en")))
     g.add((bp, SIO["SIO_000230"], ma))           # hasInput → metagenome assembly
-    g.add((ma, SIO["SIO_000244"], culture_sample_uri(sample_alias)))
-    g.add((bp, SIO["SIO_000339"], PROGRAM_TO_SOFTWARE["metabat2 2.15.0"]))  # isSpecifiedBy
+    g.add((bp, SIO["SIO_000339"], SW_METABAT2))  # isSpecifiedBy → MetaBat2
 
     for genome_id in mags_for_asm:
         mag_row = mag_index.get(genome_id, {})
-        coverage = mag_row.get("COVERAGE", "").strip()
-        ena_asm  = mag_row.get("ena_assembly_accession", "").strip()
+        ena_mag = mag_row.get("ena_assembly_accession", "").strip()
 
-        mn = genome_uri(genome_id)
+        mn = maps["genome"][genome_id]
         g.add((mn, RDF.type, OWL.NamedIndividual))
         g.add((mn, RDF.type, RAK["RAK_0000204"]))
         g.add((mn, RDFS.label, Literal(f"MAG {genome_id}", lang="en")))
         g.add((mn, DC["identifier"], Literal(genome_id)))
-        if ena_asm:
-            g.add((mn, DC["identifier"], Literal(ena_asm)))
-        g.add((bp, SIO["SIO_000229"], mn))        # hasOutput → MAG
-        g.add((mn, SIO["SIO_000232"], bp))        # isOutputOf → binning process
-        g.add((mn, SIO["SIO_000244"], culture_sample_uri(sample_alias)))  # isDerivedFrom (shortcut)
+        if ena_mag:
+            g.add((mn, DC["identifier"], Literal(ena_mag)))
+            g.add((mn, RDFS.seeAlso, URIRef(f"https://identifiers.org/insdc/{ena_mag}")))
+        g.add((bp, SIO["SIO_000229"], mn))       # hasOutput → MAG
+        g.add((mn, SIO["SIO_000232"], bp))       # isOutputOf → binning process
+        if cs:
+            g.add((mn, SIO["SIO_000244"], cs))   # isDerivedFrom (shortcut)
 
         if genome_id in qc_index:
-            add_qc(g, genome_id, qc_index[genome_id])
+            add_qc(g, genome_id, qc_index[genome_id], mn, maps)
+            add_coverage(g, genome_id, mag_row.get("COVERAGE", "").strip(), maps)
+            gtdb = qc_index[genome_id].get("gtdb_taxonomy", "").strip()
+            if gtdb:
+                add_taxonomy(g, genome_id, gtdb, mn, maps)
 
 
 def main():
@@ -282,49 +428,54 @@ def main():
     g.bind("uo",  UO)
     g.bind("dc",  DC)
 
-    # Load catalogue → QC metrics index
+    culture_map      = load_culture_map()
+    maps, runs       = build_iri_maps()
+
     qc_index = {}
     with open(CATALOGUE, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             qc_index[row["genome_id"].strip()] = row
 
-    # Load mags.tsv → MAG index and parent→MAGs mapping
-    mag_index = {}
+    mag_index      = {}
     parent_to_mags = defaultdict(list)
     with open(MAGS, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
-            gid = row["genome_id"].strip()
+            gid    = row["genome_id"].strip()
             parent = row["parent_assembly_name"].strip()
             mag_index[gid] = row
             parent_to_mags[parent].append(gid)
 
-    # Load reads_runs → sample→runs index + add sequencing run triples
     sample_to_runs = defaultdict(list)
-    run_count = 0
-    with open(READS_RUNS, newline="", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            sample_to_runs[row["sample_alias"].strip()].append(row["run_alias"].strip())
-            add_sequencing_run(g, row)
-            run_count += 1
+    for row in runs:
+        sample_to_runs[row["sample_alias"].strip()].append(row["run_alias"].strip())
+        add_sequencing_run(g, row, maps, culture_map)
 
-    # Process primary assemblies
     isolate_count = metagenome_count = 0
     with open(ASSEMBLIES, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             if row["ASSEMBLY_TYPE"].strip() == "clone or isolate":
-                add_isolate_assembly(g, row, sample_to_runs, qc_index)
+                add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map)
                 isolate_count += 1
             else:
-                add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index, qc_index)
+                add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags,
+                                        mag_index, qc_index, maps, culture_map)
                 metagenome_count += 1
+
+    GENOME_MAP_OUT.parent.mkdir(parents=True, exist_ok=True)
+    with open(GENOME_MAP_OUT, "w", newline="", encoding="utf-8") as fh:
+        fh.write("genome_id\tiri\n")
+        for gid, iri in sorted(maps["genome"].items()):
+            fh.write(f"{gid}\t{iri}\n")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=str(OUT), format="turtle")
     print(
         f"Written: {OUT}  ({len(g)} triples)\n"
-        f"  {run_count} sequencing runs\n"
+        f"  {len(runs)} sequencing runs\n"
         f"  {isolate_count} isolate assemblies (direct QC)\n"
-        f"  {metagenome_count} metagenome assemblies → binning → MAGs"
+        f"  {metagenome_count} metagenome assemblies → binning → MAGs\n"
+        f"  {len(maps['tax_proc'])} taxonomy assignments\n"
+        f"Written: {GENOME_MAP_OUT}  ({len(maps['genome'])} entries)"
     )
 
 

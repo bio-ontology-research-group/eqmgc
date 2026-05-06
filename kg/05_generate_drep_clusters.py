@@ -3,91 +3,97 @@
 Generate ABox triples for dRep species clusters.
 
 Reads:
-  results/drep/data_tables/Cdb.csv  — all genomes + cluster assignment
-  results/drep/data_tables/Wdb.csv  — representative genome per cluster
+  results/drep/data_tables/Cdb.csv    — all genomes + cluster assignment
+  results/drep/data_tables/Wdb.csv    — representative genome per cluster
+  kg/output/maps/genome_map.tsv       — genome_id → IRI (from 04_generate_assemblies.py)
 
 Output: kg/output/eqmgc_drep_clusters.ttl
 
-Each cluster is a RAK_0000210 (dRep species cluster).
-Members are linked via sio:hasMember (SIO_000059).
-The representative genome is flagged via RAK_2000105 (isRepresentativeOf).
+IRI scheme: clusters assigned RAK_7500001+ sorted by cluster_id.
+Genome IRIs loaded from genome_map.tsv; .fa suffix stripped from dRep filenames.
 """
 
 import csv
-from pathlib import Path
-from collections import defaultdict
-from rdflib import Graph, Namespace, URIRef, Literal
-from rdflib.namespace import RDF, RDFS, OWL, XSD, DC
 import re
+from collections import defaultdict
+from pathlib import Path
+from rdflib import Graph, Namespace, URIRef, Literal
+from rdflib.namespace import RDF, RDFS, OWL, DC
 
 RAK = Namespace("https://rubalkhali.science/kb/")
 SIO = Namespace("http://semanticscience.org/resource/")
 
-REPO   = Path(__file__).parent.parent
-CDB    = REPO / "results/drep/data_tables/Cdb.csv"
-WDB    = REPO / "results/drep/data_tables/Wdb.csv"
-OUT    = Path(__file__).parent / "output" / "eqmgc_drep_clusters.ttl"
+REPO       = Path(__file__).parent.parent
+CDB        = REPO / "results/drep/data_tables/Cdb.csv"
+WDB        = REPO / "results/drep/data_tables/Wdb.csv"
+GENOME_MAP = Path(__file__).parent / "output" / "maps" / "genome_map.tsv"
+OUT        = Path(__file__).parent / "output" / "eqmgc_drep_clusters.ttl"
 
 
-def genome_uri(genome_id):
-    # Strip .fa suffix if present (dRep uses filename with extension)
-    genome_id = re.sub(r"\.fa$", "", genome_id)
-    safe = re.sub(r"[^A-Za-z0-9_\-]", "_", genome_id)
-    return RAK[f"genome_{safe}"]
+def load_genome_map():
+    """Load genome_map.tsv → {genome_id: URIRef}."""
+    m = {}
+    with open(GENOME_MAP, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            m[row["genome_id"].strip()] = URIRef(row["iri"].strip())
+    return m
 
 
-def cluster_uri(cluster_id):
-    safe = re.sub(r"[^A-Za-z0-9_\-]", "_", cluster_id)
-    return RAK[f"cluster_{safe}"]
+def genome_iri(genome_file, genome_map):
+    """Strip .fa suffix and look up genome IRI from map."""
+    return genome_map.get(re.sub(r"\.fa$", "", genome_file.strip()))
 
 
 def main():
     g = Graph()
     g.bind("rak", RAK)
     g.bind("sio", SIO)
-    g.bind("dc", DC)
+    g.bind("dc",  DC)
 
-    # Load representative genome per cluster from Wdb.csv
-    # Wdb columns: genome, cluster, score
-    representatives = {}  # cluster_id → genome filename
+    genome_map = load_genome_map()
+
+    representatives = {}
     with open(WDB, newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
+        for row in csv.DictReader(fh):
             representatives[row["cluster"].strip()] = row["genome"].strip()
 
-    # Load all cluster members from Cdb.csv
-    # Cdb columns: genome, secondary_cluster, ...
     cluster_members = defaultdict(list)
     with open(CDB, newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            cluster_id = row["secondary_cluster"].strip()
-            genome     = row["genome"].strip()
-            cluster_members[cluster_id].append(genome)
+        for row in csv.DictReader(fh):
+            cluster_members[row["secondary_cluster"].strip()].append(row["genome"].strip())
 
-    # Build RDF
-    for cluster_id, members in cluster_members.items():
-        cl = cluster_uri(cluster_id)
+    cluster_counter = 500001   # RAK_7500001+
+    missing = 0
+
+    for cluster_id in sorted(cluster_members.keys()):
+        members = cluster_members[cluster_id]
+        cl = RAK[f"RAK_7{cluster_counter:06d}"]
+        cluster_counter += 1
+
         g.add((cl, RDF.type, OWL.NamedIndividual))
-        g.add((cl, RDF.type, RAK["RAK_0000210"]))  # dRep species cluster
+        g.add((cl, RDF.type, RAK["RAK_0000210"]))
         g.add((cl, RDFS.label, Literal(f"dRep cluster {cluster_id}", lang="en")))
         g.add((cl, DC["identifier"], Literal(cluster_id)))
 
         rep_filename = representatives.get(cluster_id)
 
         for genome_file in members:
-            gn = genome_uri(genome_file)
-            g.add((cl, SIO["SIO_000059"], gn))  # hasMember
-
+            gn = genome_iri(genome_file, genome_map)
+            if gn is None:
+                missing += 1
+                continue
+            g.add((cl, SIO["SIO_000059"], gn))   # hasMember
             if genome_file == rep_filename:
                 g.add((gn, RAK["RAK_2000105"], cl))  # isRepresentativeOf
 
-    cluster_count = len(cluster_members)
-    member_count  = sum(len(v) for v in cluster_members.values())
-
     OUT.parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=str(OUT), format="turtle")
-    print(f"Written: {OUT}  ({len(g)} triples, {cluster_count} clusters, {member_count} member links)")
+    print(
+        f"Written: {OUT}  ({len(g)} triples)\n"
+        f"  {len(cluster_members)} clusters\n"
+        f"  {sum(len(v) for v in cluster_members.values())} member links\n"
+        f"  {missing} genomes not found in genome_map.tsv"
+    )
 
 
 if __name__ == "__main__":

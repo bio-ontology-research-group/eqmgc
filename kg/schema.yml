@@ -1,0 +1,622 @@
+# EQMGC Knowledge Graph — Schema Definition
+# Single source of truth for TBox classes, properties, software individuals,
+# IRI conventions, process chain topology, and data source mappings.
+#
+# Editing guide:
+#   - Change a class label or parent → edit here, rerun 01_generate_tbox.py
+#   - Add a new class or property → add entry here, rerun 01_generate_tbox.py
+#   - Change a process chain topology → edit process_chains + update shex/ manually
+#   - IRI conventions → edit iri_conventions + update generator functions
+#
+# Shared namespace with companion RAK data paper:
+#   Classes: RAK_0000200–RAK_0000299 (EQMGC-specific; companion uses RAK_0000001–0000199)
+#   Properties: RAK_2000100–RAK_2000199 (EQMGC-specific)
+#   Companion TBox: https://rubalkhali.science/sparql
+
+meta:
+  namespace: "https://rubalkhali.science/kb/"
+  prefix: "rak"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# COMPANION CLASSES REUSED IN EQMGC
+# These are defined in rubalkhali.owl (companion TBox). EQMGC generators
+# reference them directly by IRI — they are NOT redefined here.
+# All parent IDs verified from:
+#   /ibex/scratch/projects/c2014/alelopezv/empty-quarter/scripts/rdf/
+#   update_rubalkhali_ontology.groovy
+# ─────────────────────────────────────────────────────────────────────────────
+
+companion_reuse:
+
+  classes:
+    - { id: RAK_0000002, label: "sampling site",                         parent: "sio:SIO_000019" }
+    - { id: RAK_0000020, label: "surface soil sample",                   parent: "sio:SIO_001050" }
+    - { id: RAK_0000021, label: "deep soil sample",                      parent: "sio:SIO_001050" }
+    - { id: RAK_0000022, label: "rhizosphere sample",                    parent: "sio:SIO_001050" }
+    - { id: RAK_0000024, label: "sampling process",                      parent: "sio:SIO_000006" }
+    - { id: RAK_0000040, label: "DNA extract",                           parent: "sio:SIO_001173" }
+    - { id: RAK_0000041, label: "DNA concentration measurement process", parent: "sio:SIO_001054" }
+    - { id: RAK_0000042, label: "Nanodrop device",                       parent: "sio:SIO_001236" }
+    - { id: RAK_0000050, label: "DNA extraction kit",                    parent: "sio:SIO_010462" }
+    - { id: RAK_0000052, label: "PowerSoil Pro DNA Extraction Kit",      parent: "RAK_0000050"    }
+    - { id: RAK_0000066, label: "Sequencing Process",                    parent: "sio:SIO_000994" }
+    - { id: RAK_0000070, label: "bioinformatic workflow",                 parent: "sio:SIO_000127" }
+
+  # Named individuals reused from companion
+  individuals:
+    - { id: RAK_A000006, label: "Marwa Abdelhakim", type: "sio:SIO_000498",
+        use: "Agent on DNA extraction and concentration measurement processes" }
+
+  # Companion site IRIs (verified 2026-05-05 via SPARQL on rubalkhali.science/sparql)
+  # EQMGC site individuals are owl:sameAs these companion individuals.
+  site_iris:
+    41: RAK_1000041
+    50: RAK_1000050
+    52: RAK_1000052
+    59: RAK_1000059
+    60: RAK_1000060
+
+  # DNA extraction process uses SIO_000994 (experiment) directly — no RAK class
+  # defined in companion TBox for this process type.
+  sio_direct:
+    - { id: "SIO_000994", label: "experiment", use: "DNA extraction process type" }
+
+  # Companion object properties reused (no domain/range defined in companion TBox)
+  object_properties:
+    - { id: RAK_2000014, label: "uses DNA extraction kit", parent: "sio:SIO_000132",
+        use: "Links DNA extraction process individual to kit individual (RAK_0000050 subclass)" }
+
+  # Companion datatype properties reused
+  datatype_properties:
+    - { id: RAK_2000015, label: "has DNA concentration", parent: "sio:SIO_000300",
+        domain: "sio:SIO_000300",
+        use: "Numerical DNA concentration value (ng/µL) on the concentration measurement value individual" }
+
+  # SIO properties (used by reference, never redefined):
+  #   SIO_000230 hasInput | SIO_000229 hasOutput | SIO_000232 isOutputOf
+  #   SIO_000244 isDerivedFrom | SIO_000339 isSpecifiedBy | SIO_000139 hasAgent
+  #   SIO_000132 hasParticipant (also parent of RAK_2000014)
+
+  # ⚠️  Do NOT reuse RAK_0000071–0073: conflicting axioms in deployed KG
+  #     (update_rubalkhali_ontology.groovy vs generate_qc_abox.groovy).
+  #     PI informed 2026-05-05; awaiting resolution from companion developer.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CLASSES
+# Each entry: id, label, parent (use full IRI or rak-local id), optional note.
+# parent for companion-defined classes: full SIO or RAK IRI as string.
+# ─────────────────────────────────────────────────────────────────────────────
+
+classes:
+
+  # ── Culture samples ─────────────────────────────────────────────────────────
+  - id: RAK_0000200
+    label: culture sample
+    parent: "sio:SIO_001050"        # sample
+    note: Base class for all lab cultures
+
+  - id: RAK_0000201
+    label: isolation culture
+    parent: RAK_0000200
+    note: Includes thermophilic isolates (thermophilic track = isolation, not enrichment)
+
+  - id: RAK_0000202
+    label: enrichment culture
+    parent: RAK_0000200
+
+  # ── Genome assemblies ────────────────────────────────────────────────────────
+  # All three are subclasses of RAK_0000203 (shared assembly provenance properties).
+  # Only RAK_0000203 direct instances and RAK_0000204 (MAG) are QC targets.
+  # RAK_0000217 (metagenome assembly) is an intermediate node — input to binning only.
+
+  - id: RAK_0000203
+    label: genome assembly
+    parent: "sio:SIO_000089"        # dataset
+    note: Direct QC target for isolate/thermophilic assemblies; parent class for 204 and 217
+
+  - id: RAK_0000204
+    label: metagenome-assembled genome
+    parent: RAK_0000203
+    abbrev: MAG
+    note: Output of binning; QC target
+
+  - id: RAK_0000217
+    label: metagenome assembly
+    parent: RAK_0000203
+    note: Primary community draft assembly (ASSEMBLY_TYPE=primary metagenome); NOT a QC target; input to binning process
+
+  # ── DNA extraction kits ─────────────────────────────────────────────────────
+  # RAK_0000052 (PowerSoil Pro) is reused from companion — see companion_reuse.
+  # New EQMGC-specific kits use RAK_0000219+; parent is always RAK_0000050.
+
+  - id: RAK_0000219
+    label: Nanobind HT CBB Kit
+    parent: RAK_0000050             # DNA extraction kit (companion)
+    note: Circulomics/PacBio HMW kit; used for EQMGC long-read cultures
+
+  - id: RAK_0000220
+    label: Monarch HMW DNA Extraction Kit for Tissue
+    parent: RAK_0000050             # DNA extraction kit (companion)
+    note: NEB HMW kit; used for EQMGC long-read cultures
+
+  - id: RAK_0000224
+    label: Promega Wizard HMW DNA Extraction Kit
+    parent: RAK_0000050             # DNA extraction kit (companion)
+    note: Promega HMW kit; used for select EQMGC isolates
+
+  # ── DNA quantification device ─────────────────────────────────────────────────
+  - id: RAK_0000223
+    label: Qubit fluorometer
+    parent: "sio:SIO_001236"        # measuring device
+    note: Thermo Fisher Qubit; used for EQMGC DNA concentration measurements (dsDNA-specific; more accurate than Nanodrop for sequencing)
+
+  # ── Processes ────────────────────────────────────────────────────────────────
+  # Bioinformatic processes use RAK_0000070 (bioinformatic workflow, companion).
+  # Wet-lab processes (cultivation, DNA extraction) use SIO_000006 (process) directly.
+  # Sequencing runs reuse companion RAK_0000066 (Sequencing Process ← SIO_000994).
+
+  - id: RAK_0000205
+    label: genome assembly process
+    parent: RAK_0000070
+
+  - id: RAK_0000206
+    label: genome quality assessment process
+    parent: RAK_0000070
+
+  - id: RAK_0000212
+    label: ONT sequencing run
+    parent: RAK_0000066
+
+  - id: RAK_0000213
+    label: PacBio sequencing run
+    parent: RAK_0000066
+
+  - id: RAK_0000214
+    label: cultivation process
+    parent: "sio:SIO_000006"        # process
+
+  - id: RAK_0000218
+    label: binning process
+    parent: RAK_0000070
+    note: Takes metagenome assembly as input; outputs one or more MAGs; isSpecifiedBy MetaBat2
+
+  - id: RAK_0000221
+    label: taxonomy assignment process
+    parent: RAK_0000070
+    note: Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasTarget genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0000222)
+
+  - id: RAK_0000222
+    label: taxonomy annotation
+    parent: "sio:SIO_000475"        # biological quality
+    note: Output of RAK_0000221; rdfs:label carries the full GTDB taxonomy string
+
+  # ── Datasets and measurements ────────────────────────────────────────────────
+
+  - id: RAK_0000215
+    label: reads dataset
+    parent: "sio:SIO_000089"        # dataset
+
+  - id: RAK_0000225
+    label: genome completeness measurement value
+    parent: "sio:SIO_000070"        # measurement value
+
+  - id: RAK_0000207
+    label: CheckM2 completeness measurement value
+    parent: RAK_0000225
+
+  - id: RAK_0000208
+    label: genome contamination measurement value
+    parent: "sio:SIO_000070"
+
+  - id: RAK_0000209
+    label: BUSCO completeness measurement value
+    parent: RAK_0000225
+
+  - id: RAK_0000216
+    label: coverage measurement value
+    parent: "sio:SIO_000070"
+
+  - id: RAK_0000210
+    label: dRep species cluster
+    parent: "sio:SIO_001096"        # collection
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DATATYPE PROPERTIES  (RAK_2000100–RAK_2000199)
+# ─────────────────────────────────────────────────────────────────────────────
+
+datatype_properties:
+
+  - id: RAK_2000100
+    label: hasCompleteness
+    domain: RAK_0000207
+    range: "xsd:double"
+
+  - id: RAK_2000101
+    label: hasContamination
+    domain: RAK_0000208
+    range: "xsd:double"
+
+  - id: RAK_2000102
+    label: hasBUSCOCompleteness
+    domain: RAK_0000209
+    range: "xsd:double"
+
+  - id: RAK_2000103
+    label: hasQualityTier
+    domain: RAK_0000203
+    range: "xsd:string"
+    allowed_values: [HQ, MQ, NC]
+
+  - id: RAK_2000106
+    label: hasCoverage
+    domain: RAK_0000216
+    range: "xsd:double"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OBJECT PROPERTIES
+# ─────────────────────────────────────────────────────────────────────────────
+
+object_properties:
+
+  - id: RAK_2000104
+    label: hasCultureMedium
+    domain: RAK_0000200
+    range: "owl:Thing"
+    note: Links culture sample to MICRO ontology culture medium individual
+
+  - id: RAK_2000105
+    label: isRepresentativeOf
+    domain: RAK_0000203
+    range: RAK_0000210
+    note: Links a dRep representative genome to its species cluster
+
+  # ── Environmental sample ENVO annotations ───────────────────────────────────
+  # Analogous to companion hasBiome/hasEnvFeature but domain = sio:SIO_001050
+  # (sample) so they can be applied to env_sample individuals, not just sites.
+  # Applied as DIRECT property assertions: sample RAK_2000107 envo:01000179
+  # No intermediate named individual node — object is the ENVO class IRI directly.
+
+  - id: RAK_2000107
+    label: hasEnvBroadScale
+    domain: "sio:SIO_001050"    # sample
+    range: "owl:Thing"          # ENVO biome class
+    note: Sample-level broad-scale environment (e.g. desert biome ENVO:01000179); parsed from env_broad_scale column
+
+  - id: RAK_2000108
+    label: hasEnvLocalScale
+    domain: "sio:SIO_001050"
+    range: "owl:Thing"          # ENVO feature class
+    note: Sample-level local environment feature (e.g. campground ENVO:01000935); parsed from env_local_scale column
+
+  - id: RAK_2000109
+    label: hasEnvMedium
+    domain: "sio:SIO_001050"
+    range: "owl:Thing"          # ENVO material/medium class
+    note: Environmental medium of sample (e.g. soil ENVO:00001998, pond water ENVO:00002228); parsed from env_medium column
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SOFTWARE INDIVIDUALS
+# These are NamedIndividuals in the ABox, linked via sio:SIO_000339 (isSpecifiedBy).
+# ─────────────────────────────────────────────────────────────────────────────
+
+software:
+
+  - id: RAK_S000001
+    label: "Flye 2.9.5"
+    version: "2.9.5"
+    used_by: [RAK_0000205]          # genome assembly process (ONT)
+
+  - id: RAK_S000002
+    label: "hifiasm 0.25.0"
+    version: "0.25.0"
+    used_by: [RAK_0000205]          # genome assembly process (PacBio)
+
+  - id: RAK_S000003
+    label: "MetaBat2 2.15.0"
+    version: "2.15.0"
+    used_by: [RAK_0000218]          # binning process
+
+  - id: RAK_S000004
+    label: "CheckM2 1.0.2"
+    version: "1.0.2"
+    used_by: [RAK_0000206]          # genome quality assessment process
+
+  - id: RAK_S000005
+    label: "BUSCO 5.8.3"
+    version: "5.8.3"
+    used_by: [RAK_0000206]          # genome quality assessment process
+
+  - id: RAK_S000006
+    label: "GTDB-Tk 2.6.1 (GTDB r226)"
+    version: "2.6.1"
+    used_by: [RAK_0000221]          # taxonomy assignment process
+
+  - id: RAK_S000007
+    label: "dRep 3.6.2"
+    version: "3.6.2"
+    used_by: []                     # species clustering (no explicit process node)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# IRI CONVENTIONS
+# All special characters in source values are replaced with _ before use in IRIs.
+# ─────────────────────────────────────────────────────────────────────────────
+
+iri_conventions:
+  # Sequential scheme: type-prefix + 6-digit zero-padded counter.
+  # Sort input by stable key before assigning; write mapping TSV for downstream generators.
+  # See IRI_REGISTRY.md for full sub-range table.
+  #
+  # ENVO annotations use direct property assertions — no named individual node.
+  # Culture medium nodes use stable content-based keys:
+  #   Culture medium node:  "medium_MICRO_{MICRO_ID}"  — shared across samples with same medium
+  #
+  scheme: sequential
+  env_sample:                  "RAK_6100001+"   # sorted by sample_id
+  culture_sample:              "RAK_6200001+"   # sorted by sample_name (all tracks combined)
+  dna_extract:                 "RAK_6300001+"   # sorted by sample_name
+  reads_dataset:               "RAK_7100001+"   # sorted by run_alias
+  isolate_genome:              "RAK_7200001+"   # sorted by ASSEMBLYNAME (clone-or-isolate)
+  metagenome_assembly:         "RAK_7300001+"   # sorted by ASSEMBLYNAME (primary metagenome)
+  mag:                         "RAK_7400001+"   # sorted by genome_id
+  drep_cluster:                "RAK_7500001+"   # sorted by cluster_id
+  qc_completeness_value:       "RAK_4100001+"   # sorted by genome_id (catalogue)
+  qc_contamination_value:      "RAK_4101001+"   # sorted by genome_id
+  qc_busco_value:              "RAK_4102001+"   # sorted by genome_id
+  coverage_value:              "RAK_4103001+"   # sorted by ASSEMBLYNAME
+  taxonomy_annotation:         "RAK_4104001+"   # sorted by genome_id (only if gtdb_taxonomy present)
+  cultivation_process:         "RAK_P500001+"   # same order as culture_sample
+  ont_sequencing_run:          "RAK_P501001+"   # sorted by run_alias, ONT only
+  pacbio_sequencing_run:       "RAK_P502001+"   # sorted by run_alias, PacBio only
+  assembly_process:            "RAK_P503001+"   # sorted by ASSEMBLYNAME (all assemblies)
+  binning_process:             "RAK_P504001+"   # sorted by parent_assembly_name
+  qc_process:                  "RAK_P505001+"   # sorted by genome_id
+  taxonomy_process:            "RAK_P506001+"   # sorted by genome_id (only if gtdb_taxonomy present)
+  software:                    "RAK_S000001–7"  # fixed; see IRI_REGISTRY.md
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PROCESS CHAINS
+# Describes the topology of each chain. Source for ShEx and generator logic.
+# SIO properties used:
+#   hasInput  = SIO_000230  |  hasOutput = SIO_000229
+#   isOutputOf = SIO_000232 |  isDerivedFrom = SIO_000244 (shortcut at each level)
+#   isSpecifiedBy = SIO_000339 (links process → software individual)
+# ─────────────────────────────────────────────────────────────────────────────
+
+process_chains:
+
+  sampling:
+    description: Site → environmental sample via sampling process (companion class)
+    process: RAK_0000024            # sampling process (companion, reused)
+    hasTarget: site (RAK_0000002)   # companion site individual
+    output: env_sample              # typed as RAK_0000020–0023 (companion) or new EQMGC type
+
+  cultivation:
+    description: Environmental sample → culture sample
+    process: RAK_0000214
+    input: env_sample
+    output: culture_sample (RAK_0000200)
+    shortcut: culture_sample isDerivedFrom env_sample
+
+  dna_extraction:
+    description: >
+      Culture sample → DNA extract(s); concentration measured by Nanodrop.
+      One culture sample can yield multiple DNA extracts (different extraction events / kits).
+      D-series: D{id}_ONT and D{id}_PacBio share one DNA extract (Monarch HMW);
+      the original run (same culture sample, different run alias) has its own extraction.
+    counts:
+      culture_samples: 326
+      d_ont_extra_extractions: 15   # 15 culture samples have a D_ONT run → 2nd extraction (Monarch HMW)
+      d_pb_shared: 8                # 8 D_PacBio runs share the Monarch HMW extract with their D_ONT
+      total_extracts: 342           # (326 − 15) single + 15 orig + 16 D-series = 342; Ht-29 D3_ont/D3_pb are separate (different kits)
+    extraction_process:
+      type: SIO_000994              # experiment (companion uses this directly; no RAK class)
+      input: culture_sample (RAK_0000200)
+      output: dna_extract (RAK_0000040)    # companion class, reused
+      agent: RAK_2000014 usesDNAExtractionKit → kit_individual
+    concentration_measurement:
+      process: RAK_0000041          # DNA concentration measurement process (companion)
+      device: RAK_0000223           # Qubit fluorometer (EQMGC; dsDNA-specific, more accurate than Nanodrop for sequencing)
+      hasTarget: dna_extract (RAK_0000040)    # sio:SIO_000291
+      hasParticipant: RAK_0000223             # sio:SIO_000132
+      output_class: PATO_0000033             # concentration (PATO ontology; companion pattern)
+      output_property: RAK_2000015           # hasDNAConcentration → xsd:double
+      unit: UO_0000275                       # nanogram per microliter
+      isAttributeOf: dna_extract             # sio:SIO_000011; bidirectional with hasAttribute
+    sequencing_input_note: >
+      SequencingRun hasInput DNAExtract (NOT culture sample directly).
+      gen 06 writes output/maps/dna_extract_map.tsv (run_alias → extract_IRI).
+      gen 04 reads dna_extract_map.tsv to wire sequencing run inputs.
+
+  sequencing:
+    description: DNA extract → reads dataset via sequencing run
+    process: RAK_0000212 or RAK_0000213
+    input: dna_extract (RAK_0000040)
+    output: reads_dataset (RAK_0000215)
+    shortcut: reads_dataset isDerivedFrom culture_sample
+    software: determined by PLATFORM column in reads_runs.tsv
+
+  assembly_isolate:
+    description: "Isolate/thermophilic; ASSEMBLY_TYPE = clone or isolate"
+    steps:
+      - process: RAK_0000205
+        isSpecifiedBy: Flye 2.9.5 (ONT) or hifiasm 0.25.0 (PacBio)
+        input: reads_dataset (RAK_0000215)
+        output: genome_assembly (RAK_0000203)
+      - process: RAK_0000206
+        isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
+        input: genome_assembly (RAK_0000203)   # hasTarget
+        output: qc_values (RAK_0000207/208/209) and coverage_value (RAK_0000216)
+
+  assembly_metagenome:
+    description: "Enrichment or bad-quality isolate; ASSEMBLY_TYPE = primary metagenome"
+    steps:
+      - process: RAK_0000205
+        isSpecifiedBy: Flye 2.9.5 (all enrichments are ONT)
+        input: reads_dataset (RAK_0000215)
+        output: metagenome_assembly (RAK_0000217)
+      - process: RAK_0000218
+        isSpecifiedBy: MetaBat2 2.15.0
+        input: metagenome_assembly (RAK_0000217)
+        output: mag (RAK_0000204)   # one or more per metagenome assembly
+      - process: RAK_0000206
+        isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
+        input: mag (RAK_0000204)    # hasTarget
+        output: qc_values (RAK_0000207/208/209) and coverage_value (RAK_0000216)
+
+  taxonomy:
+    description: "Taxonomy assignment for all QC-passing genomes and MAGs (catalogue.tsv entries)"
+    note: Culture samples are NOT typed by taxonomy; assignment is inferred from genomes only.
+    process: RAK_0000221
+    isSpecifiedBy: GTDB-Tk 2.6.1 (RAK_S000006)
+    hasTarget: genome_assembly (RAK_0000203) or mag (RAK_0000204)
+    output: taxonomy_annotation (RAK_0000222)   # rdfs:label = full GTDB taxonomy string
+    source_column: gtdb_taxonomy in catalogue.tsv
+    condition: only created when gtdb_taxonomy is non-empty
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DATA SOURCES
+# Maps each entity type to its source TSV and key column.
+# ─────────────────────────────────────────────────────────────────────────────
+
+data_sources:
+
+  env_samples:
+    file: data/metadata/env_samples.tsv
+    key: sample_id
+    entity: env_sample
+    count: 36
+    columns:
+      site: "companion site number; resolved to companion IRI via companion_reuse.site_iris map"
+      material: "material type string; maps to RAK class (see material_class_map)"
+      env_broad_scale: "label [ENVO:XXXXXXX] format; parse ID; assert hasEnvBroadScale restriction"
+      env_local_scale: "label [ENVO:XXXXXXX] format; parse ID; assert hasEnvLocalScale restriction"
+      env_medium: "label [ENVO:XXXXXXX] format; parse ID; assert hasEnvMedium restriction (blank for composite)"
+      ena_accession: "ERS identifier; assert rdfs:seeAlso link"
+    material_class_map:
+      "Surface soil":     RAK_0000020    # companion class reused
+      "Deep soil":        RAK_0000021    # companion class reused
+      "Rhizosphere soil": RAK_0000022    # companion class reused
+      default:            "sio:SIO_001050"  # sediment, pond water, biofilm, algae, composite, saline*
+    isDerivedFrom: "companion site individual (RAK_1xxxxxx)"
+
+  culture_samples_isolate:
+    file: data/metadata/metadata_isolates.tsv
+    key: sample_name
+    entity: isolation_culture (RAK_0000201)
+    count: 131
+    note: NCBITaxon NOT typed here — taxonomy assigned at genome level only
+
+  culture_samples_enrichment:
+    file: data/metadata/metadata_enrichments.tsv
+    key: sample_name
+    entity: enrichment_culture (RAK_0000202)
+    count: 123
+    note: NCBITaxon NOT typed here — taxonomy assigned at genome level only
+
+  culture_samples_thermophilic:
+    file: data/metadata/metadata_thermophilic.tsv
+    key: sample_name
+    entity: isolation_culture (RAK_0000201)   # thermophilic = isolation, NOT enrichment
+    count: 72
+    note: NCBITaxon NOT typed here — taxonomy assigned at genome level only
+
+  primary_assemblies:
+    file: data/metadata/ena_submission/assemblies.tsv
+    key: ASSEMBLYNAME
+    discriminator_col: ASSEMBLY_TYPE
+    discriminator_values:
+      "clone or isolate": genome_assembly (RAK_0000203)
+      "primary metagenome": metagenome_assembly (RAK_0000217)
+    count: 349   # 131 isolate + 72 thermophilic + 146 enrichment
+    ncbitaxon_source: cultures_ena.tsv (tax_id column, join via sample_alias) — for ASSEMBLY_TYPE=clone or isolate
+    coverage_source: COVERAGE column in this file
+
+  mags:
+    file: data/metadata/ena_submission/mags.tsv
+    key: genome_id
+    entity: mag (RAK_0000204)
+    parent_link: parent_assembly_name → assemblies.tsv ASSEMBLYNAME
+    count: 543   # 515 enrichment + 22 isolate + 6 thermophilic
+    ncbitaxon_source: binned_biosamples.tsv (tax_id column, join via sample_alias=genome_id) — for ASSEMBLY_TYPE=primary metagenome
+    coverage_source: COVERAGE column in this file
+
+  catalogue:
+    file: catalogue.tsv
+    key: genome_id
+    role: QC metrics join (checkm2_completeness, checkm2_contamination, busco_complete, quality_tier, gtdb_taxonomy)
+    count: 722   # passing genomes only
+    note: Does NOT contain coverage — use assemblies.tsv / mags.tsv COVERAGE column
+
+  binned_biosamples:
+    file: data/metadata/ena_submission/binned_biosamples.tsv
+    key: sample_alias
+    entity: mag (RAK_0000204) — provides NCBITaxon tax_id and future ENA biosample accessions
+    status: created; awaiting 64 novel NCBI taxids then ENA submission
+    note: ENA checklist ERC000050 (binned metagenome); ERS accessions needed for rdfs:seeAlso on MAG nodes
+
+  reads_runs:
+    file: data/metadata/ena_submission/reads_runs.tsv
+    key: run_alias
+    entity: sequencing_run (RAK_0000212 or RAK_0000213)
+    count: 349
+
+  drep_clusters:
+    file: results/drep/data_tables/Cdb.csv + Wdb.csv
+    key: genome
+    entity: drep_cluster (RAK_0000210)
+    count: 171   # representative genomes at 95% ANI
+
+  dna_extraction:
+    file: data/metadata/DNA_extraction.tsv
+    key: extraction_id              # one row per unique extraction event
+    status: complete (346 rows; 342 sequenced extracts + 4 placeholders for assembly-failed samples)
+    count: 342
+    columns:
+      extraction_id: "{sample_name}_dna for originals and regular runs; {D_id}_dna for shared D-series pairs; {run_alias}_dna for Ht-29 split D3"
+      sample_name: links to culture_sample_map.tsv
+      kit: "kit name string → maps to RAK_0000052 / RAK_0000219 / RAK_0000220"
+      run_aliases: "comma-separated run aliases sharing this extraction (e.g. D13_ONT,D13_PacBio)"
+      dna_concentration_ng_ul: numeric value for RAK_2000015 on PATO_0000033 individual
+    produces_map: output/maps/dna_extract_map.tsv   # columns: run_alias, extract_IRI
+    note: gen 04 reads dna_extract_map.tsv to link SequencingRun hasInput DNAExtract
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PENDING SCHEMA DECISIONS
+# Items that require PI input or external data before implementation.
+# ─────────────────────────────────────────────────────────────────────────────
+
+pending:
+
+  - item: NCBITaxon typing on genome nodes
+    detail: "64 novel strains submitted to NCBI; taxids pending. Routing key = ASSEMBLY_TYPE in assemblies.tsv: clone-or-isolate → cultures_ena.tsv (tax_id, join via sample_alias); primary-metagenome → binned_biosamples.tsv (tax_id, join via sample_alias=genome_id). Note: metadata track and ASSEMBLY_TYPE do not always match — always use ASSEMBLY_TYPE."
+    action: Add rdf:type obo:NCBITaxon_{tax_id} to GenomeAssembly and MAG nodes in gen 04 once taxids received
+
+  - item: binned_biosamples.tsv ENA submission
+    detail: ERC000050 biosample file for 543 MAGs; already created in data/metadata/ena_submission/; awaiting 64 novel NCBI taxids to complete taxonomy annotation, then submit to ENA
+    action: After submission ENA returns ERS biosample accessions — add rdfs:seeAlso on MAG nodes and fill biosample column
+
+  - item: ENA assembly accessions
+    detail: 349 primary assembly + 543 MAG ENA assembly accessions not yet assigned
+    action: Fill ena_assembly_accession columns in assemblies.tsv and mags.tsv after ENA submission
+
+  - item: Coverage unit (UO term)
+    detail: Coverage values (RAK_0000216) reported as fold (x) but UO term for fold not yet verified
+    action: Verify UO term for fold coverage and add sio:SIO_000221 hasUnit triple in gen 04 add_coverage()
+
+  - item: DNA extraction missing concentrations
+    detail: >
+      DNA_extraction.tsv created (346 rows; 342 sequenced extracts + 4 placeholder rows for
+      assembly-failed thermophilic samples D1_1/D1_4/D1_5/D2_3). extraction_id scheme:
+      {sample_name}_dna (originals), D{id}_dna (shared D-series), D3_ont_dna/D3_pb_dna (Ht-29
+      exception). Instrument: Qubit fluorometer (RAK_0000223). 20 rows have empty concentration:
+      16 D-series HMW + sample11/12/14/31 (data requested); 18 MR59/MR60 (data not available);
+      3 intentionally empty (D3_6/R2_10/S1_9 TOO HIGH). Gen 06 written; skips empty concentrations.
+    action: Fill concentrations when data received; re-run gen 06
+
+  - item: Run all generators and validate
+    detail: "Generators 01–06 written; not yet run. Run order: 01, 02, 03, 06, 04, 05"
+    action: Run generators (conda activate kg); validate with ShEx; check ELK consistency
+
+  - item: isSpecifiedBy for dRep on species cluster nodes
+    detail: dRep 3.6.2 (RAK_S000007) runs the clustering; no explicit process node; clusters in 05_generate_drep_clusters.py
+    action: Decide if a clustering process node (RAK_P509001+) is needed or annotation-only suffices

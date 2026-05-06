@@ -40,7 +40,6 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#AssemblyProcessShape> ;        # isOutputOf → assembly process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
-    dc:description xsd:string ? ;                    # GTDB taxonomy string
 }
 
 # 3. Metagenome assembly (primary community assembly — input to binning, NOT a QC target)
@@ -72,7 +71,6 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#BinningProcessShape> ;         # isOutputOf → binning process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
-    dc:description xsd:string ? ;                    # GTDB taxonomy string
 }
 
 # 6. Genome quality assessment process (targets GenomeAssembly or MAG, NOT MetagenomeAssembly)
@@ -84,6 +82,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
       | sio:SIO_000291 @<#MAGShape>                   # hasTarget → MAG
     ) ;
     sio:SIO_000229 @<#QCValueShape> + ;
+    sio:SIO_000229 @<#CoverageValueShape> ? ;
     sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → QC software
 }
 
@@ -102,4 +101,31 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
       | rak:RAK_2000101 xsd:double                   # hasContamination
       | rak:RAK_2000102 xsd:double                   # hasBUSCOCompleteness
     ) ;
+}
+
+# 8. Coverage measurement value (output of QC process; unit pending UO term verification)
+<#CoverageValueShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000216] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    rak:RAK_2000106 xsd:double ;                     # hasCoverage
+    sio:SIO_000232 @<#QCProcessShape> ;              # isOutputOf → qc process
+}
+
+# 9. Taxonomy assignment process (for QC-passing genomes and MAGs only)
+<#TaxonomyProcessShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000221] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;
+    sio:SIO_000291 IRI ;                             # hasTarget → genome or MAG
+    sio:SIO_000339 IRI ;                             # isSpecifiedBy → GTDB-Tk (RAK_S000006)
+    sio:SIO_000229 @<#TaxAnnotationShape> ;          # hasOutput → taxonomy annotation
+}
+
+# 9. Taxonomy annotation (output of taxonomy process; label = full GTDB string)
+<#TaxAnnotationShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000222] ;
+    rdf:type IRI * ;
+    rdfs:label xsd:string ;                          # GTDB taxonomy string
+    sio:SIO_000232 @<#TaxonomyProcessShape> ;        # isOutputOf → taxonomy process
 }

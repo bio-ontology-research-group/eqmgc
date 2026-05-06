@@ -27,10 +27,13 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdf:type IRI * ;
     rdfs:label xsd:string ;
     dc:identifier xsd:string + ;           # sample_name and/or ENA accession
+    rdfs:seeAlso IRI ? ;                   # https://identifiers.org/biosample/{ERS}
     sio:SIO_000232 @<#CultivationProcessShape> ; # isOutputOf → cultivation process
     sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample (shortcut)
     rak:RAK_2000104 @<#CultureMediumShape> ; # hasCultureMedium
-    sio:SIO_000008 @<#ENVOTermShape> * ;   # hasAttribute → ENVO terms
+    rak:RAK_2000107 IRI ? ;                # hasEnvBroadScale → ENVO IRI
+    rak:RAK_2000108 IRI ? ;                # hasEnvLocalScale → ENVO IRI
+    rak:RAK_2000109 IRI ? ;                # hasEnvMedium → ENVO IRI
     dc:date xsd:date ? ;
     dc:description xsd:string ? ;          # isolation_source free text
 }
@@ -42,9 +45,3 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdfs:label xsd:string ? ;
 }
 
-# 3. ENVO annotation node
-<#ENVOTermShape> IRI EXTRA rdf:type {
-    rdf:type IRI + ;
-    rdf:type IRI * ;
-    rdfs:label xsd:string ;
-}
