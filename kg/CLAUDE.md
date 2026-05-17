@@ -30,6 +30,15 @@ kg/
     sequencing.shex
     drep_clusters.shex
     dna_extraction.shex
+    study.shex
+  validation/                ← Apache Jena ShEx 4.10 validator + shape maps + sbatch runner
+    shexvalidate.sh          (companion's launcher; copied)
+    ShexValidate.java        (Jena entry-point; copied)
+    fetch_shex_jars.groovy   (one-time jar primer; copied)
+    .shex_classpath          (cached jar list)
+    build_shape_maps.py      (regenerates *.shexmap from current TTL outputs)
+    *.shexmap                (one per module, auto-generated)
+    run_validation.sh        (single command: bash or sbatch)
   output/                    ← generated TTL files (gitignored)
     maps/                    ← cross-generator IRI mapping TSVs
       env_sample_map.tsv     (gen 02 → gen 03)
@@ -91,9 +100,18 @@ No intermediate named individual node. No `sio:SIO_000008`. No label.
 
 ### Taxonomy at genome level only
 Culture samples (`RAK_0000201`/`RAK_0000202`) are NOT annotated with NCBITaxon.
-Taxonomy is assigned only at the genome/MAG level via:
-- GTDB-Tk → `TaxonomyProcess (RAK_0000221)` → `TaxAnnotation (RAK_0000222)` (rdfs:label = full GTDB string)
-- NCBITaxon: `rdf:type obo:NCBITaxon_{tax_id}` directly on genome/MAG individual (pending taxids)
+Taxonomy is assigned only at the genome/MAG level via two parallel tracks:
+
+**GTDB (process chain with provenance)** — primary classifier
+- `TaxonomyProcess (RAK_0000221 ← RAK_0000070)` `hasTarget → genome`, `isSpecifiedBy → RAK_S000006` (GTDB-Tk 2.6.1)
+- `hasOutput → TaxAnnotation (RAK_0000222 ← sio:SIO_001183 statement)`
+- The full GTDB taxonomy string lives on `rak:RAK_2000110 hasGTDBClassification` (xsd:string); `rdfs:label` is a human-readable name
+- `RAK_0000222` re-parented from `sio:SIO_000475` (biological quality) → `sio:SIO_001183` (statement) on 2026-05-10: the annotation is an *informational entity* (a record), not a *quality* of the genome
+
+**NCBITaxon (direct type assertion)** — derived
+- `genome rdf:type obo:NCBITaxon_<id>` directly on the genome/MAG individual
+- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000111 hasNCBITaxonSource` (xsd:string)
+- Currently pending — emitted only once novel taxids land from ENA RT #868419
 
 ### NCBITaxon source routing
 Routing key is **ASSEMBLY_TYPE column in assemblies.tsv** (not the metadata track):
@@ -113,12 +131,17 @@ in `IRI_REGISTRY.md`. Key ranges:
 | RAK_7  | 200001+ | Isolate genomes |
 | RAK_7  | 300001+ | Metagenome assemblies |
 | RAK_7  | 400001+ | MAGs |
-| RAK_7  | 500001+ | dRep clusters |
+| RAK_7  | 500001+ | Species clusters (sorted by representative genome filename) |
 | RAK_4  | 100001+ | QC completeness values |
 | RAK_4  | 101001+ | QC contamination values |
 | RAK_4  | 102001+ | BUSCO values |
 | RAK_4  | 103001+ | Coverage values |
 | RAK_4  | 104001+ | Taxonomy annotations |
+| RAK_4  | 105001+ | DNA concentration quantities |
+| RAK_5  | 100001+ | CheckM2 completeness qualities |
+| RAK_5  | 101001+ | Genome contamination qualities |
+| RAK_5  | 102001+ | BUSCO completeness qualities |
+| RAK_5  | 103001+ | DNA concentration qualities |
 | RAK_P  | 500001+ | Cultivation processes |
 | RAK_P  | 501001+ | ONT sequencing runs |
 | RAK_P  | 502001+ | PacBio sequencing runs |
@@ -126,7 +149,10 @@ in `IRI_REGISTRY.md`. Key ranges:
 | RAK_P  | 504001+ | Binning processes |
 | RAK_P  | 505001+ | QC processes |
 | RAK_P  | 506001+ | Taxonomy processes |
-| RAK_S  | 000001–7 | Software individuals |
+| RAK_P  | 507001+ | DNA extraction processes |
+| RAK_P  | 508001+ | DNA concentration measurement processes |
+| RAK_P  | 509001+ | Sampling processes |
+| RAK_S  | 000001–6 | Software individuals (Flye, hifiasm, MetaBat2, CheckM2, BUSCO, GTDB-Tk) |
 
 **IRI assignment must be deterministic**: always sort by the stable key before assigning
 counters. Cross-generator maps in `output/maps/` must match between generators.
@@ -137,9 +163,7 @@ Site coordinates are named individuals (`owl:NamedIndividual + sf:Point`) with I
 Connected via `sio:SIO_000008` (hasAttribute) from the site individual.
 
 ### Coverage values
-Coverage (`RAK_0000216`, `RAK_2000106 xsd:double`) is output of the QC process.
-Source column is `COVERAGE` in `assemblies.tsv` (isolates) and `mags.tsv` (MAGs).
-It is NOT in `catalogue.tsv`. Unit (UO term for fold) pending verification.
+Coverage (`RAK_0000216` mean depth of coverage, `RAK_2000106 hasMeanDepthOfCoverage xsd:double`) is a **direct attribute on the genome/MAG individual** via `sio:SIO_000008` (hasAttribute) — NOT an output of the QC process. Class parent: `sio:SIO_001109` (mean), because the value is a length-weighted mean of per-contig read depth — a computed statistic, not a measurement. Source: `COVERAGE` column in `assemblies.tsv` (isolates) and `mags.tsv` (MAGs); each value is `sum(depth_i × length_i) / sum(length_i)` from samtools `meandepth` or Flye `cov.`. Not in `catalogue.tsv`. No `sio:SIO_000221 hasUnit` triple — fold (×) is dimensionless and not represented in UO; the class label and property name carry the semantic.
 
 ### DNA extraction — multiple extracts per culture sample
 326 culture samples yield **342 DNA extracts** (not 1:1). 15 culture samples have a D-series
@@ -157,16 +181,95 @@ D2_3) with empty `run_aliases`; total rows in file = 346, unique sequenced extra
 **SequencingRun hasInput DNAExtract** (not culture sample directly). Gen 06 writes
 `output/maps/dna_extract_map.tsv` (`run_alias → extract_IRI`); gen 04 reads it.
 
-Concentration quantity individuals: class `PATO_0000033`; data property `RAK_2000015` (xsd:double);
-unit `UO_0000275` (ng/µL); linked bidirectionally to DNA extract via `sio:isAttributeOf` /
-`sio:hasAttribute`. Device: **Qubit fluorometer (`RAK_0000223`)** — dsDNA-specific, more accurate
-than Nanodrop for sequencing libraries. Samples with "TOO HIGH" Qubit readings have empty
-concentration (not substituted with Nanodrop): D3_6, R2_10, S1_9.
+DNA concentration measurements follow the **canonical 4-individual measurement split**
+(see Module 5 of the schema doc and the QC measurement section below):
+- **Bearer**: DNA extract (`RAK_0000040`)
+- **Quality**: companion class `RAK_0000043` (DNA concentration quality ⊑ `obo:PATO_0000033`); IRI range `RAK_5103001+`
+- **Value**: companion class `RAK_0000044` (DNA concentration measurement value ⊑ `sio:SIO_000070`); IRI range `RAK_4105001+`
+- **Process**: companion class `RAK_0000041` (DNA concentration measurement process ⊑ `sio:SIO_001054`); IRI range `RAK_P508001+`
+
+Numeric value (`RAK_2000015 hasDNAConcentration`, xsd:double) and unit (`UO_0000275` ng/µL) are
+on the **value individual only**, never on the quality. Bidirectional edges between every pair
+(bearer↔quality, quality↔value, process↔value) and `process hasTarget bearer`. Device:
+**Qubit fluorometer (`RAK_0000223`)** linked via `hasParticipant` on the process — dsDNA-specific,
+more accurate than Nanodrop for sequencing libraries. Samples with "TOO HIGH" Qubit readings
+have empty concentration (not substituted with Nanodrop): D3_6, R2_10, S1_9.
+
+The companion's DNA generator was refactored from the collapsed pattern (single PATO_0000033
+individual carrying both quality and value) to this full split during the 2026-05-07 audit;
+EQMGC's gen 06 was updated to match in this same modeling pass.
 
 ### Companion classes reused
 See `schema.yml` `companion_reuse` section. Key: do NOT redefine companion classes in
 EQMGC TBox. Do NOT reuse `RAK_0000071–0073` (conflicting axioms in deployed KG;
 PI informed 2026-05-05).
+
+### Assembly hierarchy
+`RAK_0000203` (genome assembly) and `RAK_0000217` (metagenome assembly) are **siblings**
+under `sio:SIO_000989` (sequence assembly). `RAK_0000204` (MAG) is a child of `RAK_0000203`.
+Only direct instances of 0000203 and 0000204 are QC targets — 0000217 is intermediate (input
+to binning only). Single-type assertion convention: assert only the most specific class on each
+individual (the parent classes are inferred via `rdfs:subClassOf`).
+
+### Sampling process chain
+Sampling: `RAK_0000024` (companion class, reused). Process individuals at `RAK_P509001+`,
+sorted by sample_id. Pattern: `samplingProc hasTarget→Site` (NOT `hasInput`; matches companion
+convention — sampling does not consume the site). `samplingProc hasOutput→EnvSample`.
+`isDerivedFrom` retained as shortcut on the env sample.
+
+### QC measurement pattern (canonical 4-individual split)
+Genome QC values (CheckM2 completeness, BUSCO completeness, contamination) follow the
+**BFO-realist measurement reification pattern** from companion `docs/MEASUREMENT_PATTERN.md`
+(PI audit 2026-05-07). Coverage uses a simpler direct `hasAttribute` pattern (it's a
+computed statistic, not a measurement of a quality).
+
+Four individuals per measurement: bearer (genome) / quality / value / process.
+- **Bearer**: `RAK_0000203` (assembly) or `RAK_0000204` (MAG) — `RAK_7200001+` / `RAK_7400001+`
+- **Quality** classes (NEW):
+  - `RAK_0000227` genome completeness quality ← `obo:PATO_0001470` (ratio)
+  - `RAK_0000228` CheckM2 completeness quality ← `RAK_0000227`
+  - `RAK_0000229` BUSCO completeness quality ← `RAK_0000227`
+  - `RAK_0000230` genome contamination quality ← `obo:PATO_0015031` (contamination)
+- **Quality individuals**: `RAK_5XXXXXX` (NEW range, mirrors companion):
+  - `RAK_5100001+` CheckM2 completeness qualities (≤722)
+  - `RAK_5101001+` contamination qualities (≤722)
+  - `RAK_5102001+` BUSCO completeness qualities (≤722)
+  - Aligned 1:1 with the corresponding RAK_4 value IRIs
+- **Value** classes: `RAK_0000207`/`208`/`209` ← `sio:SIO_000070` (unchanged)
+- **Process**: `RAK_0000206` ← `RAK_0000070` AND `sio:SIO_001054` (multi-parent;
+  added SIO_001054 to enable the canonical pattern's property chain under ELK)
+
+Per measurement, gen 04 emits 12 triples (3 class assertions + 4 bidirectional edge
+pairs + hasTarget) plus the numeric value + unit on the value individual. Process gets
+`hasParticipant → CheckM2 / BUSCO` (canonical) plus `isSpecifiedBy` (preserved). Both
+directions of every bidirectional pair are asserted explicitly because ELK is OWL 2 EL
+(no inverse reasoning).
+
+CheckM2 completeness and BUSCO completeness on the same genome are **distinct quality
+individuals** — different operational definitions (bacterial single-copy markers vs.
+universal orthologs) measure different things, can disagree, hence different qualities.
+
+### dRep species clusters — pure grouping, no process node
+Cluster individuals (`RAK_0000210`, `RAK_7500001+`) are pure grouping entities:
+- Sort key: representative genome filename (from `Wdb.csv`) — stable across re-runs
+- `dc:identifier`: `SC_001` … `SC_171`
+- `rdfs:label`: "species cluster SC_NNN"
+- `dc:source`: "dRep secondary_cluster {primary}_{sub}" (provenance to Cdb.csv)
+- `sio:SIO_000059` hasMember → each genome
+- `RAK_2000105` isRepresentativeOf → cluster (asserted on the rep genome only)
+
+NO clustering process node. NO dRep software individual in the ABox. dRep version (3.6.2)
+and parameters (95% ANI, skani) are documented in the paper methods only. Rationale:
+a singleton process consuming all 722 genomes doesn't fit the per-entity process pattern
+used elsewhere; the cluster IS the entity of interest. Software provenance for clusters lives
+in the paper, not the KG.
+
+### Chromosome topology — DECIDED SKIP (2026-05-07)
+Linear/circular topology data exists in `data/metadata/ena_submission/manifests/assemblies/chromlists/`
+(72 chromlists for 1-contig isolate assemblies; 52 circular, 20 linear). Decision: NOT modeled
+in the KG. Sparse coverage (72/349, 21%), low query value, and ENA chromlists are the canonical
+source. Adding KG subclasses would create asymmetric metadata. Mention topology in paper text
+where the catalogue is described, not in RDF.
 
 ---
 
@@ -189,15 +292,16 @@ PI informed 2026-05-05).
 
 ---
 
-## Pending items (as of 2026-05-06)
+## Pending items (as of 2026-05-07)
 
-1. **NCBITaxon typing on genome nodes** — blocked on 64 novel NCBI taxids (submitted; pending)
-2. **`binned_biosamples.tsv` ENA submission** — file created; awaiting taxids then submit
-3. **ENA assembly accessions** — fill `ena_assembly_accession` in assemblies.tsv/mags.tsv after submission
-4. **Coverage UO unit** — verify UO term for fold (x); add `sio:SIO_000221` in `add_coverage()`
-5. **Gen 06 (`06_generate_dna_extraction.py`)** — written; DNA_extraction.tsv populated (instrument: Qubit, RAK_0000223); missing concentrations for 20 rows (D-series HMW + sample11/12/14/31 + 18 MR thermophilic)
-6. **Run generators + ShEx validation + ELK consistency check**
-7. **dRep process node** — decide if `RAK_P509001+` clustering process node needed
+### Schema-side (actionable)
+1. **Run all generators + ShEx validation + ELK consistency check** — saved for end of schema work.
+
+### External blockers
+3. **NCBITaxon typing on genome nodes** — blocked on 64 novel NCBI taxids (submitted; pending)
+4. **`binned_biosamples.tsv` ENA submission** — file created; awaiting taxids then submit
+5. **ENA assembly accessions** — fill `ena_assembly_accession` in assemblies.tsv/mags.tsv after submission
+6. **Missing DNA concentrations** — D-series HMW (16 rows) + sample11/12/14/31 (4) — awaiting colleague data; 18 MR thermophilic confirmed unavailable; 3 TOO HIGH (D3_6, R2_10, S1_9) intentionally empty.
 
 ---
 

@@ -83,9 +83,10 @@ def main():
     with open(INPUT, newline="", encoding="utf-8") as fh:
         rows = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["sample_id"].strip())
 
-    seen_sites = set()
-    es_counter = 100001   # RAK_6100001+
-    map_entries = []      # (sample_id, ena_accession, iri_str)
+    seen_sites  = set()
+    es_counter  = 100001   # RAK_6100001+
+    sp_counter  = 509001   # RAK_P509001+  sampling processes
+    map_entries = []       # (sample_id, ena_accession, iri_str)
 
     for row in rows:
         sample_id = row["sample_id"].strip()
@@ -124,10 +125,17 @@ def main():
         g.add((es, RDFS.label, Literal(f"Environmental sample {sample_id}", lang="en")))
         g.add((es, DC["identifier"], Literal(sample_id)))
         if ena:
-            g.add((es, DC["identifier"], Literal(ena)))
             g.add((es, RDFS.seeAlso, URIRef(f"https://identifiers.org/biosample/{ena}")))
         if site_iri:
-            g.add((es, SIO["SIO_000244"], site_iri))   # isDerivedFrom → site
+            sp = RAK[f"RAK_P{sp_counter:06d}"]
+            sp_counter += 1
+            g.add((sp, RDF.type, OWL.NamedIndividual))
+            g.add((sp, RDF.type, RAK["RAK_0000024"]))
+            g.add((sp, RDFS.label, Literal(f"Sampling process for {sample_id}", lang="en")))
+            g.add((sp, SIO["SIO_000291"], site_iri))   # hasTarget → site (companion pattern)
+            g.add((sp, SIO["SIO_000229"], es))          # hasOutput → env sample
+            g.add((es, SIO["SIO_000232"], sp))          # isOutputOf → sampling process
+            g.add((es, SIO["SIO_000244"], site_iri))    # isDerivedFrom → site (shortcut)
 
         date = row.get("collection_date", "").strip()
         if date:

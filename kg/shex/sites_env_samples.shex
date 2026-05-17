@@ -13,7 +13,7 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
 <#SamplingSiteShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000002] ;          # sampling site
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     sio:SIO_000008 @<#PointShape> ;       # hasAttribute → location
 }
 
@@ -21,16 +21,21 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
 <#PointShape> IRI EXTRA rdf:type {
     rdf:type [sf:Point] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
-    geo:asWKT xsd:string ;                # WKT literal (POINT(lon lat))
+    rdfs:label LITERAL ;
+    geo:asWKT LITERAL ;                   # WKT literal (POINT lon lat) — datatype geo:wktLiteral
 }
 
 # 3. Environmental sample
 <#EnvSampleShape> IRI EXTRA rdf:type {
-    rdf:type [sio:SIO_001050] ;           # specimen
+    rdf:type [
+        sio:SIO_001050        # specimen (default for pond water, biofilm, sediment, etc.)
+        rak:RAK_0000020       # surface soil    (companion class reused)
+        rak:RAK_0000021       # deep soil       (companion class reused)
+        rak:RAK_0000022       # rhizosphere     (companion class reused)
+    ] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
-    dc:identifier xsd:string + ;          # sample_id and/or ENA accession
+    rdfs:label LITERAL ;
+    dc:identifier xsd:string ;            # sample_id (ENA accession on seeAlso URL)
     rdfs:seeAlso IRI ? ;                  # https://identifiers.org/biosample/{ERS}
     sio:SIO_000244 IRI ;                  # isDerivedFrom → companion site (RAK_1000xxx)
     rak:RAK_2000107 IRI ? ;               # hasEnvBroadScale → ENVO IRI

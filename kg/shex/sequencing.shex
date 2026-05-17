@@ -13,18 +13,18 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
         rak:RAK_0000213     # PacBio sequencing run
     ] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
-    dc:identifier xsd:string + ;           # run_alias and/or ENA run accession
-    sio:SIO_000230 IRI ;                   # hasInput → culture sample
+    rdfs:label LITERAL ;
+    dc:identifier xsd:string ;             # run_alias (ENA accession on reads-dataset seeAlso)
+    sio:SIO_000230 IRI ;                   # hasInput → DNA extract (RAK_0000040; via dna_extract_map.tsv from gen 06)
     sio:SIO_000229 @<#ReadsDatasetShape> ; # hasOutput → reads dataset
-    dc:description xsd:string * ;          # platform/instrument, basecall model
+    dc:description LITERAL * ;          # platform/instrument, basecall model
 }
 
 # 2. Reads dataset: output of a sequencing run, input to assembly
 <#ReadsDatasetShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000215] ;           # reads dataset
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     dc:identifier xsd:string ;             # run_alias
     sio:SIO_000232 @<#SequencingRunShape> ; # isOutputOf → sequencing run
 }

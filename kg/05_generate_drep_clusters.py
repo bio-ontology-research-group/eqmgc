@@ -9,7 +9,12 @@ Reads:
 
 Output: kg/output/eqmgc_drep_clusters.ttl
 
-IRI scheme: clusters assigned RAK_7500001+ sorted by cluster_id.
+Identifier scheme:
+  - Public ID (dc:identifier): SC_001 ... SC_NNN, assigned by sorting clusters on
+    representative genome filename (stable across runs given the same input).
+  - dRep secondary_cluster (e.g. "1_1") preserved as dc:source for provenance.
+  - IRI: RAK_7500001+, aligned with the SC numbering.
+
 Genome IRIs loaded from genome_map.tsv; .fa suffix stripped from dRep filenames.
 """
 
@@ -40,8 +45,8 @@ def load_genome_map():
 
 
 def genome_iri(genome_file, genome_map):
-    """Strip .fa suffix and look up genome IRI from map."""
-    return genome_map.get(re.sub(r"\.fa$", "", genome_file.strip()))
+    """Strip .fa (and optional _assembly suffix) and look up genome IRI from map."""
+    return genome_map.get(re.sub(r"(_assembly)?\.fa$", "", genome_file.strip()))
 
 
 def main():
@@ -65,15 +70,23 @@ def main():
     cluster_counter = 500001   # RAK_7500001+
     missing = 0
 
-    for cluster_id in sorted(cluster_members.keys()):
+    # Sort clusters by representative genome filename (stable, reproducible)
+    sorted_cluster_ids = sorted(
+        cluster_members.keys(),
+        key=lambda cid: representatives.get(cid, "")
+    )
+
+    for n, cluster_id in enumerate(sorted_cluster_ids, start=1):
         members = cluster_members[cluster_id]
-        cl = RAK[f"RAK_7{cluster_counter:06d}"]
+        cl     = RAK[f"RAK_7{cluster_counter:06d}"]
+        sc_id  = f"SC_{n:03d}"
         cluster_counter += 1
 
         g.add((cl, RDF.type, OWL.NamedIndividual))
         g.add((cl, RDF.type, RAK["RAK_0000210"]))
-        g.add((cl, RDFS.label, Literal(f"dRep cluster {cluster_id}", lang="en")))
-        g.add((cl, DC["identifier"], Literal(cluster_id)))
+        g.add((cl, RDFS.label, Literal(f"species cluster {sc_id}", lang="en")))
+        g.add((cl, DC["identifier"], Literal(sc_id)))
+        g.add((cl, DC["source"], Literal(f"dRep secondary_cluster {cluster_id}")))
 
         rep_filename = representatives.get(cluster_id)
 

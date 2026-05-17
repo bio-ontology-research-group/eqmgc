@@ -14,7 +14,14 @@ IRI scheme (sequential, sorted by extraction_id; see IRI_REGISTRY.md):
   DNA extracts:                  RAK_6300001+  all rows
   DNA extraction processes:      RAK_P507001+  all rows
   Concentration meas. processes: RAK_P508001+  concentration-bearing rows only
-  Concentration quantities:      RAK_4105001+  concentration-bearing rows only
+  Concentration values:          RAK_4105001+  concentration-bearing rows only
+  Concentration qualities:       RAK_5103001+  concentration-bearing rows only (1:1 with values)
+
+DNA concentration measurements follow the canonical 4-individual measurement pattern
+(see EQMGC_KG_schema.md Module 5 and companion docs/MEASUREMENT_PATTERN.md).
+Bearer = DNA extract; Quality = RAK_0000043 (companion class ⊑ PATO_0000033);
+Value = RAK_0000044 (companion class ⊑ SIO_000070); Process = RAK_0000041.
+Numeric value (RAK_2000015) and unit (UO_0000275 ng/µL) on the value individual only.
 """
 
 import csv
@@ -67,7 +74,8 @@ def main():
     ex_counter = 300001   # RAK_6300001+  DNA extract
     ep_counter = 507001   # RAK_P507001+  extraction process
     cp_counter = 508001   # RAK_P508001+  concentration measurement process
-    cq_counter = 105001   # RAK_4105001+  concentration quantity
+    cv_counter = 105001   # RAK_4105001+  concentration measurement value
+    cq_counter = 103001   # RAK_5103001+  concentration quality (canonical pattern; aligned 1:1 with values)
 
     extract_map  = {}   # run_alias → extract IRI string (for dna_extract_map.tsv)
     kit_iris_seen = set()
@@ -93,7 +101,7 @@ def main():
         ep_counter += 1
 
         g.add((ep_iri, RDF.type, OWL.NamedIndividual))
-        g.add((ep_iri, RDF.type, SIO["SIO_000994"]))
+        g.add((ep_iri, RDF.type, RAK["RAK_0000226"]))
         g.add((ep_iri, RDFS.label,
                Literal(f"DNA extraction process for {eid}", lang="en")))
         g.add((ep_iri, SIO["SIO_000229"], extract_iri))     # hasOutput
@@ -123,27 +131,49 @@ def main():
         except ValueError:
             continue
 
+        # ── Canonical 4-individual measurement split (per docs/MEASUREMENT_PATTERN.md) ──
+        # bearer = DNA extract; quality = RAK_0000043; value = RAK_0000044; process = RAK_0000041
         cp_iri = RAK[f"RAK_P{cp_counter:06d}"]
         cp_counter += 1
+        cv_iri = RAK[f"RAK_4{cv_counter:06d}"]
+        cv_counter += 1
+        cq_iri = RAK[f"RAK_5{cq_counter:06d}"]
+        cq_counter += 1
 
+        # Process
         g.add((cp_iri, RDF.type, OWL.NamedIndividual))
         g.add((cp_iri, RDF.type, RAK["RAK_0000041"]))
         g.add((cp_iri, RDFS.label,
                Literal(f"DNA concentration measurement for {eid}", lang="en")))
-        g.add((cp_iri, SIO["SIO_000291"], extract_iri))     # hasTarget
+        g.add((cp_iri, SIO["SIO_000291"], extract_iri))     # hasTarget → bearer
         g.add((cp_iri, SIO["SIO_000132"], QUBIT))           # hasParticipant → Qubit
 
-        cq_iri = RAK[f"RAK_4{cq_counter:06d}"]
-        cq_counter += 1
-
+        # Quality (BFO-realist: the disposition that inheres in the bearer)
         g.add((cq_iri, RDF.type, OWL.NamedIndividual))
-        g.add((cq_iri, RDF.type, OBO["PATO_0000033"]))
-        g.add((cq_iri, RAK["RAK_2000015"],
-               Literal(conc_val, datatype=XSD.double)))     # hasDNAConcentration
-        g.add((cq_iri, SIO["SIO_000011"], extract_iri))     # isAttributeOf
-        g.add((extract_iri, SIO["SIO_000008"], cq_iri))     # hasAttribute
-        g.add((cq_iri, SIO["SIO_000232"], cp_iri))          # isOutputOf
-        g.add((cp_iri, SIO["SIO_000229"], cq_iri))          # hasOutput
+        g.add((cq_iri, RDF.type, RAK["RAK_0000043"]))       # DNA concentration quality (companion class ⊑ PATO_0000033)
+        g.add((cq_iri, RDFS.label,
+               Literal(f"DNA concentration of {eid}", lang="en")))
+
+        # Value (numeric record produced by the measurement)
+        g.add((cv_iri, RDF.type, OWL.NamedIndividual))
+        g.add((cv_iri, RDF.type, RAK["RAK_0000044"]))       # DNA concentration measurement value (companion class ⊑ SIO_000070)
+        g.add((cv_iri, RDFS.label,
+               Literal(f"DNA concentration measurement value for {eid}", lang="en")))
+        g.add((cv_iri, RAK["RAK_2000015"],
+               Literal(conc_val, datatype=XSD.double)))     # hasDNAConcentration (numeric)
+        g.add((cv_iri, SIO["SIO_000221"], OBO["UO_0000275"]))   # hasUnit → ng/µL
+
+        # Bearer ↔ Quality (BFO inherence; bidirectional)
+        g.add((extract_iri, SIO["SIO_000008"], cq_iri))     # bearer hasAttribute quality
+        g.add((cq_iri, SIO["SIO_000011"], extract_iri))     # quality isAttributeOf bearer
+
+        # Quality ↔ Value (measurement-value pair; bidirectional, both required under ELK)
+        g.add((cv_iri, SIO["SIO_000215"], cq_iri))          # value isMeasurementValueOf quality (canonical direction)
+        g.add((cq_iri, SIO["SIO_000216"], cv_iri))          # quality hasMeasurementValue value (inverse)
+
+        # Process ↔ Value (production; bidirectional)
+        g.add((cp_iri, SIO["SIO_000229"], cv_iri))          # process hasOutput value
+        g.add((cv_iri, SIO["SIO_000232"], cp_iri))          # value isOutputOf process
 
     EXTRACT_MAP_OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(EXTRACT_MAP_OUT, "w", newline="", encoding="utf-8") as fh:
@@ -155,10 +185,10 @@ def main():
     g.serialize(destination=str(OUT), format="turtle")
 
     n_extracts = ex_counter - 300001
-    n_conc     = cq_counter - 105001
+    n_conc     = cv_counter - 105001
     print(
         f"Written: {OUT}  ({len(g)} triples)\n"
-        f"  {n_extracts} DNA extracts, {n_conc} concentration values\n"
+        f"  {n_extracts} DNA extracts, {n_conc} concentration measurements (quality + value pairs)\n"
         f"Written: {EXTRACT_MAP_OUT}  ({len(extract_map)} run_alias entries)"
     )
 

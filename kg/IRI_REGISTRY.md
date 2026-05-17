@@ -18,10 +18,11 @@ Each prefix encodes individual type; the 6-digit suffix is assigned sequentially
 | RAK_P504001–504999  | RAK_0000218 | Binning process             | ≤349       |
 | RAK_P505001–505999  | RAK_0000206 | QC assessment process       | 722        |
 | RAK_P506001–506999  | RAK_0000221 | Taxonomy assignment process | ≤722       |
-| RAK_P507001–507999  | SIO_000994  | DNA extraction process      | 342        |
+| RAK_P507001–507999  | RAK_0000226 | DNA extraction process      | 342        |
 | RAK_P508001–508999  | RAK_0000041 | DNA concentration measurement process | 342 |
+| RAK_P509001–509999  | RAK_0000024 | Sampling process            | 36         |
 
-Sort key: run_alias (sequencing), ASSEMBLYNAME (assembly/binning), genome_id (QC/taxonomy), extraction_id (DNA extraction).
+Sort key: sample_id (sampling), run_alias (sequencing), ASSEMBLYNAME (assembly/binning), genome_id (QC/taxonomy), extraction_id (DNA extraction).
 
 ## Material individuals (RAK_6)
 
@@ -43,7 +44,7 @@ Sort key: sample_id (env samples), sample_name across all tracks (cultures), ext
 | RAK_7400001–400999  | RAK_0000204 | MAG                         | 543        |
 | RAK_7500001–500999  | RAK_0000210 | dRep species cluster        | 171        |
 
-Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), cluster_id (clusters).
+Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), representative genome filename (clusters; dc:identifier = SC_001..SC_171).
 
 ## Measurement value individuals (RAK_4)
 
@@ -58,6 +59,40 @@ Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), cluste
 
 Sort key: genome_id (from catalogue.tsv, QC-passing genomes only); extraction_id (DNA concentration).
 
+## Quality individuals (RAK_5) — BFO-realist measurement pattern
+
+Quality individuals are the per-genome × per-tool quality entities in the canonical
+4-individual measurement split (bearer / quality / value / process). See
+`EQMGC_KG_schema.md` Module 5 and the companion `docs/MEASUREMENT_PATTERN.md`.
+
+| Sub-range           | Class       | Quality type                       | Max needed |
+|---------------------|-------------|------------------------------------|------------|
+| RAK_5100001–100999  | RAK_0000228 | CheckM2 completeness quality       | 722        |
+| RAK_5101001–101999  | RAK_0000230 | Genome contamination quality       | 722        |
+| RAK_5102001–102999  | RAK_0000229 | BUSCO completeness quality         | 722        |
+| RAK_5103001–103999  | RAK_0000043 | DNA concentration quality (companion class) | 322 |
+
+Sort key: genome_id (catalogue, qualities at RAK_5100001-102999); extraction_id
+(DNA concentration qualities at RAK_5103001+). Quality IRIs aligned 1:1 with the
+corresponding RAK_4 value IRIs (e.g. `RAK_5100001` is the quality whose value is
+`RAK_4100001`; `RAK_5103001` is the quality whose value is `RAK_4105001`).
+
+## Study individuals (RAK_E) — reused from companion range
+
+The `RAK_E` range is owned by the companion KG (umbrella + amplicon study). EQMGC adds one
+entry for its own ENA BioProject; merging the two graphs is consistent because all three
+share the same `rak:` namespace.
+
+| IRI         | Class       | Label                                     | ENA accession   |
+|-------------|-------------|-------------------------------------------|-----------------|
+| RAK_E000010 | sio:SIO_001080 | Rub' al-Khali umbrella project         | PRJEB104209 (companion-asserted) |
+| RAK_E000011 | sio:SIO_001080 | Rub' al-Khali 16S amplicon study       | PRJEB106069 (companion-asserted) |
+| RAK_E000012 | sio:SIO_001080 | EQMGC whole-genome sequencing study    | PRJEB111735     |
+
+`RAK_E000012` is emitted by gen 04 and linked via `sio:SIO_000068` (isPartOf) to
+`RAK_E000010`. The umbrella individual is referenced by IRI only — its type/label is
+asserted by the companion KG, not re-asserted here.
+
 ## Software individuals (RAK_S)
 
 | IRI         | Label                       | Used by                       |
@@ -68,7 +103,10 @@ Sort key: genome_id (from catalogue.tsv, QC-passing genomes only); extraction_id
 | RAK_S000004 | CheckM2 1.0.2               | RAK_0000206 (QC)              |
 | RAK_S000005 | BUSCO 5.8.3                 | RAK_0000206 (QC)              |
 | RAK_S000006 | GTDB-Tk 2.6.1 (GTDB r226)   | RAK_0000221 (taxonomy)        |
-| RAK_S000007 | dRep 3.6.2                  | species clustering            |
+
+dRep 3.6.2 ran the species clustering on the 722 catalogue genomes (isolate assemblies + MAGs;
+metagenome assemblies are not clustered) but is **not instantiated** in the ABox — clusters
+(`RAK_0000210`) are pure grouping entities with `hasMember` + `isRepresentativeOf` only.
 
 ## TBox ranges
 

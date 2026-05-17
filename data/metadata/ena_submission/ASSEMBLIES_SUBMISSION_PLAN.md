@@ -1,6 +1,34 @@
 # ENA Assembly Submission — EQMGC
 
-Status as of 2026-05-02.
+Status as of 2026-05-12.
+
+---
+
+## Submission progress (2026-05-12)
+
+| Group | Count | Status |
+|---|---|---|
+| Primary assemblies — curated submission set | 284 | ✅ Submitted 2026-05-11 (job 46975233). ERZ29431745–ERZ29433705 in `assemblies.tsv ena_assembly_accession`. |
+| Primary assemblies — pending novel taxids | 64 | ⏳ Blocked on ENA RT #868419 (~10 days in; 2–3 wk SLA typical) |
+| Primary assemblies — excluded by design | 1 | MR59-59 (LQ, manifest removed) |
+| **Total `assemblies.tsv`** | **349** | |
+| Binned BioSamples (ERC000050) | 543 | ✅ Submitted 2026-05-12 via Webin Portal. ERS30139820–ERS30140362 in `mags.tsv SAMPLE`. |
+| Bin assemblies (binned metagenome) | 543 | 🔄 **Submitting now** (job started 2026-05-12; ~5–9 h ETA). All 543 manifests validated OK first (job 46990818). |
+
+### Today's actions (2026-05-12)
+
+1. **Uploaded `binned_biosamples.tsv` to Webin Portal** (ERC000050 binned metagenome checklist). Pre-upload fix: 223 `completeness score = 100.0` → `100` (ENA pattern rejects `100.0`). All 543 BioSamples registered; receipt saved as `Webin-accessions-2026-05-12T08_57_51.030+01_00.txt` + `Webin-receipt-*.xml`.
+2. **Updated `mags.tsv SAMPLE` column** — replaced culture-ERS values with new binned-ERS (ENA explicitly disallows reusing the parent culture/env BioSample for binned metagenome assemblies).
+3. **Updated `mags.tsv parent_ena_assembly_accession`** — 543/543 filled from the 284 primary ERZ accessions.
+4. **Prepared bin FASTAs** — `prep_bin_fastas.py` gzipped 543 FASTAs into `bin_fastas/` (677 MB total). Resumable, uses `.partial` suffix during staging.
+5. **Generated 543 bin manifests** — `06_generate_bin_manifests.py` writes to `manifests/mags/`.
+6. **Validated all 543 bin manifests** — job 46990818, 543 OK / 0 failed.
+7. **Bin submission launched** — `MODE=submit CONTEXT=genome MANIFEST_SUBDIR=manifests/mags` via `03_sbatch_submit.sh`.
+
+### Script convention changes (2026-05-11 / 2026-05-12)
+
+- `03_sbatch_submit.sh` requires `WEBIN_PASS`, `MODE` (validate|submit), and `MANIFEST_SUBDIR` — all no-default, fail-fast — to prevent wrong-mode or wrong-set mistakes.
+- Log archive naming: `submission_<mode>_<batch>.log` (e.g., `submission_submit_assemblies.log`, `submission_validate_bins.log`). The live script-written log stays at its hardcoded name `submission_status_${CONTEXT}_${MODE}.log` and is renamed to the archive form after each run.
 
 ---
 

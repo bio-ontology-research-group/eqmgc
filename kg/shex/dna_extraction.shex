@@ -1,0 +1,80 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX rak:   <https://rubalkhali.science/kb/>
+PREFIX sio:   <http://semanticscience.org/resource/>
+PREFIX dc:    <http://purl.org/dc/elements/1.1/>
+PREFIX obo:   <http://purl.obolibrary.org/obo/>
+
+# ── Process chain ─────────────────────────────────────────────────────────────
+#
+#  CultureSample → ExtractionProcess(226) → DNAExtract(040)
+#                                              │
+#  Canonical 4-individual measurement pattern (Module 5):
+#                                              │
+#                    ConcentrationMeasProcess(041) ─→ ConcentrationValue(044)
+#                                                       ↕ (SIO_000215/216)
+#                    DNAExtract ←─(hasAttribute)→ ConcentrationQuality(043)
+#
+# Notes:
+#  - Concentration is optional (absent for D-series HMW, 18 MR samples, 3 TOO HIGH, 4 placeholders)
+#  - Kit individuals use OWL 2 punning (class IRI = named individual IRI)
+#  - Qubit (RAK_0000223) is a singleton punned individual
+#  - DNA concentration follows the canonical measurement split: separate quality + value individuals
+
+# 1. DNA extraction process
+<#ExtractionProcessShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000226] ;
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;
+    sio:SIO_000230 IRI ;                              # hasInput → culture sample
+    sio:SIO_000229 @<#DNAExtractShape> ;              # hasOutput → DNA extract
+    rak:RAK_2000014 IRI ;                             # usesDNAExtractionKit → kit class IRI (companion pattern: no shape constraint; kit metadata lives in TBox)
+}
+
+# 2. DNA extract (bearer for the concentration quality)
+<#DNAExtractShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000040] ;
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;
+    dc:identifier xsd:string ;                        # extraction_id
+    sio:SIO_000232 @<#ExtractionProcessShape> ;       # isOutputOf → extraction process
+    sio:SIO_000244 IRI ;                              # isDerivedFrom → culture sample
+    sio:SIO_000008 @<#ConcentrationQualityShape> ? ;  # hasAttribute → concentration quality (optional)
+}
+
+# 3. DNA concentration measurement process
+<#ConcentrationMeasProcessShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000041] ;
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;
+    sio:SIO_000291 @<#DNAExtractShape> ;              # hasTarget → DNA extract (bearer)
+    sio:SIO_000132 [rak:RAK_0000223] ;                # hasParticipant → Qubit fluorometer
+    sio:SIO_000229 @<#ConcentrationValueShape> ;      # hasOutput → concentration value
+}
+
+# 4. DNA concentration quality (BFO-realist quality; per-extract; companion class RAK_0000043)
+<#ConcentrationQualityShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000043] ;
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;
+    sio:SIO_000011 @<#DNAExtractShape> ;              # isAttributeOf → DNA extract (bearer)
+    sio:SIO_000216 @<#ConcentrationValueShape> ;      # hasMeasurementValue → value
+}
+
+# 5. DNA concentration measurement value (numeric record; companion class RAK_0000044)
+<#ConcentrationValueShape> IRI EXTRA rdf:type {
+    rdf:type [rak:RAK_0000044] ;
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;
+    rak:RAK_2000015 xsd:double ;                      # hasDNAConcentration (numeric)
+    sio:SIO_000221 [obo:UO_0000275] ;                 # hasUnit → ng/µL
+    sio:SIO_000215 @<#ConcentrationQualityShape> ;    # isMeasurementValueOf → quality (canonical direction)
+    sio:SIO_000232 @<#ConcentrationMeasProcessShape> ; # isOutputOf → concentration meas process
+}
+
+# Note: KitShape removed (was over-constrained). Companion convention is
+# `rak:RAK_2000014 IRI` — accept any IRI for the kit reference. Kit identity
+# is recoverable via the class IRI itself (e.g. rak:RAK_0000052) and the
+# class's TBox metadata (rdfs:label, subClassOf RAK_0000050).

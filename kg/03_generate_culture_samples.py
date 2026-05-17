@@ -131,7 +131,6 @@ def main():
 
         ena = row.get("ena_accession", "").strip()
         if ena:
-            g.add((cs, DC["identifier"], Literal(ena)))
             g.add((cs, RDFS.seeAlso, URIRef(f"https://identifiers.org/biosample/{ena}")))
 
         # Cultivation process chain: EnvSample → CultivationProcess → CultureSample

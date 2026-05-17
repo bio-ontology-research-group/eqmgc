@@ -38,9 +38,10 @@ def build_classes_table(schema):
     rows = ["| IRI | Label | Parent | Notes |",
             "|-----|-------|--------|-------|"]
     for c in schema.get("classes", []):
-        parent = str(c["parent"])
+        parents = c["parent"] if isinstance(c["parent"], list) else [c["parent"]]
+        parent_cell = ", ".join(f"`{p}`" for p in parents)
         note   = c.get("note", "")
-        rows.append(f"| `{c['id']}` | {c['label']} | `{parent}` | {note} |")
+        rows.append(f"| `{c['id']}` | {c['label']} | {parent_cell} | {note} |")
     return "\n".join(rows)
 
 

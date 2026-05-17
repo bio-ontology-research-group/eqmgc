@@ -16,14 +16,16 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 #    ReadsDataset → AssemblyProcess → MetagenomeAssembly(217)
 #                                          → BinningProcess(218) → MAG(204) → QCProcess
 #
-# RAK_0000217 and RAK_0000204 are both subclasses of RAK_0000203 (genome assembly).
+# RAK_0000203 (genome assembly) and RAK_0000217 (metagenome assembly) are siblings under SIO_000989.
+# RAK_0000204 (MAG) is a subclass of RAK_0000203.
 # ShEx checks explicit type assertions, so only nodes typed 203 or 204 satisfy QCProcessShape.
+# Coverage (RAK_0000216) is a direct attribute on 203/204 via sio:SIO_000008, NOT output of QCProcess.
 
 # 1. Assembly process → outputs either a GenomeAssembly or a MetagenomeAssembly
 <#AssemblyProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000205] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     sio:SIO_000230 IRI + ;                           # hasInput → reads dataset(s)
     (   sio:SIO_000229 @<#GenomeAssemblyShape>        # hasOutput → isolate assembly
       | sio:SIO_000229 @<#MetagenomeAssemblyShape>    # hasOutput → metagenome draft
@@ -31,22 +33,24 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → software (optional)
 }
 
-# 2. Genome assembly (isolate / thermophilic — direct QC target)
+# 2. Genome assembly (isolate / thermophilic — direct QC target; bearer for QC qualities)
 <#GenomeAssemblyShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000203] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     dc:identifier xsd:string ;
     rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#AssemblyProcessShape> ;        # isOutputOf → assembly process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
+    sio:SIO_000008 @<#CoverageValueShape> ? ;        # hasAttribute → coverage (optional)
+    sio:SIO_000008 @<#QCQualityShape> * ;            # hasAttribute → QC qualities (CheckM2/BUSCO/contamination)
 }
 
 # 3. Metagenome assembly (primary community assembly — input to binning, NOT a QC target)
 <#MetagenomeAssemblyShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000217] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     dc:identifier xsd:string ;
     sio:SIO_000232 @<#AssemblyProcessShape> ;        # isOutputOf → assembly process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
@@ -56,76 +60,94 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 <#BinningProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000218] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     sio:SIO_000230 @<#MetagenomeAssemblyShape> ;     # hasInput → metagenome assembly
     sio:SIO_000229 @<#MAGShape> + ;                  # hasOutput → one or more MAGs
     sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → binning software
 }
 
-# 5. MAG (metagenome-assembled genome — QC target, output of binning)
+# 5. MAG (metagenome-assembled genome — QC target, output of binning; bearer for QC qualities)
 <#MAGShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000204] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     dc:identifier xsd:string ;
     rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#BinningProcessShape> ;         # isOutputOf → binning process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
+    sio:SIO_000008 @<#CoverageValueShape> ? ;        # hasAttribute → coverage (optional)
+    sio:SIO_000008 @<#QCQualityShape> * ;            # hasAttribute → QC qualities (CheckM2/BUSCO/contamination)
 }
 
-# 6. Genome quality assessment process (targets GenomeAssembly or MAG, NOT MetagenomeAssembly)
+# 6. Genome quality assessment process (canonical measurement pattern;
+#    bearer = GenomeAssembly or MAG, NOT MetagenomeAssembly)
 <#QCProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000206] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     (   sio:SIO_000291 @<#GenomeAssemblyShape>        # hasTarget → isolate assembly
       | sio:SIO_000291 @<#MAGShape>                   # hasTarget → MAG
     ) ;
-    sio:SIO_000229 @<#QCValueShape> + ;
-    sio:SIO_000229 @<#CoverageValueShape> ? ;
-    sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → QC software
+    sio:SIO_000229 @<#QCValueShape> + ;              # hasOutput → 1+ QC values
+    sio:SIO_000132 IRI + ;                           # hasParticipant → CheckM2 / BUSCO software
+    sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → optional pipeline software
 }
 
-# 7. Quality measurement values
+# 7. QC quality individual (BFO-realist quality; per-genome × per-tool)
+<#QCQualityShape> IRI EXTRA rdf:type {
+    rdf:type [
+        rak:RAK_0000228     # CheckM2 completeness quality
+        rak:RAK_0000229     # BUSCO completeness quality
+        rak:RAK_0000230     # genome contamination quality
+    ] ;
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;
+    sio:SIO_000011 IRI ;                             # isAttributeOf → genome / MAG (bearer)
+    sio:SIO_000216 @<#QCValueShape> ;                # hasMeasurementValue → value
+}
+
+# 8. QC measurement value (numeric record)
 <#QCValueShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000207     # genome completeness measurement value
+        rak:RAK_0000207     # CheckM2 completeness measurement value
         rak:RAK_0000208     # genome contamination measurement value
         rak:RAK_0000209     # BUSCO completeness measurement value
     ] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     sio:SIO_000221 [uo:0000187] ;                    # hasUnit → percent
-    sio:SIO_000232 @<#QCProcessShape> ;              # isOutputOf → qc process
+    sio:SIO_000232 @<#QCProcessShape> ;              # isOutputOf → QC process
+    sio:SIO_000215 @<#QCQualityShape> ;              # isMeasurementValueOf → quality (canonical direction)
     (   rak:RAK_2000100 xsd:double                   # hasCompleteness
       | rak:RAK_2000101 xsd:double                   # hasContamination
       | rak:RAK_2000102 xsd:double                   # hasBUSCOCompleteness
     ) ;
 }
 
-# 8. Coverage measurement value (output of QC process; unit pending UO term verification)
+# 8. Mean depth of coverage (direct attribute on genome/MAG; dimensionless fold ×, no hasUnit)
 <#CoverageValueShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000216] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
-    rak:RAK_2000106 xsd:double ;                     # hasCoverage
-    sio:SIO_000232 @<#QCProcessShape> ;              # isOutputOf → qc process
+    rdfs:label LITERAL ;
+    rak:RAK_2000106 xsd:double ;                     # hasMeanDepthOfCoverage
+    sio:SIO_000011 IRI ;                             # isAttributeOf → genome assembly or MAG
 }
 
 # 9. Taxonomy assignment process (for QC-passing genomes and MAGs only)
 <#TaxonomyProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000221] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     sio:SIO_000291 IRI ;                             # hasTarget → genome or MAG
     sio:SIO_000339 IRI ;                             # isSpecifiedBy → GTDB-Tk (RAK_S000006)
     sio:SIO_000229 @<#TaxAnnotationShape> ;          # hasOutput → taxonomy annotation
 }
 
-# 9. Taxonomy annotation (output of taxonomy process; label = full GTDB string)
+# 9. Taxonomy annotation (output of taxonomy process; a statement about the genome's classification)
 <#TaxAnnotationShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000222] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;                          # GTDB taxonomy string
+    rdfs:label LITERAL ;                          # human-readable name (e.g. "GTDB classification of ISO_001")
+    rak:RAK_2000110 xsd:string ;                     # hasGTDBClassification → full GTDB taxonomy string
     sio:SIO_000232 @<#TaxonomyProcessShape> ;        # isOutputOf → taxonomy process
 }

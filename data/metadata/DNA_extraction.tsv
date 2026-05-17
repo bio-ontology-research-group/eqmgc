@@ -42,11 +42,8 @@ D13_dna	C-9	D13_ont,D13_pb	Monarch HMW DNA Extraction Kit for Tissue
 D14_dna	C-23	D14_ont	DNeasy PowerSoil Pro Kit	
 D15_dna	C-10	D15_ont	Monarch HMW DNA Extraction Kit for Tissue	
 D16_dna	C-28	D16_ont,D16_pb	Monarch HMW DNA Extraction Kit for Tissue	
-D1_1_dna	D1_1		Nanobind HT CBB Kit	28.46
 D1_2_dna	D1_2	D1_2_ont	Nanobind HT CBB Kit	10.26
 D1_3_dna	D1_3	D1_3_ont	Nanobind HT CBB Kit	14.45
-D1_4_dna	D1_4		Nanobind HT CBB Kit	18.99
-D1_5_dna	D1_5		Nanobind HT CBB Kit	14.81
 D1_6_dna	D1_6	D1_6_ont	Nanobind HT CBB Kit	24.63
 D1_7_dna	D1_7	D1_7_ont	Nanobind HT CBB Kit	29.6
 D1_8_dna	D1_8	D1_8_ont	Nanobind HT CBB Kit	14.14
@@ -57,7 +54,6 @@ D25_dna	C-2	D25_ont	Monarch HMW DNA Extraction Kit for Tissue
 D26_dna	Hp-16	D26_ont	Monarch HMW DNA Extraction Kit for Tissue	
 D2_1_dna	D2_1	D2_1_ont	Nanobind HT CBB Kit	110.67
 D2_2_dna	D2_2	D2_2_ont	DNeasy PowerSoil Pro Kit	27.4
-D2_3_dna	D2_3		Nanobind HT CBB Kit	101.45
 D2_4_dna	D2_4	D2_4_ont	DNeasy PowerSoil Pro Kit	53.0
 D30_dna	NaB-1	D30_ont	Monarch HMW DNA Extraction Kit for Tissue	
 D3_1_dna	D3_1	D3_1_ont	Nanobind HT CBB Kit	104.23
@@ -151,14 +147,14 @@ MR59-106_dna	MR59-106	MR59-106_ont	Nanobind HT CBB Kit	60.17
 MR59-107_dna	MR59-107	MR59-107_ont	Nanobind HT CBB Kit	65.67
 MR59-109_dna	MR59-109	MR59-109_ont	Nanobind HT CBB Kit	45.99
 MR59-10_dna	MR59-10	MR59-10_ont	Nanobind HT CBB Kit	40.1
-MR59-13_dna	MR59-13	MR59-13_ont	DNeasy PowerSoil Pro Kit	
+MR59-13_dna	MR59-13	MR59-13_ont	DNeasy PowerSoil Pro Kit	24.6
 MR59-14_dna	MR59-14	MR59-14_ont	Nanobind HT CBB Kit	42.1
 MR59-15_dna	MR59-15	MR59-15_ont	Nanobind HT CBB Kit	27.7
 MR59-16_dna	MR59-16	MR59-16_ont	Nanobind HT CBB Kit	42.5
 MR59-19_dna	MR59-19	MR59-19_ont	Nanobind HT CBB Kit	45.6
-MR59-1_dna	MR59-1	MR59-1_ont	DNeasy PowerSoil Pro Kit	
+MR59-1_dna	MR59-1	MR59-1_ont	DNeasy PowerSoil Pro Kit	152
 MR59-21_dna	MR59-21	MR59-21_ont	Nanobind HT CBB Kit	44.1
-MR59-22_dna	MR59-22	MR59-22_ont	Promega Wizard HMW DNA Extraction Kit	
+MR59-22_dna	MR59-22	MR59-22_ont	Promega Wizard HMW DNA Extraction Kit	25.5
 MR59-23_dna	MR59-23	MR59-23_ont	Nanobind HT CBB Kit	28.8
 MR59-24_dna	MR59-24	MR59-24_ont	Nanobind HT CBB Kit	82.5
 MR59-25_dna	MR59-25	MR59-25_ont	Nanobind HT CBB Kit	58.28
@@ -166,9 +162,9 @@ MR59-26_dna	MR59-26	MR59-26_ont	Nanobind HT CBB Kit
 MR59-27_dna	MR59-27	MR59-27_ont	Nanobind HT CBB Kit	48.05
 MR59-28_dna	MR59-28	MR59-28_ont	Nanobind HT CBB Kit	27.26
 MR59-29_dna	MR59-29	MR59-29_ont	Nanobind HT CBB Kit	26.5
-MR59-2_dna	MR59-2	MR59-2_ont	DNeasy PowerSoil Pro Kit	
-MR59-30_dna	MR59-30	MR59-30_ont	DNeasy PowerSoil Pro Kit	
-MR59-31_dna	MR59-31	MR59-31_ont	DNeasy PowerSoil Pro Kit	
+MR59-2_dna	MR59-2	MR59-2_ont	DNeasy PowerSoil Pro Kit	97.6
+MR59-30_dna	MR59-30	MR59-30_ont	DNeasy PowerSoil Pro Kit	28.9
+MR59-31_dna	MR59-31	MR59-31_ont	DNeasy PowerSoil Pro Kit	34.8
 MR59-32_dna	MR59-32	MR59-32_ont	Nanobind HT CBB Kit	79.5
 MR59-34_dna	MR59-34	MR59-34_ont	Nanobind HT CBB Kit	95.38
 MR59-35_dna	MR59-35	MR59-35_ont	Nanobind HT CBB Kit	93.8
@@ -197,16 +193,16 @@ MR59-59_dna	MR59-59	MR59-59_ont	Nanobind HT CBB Kit	92.3
 MR59-5_dna	MR59-5	MR59-5_ont	Nanobind HT CBB Kit	14.9
 MR59-60_dna	MR59-60	MR59-60_ont	Nanobind HT CBB Kit	89.8
 MR59-61_dna	MR59-61	MR59-61_ont	Nanobind HT CBB Kit	34.9
-MR59-62_dna	MR59-62	MR59-62_ont	Promega Wizard HMW DNA Extraction Kit	
-MR59-63-1_dna	MR59-63-1	MR59-63-1_ont	DNeasy PowerSoil Pro Kit	
-MR59-63-2_dna	MR59-63-2	MR59-63-2_ont	DNeasy PowerSoil Pro Kit	
+MR59-62_dna	MR59-62	MR59-62_ont	Promega Wizard HMW DNA Extraction Kit	16.9
+MR59-63-1_dna	MR59-63-1	MR59-63-1_ont	DNeasy PowerSoil Pro Kit	12.8
+MR59-63-2_dna	MR59-63-2	MR59-63-2_ont	DNeasy PowerSoil Pro Kit	31.2
 MR59-64_dna	MR59-64	MR59-64_ont	Nanobind HT CBB Kit	74.25
 MR59-65_dna	MR59-65	MR59-65_ont	Nanobind HT CBB Kit	63.0
 MR59-66_dna	MR59-66	MR59-66_ont	Nanobind HT CBB Kit	72.78
 MR59-67_dna	MR59-67	MR59-67_ont	Nanobind HT CBB Kit	80.0
 MR59-68_dna	MR59-68	MR59-68_ont	Nanobind HT CBB Kit	65.89
 MR59-69_dna	MR59-69	MR59-69_ont	Nanobind HT CBB Kit	85.67
-MR59-6_dna	MR59-6	MR59-6_ont	DNeasy PowerSoil Pro Kit	
+MR59-6_dna	MR59-6	MR59-6_ont	DNeasy PowerSoil Pro Kit	89.8
 MR59-70_dna	MR59-70	MR59-70_ont	Nanobind HT CBB Kit	50.3
 MR59-71_dna	MR59-71	MR59-71_ont	Nanobind HT CBB Kit	70.7
 MR59-72_dna	MR59-72	MR59-72_ont	Nanobind HT CBB Kit	70.9
@@ -214,10 +210,10 @@ MR59-73_dna	MR59-73	MR59-73_ont	Nanobind HT CBB Kit	66.4
 MR59-74_dna	MR59-74	MR59-74_ont	Nanobind HT CBB Kit	58.4
 MR59-75_dna	MR59-75	MR59-75_ont	Nanobind HT CBB Kit	62.07
 MR59-76_dna	MR59-76	MR59-76_ont	Nanobind HT CBB Kit	61.94
-MR59-77_dna	MR59-77	MR59-77_ont	Promega Wizard HMW DNA Extraction Kit	
+MR59-77_dna	MR59-77	MR59-77_ont	Promega Wizard HMW DNA Extraction Kit	134
 MR59-78_dna	MR59-78	MR59-78_ont	Nanobind HT CBB Kit	52.4
 MR59-79_dna	MR59-79	MR59-79_ont	Nanobind HT CBB Kit	65.46
-MR59-7_dna	MR59-7	MR59-7_ont	DNeasy PowerSoil Pro Kit	
+MR59-7_dna	MR59-7	MR59-7_ont	DNeasy PowerSoil Pro Kit	11.1
 MR59-80_dna	MR59-80	MR59-80_ont	Nanobind HT CBB Kit	48.07
 MR59-81_dna	MR59-81	MR59-81_ont	Nanobind HT CBB Kit	42.7
 MR59-82_dna	MR59-82	MR59-82_ont	Nanobind HT CBB Kit	42.8
@@ -238,14 +234,14 @@ MR59-97_dna	MR59-97	MR59-97_ont	Nanobind HT CBB Kit	57.22
 MR59-98_dna	MR59-98	MR59-98_ont	Nanobind HT CBB Kit	19.68
 MR59-99_dna	MR59-99	MR59-99_ont	Nanobind HT CBB Kit	50.42
 MR59-9_dna	MR59-9	MR59-9_ont	Nanobind HT CBB Kit	4.39
-MR60-10_dna	MR60-10	MR60-10_ont	Nanobind HT CBB Kit	
+MR60-10_dna	MR60-10	MR60-10_ont	Nanobind HT CBB Kit	33.4
 MR60-11_dna	MR60-11	MR60-11_ont	Nanobind HT CBB Kit	33.4
 MR60-12_dna	MR60-12	MR60-12_ont	Nanobind HT CBB Kit	5.37
 MR60-13_dna	MR60-13	MR60-13_ont	Nanobind HT CBB Kit	43.58
 MR60-14_dna	MR60-14	MR60-14_ont	Nanobind HT CBB Kit	16.96
-MR60-15_dna	MR60-15	MR60-15_ont	DNeasy PowerSoil Pro Kit	
+MR60-15_dna	MR60-15	MR60-15_ont	DNeasy PowerSoil Pro Kit	9.91
 MR60-16_dna	MR60-16	MR60-16_ont	Nanobind HT CBB Kit	27.6
-MR60-17_dna	MR60-17	MR60-17_ont	DNeasy PowerSoil Pro Kit	
+MR60-17_dna	MR60-17	MR60-17_ont	DNeasy PowerSoil Pro Kit	161
 MR60-18_dna	MR60-18	MR60-18_ont	Nanobind HT CBB Kit	65.14
 MR60-19_dna	MR60-19	MR60-19_ont	Nanobind HT CBB Kit	65.8
 MR60-1_dna	MR60-1	MR60-1_ont	Nanobind HT CBB Kit	33.86
@@ -259,7 +255,7 @@ MR60-27_dna	MR60-27	MR60-27_ont	Nanobind HT CBB Kit	17.73
 MR60-28_dna	MR60-28	MR60-28_ont	Nanobind HT CBB Kit	12.66
 MR60-29_dna	MR60-29	MR60-29_ont	Nanobind HT CBB Kit	44.01
 MR60-2_dna	MR60-2	MR60-2_ont	Nanobind HT CBB Kit	8.87
-MR60-3-2_dna	MR60-3-2	MR60-3-2_ont	Nanobind HT CBB Kit	
+MR60-3-2_dna	MR60-3-2	MR60-3-2_ont	Nanobind HT CBB Kit	5.49
 MR60-30_dna	MR60-30	MR60-30_ont	Nanobind HT CBB Kit	48.21
 MR60-3_dna	MR60-3	MR60-3_ont	Nanobind HT CBB Kit	19.84
 MR60-4_dna	MR60-4	MR60-4_ont	Nanobind HT CBB Kit	5.49
@@ -341,7 +337,7 @@ S3_7_dna	S3_7	S3_7_ont	DNeasy PowerSoil Pro Kit	22.7
 S3_8_dna	S3_8	S3_8_ont	DNeasy PowerSoil Pro Kit	26.1
 S4_1_dna	S4_1	S4_1_ont	Nanobind HT CBB Kit	100.77
 S4_2_dna	S4_2	S4_2_ont	Nanobind HT CBB Kit	9.38
-sample11_dna	sample11	sample11_ont	Nanobind HT CBB Kit	
-sample12_dna	sample12	sample12_ont	Nanobind HT CBB Kit	
-sample14_dna	sample14	sample14_ont	Nanobind HT CBB Kit	
-sample31_dna	sample31	sample31_ont	Nanobind HT CBB Kit	
+sample11_dna	sample11	sample11_ont	Nanobind HT CBB Kit	48.617
+sample12_dna	sample12	sample12_ont	Nanobind HT CBB Kit	46.052
+sample14_dna	sample14	sample14_ont	Nanobind HT CBB Kit	54.043
+sample31_dna	sample31	sample31_ont	Nanobind HT CBB Kit	43.038

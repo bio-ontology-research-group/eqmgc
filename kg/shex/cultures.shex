@@ -12,7 +12,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
 <#CultivationProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000214] ;           # cultivation process
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
+    rdfs:label LITERAL ;
     sio:SIO_000230 IRI ;                   # hasInput → env sample
     sio:SIO_000229 @<#CultureSampleShape> ; # hasOutput → culture sample
 }
@@ -25,8 +25,8 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
         rak:RAK_0000202     # enrichment culture
     ] ;
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
-    dc:identifier xsd:string + ;           # sample_name and/or ENA accession
+    rdfs:label LITERAL ;
+    dc:identifier xsd:string ;             # sample_name (ENA accession on seeAlso URL)
     rdfs:seeAlso IRI ? ;                   # https://identifiers.org/biosample/{ERS}
     sio:SIO_000232 @<#CultivationProcessShape> ; # isOutputOf → cultivation process
     sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample (shortcut)
@@ -35,13 +35,13 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rak:RAK_2000108 IRI ? ;                # hasEnvLocalScale → ENVO IRI
     rak:RAK_2000109 IRI ? ;                # hasEnvMedium → ENVO IRI
     dc:date xsd:date ? ;
-    dc:description xsd:string ? ;          # isolation_source free text
+    dc:description LITERAL ? ;          # isolation_source free text
 }
 
 # 2. Culture medium (MICRO ontology term)
 <#CultureMediumShape> IRI EXTRA rdf:type {
     rdf:type IRI + ;                       # MICRO class (e.g. obo:MICRO_0000113)
     rdf:type IRI * ;
-    rdfs:label xsd:string ? ;
+    rdfs:label LITERAL * ;        # multiple labels per shared medium (one per culture that used it)
 }
 

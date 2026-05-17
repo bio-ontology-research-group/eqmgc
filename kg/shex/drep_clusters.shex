@@ -6,12 +6,13 @@ PREFIX rak:  <https://rubalkhali.science/kb/>
 PREFIX sio:  <http://semanticscience.org/resource/>
 PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
-# 1. dRep species cluster (95% ANI)
+# 1. Species cluster (95% ANI; produced by dRep on the 722 catalogue genomes)
 <#dRepClusterShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000210] ;           # dRep species cluster
+    rdf:type [rak:RAK_0000210] ;           # species cluster
     rdf:type IRI * ;
-    rdfs:label xsd:string ;
-    dc:identifier xsd:string ;             # cluster_id (e.g. "1_1")
+    rdfs:label LITERAL ;
+    dc:identifier xsd:string ;             # SC_001 ... SC_171
+    dc:source LITERAL ;                 # "dRep secondary_cluster {primary}_{sub}" provenance
     sio:SIO_000059 @<#GenomeAssemblyShape> + ; # hasMember → genomes (1 or more)
 }
 

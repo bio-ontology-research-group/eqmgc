@@ -42,7 +42,9 @@ def main():
         uri = RAK[c["id"]]
         g.add((uri, RDF.type, OWL.Class))
         g.add((uri, RDFS.label, Literal(c["label"], lang="en")))
-        g.add((uri, RDFS.subClassOf, URIRef(resolve(c["parent"]))))
+        parents = c["parent"] if isinstance(c["parent"], list) else [c["parent"]]
+        for p in parents:
+            g.add((uri, RDFS.subClassOf, URIRef(resolve(p))))
         if c.get("note"):
             g.add((uri, RDFS.comment, Literal(c["note"], lang="en")))
 
