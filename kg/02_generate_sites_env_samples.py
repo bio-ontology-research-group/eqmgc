@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate ABox triples for EQMGC sampling sites and environmental samples.
+Generate ABox triples for RAK-PR sampling sites and environmental samples.
 
 Reads:  data/metadata/env_samples.tsv
 Output:
-  kg/output/eqmgc_sites_env_samples.ttl
+  kg/output/rakpr_sites_env_samples.ttl
   kg/output/maps/env_sample_map.tsv    — sample_id, ena_accession, iri (read by gen 03)
 
-Sites: EQMGC and companion share the same namespace (https://rubalkhali.science/kb/),
+Sites: RAK-PR and companion share the same namespace (https://rubalkhali.science/kb/),
 so companion site IRIs (RAK_1000041 etc.) are used directly — no owl:sameAs needed.
 
 Env samples: RAK_6100001+ sequential, sorted by sample_id.
@@ -29,7 +29,7 @@ SF   = Namespace("http://www.opengis.net/ont/sf#")
 
 REPO    = Path(__file__).parent.parent
 INPUT   = REPO / "data/metadata/env_samples.tsv"
-OUT     = Path(__file__).parent / "output" / "eqmgc_sites_env_samples.ttl"
+OUT     = Path(__file__).parent / "output" / "rakpr_sites_env_samples.ttl"
 MAP_OUT = Path(__file__).parent / "output" / "maps" / "env_sample_map.tsv"
 
 # Companion site IRIs — same namespace, reused directly
@@ -96,22 +96,10 @@ def main():
 
         site_iri = SITE_IRI.get(site_id)
 
-        # Minimal site triples (companion KG holds the authoritative detail;
-        # these keep the EQMGC TTL self-contained when used standalone)
-        if site_id not in seen_sites and site_iri:
-            seen_sites.add(site_id)
-            g.add((site_iri, RDF.type, OWL.NamedIndividual))
-            g.add((site_iri, RDF.type, RAK["RAK_0000002"]))
-            g.add((site_iri, RDFS.label, Literal(f"EQMGC sampling site {site_id}", lang="en")))
-            lat, lon = parse_latlon(row.get("lat_lon", ""))
-            if lat is not None:
-                loc = RAK[f"loc_site_{site_id}"]
-                g.add((loc, RDF.type, OWL.NamedIndividual))
-                g.add((loc, RDF.type, SF["Point"]))
-                g.add((loc, RDFS.label, Literal(f"Location of site {site_id}", lang="en")))
-                g.add((loc, GEO["asWKT"],
-                       Literal(f"POINT({lon} {lat})", datatype=GEO["wktLiteral"])))
-                g.add((site_iri, SIO["SIO_000008"], loc))   # hasAttribute → location
+        # Companion KG holds the authoritative type, label, and coordinates for
+        # these site IRIs; do not re-assert them here. See §3.1 of the paper:
+        # companion individuals are reused by IRI without re-definition.
+        seen_sites.add(site_id)
 
         # Sequential env sample IRI
         es = RAK[f"RAK_6{es_counter:06d}"]

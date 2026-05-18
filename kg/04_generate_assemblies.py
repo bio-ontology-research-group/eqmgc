@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate ABox triples for EQMGC genome assemblies, sequencing runs, QC, and taxonomy.
+Generate ABox triples for RAK-PR genome assemblies, sequencing runs, QC, and taxonomy.
 
 Reads:
   kg/output/maps/culture_sample_map.tsv          — from 03_generate_culture_samples.py
@@ -10,7 +10,7 @@ Reads:
   data/metadata/ena_submission/reads_runs.tsv    — 349 sequencing runs
 
 Output:
-  kg/output/eqmgc_assemblies.ttl
+  kg/output/rakpr_assemblies.ttl
   kg/output/maps/genome_map.tsv                  — genome_id → IRI (read by gen 05)
 
 IRI scheme (sequential, sorted by stable key; see IRI_REGISTRY.md):
@@ -60,7 +60,7 @@ CATALOGUE       = REPO / "catalogue.tsv"
 READS_RUNS      = REPO / "data/metadata/ena_submission/reads_runs.tsv"
 CULTURE_MAP_IN    = Path(__file__).parent / "output" / "maps" / "culture_sample_map.tsv"
 DNA_EXTRACT_MAP_IN = Path(__file__).parent / "output" / "maps" / "dna_extract_map.tsv"
-OUT               = Path(__file__).parent / "output" / "eqmgc_assemblies.ttl"
+OUT               = Path(__file__).parent / "output" / "rakpr_assemblies.ttl"
 GENOME_MAP_OUT    = Path(__file__).parent / "output" / "maps" / "genome_map.tsv"
 
 # Software individual IRIs (RAK_S000001–7; defined in TBox by gen 01)
@@ -498,17 +498,17 @@ def main():
     g.bind("uo",  UO)
     g.bind("dc",  DC)
 
-    # EQMGC study (PRJEB111735), part of the Rub' al-Khali umbrella project (PRJEB104209 = RAK_E000010,
+    # RAK-PR study (PRJEB111735), part of the Rub' al-Khali umbrella project (PRJEB104209 = RAK_E000010,
     # asserted by the companion KG). IRI range RAK_E reused; E000010/E000011 are companion's umbrella
-    # and amplicon study respectively; E000012 is the EQMGC study.
-    eqmgc_study = RAK["RAK_E000012"]
+    # and amplicon study respectively; E000012 is the RAK-PR study.
+    rakpr_study = RAK["RAK_E000012"]
     umbrella    = RAK["RAK_E000010"]
-    g.add((eqmgc_study, RDF.type, OWL.NamedIndividual))
-    g.add((eqmgc_study, RDF.type, SIO["SIO_001080"]))   # study
-    g.add((eqmgc_study, RDFS.label, Literal("EQMGC whole-genome sequencing study", lang="en")))
-    g.add((eqmgc_study, DC["identifier"], Literal("PRJEB111735")))
-    g.add((eqmgc_study, RDFS.seeAlso, URIRef("https://identifiers.org/bioproject/PRJEB111735")))
-    g.add((eqmgc_study, SIO["SIO_000068"], umbrella))   # isPartOf → umbrella
+    g.add((rakpr_study, RDF.type, OWL.NamedIndividual))
+    g.add((rakpr_study, RDF.type, SIO["SIO_001080"]))   # study
+    g.add((rakpr_study, RDFS.label, Literal("RAK-PR whole-genome sequencing study", lang="en")))
+    g.add((rakpr_study, DC["identifier"], Literal("PRJEB111735")))
+    g.add((rakpr_study, RDFS.seeAlso, URIRef("https://identifiers.org/bioproject/PRJEB111735")))
+    g.add((rakpr_study, SIO["SIO_000068"], umbrella))   # isPartOf → umbrella
 
     culture_map      = load_culture_map()
     dna_extract_map  = load_dna_extract_map()

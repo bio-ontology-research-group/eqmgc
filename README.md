@@ -1,9 +1,9 @@
-# Empty Quarter Microbial Genome Catalogue (EQMGC)
+# Rub' al-Khali Pangenome Reference (RAK-PR)
 
 > **722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert**  
 > Data paper — genome catalogue, pangenome graph, and read-classification benchmark
 
-This repository is the **active pipeline** for processing new assemblies and maintaining the EQMGC catalogue. It is not a record of historical processing — existing results from prior batches are archived in `eq_atlas/`.
+This repository is the **active pipeline** for processing new assemblies and maintaining the RAK-PR catalogue. It is not a record of historical processing — existing results from prior batches are archived in `eq_atlas/`.
 
 ---
 
@@ -301,4 +301,4 @@ Quality metrics from those runs have been extracted into `inputs.tsv`, `catalogu
 
 ---
 
-*EQMGC — Desert Metagenomics Lab — KAUST — 2026*
+*RAK-PR — Desert Metagenomics Lab — KAUST — 2026*

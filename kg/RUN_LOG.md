@@ -1,4 +1,4 @@
-# EQMGC KG — Generator Run Log
+# RAK-PR KG — Generator Run Log
 
 Append-style record of each end-to-end generator run and validation pass.
 Most recent at the top. Add a new dated entry whenever a full run is done
@@ -9,7 +9,7 @@ counts. Triple totals come from each generator's final stdout line.
 
 ## 2026-05-12 — Full integration test
 
-Triggered by: ENA-accession convention alignment with companion KG; new EQMGC
+Triggered by: ENA-accession convention alignment with companion KG; new RAK-PR
 study individual; 543 bin ERZs folded into `mags.tsv`; Pass-2 reclassification
 cleanup (5 `genome_id` + 5 `Cdb.csv` entries renamed); gen 05 `_assembly` strip.
 
@@ -33,13 +33,13 @@ cleanup (5 `genome_id` + 5 `Cdb.csv` entries renamed); gen 05 `_assembly` strip.
 **Schema / data changes since last clean run:**
 
 - Single `dc:identifier` convention (internal alias only); ENA accession on `rdfs:seeAlso` URL only. Applied in gen 02, 03, 04.
-- New EQMGC study individual `RAK_E000012` (`sio:SIO_001080` study) emitted at top of gen 04 `main()`. `dc:identifier "PRJEB111735"`, `seeAlso` to identifiers.org/bioproject/, `isPartOf` → companion umbrella `RAK_E000010`.
+- New RAK-PR study individual `RAK_E000012` (`sio:SIO_001080` study) emitted at top of gen 04 `main()`. `dc:identifier "PRJEB111735"`, `seeAlso` to identifiers.org/bioproject/, `isPartOf` → companion umbrella `RAK_E000010`.
 - ERZ resolver URL switched from `identifiers.org/insdc/` (INSDC namespace does not cover ENA-only ERZ) to `ebi.ac.uk/ena/browser/view/`.
 - `kg/05_generate_drep_clusters.py:49` strips both `_assembly` and `.fa` suffixes (`re.sub(r"(_assembly)?\.fa$", "", ...)`) — needed for 174 isolate filenames in `Cdb.csv`.
 - `catalogue.tsv`: 5 Pass-2 reclassified genome_ids renamed bin-style → assembly-style (`CO-7.1 → CO-7`, plus Ht-24, Ht-35, NaB-5, NaB-P-2). Backup: `catalogue.tsv.bak.20260512`.
 - `results/drep/data_tables/Cdb.csv`: 5 entries renamed `CO-7.1.fa → CO-7_assembly.fa` (etc.). Backup: `Cdb.csv.bak.20260512`. `Wdb.csv` untouched (none of the 5 are representatives).
 - ShEx tightened: single-cardinality `dc:identifier` on env-sample, culture-sample, sequencing-run shapes (previously `xsd:string +` to permit the double pattern).
-- IRI_REGISTRY: `RAK_E` range documented (E000010/E000011 companion-asserted, E000012 = EQMGC).
+- IRI_REGISTRY: `RAK_E` range documented (E000010/E000011 companion-asserted, E000012 = RAK-PR).
 
 **Pending follow-ups:**
 
@@ -83,12 +83,12 @@ Triggered by: ShEx validation pass (moved from pending). Validator switched from
 **ELK consistency check (ROBOT 1.9.10 / ELK on OWL 2 EL profile):**
 
 - ROBOT v1.9.10 bundled with ELK; `kg/validation/robot.jar` (~79 MB).
-- Single command: `robot merge --input <6 TTL files> reason --reasoner ELK --output eqmgc_inferred.ttl`.
+- Single command: `robot merge --input <6 TTL files> reason --reasoner ELK --output rakpr_inferred.ttl`.
 - Inferred ontology: 4.8 MB, 118 k lines (asserted + ELK transitive-closure inferences + explicit `owl:NamedIndividual` declarations).
 - **Result: CONSISTENT.** Exit 0; zero unsatisfiable classes; zero contradictions detected.
 - Sbatch wrapper: `kg/validation/run_elk.sh` (4 CPU, 16 GB, 30 min).
 
-drep_clusters required cross-module loading because cluster members are genome IRIs whose `rdf:type` triples live in `eqmgc_assemblies.ttl`. The `--list` flag of `shexvalidate.sh` merges both before validating.
+drep_clusters required cross-module loading because cluster members are genome IRIs whose `rdf:type` triples live in `rakpr_assemblies.ttl`. The `--list` flag of `shexvalidate.sh` merges both before validating.
 
 **SPARQL competency questions (ROBOT query / Jena ARQ):**
 

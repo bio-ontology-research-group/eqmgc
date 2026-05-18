@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate ABox triples for EQMGC DNA extraction layer.
+Generate ABox triples for RAK-PR DNA extraction layer.
 
 Reads:
   data/metadata/DNA_extraction.tsv        — one row per unique extraction event
   kg/output/maps/culture_sample_map.tsv   — sample_name → culture sample IRI (from gen 03)
 
 Output:
-  kg/output/eqmgc_dna_extraction.ttl
+  kg/output/rakpr_dna_extraction.ttl
   kg/output/maps/dna_extract_map.tsv      — run_alias → extract_IRI (read by gen 04)
 
 IRI scheme (sequential, sorted by extraction_id; see IRI_REGISTRY.md):
@@ -18,7 +18,7 @@ IRI scheme (sequential, sorted by extraction_id; see IRI_REGISTRY.md):
   Concentration qualities:       RAK_5103001+  concentration-bearing rows only (1:1 with values)
 
 DNA concentration measurements follow the canonical 4-individual measurement pattern
-(see EQMGC_KG_schema.md Module 5 and companion docs/MEASUREMENT_PATTERN.md).
+(see RAKPR_KG_schema.md Module 5 and companion docs/MEASUREMENT_PATTERN.md).
 Bearer = DNA extract; Quality = RAK_0000043 (companion class ⊑ PATO_0000033);
 Value = RAK_0000044 (companion class ⊑ SIO_000070); Process = RAK_0000041.
 Numeric value (RAK_2000015) and unit (UO_0000275 ng/µL) on the value individual only.
@@ -36,7 +36,7 @@ OBO = Namespace("http://purl.obolibrary.org/obo/")
 REPO            = Path(__file__).parent.parent
 DNA_TSV         = REPO / "data/metadata/DNA_extraction.tsv"
 CULTURE_MAP_IN  = Path(__file__).parent / "output" / "maps" / "culture_sample_map.tsv"
-OUT             = Path(__file__).parent / "output" / "eqmgc_dna_extraction.ttl"
+OUT             = Path(__file__).parent / "output" / "rakpr_dna_extraction.ttl"
 EXTRACT_MAP_OUT = Path(__file__).parent / "output" / "maps" / "dna_extract_map.tsv"
 
 # Kit string in TSV → kit individual IRI (OWL 2 punning on TBox class IRI)

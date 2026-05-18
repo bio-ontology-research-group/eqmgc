@@ -1,6 +1,6 @@
-# EQMGC Knowledge Graph
+# RAK-PR Knowledge Graph
 
-Standalone semantic data resource for the Empty Quarter Microbial Genome Catalogue (EQMGC).
+Standalone semantic data resource for the Rub' al-Khali Pangenome Reference (RAK-PR).
 Built to be consistent with the companion RAK data paper KG (https://rubalkhali.science/) —
 same SIO upper ontology, same `rak:` namespace — but as independent Turtle files.
 
@@ -16,7 +16,7 @@ same SIO upper ontology, same `rak:` namespace — but as independent Turtle fil
 | `micro:` | `http://purl.obolibrary.org/obo/MICRO_` |
 | `geo:` | `http://www.opengis.net/ont/geosparql#` |
 
-New EQMGC classes start at `RAK_0000200`; new properties at `RAK_2000100`.
+New RAK-PR classes start at `RAK_0000200`; new properties at `RAK_2000100`.
 The companion paper uses up to `RAK_0000094` and `RAK_2000081`.
 
 ---
@@ -57,11 +57,11 @@ The companion paper uses up to `RAK_0000094` and `RAK_2000081`.
 
 | File | Contents |
 |---|---|
-| `output/eqmgc_tbox.ttl` | OWL class and property definitions |
-| `output/eqmgc_sites_env_samples.ttl` | Sampling sites + environmental samples |
-| `output/eqmgc_cultures.ttl` | 326 culture samples (isolates + enrichments + thermophilic) |
-| `output/eqmgc_assemblies.ttl` | 722 genome assemblies + 349 sequencing runs |
-| `output/eqmgc_drep_clusters.ttl` | 171 dRep species clusters |
+| `output/rakpr_tbox.ttl` | OWL class and property definitions |
+| `output/rakpr_sites_env_samples.ttl` | Sampling sites + environmental samples |
+| `output/rakpr_cultures.ttl` | 326 culture samples (isolates + enrichments + thermophilic) |
+| `output/rakpr_assemblies.ttl` | 722 genome assemblies + 349 sequencing runs |
+| `output/rakpr_drep_clusters.ttl` | 171 dRep species clusters |
 
 ## ShEx Validation Schemas
 
@@ -89,7 +89,7 @@ pip install pyshex
 
 # ELK via robot (OWL reasoner CLI)
 # Download: https://github.com/ontodev/robot/releases
-# java -jar robot.jar reason --reasoner ELK --input eqmgc_tbox.ttl --output eqmgc_tbox_inferred.ttl
+# java -jar robot.jar reason --reasoner ELK --input rakpr_tbox.ttl --output rakpr_tbox_inferred.ttl
 ```
 
 ---
@@ -120,27 +120,27 @@ cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
 
 # Validate sites + env samples
 python3 -m pyshex.evaluate \
-    -f turtle kg/output/eqmgc_sites_env_samples.ttl \
+    -f turtle kg/output/rakpr_sites_env_samples.ttl \
     kg/shex/sites_env_samples.shex
 
 # Validate culture samples
 python3 -m pyshex.evaluate \
-    -f turtle kg/output/eqmgc_cultures.ttl \
+    -f turtle kg/output/rakpr_cultures.ttl \
     kg/shex/cultures.shex
 
 # Validate genome assemblies
 python3 -m pyshex.evaluate \
-    -f turtle kg/output/eqmgc_assemblies.ttl \
+    -f turtle kg/output/rakpr_assemblies.ttl \
     kg/shex/assemblies.shex
 
 # Validate sequencing runs
 python3 -m pyshex.evaluate \
-    -f turtle kg/output/eqmgc_assemblies.ttl \
+    -f turtle kg/output/rakpr_assemblies.ttl \
     kg/shex/sequencing.shex
 
 # Validate dRep clusters
 python3 -m pyshex.evaluate \
-    -f turtle kg/output/eqmgc_drep_clusters.ttl \
+    -f turtle kg/output/rakpr_drep_clusters.ttl \
     kg/shex/drep_clusters.shex
 ```
 
@@ -152,8 +152,8 @@ wget -O robot.jar https://github.com/ontodev/robot/releases/latest/download/robo
 
 java -jar robot.jar reason \
     --reasoner ELK \
-    --input kg/output/eqmgc_tbox.ttl \
-    --output kg/output/eqmgc_tbox_inferred.ttl
+    --input kg/output/rakpr_tbox.ttl \
+    --output kg/output/rakpr_tbox_inferred.ttl
 # If no error → ontology is consistent under OWL-EL profile
 ```
 
@@ -162,12 +162,12 @@ java -jar robot.jar reason \
 To merge all modules into a single file for Zenodo deposit:
 
 ```bash
-cat kg/output/eqmgc_tbox.ttl \
-    kg/output/eqmgc_sites_env_samples.ttl \
-    kg/output/eqmgc_cultures.ttl \
-    kg/output/eqmgc_assemblies.ttl \
-    kg/output/eqmgc_drep_clusters.ttl \
-    > kg/output/eqmgc_full.ttl
+cat kg/output/rakpr_tbox.ttl \
+    kg/output/rakpr_sites_env_samples.ttl \
+    kg/output/rakpr_cultures.ttl \
+    kg/output/rakpr_assemblies.ttl \
+    kg/output/rakpr_drep_clusters.ttl \
+    > kg/output/rakpr_full.ttl
 ```
 
 ---
@@ -180,7 +180,7 @@ cat kg/output/eqmgc_tbox.ttl \
 - **SIO upper ontology**: follows the companion paper. Culture samples → `sio:SIO_001050`;
   measurement values → `sio:SIO_000070`; `isDerivedFrom` → `sio:SIO_000244`.
 - **ENVO**: env_broad_scale / env_local_scale / env_medium from ENA metadata.
-  EQMGC samples cover pond water, sediment, saline pan — different from companion
+  RAK-PR samples cover pond water, sediment, saline pan — different from companion
   paper's bulk desert soil.
 - **MICRO ontology**: culture medium terms (e.g., `MICRO:0000113` for TSB).
 - **GeoSPARQL**: site coordinates as WKT Point literals.

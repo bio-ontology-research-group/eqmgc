@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate metadata files needed for EQMGC analyses:
+Generate metadata files needed for RAK-PR analyses:
   1. all_651_gff3.tsv       — genome_name TAB gff3_path (all 651, for PPanGGOLiN global)
   2. ppanggolin/species/    — one TSV per species cluster with >=5 genomes
   3. ppanggolin/genus/      — one TSV per primary cluster with >=5 genomes (genus-level)

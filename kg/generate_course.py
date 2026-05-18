@@ -130,12 +130,12 @@ CELLS.append(md(
         [
             ["**Schema**", "Structure of data: what fields exist and their types", "Columns in `catalogue.tsv`"],
             ["**Vocabulary**", "Shared set of named concepts and properties with agreed meaning", "SIO, ENVO, Dublin Core"],
-            ["**Ontology**", "Formal vocabulary + logical axioms: concepts, relations, what can be inferred", "`eqmgc_tbox.ttl`: CultureSample, hasQualityTier, etc."],
+            ["**Ontology**", "Formal vocabulary + logical axioms: concepts, relations, what can be inferred", "`rakpr_tbox.ttl`: CultureSample, hasQualityTier, etc."],
             ["**Knowledge Base**", "Ontology + all the data (facts) that conform to it", "All 5 Turtle files together"],
             ["**Knowledge Graph**", "Knowledge base as a queryable graph", "The SPARQL endpoint at rubalkhali.science"],
         ]
     ) + "\n\n"
-    "> **NOTE:** When you say 'the EQMGC knowledge graph', you mean: `eqmgc_tbox.ttl` (the ontology) + "
+    "> **NOTE:** When you say 'the EQMGC knowledge graph', you mean: `rakpr_tbox.ttl` (the ontology) + "
     "the 4 data Turtle files (the data) + the ability to query it — all of it together."
 ))
 
@@ -311,8 +311,8 @@ CELLS.append(md(
             ["**Domain**", "The type the subject must be to use a property", "`hasCompleteness` domain: `RAK_0000207`"],
             ["**Range**", "The type (or datatype) of the object", "`hasCompleteness` range: `xsd:double`"],
             ["**subClassOf**", "Class A is a more specific kind of class B", "`IsolationCulture → CultureSample → sio:SIO_001050`"],
-            ["**Schema / Ontology (TBox)**", "Definitions of all classes and properties", "`eqmgc_tbox.ttl`"],
-            ["**Data (ABox)**", "Actual instances and their property values", "`eqmgc_cultures.ttl`, `eqmgc_assemblies.ttl`, ..."],
+            ["**Schema / Ontology (TBox)**", "Definitions of all classes and properties", "`rakpr_tbox.ttl`"],
+            ["**Data (ABox)**", "Actual instances and their property values", "`rakpr_cultures.ttl`, `rakpr_assemblies.ttl`, ..."],
             ["**Open World**", "Absence of a fact ≠ the fact is false", "No `hasCultureMedium` → unknown, not absent"],
         ]
     )
@@ -560,9 +560,9 @@ CELLS.append(md(
 CELLS.append(md(
     subsection("3.2", "TBox — The Terminology Box (Schema / Ontology)") + "\n\n"
     "The **TBox** contains the definitions: what classes exist, what properties exist, "
-    "how they relate to each other. Everything in `eqmgc_tbox.ttl` is TBox.\n\n"
+    "how they relate to each other. Everything in `rakpr_tbox.ttl` is TBox.\n\n"
     + diagram([
-        "  TBox  (eqmgc_tbox.ttl)  — definitions",
+        "  TBox  (rakpr_tbox.ttl)  — definitions",
         "  ─────────────────────────────────────────────────────────",
         "  RAK_0000201   is a Class",
         "  RAK_0000201   has label 'isolation culture'",
@@ -588,9 +588,9 @@ CELLS.append(md(
 CELLS.append(md(
     subsection("3.3", "ABox — The Assertion Box (Data)") + "\n\n"
     "The **ABox** contains the facts: specific individuals, their types, and their property values. "
-    "Everything in `eqmgc_cultures.ttl`, `eqmgc_assemblies.ttl`, etc. is ABox.\n\n"
+    "Everything in `rakpr_cultures.ttl`, `rakpr_assemblies.ttl`, etc. is ABox.\n\n"
     + diagram([
-        "  ABox  (eqmgc_cultures.ttl)  — facts about specific things",
+        "  ABox  (rakpr_cultures.ttl)  — facts about specific things",
         "  ─────────────────────────────────────────────────────────",
         "  rak:cs_MR59-1   rdf:type        RAK_0000201       ← instance's type",
         "  rak:cs_MR59-1   isDerivedFrom   rak:es_59-WR1     ← object property",
@@ -604,7 +604,7 @@ CELLS.append(md(
     "(yes, by the subClassOf chain)\n\n"
     "> **TIP:** TBox and ABox can be in the same file or separate files — it doesn't matter to "
     "the triple store or reasoner. The EQMGC KG separates them for clarity: "
-    "`eqmgc_tbox.ttl` is the schema, everything else is data."
+    "`rakpr_tbox.ttl` is the schema, everything else is data."
 ))
 
 CELLS.append(md(
@@ -931,7 +931,7 @@ CELLS.append(md(
     subsection("6.2", "Module 1 — Sites and Environmental Samples") + "\n\n"
     "**Script:** `kg/02_generate_sites_env_samples.py`  \n"
     "**Input:** `data/metadata/env_samples.tsv` (36 rows)  \n"
-    "**Output:** `kg/output/eqmgc_sites_env_samples.ttl`\n\n"
+    "**Output:** `kg/output/rakpr_sites_env_samples.ttl`\n\n"
     "Sites covered: **41, 50, 59, 60**. Each is a `rak:RAK_0000002` (sampling site) "
     "with a linked `sf:Point` carrying the GeoSPARQL WKT coordinate.\n\n"
     "Each env sample is a `sio:SIO_001050` (specimen) linked to its site via `isDerivedFrom`, "
@@ -952,7 +952,7 @@ CELLS.append(md(
     subsection("6.3", "Module 2 — Culture Samples") + "\n\n"
     "**Script:** `kg/03_generate_culture_samples.py`  \n"
     "**Input:** 3 TSVs — isolates (131), enrichments (123), thermophilic (72) = **326 samples**  \n"
-    "**Output:** `kg/output/eqmgc_cultures.ttl`\n\n"
+    "**Output:** `kg/output/rakpr_cultures.ttl`\n\n"
     "The `derived_from` column in each TSV contains an ENA accession (ERS...) of the parent env sample. "
     "The script builds a lookup `{ENA accession → IRI}` from `env_samples.tsv` to create the `isDerivedFrom` link.\n\n"
     "> **IMPORTANT:** If a `derived_from` ENA accession doesn't appear in `env_samples.tsv`, "
@@ -978,7 +978,7 @@ CELLS.append(code(
     "KG_DIR = Path('kg/output')\n\n"
     "if KG_DIR.exists():\n"
     "    total = 0\n"
-    "    for ttl in sorted(KG_DIR.glob('eqmgc_*.ttl')):\n"
+    "    for ttl in sorted(KG_DIR.glob('rakpr_*.ttl')):\n"
     "        g = Graph()\n"
     "        g.parse(str(ttl), format='turtle')\n"
     "        print(f'{ttl.name:<40} {len(g):>8,} triples')\n"
@@ -1069,7 +1069,7 @@ CELLS.append(code(
     "if not KG_DIR.exists():\n"
     "    print('Run generator scripts first (Section 6).'); exit()\n\n"
     "kg = Graph()\n"
-    "for ttl in sorted(KG_DIR.glob('eqmgc_*.ttl')):\n"
+    "for ttl in sorted(KG_DIR.glob('rakpr_*.ttl')):\n"
     "    kg.parse(str(ttl), format='turtle')\n"
     "print(f'KG loaded: {len(kg):,} triples\\n')\n\n"
     "q = '''\n"
@@ -1207,10 +1207,10 @@ CELLS.append(md(
     "pip install pyshex\n\n"
     "# Validate from eqmgc/ root — one command per module\n"
     "python3 -m pyshex.evaluate \\\n"
-    "    -f turtle kg/output/eqmgc_assemblies.ttl \\\n"
+    "    -f turtle kg/output/rakpr_assemblies.ttl \\\n"
     "    kg/shex/assemblies.shex\n\n"
     "python3 -m pyshex.evaluate \\\n"
-    "    -f turtle kg/output/eqmgc_cultures.ttl \\\n"
+    "    -f turtle kg/output/rakpr_cultures.ttl \\\n"
     "    kg/shex/cultures.shex\n"
     "```\n\n"
     "**Reading output:**\n"
@@ -1272,8 +1272,8 @@ CELLS.append(md(
     "# Run ELK on the EQMGC TBox\n"
     "java -jar robot.jar reason \\\n"
     "    --reasoner ELK \\\n"
-    "    --input kg/output/eqmgc_tbox.ttl \\\n"
-    "    --output kg/output/eqmgc_tbox_inferred.ttl\n"
+    "    --input kg/output/rakpr_tbox.ttl \\\n"
+    "    --output kg/output/rakpr_tbox_inferred.ttl\n"
     "# Success = consistent. Failure = ROBOT prints the violating axiom.\n"
     "```\n\n"
     "The EQMGC TBox uses only subClassOf, domain, range, and class/property declarations — "
@@ -1328,13 +1328,13 @@ CELLS.append(md(
     "Virtuoso uses `isql` to load RDF files. Your PI runs these commands on the rubalkhali.science server:\n\n"
     "```bash\n"
     "# 1. Copy Turtle files to server\n"
-    "scp kg/output/eqmgc_*.ttl user@rubalkhali.science:/path/to/rdf/\n\n"
+    "scp kg/output/rakpr_*.ttl user@rubalkhali.science:/path/to/rdf/\n\n"
     "# 2. Connect to Virtuoso\n"
     "isql-v 1111 dba dba_password\n\n"
     "# 3. Load each file into the named graph\n"
-    "SQL> DB.DBA.TTLP_MT (file_to_string_output ('/path/to/rdf/eqmgc_tbox.ttl'),\n"
+    "SQL> DB.DBA.TTLP_MT (file_to_string_output ('/path/to/rdf/rakpr_tbox.ttl'),\n"
     "       '', 'https://rubalkhali.science/kb/eqmgc', 255);\n"
-    "SQL> DB.DBA.TTLP_MT (file_to_string_output ('/path/to/rdf/eqmgc_cultures.ttl'),\n"
+    "SQL> DB.DBA.TTLP_MT (file_to_string_output ('/path/to/rdf/rakpr_cultures.ttl'),\n"
     "       '', 'https://rubalkhali.science/kb/eqmgc', 255);\n"
     "# ... repeat for each file ...\n\n"
     "# 4. Verify\n"
@@ -1342,7 +1342,7 @@ CELLS.append(md(
     "```\n\n"
     "Or merge all files first and load once:\n\n"
     "```bash\n"
-    "cat kg/output/eqmgc_*.ttl > kg/output/eqmgc_full.ttl\n"
+    "cat kg/output/rakpr_*.ttl > kg/output/rakpr_full.ttl\n"
     "```"
 ))
 
@@ -1357,7 +1357,7 @@ CELLS.append(md(
     "5. 2–3 SPARQL examples (from `kg/README.md`)\n"
     "6. The **Zenodo DOI** for the Turtle files\n"
     "7. Triple counts per module (from generator script output)\n\n"
-    "> **TIP:** For Zenodo — deposit `eqmgc_full.ttl` + the 5 individual `.ttl` files + "
+    "> **TIP:** For Zenodo — deposit `rakpr_full.ttl` + the 5 individual `.ttl` files + "
     "the 5 `.shex` files + `kg/README.md`. License: CC-BY 4.0. Record the DOI before submission."
 ))
 

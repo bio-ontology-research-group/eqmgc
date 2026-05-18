@@ -1,7 +1,7 @@
-# EQMGC IRI Registry
+# RAK-PR IRI Registry
 
 Namespace: `https://rubalkhali.science/kb/` (prefix `rak:`)  
-Companion paper occupies ranges not listed here. EQMGC-specific sub-ranges only.
+Companion paper occupies ranges not listed here. RAK-PR-specific sub-ranges only.
 
 All individual IRIs follow the companion KG sequential numbering convention.
 Each prefix encodes individual type; the 6-digit suffix is assigned sequentially
@@ -63,7 +63,7 @@ Sort key: genome_id (from catalogue.tsv, QC-passing genomes only); extraction_id
 
 Quality individuals are the per-genome × per-tool quality entities in the canonical
 4-individual measurement split (bearer / quality / value / process). See
-`EQMGC_KG_schema.md` Module 5 and the companion `docs/MEASUREMENT_PATTERN.md`.
+`RAKPR_KG_schema.md` Module 5 and the companion `docs/MEASUREMENT_PATTERN.md`.
 
 | Sub-range           | Class       | Quality type                       | Max needed |
 |---------------------|-------------|------------------------------------|------------|
@@ -79,7 +79,7 @@ corresponding RAK_4 value IRIs (e.g. `RAK_5100001` is the quality whose value is
 
 ## Study individuals (RAK_E) — reused from companion range
 
-The `RAK_E` range is owned by the companion KG (umbrella + amplicon study). EQMGC adds one
+The `RAK_E` range is owned by the companion KG (umbrella + amplicon study). RAK-PR adds one
 entry for its own ENA BioProject; merging the two graphs is consistent because all three
 share the same `rak:` namespace.
 
@@ -87,7 +87,7 @@ share the same `rak:` namespace.
 |-------------|-------------|-------------------------------------------|-----------------|
 | RAK_E000010 | sio:SIO_001080 | Rub' al-Khali umbrella project         | PRJEB104209 (companion-asserted) |
 | RAK_E000011 | sio:SIO_001080 | Rub' al-Khali 16S amplicon study       | PRJEB106069 (companion-asserted) |
-| RAK_E000012 | sio:SIO_001080 | EQMGC whole-genome sequencing study    | PRJEB111735     |
+| RAK_E000012 | sio:SIO_001080 | RAK-PR whole-genome sequencing study    | PRJEB111735     |
 
 `RAK_E000012` is emitted by gen 04 and linked via `sio:SIO_000068` (isPartOf) to
 `RAK_E000010`. The umbrella individual is referenced by IRI only — its type/label is
@@ -112,8 +112,8 @@ metagenome assemblies are not clustered) but is **not instantiated** in the ABox
 
 | Range                    | Content                       |
 |--------------------------|-------------------------------|
-| RAK_0000200–RAK_0000299  | EQMGC-specific classes        |
-| RAK_2000100–RAK_2000199  | EQMGC-specific properties     |
+| RAK_0000200–RAK_0000299  | RAK-PR-specific classes        |
+| RAK_2000100–RAK_2000199  | RAK-PR-specific properties     |
 
 Companion uses RAK_0000001–RAK_0000199 (classes) and RAK_2000001–RAK_2000099 (properties).
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Generate EQMGC TBox from schema.yml.
+Generate RAK-PR TBox from schema.yml.
 
 Reads:  kg/schema.yml
-Output: kg/output/eqmgc_tbox.ttl
+Output: kg/output/rakpr_tbox.ttl
 """
 
 import yaml
@@ -12,7 +12,7 @@ from rdflib import Graph, Namespace, URIRef, Literal
 from rdflib.namespace import RDF, RDFS, OWL, XSD, DC
 
 SCHEMA = Path(__file__).parent / "schema.yml"
-OUT    = Path(__file__).parent / "output" / "eqmgc_tbox.ttl"
+OUT    = Path(__file__).parent / "output" / "rakpr_tbox.ttl"
 
 RAK = Namespace("https://rubalkhali.science/kb/")
 SIO = Namespace("http://semanticscience.org/resource/")

@@ -1,9 +1,9 @@
-# EQMGC Knowledge Graph — Claude Context
+# RAK-PR Knowledge Graph — Claude Context
 
 ## Project in one sentence
 
-Build a formal OWL 2 DL knowledge graph for the Empty Quarter Microbial Genome Catalogue
-(EQMGC): 36 environmental samples, 326 culture samples, 349 sequencing runs, 892 genome
+Build a formal OWL 2 DL knowledge graph for the Rub' al-Khali Pangenome Reference (RAK-PR)
+(RAK-PR): 36 environmental samples, 326 culture samples, 349 sequencing runs, 892 genome
 assemblies + MAGs, 171 dRep species clusters. Namespace shared with the companion RAK data
 paper (`https://rubalkhali.science/kb/`).
 
@@ -15,9 +15,9 @@ paper (`https://rubalkhali.science/kb/`).
 kg/
   schema.yml                 ← SINGLE SOURCE OF TRUTH for TBox + decisions
   sync_schema_doc.py         ← regenerates AUTO-GEN blocks in schema.md from schema.yml
-  EQMGC_KG_schema.md/.pdf   ← schema reference document (partly auto-generated)
+  RAKPR_KG_schema.md/.pdf   ← schema reference document (partly auto-generated)
   IRI_REGISTRY.md            ← full sequential IRI sub-range table
-  01_generate_tbox.py        ← generates eqmgc_tbox.ttl from schema.yml
+  01_generate_tbox.py        ← generates rakpr_tbox.ttl from schema.yml
   02_generate_sites_env_samples.py
   03_generate_culture_samples.py
   04_generate_assemblies.py
@@ -54,10 +54,10 @@ kg/
 **Always follow this order. Never skip steps.**
 
 1. **Edit `schema.yml`** — classes, properties, software, process chains, pending items
-2. **Run `python sync_schema_doc.py`** — updates AUTO-GEN blocks in `EQMGC_KG_schema.md`
-3. **Manually edit narrative sections of `EQMGC_KG_schema.md`** — examples, SPARQL queries,
+2. **Run `python sync_schema_doc.py`** — updates AUTO-GEN blocks in `RAKPR_KG_schema.md`
+3. **Manually edit narrative sections of `RAKPR_KG_schema.md`** — examples, SPARQL queries,
    module descriptions (these are outside the AUTO-GEN markers and not touched by sync)
-4. **Rebuild PDF**: `pandoc EQMGC_KG_schema.md -o EQMGC_KG_schema.pdf --pdf-engine=xelatex --toc -V geometry:margin=2cm`
+4. **Rebuild PDF**: `pandoc RAKPR_KG_schema.md -o RAKPR_KG_schema.pdf --pdf-engine=xelatex --toc -V geometry:margin=2cm`
 5. **Update ShEx files** in `shex/` if the change affects ABox structure
 6. **Update generator scripts** to match the new schema
 
@@ -84,7 +84,7 @@ python 05_generate_drep_clusters.py       # reads genome_map.tsv
 ## Key design decisions (non-obvious; refer before changing)
 
 ### Shared namespace — no owl:sameAs for sites
-Companion KG and EQMGC share `https://rubalkhali.science/kb/`. The 5 sampling sites are
+Companion KG and RAK-PR share `https://rubalkhali.science/kb/`. The 5 sampling sites are
 companion individuals (`RAK_1000041`, `RAK_1000050`, `RAK_1000052`, `RAK_1000059`,
 `RAK_1000060`) reused directly. No `owl:sameAs` needed.
 
@@ -197,11 +197,11 @@ have empty concentration (not substituted with Nanodrop): D3_6, R2_10, S1_9.
 
 The companion's DNA generator was refactored from the collapsed pattern (single PATO_0000033
 individual carrying both quality and value) to this full split during the 2026-05-07 audit;
-EQMGC's gen 06 was updated to match in this same modeling pass.
+RAK-PR's gen 06 was updated to match in this same modeling pass.
 
 ### Companion classes reused
 See `schema.yml` `companion_reuse` section. Key: do NOT redefine companion classes in
-EQMGC TBox. Do NOT reuse `RAK_0000071–0073` (conflicting axioms in deployed KG;
+RAK-PR TBox. Do NOT reuse `RAK_0000071–0073` (conflicting axioms in deployed KG;
 PI informed 2026-05-05).
 
 ### Assembly hierarchy
@@ -312,7 +312,7 @@ The companion RAK data paper KG is in **`/ibex/scratch/projects/c2014/alelopezv/
 The workbench (`empty-quarter-workbench/`) is the WGS data paper analysis repo — it has no KG
 generators and is not the reference for modeling decisions.
 
-- Namespace: `https://rubalkhali.science/kb/` (same as EQMGC)
+- Namespace: `https://rubalkhali.science/kb/` (same as RAK-PR)
 - SPARQL endpoint: `https://rubalkhali.science/sparql`
 - Companion KG source: `/ibex/scratch/projects/c2014/alelopezv/empty-quarter/`
 
@@ -332,7 +332,7 @@ Key files to check when verifying modeling patterns:
 
 ## What NOT to do
 
-- Do not edit AUTO-GEN blocks in `EQMGC_KG_schema.md` directly — use schema.yml + sync
+- Do not edit AUTO-GEN blocks in `RAKPR_KG_schema.md` directly — use schema.yml + sync
 - Do not assert ontology IDs (SIO, ENVO, UO) without verifying from the paper PDF or repo in the current session
 - Do not run scripts during planning — only after plan is agreed
 - Do not reuse `RAK_0000071–0073`

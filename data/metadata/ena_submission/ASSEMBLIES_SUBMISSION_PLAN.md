@@ -1,4 +1,4 @@
-# ENA Assembly Submission — EQMGC
+# ENA Assembly Submission — RAK-PR
 
 Status as of 2026-05-12.
 

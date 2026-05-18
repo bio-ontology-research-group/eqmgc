@@ -1,5 +1,5 @@
-# EQMGC — Paper Notes
-## Empty Quarter Microbial Genome Catalogue
+# RAK-PR — Paper Notes
+## Rub' al-Khali Pangenome Reference (RAK-PR)
 
 > Working document for the data paper. Last updated: 2026-04-23.
 > Ibex access unavailable as of 2026-04-22 week — Guppy versions, hifiasm version, CheckM2 version, FASTQ paths, and Kraken2 benchmark results still pending from Ibex.
@@ -8,7 +8,7 @@
 
 ## 1. Overview
 
-The Empty Quarter Microbial Genome Catalogue (EQMGC) is a genome catalogue derived from cultured bacteria collected at desert oasis, saline pan, and campground sites in the Rub' al Khali (Empty Quarter), Saudi Arabia. The catalogue combines:
+The Rub' al-Khali Pangenome Reference (RAK-PR) is a genome catalogue derived from cultured bacteria collected at desert oasis, saline pan, and campground sites in the Rub' al Khali (Empty Quarter), Saudi Arabia. The catalogue combines:
 
 - **Isolates** — pure cultures from surface water, sediment, soil, biofilm, and algae
 - **Enrichment MAGs** — metagenome-assembled genomes from selective enrichment cultures
@@ -396,8 +396,8 @@ Title: *"A formal knowledge base for metagenomics and geochemistry of the Rub' a
 
 - Umbrella ENA project: **PRJEB104209**
 - Amplicon child study: **PRJEB106069**
-- EQMGC child study: **PRJEB111735**
-- Five sampling expeditions 2023–2025 along a 1,043 km transect, 70 sites total (60 primary + 10 special). EQMGC uses Trips 1 and 5 only.
+- RAK-PR child study: **PRJEB111735**
+- Five sampling expeditions 2023–2025 along a 1,043 km transect, 70 sites total (60 primary + 10 special). RAK-PR uses Trips 1 and 5 only.
 - Trips: 1 (late winter / March 2023), 2 (summer 2023), 3 (winter 2024), 4 (summer 2024), 5 (autumn / October 2025).
 - Built a knowledge graph published at <https://rubalkhali.science> with SPARQL endpoint; uses SIO upper framework with ENVO + ChEBI + NCBI Taxonomy + PATO + UO annotations.
 - Relevant for Introduction framing decisions and for KG-interoperable metadata choices (see Decisions log).
@@ -408,7 +408,7 @@ Title: *"A formal knowledge base for metagenomics and geochemistry of the Rub' a
 
 Things agreed on during working sessions that are not captured in the paper draft or other files.
 
-- **Companion paper framing** — user undecided. Do NOT lean on "companion to amplicon paper" narrative in EQMGC draft; cite `\citep{EQDataPaper}` for specific facts (shared transect, trips) only. User finalises framing later.
+- **Companion paper framing** — user undecided. Do NOT lean on "companion to amplicon paper" narrative in RAK-PR draft; cite `\citep{EQDataPaper}` for specific facts (shared transect, trips) only. User finalises framing later.
 - **Citations** — all `\citep{}` stripped from methods; `references.bib` empty. User will populate and re-cite at the end.
 - **BUSCO-duplicated as an additional tier threshold** — rejected. Adding >5% (HQ) / >10% (MQ) would shift ~10 genomes HQ→MQ, no effect on catalogue total; not worth the extra methods paragraph.
 - **§2.5 "Organism name assignment" removed** — submission-pipeline detail, not a scientific method. Organism names remain in BioSample records.
@@ -416,5 +416,5 @@ Things agreed on during working sessions that are not captured in the paper draf
 - **60-A / 60-M classified as independent samples** (not "phases"). Only 60-R / 60-RG / 60-Gs / 60-Gm are phases of a single physical biofilm.
 - **Ht-29 failed primary ONT run** dropped from the read-submission plan — only D3 (ONT + PacBio) re-sequencing data is usable; primary produced ~49 kb, not worth submitting.
 - **ChEBI IDs for enrichment substrates** — proposed for KG-interop consistency with companion paper; not applied. Optional follow-up.
-- **Knowledge graph** — standalone EQMGC KG built (2026-04-28). Five rdflib generator scripts + ShEx validation schemas committed to `kg/`. Uses same `rak:` namespace as companion paper (new classes RAK_0000200+, properties RAK_2000100+). Likely to be hosted at rubalkhali.science. Adds ~1 section to paper ("Semantic Data Resource").
+- **Knowledge graph** — standalone RAK-PR KG built (2026-04-28). Five rdflib generator scripts + ShEx validation schemas committed to `kg/`. Uses same `rak:` namespace as companion paper (new classes RAK_0000200+, properties RAK_2000100+). Likely to be hosted at rubalkhali.science. Adds ~1 section to paper ("Semantic Data Resource").
 

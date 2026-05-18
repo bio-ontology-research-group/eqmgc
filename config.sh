@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# EQMGC — User configuration
+# RAK-PR — User configuration
 # Edit this file for your system, then run:
 #   bash setup.sh
 # This applies your settings to all pipeline scripts.

@@ -1,4 +1,4 @@
-# ENA Reads Submission — EQMGC
+# ENA Reads Submission — RAK-PR
 
 Status as of 2026-04-28.
 

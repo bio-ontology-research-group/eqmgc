@@ -7,7 +7,7 @@ Reads:
   results/drep/data_tables/Wdb.csv    — representative genome per cluster
   kg/output/maps/genome_map.tsv       — genome_id → IRI (from 04_generate_assemblies.py)
 
-Output: kg/output/eqmgc_drep_clusters.ttl
+Output: kg/output/rakpr_drep_clusters.ttl
 
 Identifier scheme:
   - Public ID (dc:identifier): SC_001 ... SC_NNN, assigned by sorting clusters on
@@ -32,7 +32,7 @@ REPO       = Path(__file__).parent.parent
 CDB        = REPO / "results/drep/data_tables/Cdb.csv"
 WDB        = REPO / "results/drep/data_tables/Wdb.csv"
 GENOME_MAP = Path(__file__).parent / "output" / "maps" / "genome_map.tsv"
-OUT        = Path(__file__).parent / "output" / "eqmgc_drep_clusters.ttl"
+OUT        = Path(__file__).parent / "output" / "rakpr_drep_clusters.ttl"
 
 
 def load_genome_map():

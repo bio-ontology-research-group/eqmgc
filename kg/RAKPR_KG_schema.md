@@ -1,5 +1,5 @@
 ---
-title: "EQMGC Knowledge Graph"
+title: "RAK-PR Knowledge Graph"
 subtitle: "Schema Reference"
 author: "Desert Metagenomics Lab · KAUST"
 date: "2026"
@@ -25,7 +25,7 @@ header-includes:
   - \usepackage{fancyhdr}
   - \pagestyle{fancy}
   - \fancyhf{}
-  - \fancyhead[L]{\small\textit{EQMGC Knowledge Graph — Schema Reference}}
+  - \fancyhead[L]{\small\textit{RAK-PR Knowledge Graph — Schema Reference}}
   - \fancyhead[R]{\small\thepage}
   - \fancyfoot[C]{\small Desert Metagenomics Lab · KAUST · 2026}
   - \renewcommand{\headrulewidth}{0.4pt}
@@ -39,7 +39,7 @@ header-includes:
 
 # Project Overview
 
-The **Empty Quarter Microbial Genome Catalogue (EQMGC)** is a curated collection of
+The **Rub' al-Khali Pangenome Reference (RAK-PR)** is a curated collection of
 high-quality bacterial and archaeal genomes assembled from environmental metagenomes
 and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 
@@ -71,7 +71,7 @@ Every experimental and computational step is a process individual with
 
 ```
 Study membership (declared once at the top of gen 04):
-  RAK_E000012 (EQMGC, PRJEB111735)  ─isPartOf→  RAK_E000010 (RAK umbrella, PRJEB104209)
+  RAK_E000012 (RAK-PR, PRJEB111735)  ─isPartOf→  RAK_E000010 (RAK umbrella, PRJEB104209)
   (the umbrella individual is referenced by IRI only; its type/label is asserted
    by the companion KG, which also owns RAK_E000011 for the amplicon study.)
 
@@ -129,19 +129,19 @@ Only `RAK_0000203` direct instances and `RAK_0000204` MAGs are QC targets; metag
 | `RAK_0000203` | genome assembly | `sio:SIO_000989` | Direct QC target for isolate/thermophilic assemblies; parent class for RAK_0000204 (MAG) |
 | `RAK_0000204` | metagenome-assembled genome | `RAK_0000203` | Output of binning; QC target |
 | `RAK_0000217` | metagenome assembly | `sio:SIO_000989` | Primary community draft assembly (ASSEMBLY_TYPE=primary metagenome); NOT a QC target; input to binning process |
-| `RAK_0000219` | Nanobind HT CBB Kit | `RAK_0000050` | Circulomics/PacBio HMW kit; used for EQMGC long-read cultures |
-| `RAK_0000220` | Monarch HMW DNA Extraction Kit for Tissue | `RAK_0000050` | NEB HMW kit; used for EQMGC long-read cultures |
-| `RAK_0000224` | Promega Wizard HMW DNA Extraction Kit | `RAK_0000050` | Promega HMW kit; used for select EQMGC isolates |
-| `RAK_0000223` | Qubit fluorometer | `sio:SIO_001236` | Thermo Fisher Qubit; used for EQMGC DNA concentration measurements (dsDNA-specific; more accurate than Nanodrop for sequencing) |
+| `RAK_0000219` | Nanobind HT CBB Kit | `RAK_0000050` | Circulomics/PacBio HMW kit; used for RAK-PR long-read cultures |
+| `RAK_0000220` | Monarch HMW DNA Extraction Kit for Tissue | `RAK_0000050` | NEB HMW kit; used for RAK-PR long-read cultures |
+| `RAK_0000224` | Promega Wizard HMW DNA Extraction Kit | `RAK_0000050` | Promega HMW kit; used for select RAK-PR isolates |
+| `RAK_0000223` | Qubit fluorometer | `sio:SIO_001236` | Thermo Fisher Qubit; used for RAK-PR DNA concentration measurements (dsDNA-specific; more accurate than Nanodrop for sequencing) |
 | `RAK_0000205` | genome assembly process | `RAK_0000070` |  |
-| `RAK_0000206` | genome quality assessment process | `RAK_0000070`, `sio:SIO_001054` | Multi-parent — bioinformatic workflow (computational nature) + measuring process (required by canonical measurement reification pattern; see EQMGC_KG_schema.md Module 5). |
+| `RAK_0000206` | genome quality assessment process | `RAK_0000070`, `sio:SIO_001054` | Multi-parent — bioinformatic workflow (computational nature) + measuring process (required by canonical measurement reification pattern; see RAKPR_KG_schema.md Module 5). |
 | `RAK_0000212` | ONT sequencing run | `RAK_0000066` |  |
 | `RAK_0000213` | PacBio sequencing run | `RAK_0000066` |  |
 | `RAK_0000214` | cultivation process | `sio:SIO_000006` |  |
 | `RAK_0000218` | binning process | `RAK_0000070` | Takes metagenome assembly as input; outputs one or more MAGs; isSpecifiedBy MetaBat2 |
 | `RAK_0000221` | taxonomy assignment process | `RAK_0000070` | Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasTarget genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0000222) |
 | `RAK_0000222` | taxonomy annotation | `sio:SIO_001183` | Output of RAK_0000221. A statement about the genome's GTDB classification (NOT a quality of the genome). The full GTDB string is carried on rak:RAK_2000110 (hasGTDBClassification, xsd:string); rdfs:label is a human-readable name. Re-parented from sio:SIO_000475 (biological quality) on 2026-05-10 — annotation is fundamentally an informational entity, not a property of the organism. |
-| `RAK_0000226` | DNA extraction process | `sio:SIO_000994` | EQMGC-specific named class for DNA extraction; companion uses SIO_000994 directly |
+| `RAK_0000226` | DNA extraction process | `sio:SIO_000994` | RAK-PR-specific named class for DNA extraction; companion uses SIO_000994 directly |
 | `RAK_0000215` | reads dataset | `sio:SIO_000089` |  |
 | `RAK_0000225` | genome completeness measurement value | `sio:SIO_000070` |  |
 | `RAK_0000207` | CheckM2 completeness measurement value | `RAK_0000225` |  |
@@ -211,7 +211,7 @@ to keep individuals aligned with the companion KG vocabulary.
 
 | SIO ID | Label | Used for |
 |--------|-------|---------|
-| `SIO_001080` | study | `RAK_E000012` (EQMGC BioProject PRJEB111735). The companion KG owns the sibling study individuals `RAK_E000010` (Rub' al~Khali umbrella, PRJEB104209) and `RAK_E000011` (amplicon study). |
+| `SIO_001080` | study | `RAK_E000012` (RAK-PR BioProject PRJEB111735). The companion KG owns the sibling study individuals `RAK_E000010` (Rub' al~Khali umbrella, PRJEB104209) and `RAK_E000011` (amplicon study). |
 
 ## Software specification individuals
 
@@ -235,26 +235,26 @@ One individual per tool version, linked from process nodes via `sio:SIO_000339` 
 
 | Module | Generator | Output | Contents |
 |--------|-----------|--------|----------|
-| TBox | `01_generate_tbox.py` | `eqmgc_tbox.ttl` | Classes, properties, software individuals |
-| Sites + Env Samples | `02_generate_sites_env_samples.py` | `eqmgc_sites_env_samples.ttl` | 5 sites, 36 env samples |
-| Culture Samples | `03_generate_culture_samples.py` | `eqmgc_cultures.ttl` | 326 cultures |
-| DNA Extraction | `06_generate_dna_extraction.py` | `eqmgc_dna_extraction.ttl` | 342 extracts + Qubit concentration values |
-| Assemblies + Runs | `04_generate_assemblies.py` | `eqmgc_assemblies.ttl` | 722 genomes + 349 runs; also declares the study individual `RAK_E000012` and its `isPartOf` link to the umbrella |
-| dRep Clusters | `05_generate_drep_clusters.py` | `eqmgc_drep_clusters.ttl` | 171 clusters |
+| TBox | `01_generate_tbox.py` | `rakpr_tbox.ttl` | Classes, properties, software individuals |
+| Sites + Env Samples | `02_generate_sites_env_samples.py` | `rakpr_sites_env_samples.ttl` | 5 sites, 36 env samples |
+| Culture Samples | `03_generate_culture_samples.py` | `rakpr_cultures.ttl` | 326 cultures |
+| DNA Extraction | `06_generate_dna_extraction.py` | `rakpr_dna_extraction.ttl` | 342 extracts + Qubit concentration values |
+| Assemblies + Runs | `04_generate_assemblies.py` | `rakpr_assemblies.ttl` | 722 genomes + 349 runs; also declares the study individual `RAK_E000012` and its `isPartOf` link to the umbrella |
+| dRep Clusters | `05_generate_drep_clusters.py` | `rakpr_drep_clusters.ttl` | 171 clusters |
 
 Data flow:
 
 ```
-eqmgc_tbox.ttl
-  └─ eqmgc_sites_env_samples.ttl  ← env_samples.tsv
-       └─ eqmgc_cultures.ttl       ← metadata_isolates/enrichments/thermophilic.tsv
-            └─ eqmgc_dna_extraction.ttl ← DNA_extraction.tsv
+rakpr_tbox.ttl
+  └─ rakpr_sites_env_samples.ttl  ← env_samples.tsv
+       └─ rakpr_cultures.ttl       ← metadata_isolates/enrichments/thermophilic.tsv
+            └─ rakpr_dna_extraction.ttl ← DNA_extraction.tsv
                                            culture_sample_map.tsv
-                 └─ eqmgc_assemblies.ttl ← catalogue.tsv
+                 └─ rakpr_assemblies.ttl ← catalogue.tsv
                                             assemblies.tsv + mags.tsv (PROGRAM, COVERAGE, RUN_REF)
                                             reads_runs.tsv + binned_biosamples.tsv
                                             dna_extract_map.tsv
-                      └─ eqmgc_drep_clusters.ttl ← Cdb.csv, Wdb.csv
+                      └─ rakpr_drep_clusters.ttl ← Cdb.csv, Wdb.csv
 ```
 
 \newpage
@@ -266,7 +266,7 @@ eqmgc_tbox.ttl
 
 ## Sites
 
-EQMGC and the companion RAK KG share the same namespace (`https://rubalkhali.science/kb/`),
+RAK-PR and the companion RAK KG share the same namespace (`https://rubalkhali.science/kb/`),
 so companion site IRIs are used directly — no `owl:sameAs` needed.
 
 | Site | IRI | Description | Collection |
@@ -277,11 +277,11 @@ so companion site IRIs are used directly — no `owl:sameAs` needed.
 | 50 | `rak:RAK_1000050` | Campground (thermophilic isolates) | October 2025 |
 | 52 | `rak:RAK_1000052` | Campground (thermophilic isolates) | October 2025 |
 
-**Location IRI:** `rak:loc_site_{n}` (EQMGC-specific GeoSPARQL node)
+**Location IRI:** `rak:loc_site_{n}` (RAK-PR-specific GeoSPARQL node)
 
 ```turtle
 rak:RAK_1000041  rdf:type  owl:NamedIndividual , rak:RAK_0000002 ;
-                 rdfs:label  "EQMGC sampling site 41"@en ;
+                 rdfs:label  "RAK-PR sampling site 41"@en ;
                  sio:SIO_000008  rak:loc_site_41 .
 
 rak:loc_site_41  rdf:type  sf:Point ;
@@ -369,14 +369,14 @@ until taxids are assigned.
 ```turtle
 rak:cultproc_ISO001
     rdf:type  rak:RAK_0000214 ;
-    sio:SIO_000230  rak:es_EQMGC_ENV_001 ;       # hasInput → env sample
+    sio:SIO_000230  rak:es_RAK-PR_ENV_001 ;       # hasInput → env sample
     sio:SIO_000229  rak:cs_ISO001 .               # hasOutput → culture sample
 
 rak:cs_ISO001
     rdf:type  rak:RAK_0000201 , obo:NCBITaxon_1648923 ;
     dc:identifier  "ISO001" , "ERS99887766" ;
     sio:SIO_000232  rak:cultproc_ISO001 ;
-    sio:SIO_000244  rak:es_EQMGC_ENV_001 ;        # isDerivedFrom (shortcut)
+    sio:SIO_000244  rak:es_RAK-PR_ENV_001 ;        # isDerivedFrom (shortcut)
     rak:RAK_2000104 rak:medium_ISO001 .
 ```
 
@@ -717,7 +717,7 @@ ShEx catches *structural* regressions (missing predicates, cardinality violation
 
 # Comparison with Companion Paper KG
 
-| Feature | Companion RAK KG | EQMGC KG |
+| Feature | Companion RAK KG | RAK-PR KG |
 |---------|------------------|----------|
 | Namespace | `rak:` | `rak:` (same) |
 | Upper ontology | SIO | SIO (same) |
@@ -840,10 +840,10 @@ python3 kg/04_generate_assemblies.py        # reads dna_extract_map.tsv
 python3 kg/05_generate_drep_clusters.py
 
 # Merge for Zenodo
-cat kg/output/eqmgc_tbox.ttl \
-    kg/output/eqmgc_sites_env_samples.ttl \
-    kg/output/eqmgc_cultures.ttl \
-    kg/output/eqmgc_dna_extraction.ttl \
-    kg/output/eqmgc_assemblies.ttl \
-    kg/output/eqmgc_drep_clusters.ttl > kg/output/eqmgc_full.ttl
+cat kg/output/rakpr_tbox.ttl \
+    kg/output/rakpr_sites_env_samples.ttl \
+    kg/output/rakpr_cultures.ttl \
+    kg/output/rakpr_dna_extraction.ttl \
+    kg/output/rakpr_assemblies.ttl \
+    kg/output/rakpr_drep_clusters.ttl > kg/output/rakpr_full.ttl
 ```

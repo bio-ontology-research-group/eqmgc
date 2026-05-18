@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate ABox triples for EQMGC culture samples (isolates, enrichments, thermophilic).
+Generate ABox triples for RAK-PR culture samples (isolates, enrichments, thermophilic).
 
 Reads:
   data/metadata/metadata_isolates.tsv       — 131 isolates
@@ -9,7 +9,7 @@ Reads:
   data/metadata/env_samples.tsv             — to derive env sample IRIs
 
 Output:
-  kg/output/eqmgc_cultures.ttl
+  kg/output/rakpr_cultures.ttl
   kg/output/maps/culture_sample_map.tsv     — sample_name → IRI (read by gen 04)
 
 IRI scheme (sequential, sorted by stable key; see IRI_REGISTRY.md):
@@ -36,7 +36,7 @@ INPUTS = {
     "thermophilic": REPO / "data/metadata/metadata_thermophilic.tsv",
 }
 ENV_SAMPLE_TSV = REPO / "data/metadata/env_samples.tsv"
-OUT     = Path(__file__).parent / "output" / "eqmgc_cultures.ttl"
+OUT     = Path(__file__).parent / "output" / "rakpr_cultures.ttl"
 MAP_OUT = Path(__file__).parent / "output" / "maps" / "culture_sample_map.tsv"
 
 

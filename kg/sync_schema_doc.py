@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sync class/property/software tables in EQMGC_KG_schema.md from schema.yml.
+Sync class/property/software tables in RAKPR_KG_schema.md from schema.yml.
 
 Only the sections between AUTO-GEN markers are replaced.
 All narrative, examples, and SPARQL sections are left untouched.
@@ -14,7 +14,7 @@ import yaml
 from pathlib import Path
 
 SCHEMA  = Path(__file__).parent / "schema.yml"
-DOC     = Path(__file__).parent / "EQMGC_KG_schema.md"
+DOC     = Path(__file__).parent / "RAKPR_KG_schema.md"
 
 MARKER_START = "<!-- AUTO-GEN:{tag} -->"
 MARKER_END   = "<!-- END-AUTO-GEN:{tag} -->"

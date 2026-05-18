@@ -1,4 +1,4 @@
-# EQMGC Knowledge Graph — Schema Definition
+# RAK-PR Knowledge Graph — Schema Definition
 # Single source of truth for TBox classes, properties, software individuals,
 # IRI conventions, process chain topology, and data source mappings.
 #
@@ -9,8 +9,8 @@
 #   - IRI conventions → edit iri_conventions + update generator functions
 #
 # Shared namespace with companion RAK data paper:
-#   Classes: RAK_0000200–RAK_0000299 (EQMGC-specific; companion uses RAK_0000001–0000199)
-#   Properties: RAK_2000100–RAK_2000199 (EQMGC-specific)
+#   Classes: RAK_0000200–RAK_0000299 (RAK-PR-specific; companion uses RAK_0000001–0000199)
+#   Properties: RAK_2000100–RAK_2000199 (RAK-PR-specific)
 #   Companion TBox: https://rubalkhali.science/sparql
 
 meta:
@@ -18,8 +18,8 @@ meta:
   prefix: "rak"
 
 # ─────────────────────────────────────────────────────────────────────────────
-# COMPANION CLASSES REUSED IN EQMGC
-# These are defined in rubalkhali.owl (companion TBox). EQMGC generators
+# COMPANION CLASSES REUSED IN RAK-PR
+# These are defined in rubalkhali.owl (companion TBox). RAK-PR generators
 # reference them directly by IRI — they are NOT redefined here.
 # All parent IDs verified from:
 #   /ibex/scratch/projects/c2014/alelopezv/empty-quarter/scripts/rdf/
@@ -50,7 +50,7 @@ companion_reuse:
         use: "Agent on DNA extraction and concentration measurement processes" }
 
   # Companion site IRIs (verified 2026-05-05 via SPARQL on rubalkhali.science/sparql)
-  # EQMGC site individuals are owl:sameAs these companion individuals.
+  # RAK-PR site individuals are owl:sameAs these companion individuals.
   site_iris:
     41: RAK_1000041
     50: RAK_1000050
@@ -58,11 +58,11 @@ companion_reuse:
     59: RAK_1000059
     60: RAK_1000060
 
-  # SIO classes used directly on EQMGC ABox individuals (no EQMGC subclass).
-  # These are not redefined in the EQMGC TBox; gen 01 does NOT emit class axioms for them.
+  # SIO classes used directly on RAK-PR ABox individuals (no RAK-PR subclass).
+  # These are not redefined in the RAK-PR TBox; gen 01 does NOT emit class axioms for them.
   sio_direct:
     - { id: "sio:SIO_001080", label: "study",
-        use: "Class of the EQMGC study individual RAK_E000012 (PRJEB111735). Companion uses same class for RAK_E000010 umbrella and RAK_E000011 amplicon study." }
+        use: "Class of the RAK-PR study individual RAK_E000012 (PRJEB111735). Companion uses same class for RAK_E000010 umbrella and RAK_E000011 amplicon study." }
 
   # Companion object properties reused (no domain/range defined in companion TBox)
   object_properties:
@@ -135,28 +135,28 @@ classes:
 
   # ── DNA extraction kits ─────────────────────────────────────────────────────
   # RAK_0000052 (PowerSoil Pro) is reused from companion — see companion_reuse.
-  # New EQMGC-specific kits use RAK_0000219+; parent is always RAK_0000050.
+  # New RAK-PR-specific kits use RAK_0000219+; parent is always RAK_0000050.
 
   - id: RAK_0000219
     label: Nanobind HT CBB Kit
     parent: RAK_0000050             # DNA extraction kit (companion)
-    note: Circulomics/PacBio HMW kit; used for EQMGC long-read cultures
+    note: Circulomics/PacBio HMW kit; used for RAK-PR long-read cultures
 
   - id: RAK_0000220
     label: Monarch HMW DNA Extraction Kit for Tissue
     parent: RAK_0000050             # DNA extraction kit (companion)
-    note: NEB HMW kit; used for EQMGC long-read cultures
+    note: NEB HMW kit; used for RAK-PR long-read cultures
 
   - id: RAK_0000224
     label: Promega Wizard HMW DNA Extraction Kit
     parent: RAK_0000050             # DNA extraction kit (companion)
-    note: Promega HMW kit; used for select EQMGC isolates
+    note: Promega HMW kit; used for select RAK-PR isolates
 
   # ── DNA quantification device ─────────────────────────────────────────────────
   - id: RAK_0000223
     label: Qubit fluorometer
     parent: "sio:SIO_001236"        # measuring device
-    note: Thermo Fisher Qubit; used for EQMGC DNA concentration measurements (dsDNA-specific; more accurate than Nanodrop for sequencing)
+    note: Thermo Fisher Qubit; used for RAK-PR DNA concentration measurements (dsDNA-specific; more accurate than Nanodrop for sequencing)
 
   # ── Processes ────────────────────────────────────────────────────────────────
   # Bioinformatic processes use RAK_0000070 (bioinformatic workflow, companion).
@@ -171,7 +171,7 @@ classes:
   - id: RAK_0000206
     label: genome quality assessment process
     parent: ["RAK_0000070", "sio:SIO_001054"]   # bioinformatic workflow + measuring (canonical measurement pattern)
-    note: Multi-parent — bioinformatic workflow (computational nature) + measuring process (required by canonical measurement reification pattern; see EQMGC_KG_schema.md Module 5).
+    note: Multi-parent — bioinformatic workflow (computational nature) + measuring process (required by canonical measurement reification pattern; see RAKPR_KG_schema.md Module 5).
 
   - id: RAK_0000212
     label: ONT sequencing run
@@ -203,7 +203,7 @@ classes:
   - id: RAK_0000226
     label: DNA extraction process
     parent: "sio:SIO_000994"        # experiment (same parent as RAK_0000066 Sequencing Process)
-    note: EQMGC-specific named class for DNA extraction; companion uses SIO_000994 directly
+    note: RAK-PR-specific named class for DNA extraction; companion uses SIO_000994 directly
 
   # ── Datasets and measurements ────────────────────────────────────────────────
 
@@ -239,7 +239,7 @@ classes:
   # ── Quality classes for canonical measurement pattern ───────────────────────
   # These are the "quality" individuals' classes in the BFO-realist 4-individual
   # split (bearer / quality / value / process). See companion docs/MEASUREMENT_PATTERN.md
-  # and EQMGC_KG_schema.md Module 5 for the full pattern.
+  # and RAKPR_KG_schema.md Module 5 for the full pattern.
   # Quality individuals live at RAK_5XXXXXX (companion convention).
 
   - id: RAK_0000227
@@ -436,7 +436,7 @@ iri_conventions:
   dna_extraction_process:      "RAK_P507001+"   # sorted by extraction_id
   concentration_meas_process:  "RAK_P508001+"   # sorted by extraction_id (concentration-bearing only)
   software:                    "RAK_S000001–7"  # fixed; see IRI_REGISTRY.md
-  study:                       "RAK_E000012"    # EQMGC BioProject (PRJEB111735); companion owns E000010 (umbrella) + E000011 (amplicon)
+  study:                       "RAK_E000012"    # RAK-PR BioProject (PRJEB111735); companion owns E000010 (umbrella) + E000011 (amplicon)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PROCESS CHAINS
@@ -451,11 +451,11 @@ process_chains:
 
   study_membership:
     description: >
-      EQMGC study individual (RAK_E000012, PRJEB111735) declared once at the top of gen 04 main().
+      RAK-PR study individual (RAK_E000012, PRJEB111735) declared once at the top of gen 04 main().
       Class sio:SIO_001080 (study; companion-reused via companion_reuse.sio_direct).
       Linked to the Rub' al-Khali umbrella study (RAK_E000010, PRJEB104209) via sio:SIO_000068 (isPartOf).
       The umbrella individual is referenced by IRI only — its type/label is asserted by the companion KG,
-      not re-asserted in the EQMGC graph. Reads datasets, assemblies, and MAGs do not currently link to
+      not re-asserted in the RAK-PR graph. Reads datasets, assemblies, and MAGs do not currently link to
       RAK_E000012 explicitly — membership is recoverable via shared `rak:` namespace and the umbrella graph.
     individual: RAK_E000012
     class: "sio:SIO_001080"          # study
@@ -489,13 +489,13 @@ process_chains:
       d_pb_shared: 8                # 8 D_PacBio runs share the Monarch HMW extract with their D_ONT
       total_extracts: 342           # (326 − 15) single + 15 orig + 16 D-series = 342; Ht-29 D3_ont/D3_pb are separate (different kits)
     extraction_process:
-      type: RAK_0000226              # DNA extraction process (← SIO_000994; EQMGC-specific class)
+      type: RAK_0000226              # DNA extraction process (← SIO_000994; RAK-PR-specific class)
       input: culture_sample (RAK_0000200)
       output: dna_extract (RAK_0000040)    # companion class, reused
       agent: RAK_2000014 usesDNAExtractionKit → kit_individual
     concentration_measurement:
       process: RAK_0000041          # DNA concentration measurement process (companion)
-      device: RAK_0000223           # Qubit fluorometer (EQMGC; dsDNA-specific, more accurate than Nanodrop for sequencing)
+      device: RAK_0000223           # Qubit fluorometer (RAK-PR; dsDNA-specific, more accurate than Nanodrop for sequencing)
       hasTarget: dna_extract (RAK_0000040)    # sio:SIO_000291
       hasParticipant: RAK_0000223             # sio:SIO_000132
       output_class: PATO_0000033             # concentration (PATO ontology; companion pattern)
