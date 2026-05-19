@@ -41,6 +41,7 @@ companion_reuse:
     - { id: RAK_0000044, label: "DNA concentration measurement value",   parent: "sio:SIO_000070"   }
     - { id: RAK_0000050, label: "DNA extraction kit",                    parent: "sio:SIO_010462" }
     - { id: RAK_0000052, label: "PowerSoil Pro DNA Extraction Kit",      parent: "RAK_0000050"    }
+    - { id: RAK_0000063, label: "FASTQ Dataset",                         parent: "sio:SIO_000089" }
     - { id: RAK_0000066, label: "Sequencing Process",                    parent: "sio:SIO_000994" }
     - { id: RAK_0000070, label: "bioinformatic workflow",                 parent: "sio:SIO_000127" }
 
@@ -207,9 +208,6 @@ classes:
 
   # ── Datasets and measurements ────────────────────────────────────────────────
 
-  - id: RAK_0000215
-    label: reads dataset
-    parent: "sio:SIO_000089"        # dataset
 
   - id: RAK_0000225
     label: genome completeness measurement value
@@ -260,7 +258,7 @@ classes:
   - id: RAK_0000230
     label: genome contamination quality
     parent: "obo:PATO_0015031"      # contamination
-    note: Quality of a genome representing the presence of foreign sequences. Currently measured only by CheckM2; flat class (no tool-specific subclass) until other contamination tools are added. Tool attribution captured via QC process hasParticipant → CheckM2.
+    note: Quality of a genome representing the presence of foreign sequences. Currently measured only by CheckM2; flat class (no tool-specific subclass) until other contamination tools are added. Tool attribution captured via QC process isSpecifiedBy → CheckM2.
 
 # ─────────────────────────────────────────────────────────────────────────────
 # DATATYPE PROPERTIES  (RAK_2000100–RAK_2000199)
@@ -511,7 +509,7 @@ process_chains:
     description: DNA extract → reads dataset via sequencing run
     process: RAK_0000212 or RAK_0000213
     input: dna_extract (RAK_0000040)
-    output: reads_dataset (RAK_0000215)
+    output: reads_dataset (RAK_0000063)
     shortcut: reads_dataset isDerivedFrom culture_sample
     software: determined by PLATFORM column in reads_runs.tsv
 
@@ -520,7 +518,7 @@ process_chains:
     steps:
       - process: RAK_0000205
         isSpecifiedBy: Flye 2.9.5 (ONT) or hifiasm 0.25.0 (PacBio)
-        input: reads_dataset (RAK_0000215)
+        input: reads_dataset (RAK_0000063)
         output: genome_assembly (RAK_0000203)
       - process: RAK_0000206
         isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
@@ -534,7 +532,7 @@ process_chains:
     steps:
       - process: RAK_0000205
         isSpecifiedBy: Flye 2.9.5 (all enrichments are ONT)
-        input: reads_dataset (RAK_0000215)
+        input: reads_dataset (RAK_0000063)
         output: metagenome_assembly (RAK_0000217)
       - process: RAK_0000218
         isSpecifiedBy: MetaBat2 2.15.0

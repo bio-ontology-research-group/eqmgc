@@ -78,15 +78,15 @@ Study membership (declared once at the top of gen 04):
 Site ←─ SamplingProcess ─→ EnvSample
 EnvSample ←─ CultivationProcess ─→ CultureSample
 CultureSample ←─ ExtractionProcess ─→ DNAExtract
-DNAExtract ←─ SequencingRun ─→ ReadsDataset
+DNAExtract ←─ SequencingRun ─→ FASTQDataset
 
 Isolate / thermophilic (ASSEMBLY_TYPE = clone or isolate):
-  ReadsDataset ←─ AssemblyProcess ─→ GenomeAssembly (RAK_0000203)
+  FASTQDataset ←─ AssemblyProcess ─→ GenomeAssembly (RAK_0000203)
   GenomeAssembly ←─ QCProcess ─→ QCValues
   GenomeAssembly ←─ TaxonomyProcess ─→ TaxAnnotation (if GTDB taxonomy present)
 
 Enrichment / bad-quality isolate (ASSEMBLY_TYPE = primary metagenome):
-  ReadsDataset ←─ AssemblyProcess ─→ MetagenomeAssembly (RAK_0000217)
+  FASTQDataset ←─ AssemblyProcess ─→ MetagenomeAssembly (RAK_0000217)
   MetagenomeAssembly ←─ BinningProcess ─→ MAG (RAK_0000204)
   MAG ←─ QCProcess ─→ QCValues
   MAG ←─ TaxonomyProcess ─→ TaxAnnotation (if GTDB taxonomy present)
@@ -142,7 +142,6 @@ Only `RAK_0000203` direct instances and `RAK_0000204` MAGs are QC targets; metag
 | `RAK_0000221` | taxonomy assignment process | `RAK_0000070` | Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasTarget genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0000222) |
 | `RAK_0000222` | taxonomy annotation | `sio:SIO_001183` | Output of RAK_0000221. A statement about the genome's GTDB classification (NOT a quality of the genome). The full GTDB string is carried on rak:RAK_2000110 (hasGTDBClassification, xsd:string); rdfs:label is a human-readable name. Re-parented from sio:SIO_000475 (biological quality) on 2026-05-10 — annotation is fundamentally an informational entity, not a property of the organism. |
 | `RAK_0000226` | DNA extraction process | `sio:SIO_000994` | RAK-PR-specific named class for DNA extraction; companion uses SIO_000994 directly |
-| `RAK_0000215` | reads dataset | `sio:SIO_000089` |  |
 | `RAK_0000225` | genome completeness measurement value | `sio:SIO_000070` |  |
 | `RAK_0000207` | CheckM2 completeness measurement value | `RAK_0000225` |  |
 | `RAK_0000208` | genome contamination measurement value | `sio:SIO_000070` |  |
@@ -152,7 +151,7 @@ Only `RAK_0000203` direct instances and `RAK_0000204` MAGs are QC targets; metag
 | `RAK_0000227` | genome completeness quality | `obo:PATO_0001470` | BFO-realist quality of a genome representing the proportion of the expected gene set that is present. Inheres in the genome (RAK_0000203) or MAG (RAK_0000204); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses. |
 | `RAK_0000228` | CheckM2 completeness quality | `RAK_0000227` | Quality measured by CheckM2 using bacterial single-copy markers. Distinct quality from BUSCO completeness — same genome can have different values from each tool because they use different reference gene sets. |
 | `RAK_0000229` | BUSCO completeness quality | `RAK_0000227` | Quality measured by BUSCO using universal single-copy orthologs from OrthoDB. Distinct from CheckM2 completeness. |
-| `RAK_0000230` | genome contamination quality | `obo:PATO_0015031` | Quality of a genome representing the presence of foreign sequences. Currently measured only by CheckM2; flat class (no tool-specific subclass) until other contamination tools are added. Tool attribution captured via QC process hasParticipant → CheckM2. |
+| `RAK_0000230` | genome contamination quality | `obo:PATO_0015031` | Quality of a genome representing the presence of foreign sequences. Currently measured only by CheckM2; flat class (no tool-specific subclass) until other contamination tools are added. Tool attribution captured via QC process isSpecifiedBy → CheckM2. |
 <!-- END-AUTO-GEN:classes -->
 
 `RAK_0000066` (Sequencing Process), `RAK_0000070` (bioinformatic workflow), and
@@ -442,7 +441,7 @@ Kit individuals (OWL 2 punning on class IRI): `RAK_0000052` (DNeasy PowerSoil Pr
 | Property | Value |
 |----------|-------|
 | `sio:SIO_000230` | hasInput → DNA extract (`RAK_0000040`) |
-| `sio:SIO_000229` | hasOutput → reads dataset (`RAK_0000215`) |
+| `sio:SIO_000229` | hasOutput → FASTQ dataset (`RAK_0000063`, companion class) |
 | `dc:identifier` | run_alias; ERR accession |
 
 ## Genome assemblies
@@ -461,7 +460,7 @@ Source: `assemblies.tsv` (ASSEMBLY_TYPE column determines path).
 
 | Property | On | Value |
 |----------|----|-------|
-| `sio:SIO_000230` | AssemblyProcess | hasInput → reads dataset(s) |
+| `sio:SIO_000230` | AssemblyProcess | hasInput → FASTQ dataset(s) (`RAK_0000063`) |
 | `sio:SIO_000229` | AssemblyProcess | hasOutput → assembly (`RAK_0000203` or `RAK_0000217`) |
 | `sio:SIO_000339` | AssemblyProcess | isSpecifiedBy → `RAK_S000001` (Flye) or `RAK_S000002` (hifiasm) |
 | `sio:SIO_000230` | BinningProcess | hasInput → metagenome assembly (`RAK_0000217`) |
@@ -623,7 +622,7 @@ The **quality is independent of the measurement**: the genome has *some* complet
 | `RAK_0000229` BUSCO completeness quality | `RAK_0000227` | BUSCO measurements (per genome) |
 | `RAK_0000230` genome contamination quality | `obo:PATO_0015031` (contamination) | CheckM2 contamination measurements (per genome) |
 
-Contamination is flat (no tool-specific subclass) because only CheckM2 currently measures it. Tool attribution is captured via the QC process's `hasParticipant` edge to the software individual.
+Contamination is flat (no tool-specific subclass) because only CheckM2 currently measures it. Tool attribution is captured via the QC process's `isSpecifiedBy` edge to the software individual.
 
 ## Per-measurement triples (12 + 1 unit)
 
@@ -654,9 +653,9 @@ rak:RAK_P505001  sio:SIO_000291  rak:RAK_7200042 .        # process hasTarget be
 rak:RAK_4100001  rak:RAK_2000100  "97.8"^^xsd:double .    # hasCompleteness
 rak:RAK_4100001  sio:SIO_000221   uo:UO_0000187 .         # hasUnit → percent
 
-# Process participants (software, asserted once per process for all 3 measurements)
-rak:RAK_P505001  sio:SIO_000132   rak:RAK_S000004 .       # hasParticipant CheckM2
-rak:RAK_P505001  sio:SIO_000132   rak:RAK_S000005 .       # hasParticipant BUSCO
+# Process specifiers (software, asserted once per process for all 3 measurements)
+rak:RAK_P505001  sio:SIO_000339   rak:RAK_S000004 .       # isSpecifiedBy CheckM2
+rak:RAK_P505001  sio:SIO_000339   rak:RAK_S000005 .       # isSpecifiedBy BUSCO
 ```
 
 ## Why bidirectional edges are asserted explicitly

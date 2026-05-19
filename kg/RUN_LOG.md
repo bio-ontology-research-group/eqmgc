@@ -104,3 +104,19 @@ drep_clusters required cross-module loading because cluster members are genome I
 **Pending follow-ups (post-taxid only):**
 - Gen 04 NCBITaxon emission — blocked on 64 novel taxids (ENA RT #868419). See `project_kg.md` post-taxid checklist.
 - Phase-2 disk cleanup (`assembly_fastas/`) — after 64 primaries submit.
+
+## 2026-05-17 — Deduplicate reads dataset class with companion
+
+Removed local class `RAK_0000215` ("reads dataset", `sio:SIO_000089` subclass) which duplicated the companion's `RAK_0000063` ("FASTQ Dataset", same SIO parent). EQMGC now reuses the companion class directly.
+
+Files updated:
+- `schema.yml`: moved entry to `companion_reuse.classes`; removed local class; updated process-chain refs (3 occurrences).
+- `IRI_REGISTRY.md`: instance-range row now points to RAK_0000063.
+- `04_generate_assemblies.py`: `rdf:type` triple emits RAK_0000063.
+- `shex/sequencing.shex`: ReadsDatasetShape value set updated.
+- `CLAUDE.md`: instance-range table label updated.
+- `RAKPR_KG_schema.md`: narrative + property tables + process-chain diagrams (ReadsDataset → FASTQDataset).
+- `paper/sections/03_kg.tex`: removed companion-reused row from EQMGC TBox extensions table; class count 30 → 29.
+- `validation/competency_queries/04_full_provenance_chain.rq`: type constraint updated.
+
+Pending regeneration: gen 04 re-run, KG re-merge, shape-maps rebuild, three-layer validation.

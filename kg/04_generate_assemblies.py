@@ -249,7 +249,7 @@ def add_sequencing_run(g, row, maps, dna_extract_map):
 
     rd = maps["reads"][run_alias]
     g.add((rd, RDF.type, OWL.NamedIndividual))
-    g.add((rd, RDF.type, RAK["RAK_0000215"]))
+    g.add((rd, RDF.type, RAK["RAK_0000063"]))   # FASTQ Dataset — companion class
     g.add((rd, RDFS.label, Literal(f"Reads dataset from run {run_alias}", lang="en")))
     g.add((rd, DC["identifier"], Literal(run_alias)))
     if ena_run:
@@ -288,10 +288,8 @@ def add_qc(g, genome_id, qc_row, genome_iri, maps):
     g.add((qp, RDF.type, RAK["RAK_0000206"]))
     g.add((qp, RDFS.label, Literal(f"Quality assessment of {genome_id}", lang="en")))
     g.add((qp, SIO["SIO_000291"], genome_iri))     # hasTarget → bearer (genome / MAG)
-    g.add((qp, SIO["SIO_000132"], SW_CHECKM2))     # hasParticipant → CheckM2
-    g.add((qp, SIO["SIO_000132"], SW_BUSCO))       # hasParticipant → BUSCO
-    g.add((qp, SIO["SIO_000339"], SW_CHECKM2))     # isSpecifiedBy CheckM2 (preserved for compatibility)
-    g.add((qp, SIO["SIO_000339"], SW_BUSCO))       # isSpecifiedBy BUSCO
+    g.add((qp, SIO["SIO_000339"], SW_CHECKM2))     # isSpecifiedBy → CheckM2
+    g.add((qp, SIO["SIO_000339"], SW_BUSCO))       # isSpecifiedBy → BUSCO
 
     if completeness:
         emit_qc_measurement(

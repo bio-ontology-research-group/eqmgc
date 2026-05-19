@@ -9,6 +9,12 @@ PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
 PREFIX sf:   <http://www.opengis.net/ont/sf#>
 PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
 
+# Jena ShEx 4.10 bug: `IRI ?` / `LITERAL ?` / `xsd:* ?` raise spurious
+# "Cardinality violation min=1: 0" when the data has 0 occurrences.
+# Workaround: use `*` (0..∞) instead of `?` (0..1). Generators emit 0 or 1
+# by construction, so widening is safe. See assemblies.shex header for the
+# original investigation.
+
 # 1. Sampling site — GeoSPARQL coordinates required
 <#SamplingSiteShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000002] ;          # sampling site
@@ -36,10 +42,10 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;            # sample_id (ENA accession on seeAlso URL)
-    rdfs:seeAlso IRI ? ;                  # https://identifiers.org/biosample/{ERS}
+    rdfs:seeAlso IRI * ;                  # https://identifiers.org/biosample/{ERS}
     sio:SIO_000244 IRI ;                  # isDerivedFrom → companion site (RAK_1000xxx)
-    rak:RAK_2000107 IRI ? ;               # hasEnvBroadScale → ENVO IRI
-    rak:RAK_2000108 IRI ? ;               # hasEnvLocalScale → ENVO IRI
-    rak:RAK_2000109 IRI ? ;               # hasEnvMedium → ENVO IRI
-    dc:date xsd:date ? ;
+    rak:RAK_2000107 IRI * ;               # hasEnvBroadScale → ENVO IRI
+    rak:RAK_2000108 IRI * ;               # hasEnvLocalScale → ENVO IRI
+    rak:RAK_2000109 IRI * ;               # hasEnvMedium → ENVO IRI
+    dc:date xsd:date * ;
 }

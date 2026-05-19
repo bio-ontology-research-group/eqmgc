@@ -127,7 +127,7 @@ in `IRI_REGISTRY.md`. Key ranges:
 |--------|-------|--------|
 | RAK_6  | 100001+ | Env samples (sorted by sample_id) |
 | RAK_6  | 200001+ | Culture samples (sorted by sample_name, all tracks) |
-| RAK_7  | 100001+ | Reads datasets |
+| RAK_7  | 100001+ | FASTQ datasets (companion `RAK_0000063` instances) |
 | RAK_7  | 200001+ | Isolate genomes |
 | RAK_7  | 300001+ | Metagenome assemblies |
 | RAK_7  | 400001+ | MAGs |
@@ -240,10 +240,11 @@ Four individuals per measurement: bearer (genome) / quality / value / process.
   added SIO_001054 to enable the canonical pattern's property chain under ELK)
 
 Per measurement, gen 04 emits 12 triples (3 class assertions + 4 bidirectional edge
-pairs + hasTarget) plus the numeric value + unit on the value individual. Process gets
-`hasParticipant → CheckM2 / BUSCO` (canonical) plus `isSpecifiedBy` (preserved). Both
-directions of every bidirectional pair are asserted explicitly because ELK is OWL 2 EL
-(no inverse reasoning).
+pairs + hasTarget) plus the numeric value + unit on the value individual. The QC process
+is attached to its software via `isSpecifiedBy → CheckM2 / BUSCO` (software-as-specification
+convention, matching the rest of the KG; the `hasParticipant` edge that was previously
+also emitted has been dropped). Both directions of every bidirectional pair are asserted
+explicitly because ELK is OWL 2 EL (no inverse reasoning).
 
 CheckM2 completeness and BUSCO completeness on the same genome are **distinct quality
 individuals** — different operational definitions (bacterial single-copy markers vs.
@@ -270,6 +271,43 @@ Linear/circular topology data exists in `data/metadata/ena_submission/manifests/
 in the KG. Sparse coverage (72/349, 21%), low query value, and ENA chromlists are the canonical
 source. Adding KG subclasses would create asymmetric metadata. Mention topology in paper text
 where the catalogue is described, not in RDF.
+
+### Jena ShEx 4.10 validation gotchas (2026-05-19)
+Three pitfalls that *will* cause confusing failures if a future contributor edits
+`kg/shex/*.shex` or the sbatch wrappers without knowing them:
+
+1. **Mutual recursion between shapes** (e.g. `Value ↔ Quality`, `Value ↔ Process`)
+   does not validate reliably at our data scale. Symptom: "Cardinality violation
+   min=1: 0" on every focus, or OOM at large heap. Fix: pick the canonical direction
+   (see companion `docs/MEASUREMENT_PATTERN.md` §"ShEx schema" gotcha #2) and use
+   `IRI` (not `@<#Shape>`) for the reverse edge. RAK-PR keeps `Value → Quality`
+   and `Process → Value` as full shape-checks; `Quality → Value` and
+   `Value → Process` are plain `IRI`.
+2. **`IRI ?` / `LITERAL ?` / `xsd:* ?`** (cardinality 0..1) are reported as
+   "Cardinality violation min=1: 0" when the data has 0 occurrences. `IRI {0,1}`
+   has the same bug. Fix: write `*` instead of `?`. Generator emits 0 or 1 by
+   construction so widening is safe. All shex files have header comments.
+3. **Path canonicalisation through the `/ibex/scratch/projects → /ibex/project`
+   symlink**: Java's `Paths.get()` keeps absolute paths as typed but resolves
+   relative paths through the symlink. The schema BASE IRI and the shape-map
+   shape IRIs must match exactly or every lookup fails with "No such shape".
+   The three sbatch wrappers (`kg/validation/run_*.sh`) and `build_shape_maps.py`
+   pin `REPO=/ibex/scratch/projects/c2014/alelopezv/eqmgc` as a constant to
+   guarantee scratch-form paths everywhere. Do **not** "tidy" this to dynamic
+   path resolution — under sbatch, `$0` resolves to `/var/spool/slurmd/...`.
+
+After these fixes the 7-module shex validation finishes in ~13 s at 12 GB heap
+(`sbatch kg/validation/run_validation.sh`, 16 GB SBATCH alloc).
+
+### Same-predicate OneOf alternations in ShEx (2026-05-19)
+`(sio:SIO_000291 @<#A> | sio:SIO_000291 @<#B>)` triggers a combinatorial
+search in Jena ShEx 4.10 that scales poorly. Pattern used in RAK-PR for QC
+process targets (genome assembly or MAG): replace with a single shape ref
+to a thin union shape (`<#QCTargetShape>`) that enumerates the accepted
+`rdf:type` values. The per-shape detail of each target is independently
+validated via its own shape-map focus, so the union shape only needs the
+type discriminator. Companion's reference `tests/measurement_pattern/measurement.shex`
+uses a single shape ref for the same reason.
 
 ---
 

@@ -38,7 +38,7 @@ Sort key: sample_id (env samples), sample_name across all tracks (cultures), ext
 
 | Sub-range           | Class       | Dataset type                | Max needed |
 |---------------------|-------------|-----------------------------|------------|
-| RAK_7100001–100999  | RAK_0000215 | Reads dataset               | 349        |
+| RAK_7100001–100999  | RAK_0000063 | FASTQ Dataset (companion)   | 349        |
 | RAK_7200001–200999  | RAK_0000203 | Isolate/thermophilic genome | 203        |
 | RAK_7300001–300999  | RAK_0000217 | Metagenome assembly (draft) | 146        |
 | RAK_7400001–400999  | RAK_0000204 | MAG                         | 543        |

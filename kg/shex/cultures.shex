@@ -8,6 +8,10 @@ PREFIX dc:    <http://purl.org/dc/elements/1.1/>
 PREFIX micro: <http://purl.obolibrary.org/obo/MICRO_>
 PREFIX obo:   <http://purl.obolibrary.org/obo/>
 
+# Jena ShEx 4.10 bug: `IRI ?` / `LITERAL ?` / `xsd:* ?` raise spurious
+# "Cardinality violation min=1: 0" when the data has 0 occurrences.
+# Workaround: use `*` (0..∞) instead of `?` (0..1). See assemblies.shex header.
+
 # 1. Cultivation process: EnvSample → CultivationProcess → CultureSample
 <#CultivationProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000214] ;           # cultivation process
@@ -27,15 +31,15 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;             # sample_name (ENA accession on seeAlso URL)
-    rdfs:seeAlso IRI ? ;                   # https://identifiers.org/biosample/{ERS}
+    rdfs:seeAlso IRI * ;                   # https://identifiers.org/biosample/{ERS}
     sio:SIO_000232 @<#CultivationProcessShape> ; # isOutputOf → cultivation process
     sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample (shortcut)
     rak:RAK_2000104 @<#CultureMediumShape> ; # hasCultureMedium
-    rak:RAK_2000107 IRI ? ;                # hasEnvBroadScale → ENVO IRI
-    rak:RAK_2000108 IRI ? ;                # hasEnvLocalScale → ENVO IRI
-    rak:RAK_2000109 IRI ? ;                # hasEnvMedium → ENVO IRI
-    dc:date xsd:date ? ;
-    dc:description LITERAL ? ;          # isolation_source free text
+    rak:RAK_2000107 IRI * ;                # hasEnvBroadScale → ENVO IRI
+    rak:RAK_2000108 IRI * ;                # hasEnvLocalScale → ENVO IRI
+    rak:RAK_2000109 IRI * ;                # hasEnvMedium → ENVO IRI
+    dc:date xsd:date * ;
+    dc:description LITERAL * ;          # isolation_source free text
 }
 
 # 2. Culture medium (MICRO ontology term)

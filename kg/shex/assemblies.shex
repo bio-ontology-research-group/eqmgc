@@ -20,6 +20,15 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 # RAK_0000204 (MAG) is a subclass of RAK_0000203.
 # ShEx checks explicit type assertions, so only nodes typed 203 or 204 satisfy QCProcessShape.
 # Coverage (RAK_0000216) is a direct attribute on 203/204 via sio:SIO_000008, NOT output of QCProcess.
+#
+# ── Jena ShEx 4.10 cardinality workaround ────────────────────────────────────
+# `IRI ?` (cardinality 0..1) is reported as "Cardinality violation min=1: 0"
+# when the data has 0 occurrences of the predicate. The bug is reproducible
+# on QCProcessShape (no sio:SIO_000339 emitted) and would also bite
+# AssemblyProcessShape / BinningProcessShape if their software-specifier were
+# ever absent. Workaround: use `IRI *` instead of `IRI ?` for optional
+# single-IRI predicates. Generator emits 0 or 1 by construction, so widening
+# to "0 or more" introduces no false positives. See `{0,1}` is equally buggy.
 
 # 1. Assembly process → outputs either a GenomeAssembly or a MetagenomeAssembly
 <#AssemblyProcessShape> IRI EXTRA rdf:type {
@@ -30,7 +39,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     (   sio:SIO_000229 @<#GenomeAssemblyShape>        # hasOutput → isolate assembly
       | sio:SIO_000229 @<#MetagenomeAssemblyShape>    # hasOutput → metagenome draft
     ) ;
-    sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → software (optional)
+    sio:SIO_000339 IRI * ;                           # isSpecifiedBy → software (optional)
 }
 
 # 2. Genome assembly (isolate / thermophilic — direct QC target; bearer for QC qualities)
@@ -42,8 +51,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#AssemblyProcessShape> ;        # isOutputOf → assembly process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
-    sio:SIO_000008 @<#CoverageValueShape> ? ;        # hasAttribute → coverage (optional)
-    sio:SIO_000008 @<#QCQualityShape> * ;            # hasAttribute → QC qualities (CheckM2/BUSCO/contamination)
+    sio:SIO_000008 IRI + ;                           # hasAttribute → coverage + QC qualities (validated via their own shapes; canonical direction is attribute → bearer, see companion measurements.shex on Jena ShEx mutual-recursion limits)
 }
 
 # 3. Metagenome assembly (primary community assembly — input to binning, NOT a QC target)
@@ -63,7 +71,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rdfs:label LITERAL ;
     sio:SIO_000230 @<#MetagenomeAssemblyShape> ;     # hasInput → metagenome assembly
     sio:SIO_000229 @<#MAGShape> + ;                  # hasOutput → one or more MAGs
-    sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → binning software
+    sio:SIO_000339 IRI * ;                           # isSpecifiedBy → binning software
 }
 
 # 5. MAG (metagenome-assembled genome — QC target, output of binning; bearer for QC qualities)
@@ -75,25 +83,44 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#BinningProcessShape> ;         # isOutputOf → binning process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
-    sio:SIO_000008 @<#CoverageValueShape> ? ;        # hasAttribute → coverage (optional)
-    sio:SIO_000008 @<#QCQualityShape> * ;            # hasAttribute → QC qualities (CheckM2/BUSCO/contamination)
+    sio:SIO_000008 IRI + ;                           # hasAttribute → coverage + QC qualities (validated via their own shapes; canonical direction is attribute → bearer, see companion measurements.shex on Jena ShEx mutual-recursion limits)
 }
 
 # 6. Genome quality assessment process (canonical measurement pattern;
 #    bearer = GenomeAssembly or MAG, NOT MetagenomeAssembly)
+#
+#    hasTarget points to a node satisfying QCTargetShape (single shape that
+#    accepts either rak:RAK_0000203 or rak:RAK_0000204). Avoids the
+#    same-predicate OneOf alternation that Jena ShEx 4.10 cannot validate
+#    efficiently — same family of issue as the Value↔Quality cycle. The
+#    target's own per-instance shape (GenomeAssemblyShape or MAGShape) is
+#    independently validated via its own shape-map focus.
 <#QCProcessShape> IRI EXTRA rdf:type {
     rdf:type [rak:RAK_0000206] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    (   sio:SIO_000291 @<#GenomeAssemblyShape>        # hasTarget → isolate assembly
-      | sio:SIO_000291 @<#MAGShape>                   # hasTarget → MAG
-    ) ;
+    sio:SIO_000291 @<#QCTargetShape> ;               # hasTarget → genome assembly OR MAG (type-discriminated)
     sio:SIO_000229 @<#QCValueShape> + ;              # hasOutput → 1+ QC values
-    sio:SIO_000132 IRI + ;                           # hasParticipant → CheckM2 / BUSCO software
-    sio:SIO_000339 IRI ? ;                           # isSpecifiedBy → optional pipeline software
+    sio:SIO_000339 IRI + ;                           # isSpecifiedBy → CheckM2 and/or BUSCO software
+}
+
+# 6b. QC target — a tiny union shape that accepts either an isolate genome
+#     assembly or a MAG, by class only. No structural recursion (the full
+#     GenomeAssemblyShape / MAGShape are already validated independently as
+#     their own focuses in the shape map).
+<#QCTargetShape> IRI EXTRA rdf:type {
+    rdf:type [
+        rak:RAK_0000203     # isolate / thermophilic genome assembly
+        rak:RAK_0000204     # MAG
+    ] ;
+    rdf:type IRI * ;
 }
 
 # 7. QC quality individual (BFO-realist quality; per-genome × per-tool)
+#    Back-edge to value is `IRI` (not @<#QCValueShape>) to break the
+#    Quality ↔ Value cycle that Jena ShEx 4.10 cannot validate. The canonical
+#    direction (Value → Quality, line below in QCValueShape) is the one that
+#    carries full shape-checking. Same pattern as companion measurements.shex.
 <#QCQualityShape> IRI EXTRA rdf:type {
     rdf:type [
         rak:RAK_0000228     # CheckM2 completeness quality
@@ -102,8 +129,8 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     ] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    sio:SIO_000011 IRI ;                             # isAttributeOf → genome / MAG (bearer)
-    sio:SIO_000216 @<#QCValueShape> ;                # hasMeasurementValue → value
+    sio:SIO_000011 IRI ;                             # isAttributeOf → genome / MAG (bearer; IRI only — no recursion)
+    sio:SIO_000216 IRI ;                             # hasMeasurementValue → value (IRI only — breaks cycle)
 }
 
 # 8. QC measurement value (numeric record)
@@ -116,7 +143,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000221 [uo:0000187] ;                    # hasUnit → percent
-    sio:SIO_000232 @<#QCProcessShape> ;              # isOutputOf → QC process
+    sio:SIO_000232 IRI ;                             # isOutputOf → QC process (IRI only — breaks Value↔Process cycle; canonical direction Process→Value is full-checked in QCProcessShape)
     sio:SIO_000215 @<#QCQualityShape> ;              # isMeasurementValueOf → quality (canonical direction)
     (   rak:RAK_2000100 xsd:double                   # hasCompleteness
       | rak:RAK_2000101 xsd:double                   # hasContamination

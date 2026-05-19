@@ -22,7 +22,7 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
 # 2. Reads dataset: output of a sequencing run, input to assembly
 <#ReadsDatasetShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000215] ;           # reads dataset
+    rdf:type [rak:RAK_0000063] ;           # FASTQ Dataset (companion class)
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;             # run_alias
