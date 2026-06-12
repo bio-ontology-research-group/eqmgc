@@ -21,35 +21,13 @@ The companion paper uses up to `RAK_0000094` and `RAK_2000081`.
 
 ---
 
-## New Classes (TBox)
+## TBox
 
-| ID | Label | Parent |
-|---|---|---|
-| `RAK_0000200` | culture sample | `sio:SIO_001050` |
-| `RAK_0000201` | isolation culture | `RAK_0000200` |
-| `RAK_0000202` | enrichment culture | `RAK_0000200` |
-| `RAK_0000203` | genome assembly | `sio:SIO_000089` |
-| `RAK_0000204` | metagenome-assembled genome | `RAK_0000203` |
-| `RAK_0000205` | genome assembly process | `RAK_0000070` |
-| `RAK_0000206` | genome quality assessment process | `RAK_0000070` |
-| `RAK_0000207` | genome completeness measurement value | `sio:SIO_000070` |
-| `RAK_0000208` | genome contamination measurement value | `sio:SIO_000070` |
-| `RAK_0000209` | BUSCO completeness measurement value | `sio:SIO_000070` |
-| `RAK_0000210` | dRep species cluster | `sio:SIO_001096` |
-| `RAK_0000211` | sequencing run | `RAK_0000070` |
-| `RAK_0000212` | ONT sequencing run | `RAK_0000211` |
-| `RAK_0000213` | PacBio sequencing run | `RAK_0000211` |
-
-## New Properties
-
-| ID | Label | Type | Range |
-|---|---|---|---|
-| `RAK_2000100` | hasCompleteness | datatype | `xsd:double` |
-| `RAK_2000101` | hasContamination | datatype | `xsd:double` |
-| `RAK_2000102` | hasBUSCOCompleteness | datatype | `xsd:double` |
-| `RAK_2000103` | hasQualityTier | datatype | `xsd:string` |
-| `RAK_2000104` | hasCultureMedium | object | MICRO term IRI |
-| `RAK_2000105` | isRepresentativeOf | object | `RAK_0000210` |
+RAK-PR adds 29 classes (`RAK_0000200`–`RAK_0000299`) and new properties
+(`RAK_2000100`+) to the Rub' al-Khali TBox. The authoritative class/property
+reference is auto-generated from `schema.yml` into
+[`RAKPR_KG_schema.md`](RAKPR_KG_schema.md) by `sync_schema_doc.py` — consult
+that document rather than a duplicated table here, which would drift.
 
 ---
 
@@ -57,21 +35,26 @@ The companion paper uses up to `RAK_0000094` and `RAK_2000081`.
 
 | File | Contents |
 |---|---|
-| `output/rakpr_tbox.ttl` | OWL class and property definitions |
-| `output/rakpr_sites_env_samples.ttl` | Sampling sites + environmental samples |
-| `output/rakpr_cultures.ttl` | 326 culture samples (isolates + enrichments + thermophilic) |
-| `output/rakpr_assemblies.ttl` | 722 genome assemblies + 349 sequencing runs |
+| `output/rakpr_tbox.ttl` | OWL class and property definitions (29 RAK-PR classes) |
+| `output/rakpr_sites_env_samples.ttl` | 5 sampling sites + 36 environmental samples |
+| `output/rakpr_cultures.ttl` | 326 culture samples (isolate + enrichment + thermophilic) |
+| `output/rakpr_dna_extraction.ttl` | 342 DNA extracts + concentration measurements |
+| `output/rakpr_assemblies.ttl` | 349 sequencing runs, 722 genome assemblies + QC + taxonomy |
 | `output/rakpr_drep_clusters.ttl` | 171 dRep species clusters |
 
 ## ShEx Validation Schemas
 
+Seven shape modules in `shex/`:
+
 | Schema | Validates |
 |---|---|
 | `shex/sites_env_samples.shex` | Sampling sites and environmental samples |
-| `shex/cultures.shex` | Culture samples (isolates + enrichments) |
-| `shex/assemblies.shex` | Genome assemblies + QC measurement values |
-| `shex/sequencing.shex` | Sequencing runs |
+| `shex/cultures.shex` | Culture samples (isolate + enrichment + thermophilic) |
+| `shex/dna_extraction.shex` | DNA extracts + concentration measurements |
+| `shex/sequencing.shex` | Sequencing runs + FASTQ datasets |
+| `shex/assemblies.shex` | Genome assemblies, MAGs + QC measurement values |
 | `shex/drep_clusters.shex` | dRep species clusters |
+| `shex/study.shex` | Umbrella study individual |
 
 ---
 
@@ -82,79 +65,45 @@ conda create -n kg python=3.11 rdflib -y
 conda activate kg
 ```
 
-For ShEx validation and ELK consistency checking:
+Validation tooling lives in `kg/validation/`. ShEx uses Apache Jena 4.10
+(Java), invoked through a small wrapper — primed once:
 ```bash
-# Apache Jena (for ShEx via shex.js or pyshex)
-pip install pyshex
-
-# ELK via robot (OWL reasoner CLI)
-# Download: https://github.com/ontodev/robot/releases
-# java -jar robot.jar reason --reasoner ELK --input rakpr_tbox.ttl --output rakpr_tbox_inferred.ttl
+# ShEx: fetch the Jena 4.10 jars into the Groovy Grape cache
+groovy kg/validation/fetch_shex_jars.groovy
+# ELK: ROBOT 1.9.10 (bundles the ELK reasoner) — robot.jar already in kg/validation/
 ```
 
 ---
 
 ## How to Run
 
-Run from the `eqmgc/` root directory:
+Run the six generators from the `eqmgc/` root, **in this order** — gen 04
+reads the DNA-extract map written by gen 06:
 
 ```bash
 cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
+conda activate kg
 
-python3 kg/01_generate_tbox.py
-python3 kg/02_generate_sites_env_samples.py
-python3 kg/03_generate_culture_samples.py
-python3 kg/04_generate_assemblies.py
-python3 kg/05_generate_drep_clusters.py
+python kg/01_generate_tbox.py
+python kg/02_generate_sites_env_samples.py
+python kg/03_generate_culture_samples.py
+python kg/06_generate_dna_extraction.py
+python kg/04_generate_assemblies.py
+python kg/05_generate_drep_clusters.py
 ```
 
 Each script prints a summary line with triple count and record count.
 
-### ShEx Validation
+### Validation
 
-After generating all Turtle files, validate each module:
-
-```bash
-conda activate kg
-cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
-
-# Validate sites + env samples
-python3 -m pyshex.evaluate \
-    -f turtle kg/output/rakpr_sites_env_samples.ttl \
-    kg/shex/sites_env_samples.shex
-
-# Validate culture samples
-python3 -m pyshex.evaluate \
-    -f turtle kg/output/rakpr_cultures.ttl \
-    kg/shex/cultures.shex
-
-# Validate genome assemblies
-python3 -m pyshex.evaluate \
-    -f turtle kg/output/rakpr_assemblies.ttl \
-    kg/shex/assemblies.shex
-
-# Validate sequencing runs
-python3 -m pyshex.evaluate \
-    -f turtle kg/output/rakpr_assemblies.ttl \
-    kg/shex/sequencing.shex
-
-# Validate dRep clusters
-python3 -m pyshex.evaluate \
-    -f turtle kg/output/rakpr_drep_clusters.ttl \
-    kg/shex/drep_clusters.shex
-```
-
-### ELK Consistency Check
+Three layers, each catching a distinct class of regression (see
+`RAKPR_KG_schema.md` § Validation). Run from the `eqmgc/` root:
 
 ```bash
-# Download robot.jar once:
-wget -O robot.jar https://github.com/ontodev/robot/releases/latest/download/robot.jar
-
-java -jar robot.jar reason \
-    --reasoner ELK \
-    --input kg/output/rakpr_tbox.ttl \
-    --output kg/output/rakpr_tbox_inferred.ttl
-# If no error → ontology is consistent under OWL-EL profile
+python kg/validation/build_shape_maps.py   # regenerate shape maps from current TTL
+bash   kg/validation/run_validation.sh     # 1. ShEx structural conformance (Apache Jena 4.10)
+bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1.9.10)
+bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
 
 ### Merge for Zenodo deposit

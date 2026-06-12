@@ -386,8 +386,8 @@ rak:cs_ISO001
 **Generator:** `06_generate_dna_extraction.py` |
 **Inputs:** `data/metadata/DNA_extraction.tsv`, `output/maps/culture_sample_map.tsv`
 
-342 DNA extracts (346 rows including 4 placeholders for assembly-failed samples).
-One extraction event per row, keyed by `extraction_id` (`{sample_name}_dna` scheme).
+342 DNA extracts, one extraction event per row, keyed by `extraction_id`
+(`{sample_name}_dna` scheme).
 Writes `output/maps/dna_extract_map.tsv` (run_alias → extract IRI), read by gen 04.
 
 ## Process chain

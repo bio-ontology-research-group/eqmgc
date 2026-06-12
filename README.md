@@ -1,7 +1,7 @@
 # Rub' al-Khali Pangenome Reference (RAK-PR)
 
 > **722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert**  
-> Data paper — genome catalogue, pangenome graph, and read-classification benchmark
+> Data paper — genome catalogue, pangenome graphs, and read-classification benchmark
 
 This repository is the **active pipeline** for processing new assemblies and maintaining the RAK-PR catalogue. It is not a record of historical processing — existing results from prior batches are archived in `eq_atlas/`.
 
@@ -13,7 +13,7 @@ This is a **data paper**. The pipeline covers:
 
 1. Genome quality assessment (CheckM2, GTDB-Tk, BUSCO, rRNA/tRNA)
 2. Catalogue dereplication (dRep at 95% ANI)
-3. Global pangenome graph (PPanGGOLiN)
+3. Pangenome graphs (PGGB, one per dRep species cluster)
 4. Read-classification benchmark (Kraken2 — validates catalogue relevance)
 
 Functional annotation (Bakta, eggNOG, DRAM) runs externally in a separate folder and is not part of this pipeline.
@@ -51,7 +51,11 @@ eqmgc/
 │   │   ├── iqtree.sh            ← IQ-TREE from GTDB-Tk MSA
 │   │   └── generate_itol_annotations.py
 │   └── 04_pangenome/
-│       └── ppanggolin.sh        ← PPanGGOLiN global pangenome graph
+│       ├── 01_select_clusters.py   ← qualifying dRep clusters (≥3 members)
+│       ├── 02_prepare_fastas.py    ← PanSN-named per-cluster FASTA bundles
+│       ├── 03_sbatch_pggb.sh       ← PGGB array job (one graph per cluster)
+│       ├── 04_collect_stats.py     ← per-cluster graph_stats.tsv
+│       └── 05_stage_for_deposit.py ← Zenodo-ready GFA/VCF layout
 │
 ├── validation/
 │   └── kraken2/                 ← read-classification benchmark (554 soil metagenomes)
@@ -68,7 +72,7 @@ eqmgc/
 │   ├── qc/                      ← per-genome QC outputs
 │   ├── batches/                 ← per-batch checkm2/gtdbtk/staging
 │   ├── drep/                    ← dRep dereplication outputs
-│   ├── pangenome/               ← PPanGGOLiN outputs
+│   ├── pangenome/               ← PGGB per-cluster graphs (GFA) + deposit/
 │   ├── phylogeny/               ← GTDB-Tk MSA + IQ-TREE outputs
 │   └── annotation/              ← Bakta outputs (run externally)
 │
@@ -199,19 +203,29 @@ Model: LG+G+F, 1000 ultrafast bootstrap replicates.
 
 ---
 
-### Pangenome graph (PPanGGOLiN)
+### Pangenome graphs (PGGB)
 
-Requires Bakta GFF3 annotations (run externally in `results/annotation/`). Build the GFF3 input list first:
+One pangenome graph per dRep species cluster with three or more members, built
+with PGGB directly from the assembled genomes (no annotation input needed). See
+`pipeline/04_pangenome/README.md` for the full design.
 
 ```bash
-ls results/annotation/bakta/*/*.gff3 | \
-    awk -F'/' '{print $(NF-1)"\t"$0}' > data/all_genomes_gff3.tsv
+# 1. Select qualifying dRep clusters (≥3 members)
+python pipeline/04_pangenome/01_select_clusters.py
 
-sbatch pipeline/04_pangenome/ppanggolin.sh data/all_genomes_gff3.tsv
-# Output: results/pangenome/global/
-#   pangenome.h5          ← main graph file
-#   figures/ucurve.html   ← U-shape pangenome curve
-#   flat_files/           ← gene families, partition assignments
+# 2. Build PanSN-named per-cluster FASTA bundles
+python pipeline/04_pangenome/02_prepare_fastas.py
+
+# 3. PGGB array job — one graph per cluster
+sbatch pipeline/04_pangenome/03_sbatch_pggb.sh
+
+# 4. Collect per-cluster graph statistics
+python pipeline/04_pangenome/04_collect_stats.py
+
+# 5. Stage GFA/VCF into a Zenodo-ready layout
+python pipeline/04_pangenome/05_stage_for_deposit.py
+# Output: results/pangenome/graphs/<SC_NNN>/   per-cluster PGGB outputs
+#         results/pangenome/deposit/           canonical SC_NNN.{gfa.gz,vcf,...}
 ```
 
 ---
@@ -256,7 +270,7 @@ All tools run via conda environments defined in `envs/`.
 | tRNAscan-SE | 2.0.12 | `conda activate qc` |
 | dRep | — | `conda activate drep` |
 | IQ-TREE | 3.0.1 | `conda activate phylogeny` |
-| PPanGGOLiN | 2.2.6 | `conda activate ppanggolin` |
+| PGGB | 0.7.4 | `conda activate pggb` |
 | Kraken2 | 2.1.3 | `conda activate kraken2` |
 | Bracken | 2.8 | `conda activate kraken2` |
 
@@ -294,8 +308,8 @@ Quality metrics from those runs have been extracted into `inputs.tsv`, `catalogu
 | barrnap | Seemann, github.com/tseemann/barrnap |
 | tRNAscan-SE 2.0 | Chan et al. 2021, *Nucleic Acids Res* 49:9077 |
 | dRep | Olm et al. 2017, *ISME J* 11:2864 |
-| PPanGGOLiN 2.2.6 | Gautreau et al. 2020, *PLOS Comput Biol* 16:e1007732 |
-| IQ-TREE 3 | Minh et al. 2020, *Molecular Biology and Evolution* 37:1530 |
+| PGGB 0.7.4 | Garrison et al. 2024, *Nature Methods* 21:2008 |
+| IQ-TREE 3 | Wong et al. 2026, *Molecular Biology and Evolution* msag117 |
 | Kraken2 | Wood et al. 2019, *Genome Biology* 20:257 |
 | Bracken | Lu et al. 2017, *PeerJ Computer Science* 3:e104 |
 

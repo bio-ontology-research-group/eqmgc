@@ -50,7 +50,7 @@ Submit with action `MODIFY` via Webin REST API.
 
 64 `clone or isolate` assemblies have BioSamples registered with generic pool taxids (e.g. taxid 1409 "Bacillus sp.") or wrong taxa — rejected by Webin-CLI genome validator or scientifically incorrect.
 
-**Step 1 (in progress):** Upload `taxon_registration.tsv` to Webin Portal → Register taxonomy → Register using spreadsheet. ENA will assign new taxids (3–5 business days via email to Webin-65194).
+**Step 1 — done:** `taxon_registration.tsv` uploaded to the Webin Portal (Register taxonomy → Register using spreadsheet). Awaiting new taxids from ENA — tracked as RT #868419, open since early May 2026; follow-up may be warranted as the typical 2–3 week SLA has elapsed.
 
 **Step 2 (after taxids received):** MODIFY all 64 BioSamples using `biosample_taxon_updates.tsv` (columns: sample_alias, ERS, proposed_taxon_name, isolation_source). Same XML MODIFY process as batch 1.
 

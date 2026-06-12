@@ -262,7 +262,7 @@ For ENA submission, generic "X sp." names use submittable species-level placehol
 | Genome QC | CheckM2, GTDB-Tk, BUSCO, barrnap, tRNAscan-SE | Complete |
 | Dereplication | dRep 95% ANI | Complete |
 | Phylogenetic tree | GTDB-Tk MSA → IQ-TREE (LG+G+F, 1000 UFBoot) | Complete |
-| Pangenome graph | PPanGGOLiN 2.2.6 | Complete |
+| Pangenome graphs | PGGB 0.7.4 (one per dRep species cluster, ≥3 members) | Complete |
 | Read classification benchmark | Kraken2 (554 soil metagenomes) | Complete |
 | Functional annotation | Bakta + eggNOG + DRAM (external) | Separate folder |
 
@@ -274,7 +274,8 @@ For ENA submission, generic "X sp." names use submittable species-level placehol
 | `data/all_qc_results.tsv` | All 1,301 processed genomes |
 | `results/drep/dereplicated_genomes/` | 171 representative genome symlinks |
 | `results/phylogeny/iqtree/eqmgc_reps.treefile` | Phylogenetic tree |
-| `results/pangenome/global/pangenome.h5` | PPanGGOLiN graph |
+| `results/pangenome/graphs/<SC_NNN>/` | PGGB pangenome graphs (GFA), one per dRep species cluster |
+| `results/pangenome/deposit/` | Zenodo-ready GFA/VCF + `graph_stats.tsv` |
 
 ---
 
@@ -346,7 +347,7 @@ All local TSVs and ENA-submitted TSVs are internally consistent (audit passes: 0
 
 ### Analyses to finish
 - [x] Kraken2 benchmark (554 metagenomes): all steps complete — GTDB + EQ classification, merge (04), summary (05), HTML report (06). Results: +0.93 pp species-level gain, Wilcoxon p=9.6e-93. Report at `results/validation/report.html`.
-- [ ] Verify IQ-TREE and PPanGGOLiN outputs for figures
+- [ ] Verify IQ-TREE and PGGB pangenome-graph outputs for figures
 - [ ] Generate iTOL annotation files for phylogenetic tree (`pipeline/03_phylogeny/generate_itol_annotations.py`)
 - [ ] Draft paper figures (scripts in `analysis/`)
 
@@ -381,8 +382,8 @@ GTDB reference: /ibex/reference/KSL/gtdb-tk/release226/
 | barrnap | Seemann, github.com/tseemann/barrnap |
 | tRNAscan-SE 2.0 | Chan et al. 2021, *Nucleic Acids Res* 49:9077 |
 | dRep | Olm et al. 2017, *ISME J* 11:2864 |
-| PPanGGOLiN | Gautreau et al. 2020, *PLOS Comput Biol* 16:e1007732 |
-| IQ-TREE 3 | Minh et al. 2020, *Mol Biol Evol* 37:1530 |
+| PGGB | Garrison et al. 2024, *Nature Methods* 21:2008 |
+| IQ-TREE 3 | Wong et al. 2026, *Mol Biol Evol* msag117 |
 | Kraken2 | Wood et al. 2019, *Genome Biology* 20:257 |
 | Bracken | Lu et al. 2017, *PeerJ Computer Science* 3:e104 |
 | MICRO ontology | https://github.com/microbial-ontology/MicrO |

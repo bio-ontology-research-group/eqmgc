@@ -1,19 +1,34 @@
 # ENA Assembly Submission — RAK-PR
 
-Status as of 2026-05-12.
+Status as of 2026-05-20.
 
 ---
 
-## Submission progress (2026-05-12)
+## Submission progress (2026-05-20)
 
 | Group | Count | Status |
 |---|---|---|
-| Primary assemblies — curated submission set | 284 | ✅ Submitted 2026-05-11 (job 46975233). ERZ29431745–ERZ29433705 in `assemblies.tsv ena_assembly_accession`. |
-| Primary assemblies — pending novel taxids | 64 | ⏳ Blocked on ENA RT #868419 (~10 days in; 2–3 wk SLA typical) |
+| Primary assemblies — curated submission set | 284 | ✅ Submitted + accessioned. ERZ29431745–ERZ29433705 in `assemblies.tsv`. |
+| Primary assemblies — pending novel taxids | 64 | ⏳ Blocked on ENA RT #868419 (open since early May; awaiting taxids) |
 | Primary assemblies — excluded by design | 1 | MR59-59 (LQ, manifest removed) |
 | **Total `assemblies.tsv`** | **349** | |
-| Binned BioSamples (ERC000050) | 543 | ✅ Submitted 2026-05-12 via Webin Portal. ERS30139820–ERS30140362 in `mags.tsv SAMPLE`. |
-| Bin assemblies (binned metagenome) | 543 | 🔄 **Submitting now** (job started 2026-05-12; ~5–9 h ETA). All 543 manifests validated OK first (job 46990818). |
+| Binned BioSamples (ERC000050) | 543 | ✅ Registered via Webin Portal. ERS30139820–ERS30140362 in `mags.tsv SAMPLE`. |
+| Bin assemblies (binned metagenome) | 543 | ✅ Submitted + accessioned. |
+
+### Accessioning (2026-05-20)
+
+All 827 submitted assemblies (284 primary + 543 bin) are accessioned. ENA emails
+the assigned accessions as it processes each submission; raw emails are archived
+as `ena_email{1,2,3}.txt`.
+
+| Assembly type | Submitted | Accessions | Notes |
+|---|---|---|---|
+| clone or isolate | 115 | GCA\_ + ERZ | All 115 fully processed; GCA assigned |
+| primary metagenome | 169 | ERZ only | ENA does **not** issue GCA\_ for this type — ERZ is final |
+| binned metagenome | 543 | ERZ only | ENA does **not** issue GCA\_ for this type — ERZ is final |
+
+The 64 pending primary assemblies are all `clone or isolate` — they will receive
+GCA\_ accessions once submitted (after taxids land). See "Accession types" below.
 
 ### Today's actions (2026-05-12)
 
@@ -51,7 +66,7 @@ Two separate submission passes: **primary assemblies** then **bins/MAGs**.
 
 Final counts: **170 primary metagenome**, **179 clone or isolate**
 
-### Bins / MAGs (mags.tsv — 548 rows, catalogue quality only HQ+NC+MQ)
+### Bins / MAGs (mags.tsv — 543 rows, catalogue quality only HQ+NC+MQ)
 
 | Group | Bins | Assembly type | Notes |
 |---|---|---|---|
@@ -63,9 +78,9 @@ Final counts: **170 primary metagenome**, **179 clone or isolate**
 | Thermophilic multi-bin | **6** | binned metagenome | cultures with multiple organisms (`.N` suffix only) |
 | **Total** | **543** | — | |
 
-**Why not "MAG" type?** Using `binned metagenome` avoids registering new BioSamples (548 new MIMAGS BioSamples would be needed). Enrichment bins reference the existing culture ERS accessions. This is defensible for a data paper.
+**Why not "MAG" type?** Using `binned metagenome` avoids registering new BioSamples (543 new MIMAGS BioSamples would be needed). Enrichment bins reference the existing culture ERS accessions. This is defensible for a data paper.
 
-> **CRITICAL — BioSample requirement for binned metagenome:** ENA documentation states that each `binned metagenome` assembly must be associated with a **binned sample** registered via the ENA binned metagenome checklist. The required `sample derived from` attribute links to the source environmental sample (ERS). The rationale: a bin is not an assembly of all data from the collected sample, so linking directly to the culture ERS is considered misleading and causes incorrect taxonomy assignment at ENA. Current `mags.tsv` uses culture ERS accessions in the SAMPLE column — this may be rejected at submission. **Resolution needed before manifest generation:** either (a) register 548 binned BioSamples via the ENA checklist, or (b) confirm with ENA helpdesk whether culture ERS is acceptable for culture-derived bins (not environmental bins).
+> **BioSample requirement for binned metagenome — ✅ RESOLVED (2026-05-12).** ENA requires each `binned metagenome` assembly to link to a dedicated binned sample, not the parent culture ERS. 543 binned BioSamples were registered via the ENA binned metagenome checklist (ERS30139820–ERS30140362) and `mags.tsv SAMPLE` was updated to use them. Bins have since been submitted and accessioned.
 
 **Single-bin isolates and thermophilic (131+65 = 196 samples):** submitted only in assemblies.tsv as `clone or isolate`; no separate bin entry in mags.tsv because the assembly IS the genome.
 
@@ -255,7 +270,7 @@ Source: hifiasm does not write a coverage file like Flye. Options:
 
 **Action needed:** inspect one hifiasm GFA to see if `rd:i:` tags are present before deciding.
 
-### Bins (548 binned metagenomes) — ✅ COMPLETE (2026-05-02)
+### Bins (543 binned metagenomes) — ✅ COMPLETE (2026-05-02)
 
 Script: `fill_mags_coverage.py`. Three depth sources resolved in order per bin:
 
@@ -300,8 +315,8 @@ For primary metagenome and binned metagenome assemblies, the citable accession i
 
 | Script | Purpose |
 |---|---|
-| `02_generate_assembly_tsvs.py` | Generate assemblies.tsv (349 rows) and mags.tsv (548 rows) |
-| `fill_mags_coverage.py` | Fill COVERAGE for all 548 bins (3 depth sources) |
+| `02_generate_assembly_tsvs.py` | Generate assemblies.tsv (349 rows) and mags.tsv (543 rows) |
+| `fill_mags_coverage.py` | Fill COVERAGE for all 543 bins (3 depth sources) |
 | `generate_taxon_registration.py` | Generate taxon_registration.tsv (64 new taxa) and biosample_taxon_updates.tsv |
 
 Generated files:
@@ -312,26 +327,35 @@ Generated files:
 
 ---
 
-## Pending before submission
+## Remaining work
 
-1. **Register 64 new taxons** — Upload `taxon_registration.tsv` to Webin Portal → Register taxonomy → Register using spreadsheet. ENA will email taxids (3–5 business days). See `biosample_taxon_updates.tsv` for affected ERS accessions.
+The original submission plan is complete except for the 64 taxid-blocked
+primary assemblies (see "Submission progress" above). What remains:
 
-2. **BioSample MODIFY (64 samples)** — Once taxids received, MODIFY BioSamples using `biosample_taxon_updates.tsv`. Same XML MODIFY approach as the 5-sample enrichment fix. Two entries also correct wrong genus registrations (MR59-45: Bacillus→Mesobacillus; MR60-18: Halomonadaceae→Planococcaceae).
+1. **Register 64 new taxons** — `taxon_registration.tsv` uploaded to the Webin
+   Portal; awaiting taxids from ENA RT #868419.
 
-3. **Resolve binned metagenome BioSample requirement** — ENA requires per-bin BioSamples registered via the binned metagenome checklist with `sample derived from` attribute. Current mags.tsv SAMPLE column uses culture ERS accessions. Confirm with ENA helpdesk or register 548 binned BioSamples. **Do not submit bins until resolved.**
+2. **BioSample MODIFY (64 samples)** — once taxids land, MODIFY the 64 BioSamples
+   using `biosample_taxon_updates.tsv` (same XML MODIFY as the 5-sample enrichment
+   fix; see `BIOSAMPLE_MODIFY_NEEDED.md`). Two entries also correct wrong genus
+   registrations (MR59-45: Bacillus→Mesobacillus; MR60-18: Halomonadaceae→Planococcaceae).
 
-4. ~~**Calculate COVERAGE for mags.tsv**~~ ✅ Done (2026-05-02) — `fill_mags_coverage.py`, all 548 bins filled.
+3. **Submit the 64 primary assemblies** — after the MODIFY, build manifests and
+   submit. They are all `clone or isolate`, so each receives a GCA\_ accession.
 
-5. ~~**Fill RUN_REF for mags.tsv**~~ ✅ Done (2026-05-02) — each bin inherits the ERR of its parent assembly (joined via `parent_assembly_name`). D-series ONT/PacBio bins correctly split to separate runs.
+4. **Harvest accessions into the TSVs** — fold the ENA accessioning emails into
+   `assemblies.tsv` / `mags.tsv` and the Zenodo `genomes.tsv` (GCA\_ for
+   clone-or-isolate; ERZ for the metagenome-type assemblies).
 
-6. **Build Webin-CLI manifests** — Generate one manifest per row for both TSVs. Validate with Webin-CLI before submitting.
-
-7. **Parent assembly first** — Submit all 349 primary assemblies (assemblies.tsv), collect ERZ accessions, then submit 548 bins (mags.tsv) with `parent_ena_assembly_accession` populated.
+Complete: coverage, RUN_REF, manifests, binned-BioSample registration, the
+284-primary submission, and the 543-bin submission.
 
 ---
 
 ## After submission
 
-- Record ERZ accessions in both TSVs
-- Update paper §3 Data Records and §5 Data Availability
-- Note: cite PRJEB111735 + SAMEAxxxxxx for metagenome assemblies; GCA\_ only for isolate assemblies once processed
+- Fold ENA accessions into `assemblies.tsv` / `mags.tsv` as the emails arrive
+  (GCA\_ for clone-or-isolate; ERZ for primary/binned metagenome).
+- Update paper §3 Data Records and §5 Data Availability.
+- Cite PRJEB111735 + SAMEAxxxxxx for metagenome-type assemblies; GCA\_ for
+  clone-or-isolate assemblies.

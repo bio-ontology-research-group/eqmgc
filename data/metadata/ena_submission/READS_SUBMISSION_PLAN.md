@@ -1,6 +1,6 @@
 # ENA Reads Submission — RAK-PR
 
-Status as of 2026-04-28.
+Status as of 2026-05-20.
 
 ---
 
@@ -31,14 +31,16 @@ Webin-CLI jar: `../../../webin-cli.jar` (relative to this folder) — placed at 
 
 ---
 
-## Current state (2026-04-29)
+## Current state (2026-05-20)
+
+Reads submission is **complete** — all 349 runs deposited under `PRJEB111735`,
+ERR run accessions issued (recorded in `reads_runs.tsv`).
 
 - [x] `reads_runs.tsv` complete — 349 rows with all metadata + FASTQ paths + MD5s (CRLF stripped)
-- [x] FASTQ upload — 341/349 done (all ONT files confirmed on ENA FTP; log rebuilt to reflect this)
-- [ ] FASTQ upload — 8 PacBio files still to upload (`D3_pb`, `D8_pb`, `D9_pb`, `D11_pb`, `D13_pb`, `D16_pb`, `D21_pb`, `D23_pb`)
-- [ ] Generate manifests — run after upload completes
-- [ ] Webin-CLI validate — run after manifests generated
-- [ ] Webin-CLI submit — run after validation passes
+- [x] FASTQ upload — 349/349 on ENA FTP (8 PacBio files completed after the IFS bug fix below)
+- [x] Generate manifests — 349 manifests
+- [x] Webin-CLI validate — all passed
+- [x] Webin-CLI submit — 349 runs submitted; ERR accessions returned
 
 ### Bug fixed (2026-04-29)
 
@@ -48,14 +50,14 @@ Two bugs in `00_upload_ftp.sh` caused the 8 PacBio runs to fail silently:
 
 2. **Log overwrite on rerun** — the script used `>` to initialise the log, wiping all previous OK entries on every restart and defeating the skip logic. Fixed: log is only created if it does not already exist.
 
-To complete the upload (8 PacBio files only):
-```bash
-WEBIN_PASS='yourpassword' sbatch data/metadata/ena_submission/00_upload_ftp.sh
-```
+After the fix the 8 PacBio uploads completed and the full submission proceeded.
 
 ---
 
-## Workflow
+## Workflow (reference)
+
+The submission is complete; the steps below are kept as a reference for how it
+was run / how to re-run if needed.
 
 ### 1. Upload FASTQs
 
@@ -117,8 +119,7 @@ bash data/metadata/ena_submission/02_submit_webin.sh 'yourpassword' submit
 
 ---
 
-## After submission
+## After submission — done
 
-- Record SRA run accessions (ERR...) in `reads_runs.tsv` (`ena_run_accession` column)
-- Update paper_notes.md §10 ENA status
-- Next: submit genome assemblies (WGS) and MAGs separately
+- ERR run accessions recorded in `reads_runs.tsv` (`ena_run_accession` column).
+- Genome assemblies and bins submitted separately — see `ASSEMBLIES_SUBMISSION_PLAN.md`.

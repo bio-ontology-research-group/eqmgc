@@ -29,7 +29,9 @@ bash pipeline/01_genome_qc/run_pipeline.sh --dry-run # preview without launching
 sbatch pipeline/02_dereplication/drep.sh             # re-derplicates whole catalogue at 95% ANI
 sbatch pipeline/03_phylogeny/gtdbtk_reps.sh          # MSA on dRep reps
 sbatch pipeline/03_phylogeny/iqtree.sh               # tree from MSA
-sbatch pipeline/04_pangenome/ppanggolin.sh data/all_genomes_gff3.tsv
+# pangenome graphs — PGGB, one per dRep species cluster (see pipeline/04_pangenome/README.md)
+python pipeline/04_pangenome/01_select_clusters.py && python pipeline/04_pangenome/02_prepare_fastas.py
+sbatch pipeline/04_pangenome/03_sbatch_pggb.sh
 
 # KG generators (run sequentially, from kg/ — order matters, gen N reads maps from gen N-1)
 conda activate kg && cd /ibex/scratch/projects/c2014/alelopezv/eqmgc/kg
@@ -91,6 +93,6 @@ GTDB-Tk reference DB: `/ibex/reference/KSL/gtdb-tk/release226/` (path baked into
 
 ## What's *not* in this repo
 
-- Functional annotation (Bakta, eggNOG, DRAM) runs in a separate folder; only the GFF3 outputs are consumed here for PPanGGOLiN.
+- Functional annotation (Bakta, eggNOG, DRAM) runs in a separate folder and is not consumed by this pipeline — PGGB builds pangenome graphs directly from the assembled genomes.
 - Historical batch QC outputs live in `eq_atlas/` (scratch, not this repo). Their metrics have already been extracted into `inputs.tsv`/`catalogue.tsv`.
 - The companion RAK data paper KG lives at `/ibex/scratch/projects/c2014/alelopezv/empty-quarter/`, not here. The RAK-PR KG shares its `https://rubalkhali.science/kb/` namespace.

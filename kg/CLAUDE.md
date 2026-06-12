@@ -170,8 +170,9 @@ Coverage (`RAK_0000216` mean depth of coverage, `RAK_2000106 hasMeanDepthOfCover
 duplicate sequenced with HMW kits (Monarch, Nanobind), requiring a second extraction. The D_ONT
 and D_PacBio runs of the same D-series share **one** DNA extract individual — except Ht-29 D3,
 where D3_ONT (Nanobind) and D3_PacBio (Monarch) used different kits → two separate extract rows.
-4 additional placeholder rows exist for assembly-failed thermophilic samples (D1_1, D1_4, D1_5,
-D2_3) with empty `run_aliases`; total rows in file = 346, unique sequenced extracts = 342.
+`DNA_extraction.tsv` holds 342 rows, one per sequenced extract. (4 placeholder rows for
+assembly-failed thermophilic samples D1_1/D1_4/D1_5/D2_3 were removed 2026-05-13 — those
+samples were also dropped from the ENA BioSample submission.)
 
 `DNA_extraction.tsv` is keyed by `extraction_id` (one row per extraction event):
 - Regular run → `extraction_id = {sample_name}_dna`
@@ -326,7 +327,7 @@ uses a single shape ref for the same reason.
 | `data/metadata/ena_submission/cultures_ena.tsv` | gen 04 (pending) | tax_id for clone-or-isolate genomes |
 | `data/metadata/ena_submission/binned_biosamples.tsv` | gen 04 (pending) | tax_id for primary-metagenome MAGs; ERS accessions |
 | `results/drep/data_tables/Cdb.csv` + `Wdb.csv` | gen 05 | dRep species clusters |
-| `data/metadata/DNA_extraction.tsv` | gen 06 | 342 DNA extracts (346 rows incl. 4 placeholders); keyed by extraction_id ({sample}_dna scheme) |
+| `data/metadata/DNA_extraction.tsv` | gen 06 | 342 DNA extracts (one row each); keyed by extraction_id ({sample}_dna scheme) |
 
 ---
 
