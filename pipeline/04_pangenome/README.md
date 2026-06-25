@@ -23,7 +23,7 @@ holds genomes at ≥95% ANI, which is within PGGB's intended regime
 | 2 | `02_prepare_fastas.py` | `results/pangenome/inputs/<SC_NNN>/<SC_NNN>.fa.gz` (PanSN-renamed bundle) + `members.tsv` |
 | 3 | `03_sbatch_pggb.sh` | `results/pangenome/graphs/<SC_NNN>/*.smooth.final.gfa` |
 | 4 | `04_collect_stats.py` | `results/pangenome/graph_stats.tsv` |
-| 5 | `05_stage_for_deposit.py` | `results/pangenome/deposit/` (Zenodo-ready layout, canonical `SC_NNN.*` filenames) |
+| 5 | `05_stage_for_deposit.py` | `results/pangenome/release/` (Zenodo-ready layout, canonical `SC_NNN.*` filenames) |
 
 ## How to run
 

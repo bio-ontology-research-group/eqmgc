@@ -812,20 +812,6 @@ ORDER BY DESC(?completeness)
 
 \newpage
 
-# Pending Schema Decisions
-
-<!-- AUTO-GEN:pending -->
-| Item | Detail | Action |
-|------|--------|--------|
-| NCBITaxon typing on genome nodes | 64 novel strains submitted to NCBI; taxids pending. Routing key = ASSEMBLY_TYPE in assemblies.tsv: clone-or-isolate → cultures_ena.tsv (tax_id, join via sample_alias); primary-metagenome → binned_biosamples.tsv (tax_id, join via sample_alias=genome_id). Note: metadata track and ASSEMBLY_TYPE do not always match — always use ASSEMBLY_TYPE. | Add rdf:type obo:NCBITaxon_{tax_id} to GenomeAssembly and MAG nodes in gen 04 once taxids received |
-| ENA primary-assembly accessions for 64 novel strains | 284 of 348 primary assemblies submitted (ERZ29431745–ERZ29433705). 543 MAG bins submitted with ERZ accessions folded into mags.tsv. Remaining 64 primary assemblies are blocked on the novel-taxid request (ENA RT #868419); reads (ERR) are complete.
- | After taxids land, modify the 64 BioSamples, submit primaries, fill ena_assembly_accession in assemblies.tsv |
-| DNA extraction missing concentrations | DNA_extraction.tsv now 342 rows (4 assembly-failed thermophilic placeholders D1_1/D1_4/D1_5/D2_3 removed 2026-05-13). 20 rows still have empty concentration: 16 D-series HMW + sample11/12/14/31 (data requested); 18 MR59/MR60 (data not available); 3 intentionally empty (D3_6/R2_10/S1_9 TOO HIGH). Gen 06 skips empty concentrations.
- | Fill concentrations when data received; re-run gen 06 |
-<!-- END-AUTO-GEN:pending -->
-
-\newpage
-
 # Generation and Deposit
 
 ```bash

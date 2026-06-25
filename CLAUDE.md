@@ -1,27 +1,28 @@
-# CLAUDE.md
+# CLAUDE.md — repository architecture and contributor guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Architecture overview and operating conventions for the RAK-PR processing
+pipeline. Useful for both human contributors and AI coding assistants.
 
 ## What this repo is
 
-The **active processing pipeline** for the Rub' al-Khali Pangenome Reference (RAK-PR) — a data paper assembling 722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert. This is *not* a record of historical processing — prior batch outputs are archived under `/ibex/scratch/projects/c2014/alelopezv/eq_atlas/`.
+The active processing pipeline for the Rub' al-Khali Pangenome Reference (RAK-PR), a Scientific Data resource paper assembling 722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert.
 
 The repo contains four logically separate workstreams that share metadata but are run independently:
 
 1. **`pipeline/`** — SLURM-based genome QC → dereplication → phylogeny → pangenome
 2. **`validation/kraken2/`** — read-classification benchmark on 554 soil metagenomes
-3. **`kg/`** — OWL 2 DL knowledge graph generation (has its own `CLAUDE.md` — read it before touching `kg/`)
+3. **`kg/`** — OWL 2 DL knowledge graph generation (see its own `CLAUDE.md` before touching `kg/`)
 4. **`data/metadata/ena_submission/`** — ENA Webin submission scripts and manifests
 
-## Where things actually run
+## Where things run
 
-The repository is checked out under `/ibex/project/...` but **all pipelines run from the scratch mirror** at `/ibex/scratch/projects/c2014/alelopezv/eqmgc/`. `config.sh` hardcodes `BASE_DIR` to that path, and the SLURM scripts source it. Always `cd` to the scratch path before running pipeline scripts (`results/` and `logs/` are written there and are gitignored).
+All pipelines run from a single working directory, configured via `config.sh` (`BASE_DIR` variable). Adjust `BASE_DIR` to point at your local checkout. The SLURM scripts source `config.sh`; always `cd "$BASE_DIR"` before launching pipeline scripts (`results/` and `logs/` are written there and are gitignored).
 
 ## Common commands
 
 ```bash
 # Genome QC pipeline — 8-job SLURM DAG, processes all rows with status=pending
-cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
+cd "$BASE_DIR"
 bash pipeline/01_genome_qc/run_pipeline.sh           # submit all pending
 bash pipeline/01_genome_qc/run_pipeline.sh --dry-run # preview without launching
 
@@ -34,7 +35,7 @@ python pipeline/04_pangenome/01_select_clusters.py && python pipeline/04_pangeno
 sbatch pipeline/04_pangenome/03_sbatch_pggb.sh
 
 # KG generators (run sequentially, from kg/ — order matters, gen N reads maps from gen N-1)
-conda activate kg && cd /ibex/scratch/projects/c2014/alelopezv/eqmgc/kg
+conda activate kg && cd "$BASE_DIR/kg"
 python 01_generate_tbox.py
 python 02_generate_sites_env_samples.py
 python 03_generate_culture_samples.py
@@ -94,5 +95,5 @@ GTDB-Tk reference DB: `/ibex/reference/KSL/gtdb-tk/release226/` (path baked into
 ## What's *not* in this repo
 
 - Functional annotation (Bakta, eggNOG, DRAM) runs in a separate folder and is not consumed by this pipeline — PGGB builds pangenome graphs directly from the assembled genomes.
-- Historical batch QC outputs live in `eq_atlas/` (scratch, not this repo). Their metrics have already been extracted into `inputs.tsv`/`catalogue.tsv`.
-- The companion RAK data paper KG lives at `/ibex/scratch/projects/c2014/alelopezv/empty-quarter/`, not here. The RAK-PR KG shares its `https://rubalkhali.science/kb/` namespace.
+- Historical batch QC outputs from prior processing rounds. Their per-genome metrics have already been extracted into `inputs.tsv`/`catalogue.tsv`/`data/all_qc_results.tsv`.
+- The base Rub' al-Khali knowledge graph (introduced by the companion data paper). RAK-PR's KG modules extend that graph and share its namespace (`https://rubalkhali.science/kb/`); see [`https://rubalkhali.science/sparql`](https://rubalkhali.science/sparql).

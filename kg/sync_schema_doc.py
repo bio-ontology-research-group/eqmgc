@@ -90,16 +90,6 @@ def build_data_sources_table(schema):
     return "\n".join(rows)
 
 
-def build_pending_table(schema):
-    rows = ["| Item | Detail | Action |",
-            "|------|--------|--------|"]
-    for p in schema.get("pending", []):
-        rows.append(
-            f"| {p['item']} | {p.get('detail','')} | {p.get('action','')} |"
-        )
-    return "\n".join(rows)
-
-
 def main():
     schema = yaml.safe_load(SCHEMA.read_text())
     text   = DOC.read_text()
@@ -110,7 +100,6 @@ def main():
         "object-props":  build_object_props_table(schema),
         "software":      build_software_table(schema),
         "data-sources":  build_data_sources_table(schema),
-        "pending":       build_pending_table(schema),
     }
 
     for tag, content in updates.items():

@@ -20,6 +20,24 @@ Functional annotation (Bakta, eggNOG, DRAM) runs externally in a separate folder
 
 ---
 
+## Resources and citation
+
+| Resource | Location |
+|---|---|
+| Paper | Scientific Data (DOI pending) |
+| Genome assemblies, reads, MAGs | ENA study [`PRJEB111735`](https://www.ebi.ac.uk/ena/browser/view/PRJEB111735) |
+| Curated data deposit (joined tables, knowledge graph, pangenome graphs) | Zenodo (DOI pending) |
+| Live SPARQL endpoint for the knowledge graph | [https://rubalkhali.science/sparql](https://rubalkhali.science/sparql) |
+| Code snapshot (this repository) | Zenodo DOI minted automatically on each GitHub release |
+
+This repository contains the **analysis code**. End-user research data (joined per-genome table, knowledge-graph Turtle files, pangenome GFAs) live in the Zenodo data deposit. Raw sequencing data, primary assemblies, and metagenome-assembled bins are at ENA.
+
+## License
+
+Released under the MIT License — see [`LICENSE`](LICENSE). You may use, copy, modify and distribute this code (including for commercial purposes) provided you retain the copyright notice and the license text.
+
+---
+
 ## Directory structure
 
 ```

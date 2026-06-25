@@ -70,7 +70,7 @@ Do NOT run generators during planning; only run after the plan is fully agreed.
 
 ```bash
 conda activate kg
-cd /ibex/scratch/projects/c2014/alelopezv/eqmgc/kg
+cd "$BASE_DIR/kg"
 python 01_generate_tbox.py
 python 02_generate_sites_env_samples.py   # writes output/maps/env_sample_map.tsv
 python 03_generate_culture_samples.py     # reads env_sample_map.tsv; writes culture_sample_map.tsv
@@ -170,9 +170,7 @@ Coverage (`RAK_0000216` mean depth of coverage, `RAK_2000106 hasMeanDepthOfCover
 duplicate sequenced with HMW kits (Monarch, Nanobind), requiring a second extraction. The D_ONT
 and D_PacBio runs of the same D-series share **one** DNA extract individual — except Ht-29 D3,
 where D3_ONT (Nanobind) and D3_PacBio (Monarch) used different kits → two separate extract rows.
-`DNA_extraction.tsv` holds 342 rows, one per sequenced extract. (4 placeholder rows for
-assembly-failed thermophilic samples D1_1/D1_4/D1_5/D2_3 were removed 2026-05-13 — those
-samples were also dropped from the ENA BioSample submission.)
+`DNA_extraction.tsv` holds 342 rows, one per sequenced extract.
 
 `DNA_extraction.tsv` is keyed by `extraction_id` (one row per extraction event):
 - Regular run → `extraction_id = {sample_name}_dna`
@@ -196,14 +194,10 @@ on the **value individual only**, never on the quality. Bidirectional edges betw
 more accurate than Nanodrop for sequencing libraries. Samples with "TOO HIGH" Qubit readings
 have empty concentration (not substituted with Nanodrop): D3_6, R2_10, S1_9.
 
-The companion's DNA generator was refactored from the collapsed pattern (single PATO_0000033
-individual carrying both quality and value) to this full split during the 2026-05-07 audit;
-RAK-PR's gen 06 was updated to match in this same modeling pass.
-
 ### Companion classes reused
-See `schema.yml` `companion_reuse` section. Key: do NOT redefine companion classes in
-RAK-PR TBox. Do NOT reuse `RAK_0000071–0073` (conflicting axioms in deployed KG;
-PI informed 2026-05-05).
+See `schema.yml` `companion_reuse` section. Key: do not redefine the reused classes in
+the RAK-PR TBox. Do not reuse `RAK_0000071`–`RAK_0000073`: the deployed graph carries
+conflicting axioms for those IRIs, and the conflict is documented in the project tracker.
 
 ### Assembly hierarchy
 `RAK_0000203` (genome assembly) and `RAK_0000217` (metagenome assembly) are **siblings**
@@ -220,9 +214,9 @@ convention — sampling does not consume the site). `samplingProc hasOutput→En
 
 ### QC measurement pattern (canonical 4-individual split)
 Genome QC values (CheckM2 completeness, BUSCO completeness, contamination) follow the
-**BFO-realist measurement reification pattern** from companion `docs/MEASUREMENT_PATTERN.md`
-(PI audit 2026-05-07). Coverage uses a simpler direct `hasAttribute` pattern (it's a
-computed statistic, not a measurement of a quality).
+**BFO-realist measurement reification pattern**: bearer / quality / value / process.
+Coverage uses a simpler direct `hasAttribute` pattern (it is a computed statistic, not
+a measurement of an underlying quality).
 
 Four individuals per measurement: bearer (genome) / quality / value / process.
 - **Bearer**: `RAK_0000203` (assembly) or `RAK_0000204` (MAG) — `RAK_7200001+` / `RAK_7400001+`
@@ -273,42 +267,38 @@ in the KG. Sparse coverage (72/349, 21%), low query value, and ENA chromlists ar
 source. Adding KG subclasses would create asymmetric metadata. Mention topology in paper text
 where the catalogue is described, not in RDF.
 
-### Jena ShEx 4.10 validation gotchas (2026-05-19)
-Three pitfalls that *will* cause confusing failures if a future contributor edits
-`kg/shex/*.shex` or the sbatch wrappers without knowing them:
+### Jena ShEx 4.10 validation gotchas
+Three pitfalls that cause confusing failures if `kg/shex/*.shex` or the sbatch
+wrappers are edited without knowing them:
 
 1. **Mutual recursion between shapes** (e.g. `Value ↔ Quality`, `Value ↔ Process`)
-   does not validate reliably at our data scale. Symptom: "Cardinality violation
-   min=1: 0" on every focus, or OOM at large heap. Fix: pick the canonical direction
-   (see companion `docs/MEASUREMENT_PATTERN.md` §"ShEx schema" gotcha #2) and use
-   `IRI` (not `@<#Shape>`) for the reverse edge. RAK-PR keeps `Value → Quality`
-   and `Process → Value` as full shape-checks; `Quality → Value` and
-   `Value → Process` are plain `IRI`.
+   does not validate reliably at this data scale. Symptom: "Cardinality violation
+   min=1: 0" on every focus, or out-of-memory at large heap. Fix: pick the canonical
+   direction and use `IRI` (not `@<#Shape>`) for the reverse edge. RAK-PR keeps
+   `Value → Quality` and `Process → Value` as full shape-checks; `Quality → Value`
+   and `Value → Process` are plain `IRI`.
 2. **`IRI ?` / `LITERAL ?` / `xsd:* ?`** (cardinality 0..1) are reported as
    "Cardinality violation min=1: 0" when the data has 0 occurrences. `IRI {0,1}`
-   has the same bug. Fix: write `*` instead of `?`. Generator emits 0 or 1 by
-   construction so widening is safe. All shex files have header comments.
-3. **Path canonicalisation through the `/ibex/scratch/projects → /ibex/project`
-   symlink**: Java's `Paths.get()` keeps absolute paths as typed but resolves
-   relative paths through the symlink. The schema BASE IRI and the shape-map
-   shape IRIs must match exactly or every lookup fails with "No such shape".
-   The three sbatch wrappers (`kg/validation/run_*.sh`) and `build_shape_maps.py`
-   pin `REPO=/ibex/scratch/projects/c2014/alelopezv/eqmgc` as a constant to
-   guarantee scratch-form paths everywhere. Do **not** "tidy" this to dynamic
-   path resolution — under sbatch, `$0` resolves to `/var/spool/slurmd/...`.
+   has the same bug. Fix: write `*` instead of `?`. Generators emit 0 or 1 by
+   construction so widening is safe; all shex files carry header comments noting this.
+3. **Path canonicalisation through filesystem symlinks**: Java's `Paths.get()`
+   keeps absolute paths as typed but resolves relative paths through symlinks.
+   The schema BASE IRI and the shape-map shape IRIs must match exactly or every
+   lookup fails with "No such shape". The sbatch wrappers (`kg/validation/run_*.sh`)
+   and `build_shape_maps.py` pin a single canonical path form as a constant to
+   guarantee consistency. Do not "tidy" this to dynamic path resolution — under
+   sbatch, `$0` resolves to a SLURM spool path.
 
-After these fixes the 7-module shex validation finishes in ~13 s at 12 GB heap
-(`sbatch kg/validation/run_validation.sh`, 16 GB SBATCH alloc).
+After these fixes the 7-module ShEx validation finishes in ~13 s at 12 GB heap
+(`sbatch kg/validation/run_validation.sh`, 16 GB SBATCH allocation).
 
-### Same-predicate OneOf alternations in ShEx (2026-05-19)
-`(sio:SIO_000291 @<#A> | sio:SIO_000291 @<#B>)` triggers a combinatorial
-search in Jena ShEx 4.10 that scales poorly. Pattern used in RAK-PR for QC
-process targets (genome assembly or MAG): replace with a single shape ref
-to a thin union shape (`<#QCTargetShape>`) that enumerates the accepted
-`rdf:type` values. The per-shape detail of each target is independently
-validated via its own shape-map focus, so the union shape only needs the
-type discriminator. Companion's reference `tests/measurement_pattern/measurement.shex`
-uses a single shape ref for the same reason.
+### Same-predicate OneOf alternations in ShEx
+`(sio:SIO_000291 @<#A> | sio:SIO_000291 @<#B>)` triggers a combinatorial search
+in Jena ShEx 4.10 that scales poorly. Pattern used in RAK-PR for QC process
+targets (genome assembly or MAG): replace with a single shape ref to a thin
+union shape (`<#QCTargetShape>`) that enumerates the accepted `rdf:type` values.
+The per-shape detail of each target is independently validated via its own
+shape-map focus, so the union shape only needs the type discriminator.
 
 ---
 
@@ -331,50 +321,26 @@ uses a single shape ref for the same reason.
 
 ---
 
-## Pending items (as of 2026-05-07)
+## Related resources
 
-### Schema-side (actionable)
-1. **Run all generators + ShEx validation + ELK consistency check** — saved for end of schema work.
+The base Rub' al-Khali knowledge graph that RAK-PR extends is described in the
+companion data paper and served live at:
 
-### External blockers
-3. **NCBITaxon typing on genome nodes** — blocked on 64 novel NCBI taxids (submitted; pending)
-4. **`binned_biosamples.tsv` ENA submission** — file created; awaiting taxids then submit
-5. **ENA assembly accessions** — fill `ena_assembly_accession` in assemblies.tsv/mags.tsv after submission
-6. **Missing DNA concentrations** — D-series HMW (16 rows) + sample11/12/14/31 (4) — awaiting colleague data; 18 MR thermophilic confirmed unavailable; 3 TOO HIGH (D3_6, R2_10, S1_9) intentionally empty.
+- Namespace: `https://rubalkhali.science/kb/` (shared with RAK-PR)
+- SPARQL endpoint: [`https://rubalkhali.science/sparql`](https://rubalkhali.science/sparql)
+- Web portal: [`https://rubalkhali.science/`](https://rubalkhali.science/)
 
----
-
-## Companion KG reference
-
-The companion RAK data paper KG is in **`/ibex/scratch/projects/c2014/alelopezv/empty-quarter/`**
-(confirmed in `empty-quarter-workbench/README.md`: "Empty Quarter knowledge graph: `~/Public/software/empty-quarter/`").
-The workbench (`empty-quarter-workbench/`) is the WGS data paper analysis repo — it has no KG
-generators and is not the reference for modeling decisions.
-
-- Namespace: `https://rubalkhali.science/kb/` (same as RAK-PR)
-- SPARQL endpoint: `https://rubalkhali.science/sparql`
-- Companion KG source: `/ibex/scratch/projects/c2014/alelopezv/empty-quarter/`
-
-Key files to check when verifying modeling patterns:
-
-| File | What it shows |
-|------|---------------|
-| `src/ontology/tsv_to_rdf_site_metadata.py` | GeoSPARQL Point pattern for sites (confirmed: `owl:NamedIndividual + sf:Point + rdfs:label + asWKT`) |
-| `scripts/rdf/generate_samples_abox.groovy` | Companion env sample + ENVO annotation pattern |
-| `scripts/rdf/generate_dna_abox.groovy` | DNA extraction process chain (kit, concentration, agent) |
-| `scripts/rdf/generate_qc_abox.groovy` | QC measurement value pattern |
-| `scripts/rdf/generate_taxonomy_abox.groovy` | Companion taxonomy assignment pattern |
-| `scripts/rdf/update_rubalkhali_ontology.groovy` | TBox class definitions; verified parent IRIs |
-| `src/ontology/scripts/validate_elk.groovy` | ELK reasoner validation approach |
+RAK-PR's TBox extension and ABox modules merge into this shared graph. The
+modules can be downloaded from the Zenodo deposit accompanying the RAK-PR
+paper or queried directly via the live endpoint above.
 
 ---
 
-## What NOT to do
+## Editing rules
 
-- Do not edit AUTO-GEN blocks in `RAKPR_KG_schema.md` directly — use schema.yml + sync
-- Do not assert ontology IDs (SIO, ENVO, UO) without verifying from the paper PDF or repo in the current session
-- Do not run scripts during planning — only after plan is agreed
-- Do not reuse `RAK_0000071–0073`
-- Do not add `owl:sameAs` for the 5 sampling sites (same namespace, not needed)
-- Do not annotate culture samples with NCBITaxon (taxonomy is at genome level)
-- Do not create ENVO intermediate named individuals (use direct property assertions)
+- Edit `schema.yml` first; run `python sync_schema_doc.py` to refresh AUTO-GEN blocks in `RAKPR_KG_schema.md`. Do not edit AUTO-GEN blocks by hand.
+- Do not redefine reused classes in the RAK-PR TBox. The reuse list is in `schema.yml` under `companion_reuse`.
+- Do not reuse `RAK_0000071`–`RAK_0000073` (conflicting axioms in the deployed graph).
+- Do not add `owl:sameAs` for the 5 sampling sites — the shared namespace makes the IRIs identical already.
+- Do not annotate culture samples with NCBITaxon. Taxonomy lives at the genome / MAG level only.
+- Do not create intermediate ENVO named individuals; use direct property assertions (see "ENVO annotation pattern" above).
