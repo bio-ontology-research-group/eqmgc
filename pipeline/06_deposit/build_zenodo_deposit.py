@@ -111,48 +111,54 @@ def load_drep_membership() -> tuple[dict, dict, dict]:
     return genome_to_cluster, cluster_to_rep, sc_id_for_cluster
 
 
-def load_ena_accessions() -> dict[str, dict]:
-    """genome_id -> {ena_run_accession, ena_assembly_accession, ena_biosample_accession}.
+def load_ena_and_culture_map() -> tuple[dict[str, dict], dict[str, str]]:
+    """Return (genome_id -> ENA accessions, genome_id -> source culture name).
 
-    Combines assemblies.tsv (isolate route) and mags.tsv (MAG route).
+    The culture name is the parent BioSample's alias from assemblies.tsv /
+    mags.tsv (e.g. "C-14" for the MAG D11_ont.1), not a string-split of the
+    genome_id, so D-series genomes resolve to the correct enrichment culture.
     """
-    out: dict[str, dict] = {}
+    ena: dict[str, dict] = {}
+    culture: dict[str, str] = {}
 
     asm = read_tsv(REPO_ROOT / "data" / "metadata" / "ena_submission" / "assemblies.tsv")
     for r in asm:
         if r.get("ASSEMBLY_TYPE", "").strip() != "clone or isolate":
             continue
         gid = r["sample_alias"]
-        out[gid] = {
+        ena[gid] = {
             "ena_run_accession": r.get("RUN_REF", ""),
             "ena_assembly_accession": r.get("ena_assembly_accession", ""),
             "ena_biosample_accession": r.get("SAMPLE", ""),
         }
+        culture[gid] = gid  # single-organism assembly: genome_id == culture alias
 
     mags = read_tsv(REPO_ROOT / "data" / "metadata" / "ena_submission" / "mags.tsv")
     for r in mags:
         gid = r["genome_id"]
-        out[gid] = {
+        ena[gid] = {
             "ena_run_accession": r.get("RUN_REF", ""),
             "ena_assembly_accession": r.get("ena_assembly_accession", ""),
             "ena_biosample_accession": r.get("SAMPLE", ""),
         }
-    return out
+        culture[gid] = r.get("sample_alias", "")  # MAG's parent culture
+    return ena, culture
 
 
-def derive_source_culture(genome_id: str, batch: str) -> str:
-    """Map a genome_id to its source culture name.
+def load_culture_to_env_and_site() -> tuple[dict[str, str], dict[str, str]]:
+    """Return (culture_name -> env_sample_name, env_sample_name -> site)."""
+    culture_env: dict[str, str] = {}
+    for fname in ("metadata_isolates.tsv", "metadata_enrichments.tsv",
+                  "metadata_thermophilic.tsv"):
+        for r in read_tsv(REPO_ROOT / "data" / "metadata" / fname):
+            if r.get("sample_name") and r.get("env_sample_name"):
+                culture_env[r["sample_name"]] = r["env_sample_name"]
 
-    Isolates and thermophilic genomes typically share name with their culture.
-    MAGs use a ``{culture}.{bin}`` pattern (e.g. C-14.1 -> C-14).
-    D-series MAGs use ``{Dxx_platform}.{bin}`` (e.g. D11_ont.1) where the
-    BioSample is the parent enrichment culture (e.g. C-14); the precise mapping
-    requires the ENA assemblies.tsv but for the deposit table the leading
-    segment before the final dot is a sufficient operational handle.
-    """
-    if "." in genome_id:
-        return genome_id.rsplit(".", 1)[0]
-    return genome_id
+    env_site: dict[str, str] = {}
+    for r in read_tsv(REPO_ROOT / "data" / "metadata" / "env_samples.tsv"):
+        if r.get("sample_id") and r.get("site"):
+            env_site[r["sample_id"]] = r["site"]
+    return culture_env, env_site
 
 
 def derive_cultivation_track(batch: str) -> str:
@@ -169,22 +175,36 @@ def derive_cultivation_track(batch: str) -> str:
 # ----------------------------------------------------------------------------
 
 def build_genomes_tsv() -> int:
-    """One row per catalogue genome (722)."""
+    """One row per catalogue genome (722). Joins QC metrics, dRep membership,
+    ENA accessions, and the parent environmental sample (which carries site,
+    coordinates and ENVO terms in sites_environments.tsv)."""
     catalogue = load_qc_catalogue()
     g2c, c2r, sc_for_c = load_drep_membership()
-    ena = load_ena_accessions()
+    ena, genome_to_culture = load_ena_and_culture_map()
+    culture_env, _ = load_culture_to_env_and_site()
     rep_set = set(c2r.values())
 
     out = []
+    n_env_resolved = 0
     for r in catalogue:
         gid = r["genome_id"]
         secondary_cluster = g2c.get(gid, "")
         sc_id = sc_for_c.get(secondary_cluster, "")
         accessions = ena.get(gid, {})
+        culture = genome_to_culture.get(gid, "")
+        if not culture and "." in gid:
+            # Fallback: catalogue.tsv carries bin-style suffix for a few Pass-2
+            # reclassified genomes whose stripped name is the actual culture
+            # alias in assemblies.tsv. Strip the trailing .NN.
+            culture = gid.rsplit(".", 1)[0]
+        env_sample = culture_env.get(culture, "")
+        if env_sample:
+            n_env_resolved += 1
         out.append({
             "genome_id": gid,
             "cultivation_track": derive_cultivation_track(r.get("batch", "")),
-            "source_culture": derive_source_culture(gid, r.get("batch", "")),
+            "source_culture": culture,
+            "parent_environmental_sample": env_sample,
             "quality_tier": r.get("quality_tier", ""),
             "checkm2_completeness": r.get("checkm2_completeness", ""),
             "checkm2_contamination": r.get("checkm2_contamination", ""),
@@ -203,7 +223,9 @@ def build_genomes_tsv() -> int:
         })
 
     cols = [
-        "genome_id", "cultivation_track", "source_culture", "quality_tier",
+        "genome_id", "cultivation_track", "source_culture",
+        "parent_environmental_sample",
+        "quality_tier",
         "checkm2_completeness", "checkm2_contamination",
         "busco_complete", "busco_duplicated",
         "has_16S", "has_23S", "has_5S", "n_trnas",
@@ -211,6 +233,7 @@ def build_genomes_tsv() -> int:
         "ena_biosample_accession", "ena_run_accession", "ena_assembly_accession",
     ]
     write_tsv(DEPOSIT_DIR / "genomes.tsv", out, cols)
+    print(f"        parent_environmental_sample resolved for {n_env_resolved}/{len(out)} genomes")
     return len(out)
 
 
@@ -393,7 +416,8 @@ One row per catalogue genome. The principal cross-reference for downstream analy
 |---|---|
 | `genome_id` | Unique genome identifier (e.g. `C-14.1`, `MR59-1`, `D11_ont.3`) |
 | `cultivation_track` | `pure-culture isolation`, `selective enrichment`, or `thermophilic isolation` |
-| `source_culture` | Parent culture name; for MAGs, the bin's parent enrichment culture |
+| `source_culture` | Parent culture alias; for MAGs, the bin's parent enrichment culture |
+| `parent_environmental_sample` | Identifier of the environmental sample (join key into `sites_environments.tsv` for site, coordinates, and ENVO descriptors) |
 | `quality_tier` | MIMAG tier: `HQ`, `NC`, or `MQ` |
 | `checkm2_completeness` | CheckM2 v1.0.2 completeness estimate (%) |
 | `checkm2_contamination` | CheckM2 v1.0.2 contamination estimate (%) |
