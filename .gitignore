@@ -63,6 +63,9 @@ kg/RUN_LOG.md
 # Local pending-items / working notes
 PENDING.md
 
+# Zenodo upload walkthrough (personal checklist)
+ZENODO_UPLOAD.md
+
 # Editor cruft
 *.swp
 *.swo
