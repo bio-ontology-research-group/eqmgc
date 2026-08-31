@@ -1,0 +1,24 @@
+# CQ6: Distribution of catalogue genomes across GTDB phyla. Exercises the
+# taxonomy annotation pattern: TaxonomyProcess (RAK_0000221) → TaxAnnotation
+# (RAK_0000222, sio:SIO_001183 statement) carrying RAK_2000110
+# hasGTDBClassification string. Parses the d__/p__ prefixes inline.
+# Expected: a row per unique phylum across the 722 catalogue genomes.
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+
+SELECT ?phylum (COUNT(?genome) AS ?nGenomes)
+WHERE {
+    ?taxProc a rak:RAK_0000221 ;             # taxonomy assignment process
+             sio:SIO_000291 ?genome ;        # hasTarget → genome
+             sio:SIO_000229 ?annotation .    # hasOutput → annotation
+    ?annotation a rak:RAK_0000222 ;
+                rak:RAK_2000110 ?gtdbString . # hasGTDBClassification (full string)
+    BIND( REPLACE( REPLACE(STR(?gtdbString), ".*p__", ""), ";.*", "") AS ?phylum )
+    FILTER( ?phylum != "" )
+}
+GROUP BY ?phylum
+ORDER BY DESC(?nGenomes)

@@ -1,0 +1,23 @@
+# CQ3: For each metagenome assembly (primary metagenome track),
+# count how many MAGs were binned from it.
+# Exercises the binning process chain: metagenome assembly → BinningProcess
+# (RAK_0000218) → MAG (RAK_0000204).
+# Expected: 170 metagenome-assembly rows, total MAG count = 543.
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+
+SELECT ?metasmId (COUNT(?mag) AS ?nMags)
+WHERE {
+    ?metasm a rak:RAK_0000217 ;                  # metagenome assembly
+            dc:identifier ?metasmId .
+    ?binProcess a rak:RAK_0000218 ;              # binning process
+                sio:SIO_000230 ?metasm ;         # hasInput → metasm
+                sio:SIO_000229 ?mag .            # hasOutput → MAG
+    ?mag a rak:RAK_0000204 .
+}
+GROUP BY ?metasmId
+ORDER BY DESC(?nMags)

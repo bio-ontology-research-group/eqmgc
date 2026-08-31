@@ -5,8 +5,16 @@ logs/
 # Internal reports
 reports/
 
-# Validation (in progress)
-validation/
+# Validation — the CODE is tracked (cited in Code Availability).
+# Only outputs, binaries and site-specific file lists are excluded.
+# NB: a bare "validation/" would also match kg/validation/ at any depth.
+validation/kraken2/r1_list.txt
+validation/kraken2/r2_list.txt
+validation/pangenome/tools/
+kg/validation/robot.jar
+kg/validation/*.shexmap
+kg/validation/cq_results/
+kg/validation/.shex_classpath
 
 # BUSCO lineage datasets and reference data
 resources/
@@ -60,11 +68,13 @@ deposit/
 # Personal generator run log
 kg/RUN_LOG.md
 
-# Local pending-items / working notes
-PENDING.md
+# BioSample MODIFY operational artifacts (receipts + review preview; the
+# tracked record is 07_modify_biosamples.py + taxids_received.tsv)
+data/metadata/ena_submission/modify_xml/
+data/metadata/ena_submission/modify_preview.tsv
 
-# Zenodo upload walkthrough (personal checklist)
-ZENODO_UPLOAD.md
+# Local working notes (pending items, Zenodo checklist, audits)
+notes/
 
 # Editor cruft
 *.swp

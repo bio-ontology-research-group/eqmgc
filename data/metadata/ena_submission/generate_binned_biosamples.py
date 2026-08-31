@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Record of the completed ENA submission (543 binned BioSamples registered 2026-05-12);
+site-specific paths are intentional. Not part of the reusable pipeline.
+
 Generate ERC000050 binned metagenome BioSample spreadsheet for 548 bins.
 
 Output: binned_biosamples.tsv — ready for Webin Portal sample registration.

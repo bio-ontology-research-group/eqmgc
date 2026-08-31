@@ -25,8 +25,7 @@ Inputs (read-only):
     kg/output/rakpr_*.ttl, kg/shex/*.shex, kg/IRI_REGISTRY.md, kg/RAKPR_KG_schema.pdf,
     results/pangenome/release/   (produced by pipeline/04_pangenome/05_stage_for_deposit.py)
 
-Usage:
-    cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
+Usage (from the repo root, BASE_DIR in config.sh):
     python3 pipeline/06_deposit/build_zenodo_deposit.py
 
 The script is idempotent and re-runnable; the directories it owns inside
@@ -92,6 +91,34 @@ def load_qc_catalogue() -> list[dict]:
     rows = read_tsv(REPO_ROOT / "data" / "all_qc_results.tsv")
     catalogue = [r for r in rows if r.get("quality_tier") != "LQ"]
     return catalogue
+
+
+def load_catalogue_ids() -> set[str]:
+    """Canonical genome ids. catalogue.tsv is the authoritative registry."""
+    return {r["genome_id"] for r in read_tsv(REPO_ROOT / "catalogue.tsv")
+            if r.get("genome_id")}
+
+
+def canonical_genome_id(gid: str, catalogue_ids: set[str]) -> str:
+    """Map a QC-era genome id onto its canonical catalogue id.
+
+    all_qc_results.tsv records each genome under the id it had at QC time. The
+    five enrichment cultures that assembled to a single complete contig were
+    QC'd as bins (CO-7.1, Ht-24.1, Ht-35.1, NaB-5.1, NaB-P-2.1) and later
+    renamed to the bare culture alias, because ENA has no deposit type for a
+    single bin -- a one-genome assembly must go in as `clone or isolate`, which
+    carries the <alias>_assembly naming. catalogue.tsv, dRep, the pangenome
+    member lists and assemblies.tsv all use the bare form; only the QC sheet
+    still carries the dotted one. Resolving here keeps every join on the
+    authoritative id instead of silently missing those five.
+    """
+    if gid in catalogue_ids:
+        return gid
+    if "." in gid:
+        base = gid.rsplit(".", 1)[0]
+        if base in catalogue_ids:
+            return base
+    return gid
 
 
 def load_drep_membership() -> tuple[dict, dict, dict]:
@@ -184,18 +211,18 @@ def build_genomes_tsv() -> int:
     culture_env, _ = load_culture_to_env_and_site()
     rep_set = set(c2r.values())
 
+    catalogue_ids = load_catalogue_ids()
+
     out = []
     n_env_resolved = 0
     for r in catalogue:
-        gid = r["genome_id"]
+        gid = canonical_genome_id(r["genome_id"], catalogue_ids)
         secondary_cluster = g2c.get(gid, "")
         sc_id = sc_for_c.get(secondary_cluster, "")
         accessions = ena.get(gid, {})
         culture = genome_to_culture.get(gid, "")
         if not culture and "." in gid:
-            # Fallback: catalogue.tsv carries bin-style suffix for a few Pass-2
-            # reclassified genomes whose stripped name is the actual culture
-            # alias in assemblies.tsv. Strip the trailing .NN.
+            # MAG ids stay dotted; their culture alias is the stem.
             culture = gid.rsplit(".", 1)[0]
         env_sample = culture_env.get(culture, "")
         if env_sample:
@@ -249,6 +276,30 @@ def build_sites_environments_tsv() -> int:
     return len(rows)
 
 
+def load_ena_scientific_names() -> dict[str, str]:
+    """sample_alias -> scientific_name, from the sheet actually submitted to ENA.
+
+    cultures_ena.tsv reflects the live BioSamples, including the batch-1 MODIFY
+    that replaced metagenome taxids with species-level ones for the five
+    enrichments that turned out to be single organisms. The metadata_*.tsv
+    sheets were never updated, so they still say "soil metagenome" for those
+    five and would ship a deposit that contradicts ENA.
+    Layout: line 1 is the ENA checklist banner, line 2 the header, line 3 #units.
+    """
+    lines = (REPO_ROOT / "data" / "metadata" / "ena_submission"
+             / "cultures_ena.tsv").read_text().splitlines()
+    header = lines[1].split("\t")
+    i_alias, i_name = header.index("sample_alias"), header.index("scientific_name")
+    names = {}
+    for line in lines[2:]:
+        cells = line.split("\t")
+        if len(cells) <= max(i_alias, i_name) or cells[0].startswith("#"):
+            continue
+        if cells[i_alias]:
+            names[cells[i_alias]] = cells[i_name]
+    return names
+
+
 def build_cultures_tsv() -> int:
     """One row per culture (326). Concat of three metadata files plus DNA-extraction join."""
     out = []
@@ -262,6 +313,17 @@ def build_cultures_tsv() -> int:
         for r in rows:
             r["cultivation_track"] = track
             out.append(r)
+
+    # ENA wins on organism: it is the public record for these BioSamples.
+    ena_names = load_ena_scientific_names()
+    n_organism_synced = 0
+    for r in out:
+        name = ena_names.get(r.get("sample_name", ""))
+        if name and name != (r.get("organism") or "").strip():
+            r["organism"] = name
+            n_organism_synced += 1
+    if n_organism_synced:
+        print(f"  organism synced from ENA for {n_organism_synced} culture(s)")
 
     # Join DNA extraction kit + concentration by sample_name
     dna = {r["sample_name"]: r for r in

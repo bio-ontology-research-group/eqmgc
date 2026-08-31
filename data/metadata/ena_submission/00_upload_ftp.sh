@@ -6,6 +6,9 @@
 #SBATCH --mem=4G
 #SBATCH --time=12:00:00
 #
+# Record of the completed ENA reads upload (2026-04-30); site-specific paths
+# and Slurm headers are intentional. Not part of the reusable pipeline.
+#
 # Upload all FASTQ files to ENA Webin upload area via FTP (curl).
 #
 # Usage (from eqmgc root):

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+HISTORICAL — superseded, do not run. Prepared inputs for the abandoned PPanGGOLiN
+pangenome approach (replaced by PGGB, pipeline/04_pangenome/) against the old
+651-genome catalogue in a checkout that no longer exists. Kept as a record only.
+
 Generate metadata files needed for RAK-PR analyses:
   1. all_651_gff3.tsv       — genome_name TAB gff3_path (all 651, for PPanGGOLiN global)
   2. ppanggolin/species/    — one TSV per species cluster with >=5 genomes

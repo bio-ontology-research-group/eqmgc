@@ -1,0 +1,34 @@
+# CQ1: For every catalogue genome (isolate assembly or MAG), return its
+# CheckM2 completeness, contamination, BUSCO completeness, and MIMAG tier.
+# Exercises the 4-individual canonical measurement pattern: bearer (genome)
+# → hasAttribute → quality → hasMeasurementValue → value (with numeric).
+# Expected rows: 722 (one per QC-passing catalogue genome).
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+
+SELECT ?genomeId ?completeness ?contamination ?buscoCompleteness ?tier
+WHERE {
+    ?genome dc:identifier ?genomeId ;
+            rak:RAK_2000103 ?tier .             # hasQualityTier
+    { ?genome a rak:RAK_0000203 } UNION { ?genome a rak:RAK_0000204 }
+
+    ?genome sio:SIO_000008 ?compQual .          # hasAttribute → CheckM2 completeness quality
+    ?compQual a rak:RAK_0000228 ;
+              sio:SIO_000216 ?compValue .       # hasMeasurementValue
+    ?compValue rak:RAK_2000100 ?completeness .  # hasCompleteness (numeric)
+
+    ?genome sio:SIO_000008 ?contQual .          # hasAttribute → contamination quality
+    ?contQual a rak:RAK_0000230 ;
+              sio:SIO_000216 ?contValue .
+    ?contValue rak:RAK_2000101 ?contamination . # hasContamination
+
+    ?genome sio:SIO_000008 ?buscoQual .         # hasAttribute → BUSCO completeness quality
+    ?buscoQual a rak:RAK_0000229 ;
+               sio:SIO_000216 ?buscoValue .
+    ?buscoValue rak:RAK_2000102 ?buscoCompleteness .
+}
+ORDER BY ?genomeId

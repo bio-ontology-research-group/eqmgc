@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Record of the completed ENA submission (taxon registration fulfilled 2026-07-07);
+site-specific paths are intentional. Not part of the reusable pipeline.
+
 Generate taxon registration spreadsheet for ENA Webin Portal.
 Covers 64 clone-or-isolate assemblies needing new NCBI taxon entries.
 

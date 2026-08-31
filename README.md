@@ -75,11 +75,22 @@ eqmgc/
 │       ├── 04_collect_stats.py     ← per-cluster graph_stats.tsv
 │       └── 05_stage_for_deposit.py ← Zenodo-ready GFA/VCF layout
 │
-├── validation/
-│   └── kraken2/                 ← read-classification benchmark (554 soil metagenomes)
+│   ├── 05_figures/
+│   │   └── make_paper_figures.py   ← paper Figs 2-3 from repo tables
+│   └── 06_deposit/
+│       └── build_zenodo_deposit.py ← assembles the Zenodo data deposit
 │
-├── analysis/                    ← figure-generating scripts (paper results)
-│   └── generate_metadata.py
+├── validation/
+│   ├── kraken2/                 ← read-classification benchmark (554 soil metagenomes)
+│   └── pangenome/               ← graph-utility demos (paper §5); see its README
+│
+├── kg/                          ← knowledge graph: schema.yml, generators 01-06,
+│   ├── shex/                    ←   ShEx shapes, IRI registry, schema docs
+│   └── validation/              ←   ShEx/ELK/SPARQL validation harness
+│
+├── envs/                        ← conda environment files (pin all tool versions)
+│
+├── analysis/                    ← historical only (superseded PPanGGOLiN prep)
 │
 ├── resources/
 │   ├── lineages/                ← BUSCO lineage datasets (shared across batches)
@@ -147,6 +158,15 @@ NC (near-complete) genomes pass CheckM2 and BUSCO thresholds but are missing one
 
 ## Pipeline
 
+### Reproducing
+
+The pipelines are orchestrated with Slurm as run on KAUST's Ibex cluster. Each stage script
+documents the tool invocation and parameters; the conda environments in `envs/` pin every tool
+version. To rerun elsewhere: edit `config.sh`, create the environments from `envs/*.yml`, and
+run each stage's core command, adapting the Slurm wrappers to your scheduler.
+`data/metadata/ena_submission/` is the record of the completed ENA submission, not part of the
+reusable pipeline.
+
 ### Adding new genomes
 
 1. Add rows to `inputs.tsv` with `status=pending`:
@@ -156,7 +176,7 @@ NC (near-complete) genomes pass CheckM2 and BUSCO thresholds but are missing one
 
 2. Run the pipeline:
    ```bash
-   cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
+   cd "$BASE_DIR"   # repo root from config.sh
    bash pipeline/01_genome_qc/run_pipeline.sh
    ```
 
