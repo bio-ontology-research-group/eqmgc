@@ -20,7 +20,7 @@
 # Optional env var:
 #   CONTEXT          'reads' (default) or 'genome'
 #
-# Usage examples (from eqmgc root):
+# Usage examples (from the repo root):
 #   Validate all bin manifests via sbatch:
 #     WEBIN_PASS='pw' MODE=validate CONTEXT=genome MANIFEST_SUBDIR='manifests/mags' \
 #       sbatch data/metadata/ena_submission/03_sbatch_submit.sh

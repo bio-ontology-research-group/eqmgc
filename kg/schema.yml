@@ -633,7 +633,9 @@ data_sources:
     file: data/metadata/ena_submission/binned_biosamples.tsv
     key: sample_alias
     entity: mag (RAK_0000204) — provides NCBITaxon tax_id and future ENA biosample accessions
-    status: created; awaiting 64 novel NCBI taxids then ENA submission
+    status: consumed by gen 04 since 2026-08-31 — NCBITaxon typing live; the 64 novel taxids
+      (registered 2026-07-07) come from taxids_received.tsv, which overrides cultures_ena.tsv
+      for those aliases (cultures_ena.tsv still holds the pre-registration pool taxids)
     note: ENA checklist ERC000050 (binned metagenome); ERS accessions needed for rdfs:seeAlso on MAG nodes
 
   reads_runs:

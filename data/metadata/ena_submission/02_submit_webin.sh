@@ -39,7 +39,7 @@ LOG="${SCRIPT_DIR}/submission_status_${CONTEXT}_${MODE}.log"
 
 if [ ! -f "${WEBIN_CLI}" ]; then
     echo "ERROR: webin-cli.jar not found at ${WEBIN_CLI}"
-    echo "Download: wget https://github.com/enasequence/webin-cli/releases/download/9.0.3/webin-cli-9.0.3.jar -O webin-cli.jar  (run from eqmgc root)"
+    echo "Download: wget https://github.com/enasequence/webin-cli/releases/download/9.0.3/webin-cli-9.0.3.jar -O webin-cli.jar  (run from the repo root)"
     exit 1
 fi
 

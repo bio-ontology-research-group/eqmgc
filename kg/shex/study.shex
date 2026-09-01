@@ -6,7 +6,7 @@ PREFIX rak:  <https://rubalkhali.science/kb/>
 PREFIX sio:  <http://semanticscience.org/resource/>
 PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
-# EQMGC study individual (RAK_E000012, PRJEB111735), part of the Rub' al-Khali
+# RAK-PR study individual (RAK_E000012, PRJEB111735), part of the Rub' al-Khali
 # umbrella study (RAK_E000010, PRJEB104209). The class sio:SIO_001080 is used
 # directly (companion-reused; see schema.yml companion_reuse.sio_direct).
 #

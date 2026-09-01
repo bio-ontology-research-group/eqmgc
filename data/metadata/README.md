@@ -1,4 +1,4 @@
-# Metadata — Empty Quarter Microbial Genome Catalogue
+# Metadata — Rub' al-Khali Pangenome Reference (RAK-PR)
 
 Metadata files for cultured isolates, enrichment samples, and thermophilic isolates collected from the Rub' al Khali, Saudi Arabia.
 
@@ -11,7 +11,7 @@ Four reference TSV files plus an `ena_submission/` subfolder for ENA submission 
 
 ## ENA submission status
 
-All samples registered under ENA study **PRJEB111735** (`Empty Quarter Microbial Genome Catalogue`), child of umbrella **PRJEB104209** (`Rub' al Khali umbrella`).
+All samples registered under ENA study **PRJEB111735** (registered as `Empty Quarter Microbial Genome Catalogue`, the project's pre-RAK-PR name; retitling deferred), child of umbrella **PRJEB104209** (`Rub' al Khali umbrella`).
 
 | Sample group | Count | ENA accessions |
 |---|---|---|

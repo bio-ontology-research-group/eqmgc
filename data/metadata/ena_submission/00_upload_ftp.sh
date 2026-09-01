@@ -11,7 +11,7 @@
 #
 # Upload all FASTQ files to ENA Webin upload area via FTP (curl).
 #
-# Usage (from eqmgc root):
+# Usage (from the repo root):
 #   WEBIN_PASS='yourpassword' sbatch data/metadata/ena_submission/00_upload_ftp.sh
 #
 # Run before 02_submit_webin.sh.

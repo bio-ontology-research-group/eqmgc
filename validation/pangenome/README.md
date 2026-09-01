@@ -46,6 +46,13 @@ graph advantage; alignment coverage does not (that run-1-only reading was overfi
 SC_054 (84-member Bacillus flagship) is itself paired and reproducible: +10.78 pp (ANI 0.9512)
 and +11.15 pp (ANI 0.9496) in the two runs — the graph holds ~99.4-100% while linear drops to ~88-89%.
 
+**RUN 3 COMPLETE 35/35 (SC_054 landed 2026-08-31 16:04 after 4h37).** SC_054 (ANI 0.9496):
+gated single 86.68% / multi 99.27% / graph 99.23%. FINAL §5 numbers (n=35, gated):
+single-rep median **98.59%** overall; divergent subset now n=8, single median **89.62%**;
+graph vs multi median **−0.02 pp**, max graph advantage +0.07 pp, 0/35 clusters ≥1 pp.
+Paper §5 currently carries the n=34 values (98.71 / n=7 / 89.80 / −0.01) — swap in the n=35
+values above at the next approved paper edit. SC_059 exemplar and Demo B numbers unchanged.
+
 🛑 **THE THREE-ARM CONTROL KILLS THE GRAPH CLAIM (run 3, `demoA3`, 2026-08-31, 34/35 clusters).**
 Adding the missing control — the same N-1 members as a plain linear multi-FASTA — shows the whole
 effect below was "more reference sequence", not graph structure. Under one matched identity gate

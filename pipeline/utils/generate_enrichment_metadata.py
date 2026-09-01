@@ -3,7 +3,7 @@
 Generate data/metadata/metadata_enrichments.tsv
 One row per unique enrichment BioSample (123 rows).
 
-Run from eqmgc root:
+Run from the repo root:
     python3 pipeline/utils/generate_enrichment_metadata.py
 """
 

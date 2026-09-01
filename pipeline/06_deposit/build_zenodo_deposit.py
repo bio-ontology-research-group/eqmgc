@@ -520,7 +520,7 @@ One row per dRep species cluster. Columns: `cluster_id` (`SC_NNN`),
 ## `knowledge_graph/` — RAK-PR knowledge graph
 
 Six Turtle (`.ttl`) modules plus shape definitions and schema documentation,
-together encoding 11,870 individuals across 80,978 RDF triples. Same namespace
+together encoding 11,870 individuals across 82,315 RDF triples. Same namespace
 (`https://rubalkhali.science/kb/`, prefix `rak:`) as the Rub' al-Khali KG
 already deposited at [rubalkhali.science](https://rubalkhali.science/) — the
 RAK-PR modules merge into that graph.

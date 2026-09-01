@@ -52,12 +52,16 @@ from rdflib.namespace import RDF, RDFS, OWL, XSD, DC
 RAK = Namespace("https://rubalkhali.science/kb/")
 SIO = Namespace("http://semanticscience.org/resource/")
 UO  = Namespace("http://purl.obolibrary.org/obo/UO_")
+OBO = Namespace("http://purl.obolibrary.org/obo/")
 
 REPO            = Path(__file__).parent.parent
 ASSEMBLIES      = REPO / "data/metadata/ena_submission/assemblies.tsv"
 MAGS            = REPO / "data/metadata/ena_submission/mags.tsv"
 CATALOGUE       = REPO / "catalogue.tsv"
 READS_RUNS      = REPO / "data/metadata/ena_submission/reads_runs.tsv"
+CULTURES_ENA    = REPO / "data/metadata/ena_submission/cultures_ena.tsv"
+BINNED_SAMPLES  = REPO / "data/metadata/ena_submission/binned_biosamples.tsv"
+TAXIDS_RECEIVED = REPO / "data/metadata/ena_submission/taxids_received.tsv"
 CULTURE_MAP_IN    = Path(__file__).parent / "output" / "maps" / "culture_sample_map.tsv"
 DNA_EXTRACT_MAP_IN = Path(__file__).parent / "output" / "maps" / "dna_extract_map.tsv"
 OUT               = Path(__file__).parent / "output" / "rakpr_assemblies.ttl"
@@ -404,7 +408,64 @@ def add_taxonomy(g, genome_id, gtdb_taxonomy, genome_iri, maps):
     g.add((ta, RAK["RAK_2000110"], Literal(gtdb_taxonomy)))   # hasGTDBClassification → full GTDB string
 
 
-def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map):
+NCBI_SOURCE_GTDB = ("predicted via majority-vote mapping from GTDB classification "
+                    "using bac120_metadata.tsv r226")
+NCBI_SOURCE_NOVEL = ("novel taxon registered with ENA/NCBI Taxonomy (created 2026-07-07, "
+                     "ENA RT #868419); name derived from the genome's GTDB classification")
+
+
+def _read_ena_sheet(path, key_col, val_col):
+    """Read an ENA checklist sheet: line 1 = checklist banner, line 2 = header,
+    line 3 = #units. Returns {key_col value: val_col value}."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    header = lines[1].split("\t")
+    i_key, i_val = header.index(key_col), header.index(val_col)
+    out = {}
+    for line in lines[2:]:
+        cells = line.split("\t")
+        if len(cells) <= max(i_key, i_val) or cells[0].startswith("#"):
+            continue
+        if cells[i_key].strip():
+            out[cells[i_key].strip()] = cells[i_val].strip()
+    return out
+
+
+def load_ncbi_taxids():
+    """Return (iso_tax, mag_tax): genome_id -> (tax_id, provenance string).
+
+    Routing per schema.yml / kg/CLAUDE.md: clone-or-isolate genomes take tax_id
+    from cultures_ena.tsv (join on sample_alias); MAGs from binned_biosamples.tsv
+    (join on sample_alias == genome_id). cultures_ena.tsv still carries the
+    pre-registration pool taxids for the 64 novel strains (it was never updated
+    after ENA created the taxa), so taxids_received.tsv overrides it -- that file
+    holds the ENA-registered taxid per alias, verified against the live taxonomy.
+    """
+    iso_tax = {a: (t, NCBI_SOURCE_GTDB)
+               for a, t in _read_ena_sheet(CULTURES_ENA, "sample_alias", "tax_id").items()}
+    with open(TAXIDS_RECEIVED, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if row.get("submittable", "").strip() == "true":
+                iso_tax[row["sample_alias"].strip()] = (row["tax_id"].strip(),
+                                                       NCBI_SOURCE_NOVEL)
+    mag_tax = {a: (t, NCBI_SOURCE_GTDB)
+               for a, t in _read_ena_sheet(BINNED_SAMPLES, "sample_alias", "tax_id").items()}
+    return iso_tax, mag_tax
+
+
+def add_ncbi_taxon(g, node, entry):
+    """genome/MAG rdf:type obo:NCBITaxon_<id> + hasNCBITaxonSource provenance."""
+    if not entry:
+        return 0
+    tax_id, source = entry
+    if not tax_id.isdigit():
+        return 0
+    g.add((node, RDF.type, OBO[f"NCBITaxon_{tax_id}"]))
+    g.add((node, RAK["RAK_2000111"], Literal(source, datatype=XSD.string)))
+    return 1
+
+
+def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
+                         iso_tax, tax_counter):
     sample_alias = row["sample_alias"].strip()
     assemblyname = row["ASSEMBLYNAME"].strip()
     program      = row.get("PROGRAM", "").strip()
@@ -421,6 +482,7 @@ def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map):
     cs = culture_map.get(sample_alias)
     if cs:
         g.add((gn, SIO["SIO_000244"], cs))       # isDerivedFrom
+    tax_counter[0] += add_ncbi_taxon(g, gn, iso_tax.get(sample_alias))
 
     add_assembly_process(g, assemblyname, program,
                          sample_to_runs.get(sample_alias, []), gn, maps)
@@ -434,7 +496,7 @@ def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map):
 
 
 def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
-                             qc_index, maps, culture_map):
+                             qc_index, maps, culture_map, mag_tax, tax_counter):
     sample_alias = row["sample_alias"].strip()
     assemblyname = row["ASSEMBLYNAME"].strip()
     program      = row.get("PROGRAM", "").strip()
@@ -480,6 +542,7 @@ def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
         g.add((mn, SIO["SIO_000232"], bp))       # isOutputOf → binning process
         if cs:
             g.add((mn, SIO["SIO_000244"], cs))   # isDerivedFrom (shortcut)
+        tax_counter[0] += add_ncbi_taxon(g, mn, mag_tax.get(genome_id))
 
         if genome_id in qc_index:
             add_qc(g, genome_id, qc_index[genome_id], mn, maps)
@@ -511,6 +574,8 @@ def main():
     culture_map      = load_culture_map()
     dna_extract_map  = load_dna_extract_map()
     maps, runs       = build_iri_maps()
+    iso_tax, mag_tax = load_ncbi_taxids()
+    tax_counter      = [0]   # NCBITaxon type assertions emitted
 
     qc_index = {}
     with open(CATALOGUE, newline="", encoding="utf-8") as fh:
@@ -532,14 +597,23 @@ def main():
         add_sequencing_run(g, row, maps, dna_extract_map)
 
     isolate_count = metagenome_count = 0
+    undeposited = []
     with open(ASSEMBLIES, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
+            # KG scope = the deposited resource: assemblies with no ENA accession
+            # (withheld from submission, e.g. MR59-59) are not described in the
+            # graph. Their sequencing runs/reads remain — those ARE deposited.
+            if not row.get("ena_assembly_accession", "").strip():
+                undeposited.append(row["ASSEMBLYNAME"].strip())
+                continue
             if row["ASSEMBLY_TYPE"].strip() == "clone or isolate":
-                add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map)
+                add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
+                                     iso_tax, tax_counter)
                 isolate_count += 1
             else:
                 add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags,
-                                        mag_index, qc_index, maps, culture_map)
+                                        mag_index, qc_index, maps, culture_map,
+                                        mag_tax, tax_counter)
                 metagenome_count += 1
 
     GENOME_MAP_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -556,6 +630,8 @@ def main():
         f"  {isolate_count} isolate assemblies (direct QC)\n"
         f"  {metagenome_count} metagenome assemblies → binning → MAGs\n"
         f"  {len(maps['tax_proc'])} taxonomy assignments\n"
+        f"  {tax_counter[0]} NCBITaxon type assertions\n"
+        f"  {len(undeposited)} undeposited assemblies skipped: {undeposited}\n"
         f"Written: {GENOME_MAP_OUT}  ({len(maps['genome'])} entries)"
     )
 

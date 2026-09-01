@@ -77,7 +77,7 @@ groovy kg/validation/fetch_shex_jars.groovy
 
 ## How to Run
 
-Run the six generators from the `eqmgc/` root, **in this order** — gen 04
+Run the six generators from the repo root, **in this order** — gen 04
 reads the DNA-extract map written by gen 06:
 
 ```bash
@@ -97,7 +97,7 @@ Each script prints a summary line with triple count and record count.
 ### Validation
 
 Three layers, each catching a distinct class of regression (see
-`RAKPR_KG_schema.md` § Validation). Run from the `eqmgc/` root:
+`RAKPR_KG_schema.md` § Validation). Run from the repo root:
 
 ```bash
 python kg/validation/build_shape_maps.py   # regenerate shape maps from current TTL

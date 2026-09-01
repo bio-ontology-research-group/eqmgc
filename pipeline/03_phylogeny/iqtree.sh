@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=iqtree_eqmgc
+#SBATCH --job-name=iqtree_rakpr
 #SBATCH --output=logs/iqtree_%j.out
 #SBATCH --error=logs/iqtree_%j.err
 #SBATCH --time=24:00:00

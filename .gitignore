@@ -81,3 +81,6 @@ notes/
 *.swo
 .vscode/
 .idea/
+
+# Companion manuscript PDF (under review; must never reach the public repo)
+data/metadata/Empty_Quarter_ecology_knowledge_graph.pdf
