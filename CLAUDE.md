@@ -10,7 +10,7 @@ The active processing pipeline for the Rub' al-Khali Pangenome Reference (RAK-PR
 The repo contains four logically separate workstreams that share metadata but are run independently:
 
 1. **`pipeline/`** — SLURM-based genome QC → dereplication → phylogeny → pangenome
-2. **`validation/kraken2/`** — read-classification benchmark on 554 soil metagenomes
+2. **`validation/kraken2/`** — read-classification benchmark on 551 soil metagenomes (550 tested)
 3. **`kg/`** — OWL 2 DL knowledge graph generation (see its own `CLAUDE.md` before touching `kg/`)
 4. **`data/metadata/ena_submission/`** — ENA Webin submission scripts and manifests
 
@@ -86,11 +86,11 @@ GTDB-Tk reference DB: `/ibex/reference/KSL/gtdb-tk/release226/` (path baked into
 
 ## ENA submission
 
-`data/metadata/ena_submission/` holds Webin manifests and submission status logs for the 349 sequencing runs and the assembly/MAG submission still in progress. `webin-cli.jar` at the repo root is the ENA CLI tool. Several large directories under here (`assembly_fastas/`, `manifests/`, `webin_reports/`, `coverage/`) are gitignored.
+`data/metadata/ena_submission/` holds the Webin manifests, submission logs and one-off scripts of the COMPLETED ENA submission: 349 sequencing runs and all 722 catalogue genomes (179 clone-or-isolate assemblies + 543 binned metagenomes) are publicly accessioned under study PRJEB111735 (child of umbrella PRJEB104209). These scripts are a record of a finished submission, not a reusable pipeline. `webin-cli.jar` at the repo root is the ENA CLI tool. Several large directories under here (`assembly_fastas/`, `manifests/`, `webin_reports/`, `coverage/`) are gitignored.
 
 ## Validation benchmark (`validation/kraken2/`)
 
-554-sample read-classification comparison: GTDB Kraken2 db vs. GTDB+EQ db. Steps 01/02 run in parallel, 03 depends on both, 04 is a dynamic-size array based on the intersection of completed samples from 01 and 03. Sample submission pattern is documented in the README — preserve the dependency chain when editing.
+Read-classification comparison: GTDB Kraken2 db vs. GTDB+EQ db. Classification ran on 554 libraries (`r1_list.txt`); step 07 restricts the summary to the 551 canonical soil metagenomes (`cohort_551.txt`) and the 550-sample test set reported in the paper. Steps 01/02 run in parallel, 03 depends on both, 04 is a dynamic-size array based on the intersection of completed samples from 01 and 03. Sample submission pattern is documented in the README — preserve the dependency chain when editing.
 
 ## What's *not* in this repo
 

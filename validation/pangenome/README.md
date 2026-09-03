@@ -125,9 +125,9 @@ Same leave-one-out pairs, but with the held-out genome's own deposited ONT reads
 (ERR accessions in `reads_runs.tsv`): GraphAligner on the graph vs minimap2 on the
 representative. Selling point: reproducible entirely from this paper's own ENA deposit.
 
-**C — PanTax strain profiling of the 554 soil metagenomes (flagship application).**
+**C — PanTax strain profiling of the 550 soil metagenomes (flagship application).**
 Step 1 = PILOT on 5-10 samples: PanTax database from the 61 graphs, run, check the 84-member
-Bacillus cluster resolves co-occurring strains a single reference collapses. Full 554-sample run
+Bacillus cluster resolves co-occurring strains a single reference collapses. Full 550-sample run
 + StrainGE/StrainPhlAn comparison only after the pilot works AND the WGS deposit decision
 (reproducibility gate, `02_methods` todo). Reads are on IBEX; the gate is about what referees
 can access, not feasibility.

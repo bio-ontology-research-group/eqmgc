@@ -22,13 +22,6 @@ resources/
 # Operational registry with site-specific paths (use inputs.tsv.example as template)
 inputs.tsv
 
-# Legacy data
-data/rep_genomes/
-data/rep_genomes.txt
-data/r1_list.txt
-data/r2_list.txt
-data/genomes.txt
-
 # Python
 __pycache__/
 *.pyc
@@ -72,6 +65,8 @@ kg/RUN_LOG.md
 # tracked record is 07_modify_biosamples.py + taxids_received.tsv)
 data/metadata/ena_submission/modify_xml/
 data/metadata/ena_submission/modify_preview.tsv
+data/metadata/ena_submission/modify_xml_projname/
+data/metadata/ena_submission/modify_projname_preview.tsv
 
 # Local working notes (pending items, Zenodo checklist, audits)
 notes/
@@ -82,5 +77,5 @@ notes/
 .vscode/
 .idea/
 
-# Companion manuscript PDF (under review; must never reach the public repo)
-data/metadata/Empty_Quarter_ecology_knowledge_graph.pdf
+# Manuscript PDFs (companion paper under review; must never reach the public repo)
+data/metadata/*.pdf

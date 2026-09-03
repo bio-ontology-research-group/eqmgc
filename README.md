@@ -81,7 +81,7 @@ eqmgc/
 │       └── build_zenodo_deposit.py ← assembles the Zenodo data deposit
 │
 ├── validation/
-│   ├── kraken2/                 ← read-classification benchmark (554 soil metagenomes)
+│   ├── kraken2/                 ← read-classification benchmark (551 soil metagenomes)
 │   └── pangenome/               ← graph-utility demos (paper §5); see its README
 │
 ├── kg/                          ← knowledge graph: schema.yml, generators 01-06,
@@ -270,7 +270,7 @@ python pipeline/04_pangenome/05_stage_for_deposit.py
 
 ### Kraken2 benchmark (validation)
 
-Validates catalogue utility by measuring improvement in read classification of 554 Rub' al-Khali soil metagenomes when the custom EQ database is added. No Bracken — classification rate comparison only.
+Validates catalogue utility by measuring improvement in read classification of 551 Rub' al-Khali soil metagenomes when the custom EQ database is added (554 libraries classified; the paper reports the 551 canonical samples in `cohort_551.txt` and tests the 550 with at least 10,000 read pairs). No Bracken — classification rate comparison only.
 
 ```bash
 cd validation/kraken2
@@ -291,6 +291,7 @@ JOB4=$(sbatch --parsable --dependency=afterok:${JOB1}:${JOB3} --array=1-${NSAMPL
 # After 04
 python3 validation/kraken2/05_collect_summary.py
 python3 validation/kraken2/06_html_report.py
+python3 validation/kraken2/07_cohort_stats.py   # 551-cohort tables: kraken_summary_551.tsv, kraken_stats.tsv
 ```
 
 ---

@@ -7,7 +7,7 @@ Run from the repo root (BASE_DIR in config.sh).
 Outputs
 -------
   paper/figures/fig2_qc_quality.pdf            Genome QC scatter (722 genomes)
-  paper/figures/fig3_kraken_classification.pdf Per-sample species-level gain (554)
+  paper/figures/fig3_kraken_classification.pdf Per-sample species-level gain (550)
 
 Each figure prints a one-line summary stat for sanity-checking.
 """
@@ -39,7 +39,7 @@ TIER_LABELS = {"HQ": "High quality", "NC": "Near complete", "MQ": "Medium qualit
 
 # Paths (relative to working directory).
 QC_TSV = "data/all_qc_results.tsv"
-MERGE_TSV = "results/validation/03_merged/merge_summary.tsv"
+MERGE_TSV = "validation/kraken2/kraken_summary_551.tsv"  # from 07_cohort_stats.py
 OUT_DIR = "paper/figures"
 
 # Shared typography / sizing for visual coherence across both PDFs.
@@ -93,8 +93,14 @@ def load_qc():
 
 
 def load_merge():
-    """Load the read-classification merge summary (554 samples)."""
+    """Load the 551-cohort classification table; keep the 550-sample test set.
+
+    kraken_summary_551.tsv (07_cohort_stats.py) restricts merge_summary.tsv to
+    the 551 canonical soil libraries; test_set == 1 drops the one library
+    below the 10,000-read-pair rule (F5Dr1).
+    """
     df = pd.read_csv(MERGE_TSV, sep="\t")
+    df = df[df["test_set"] == 1]
     df = df[["sample", "gtdb_species_pct", "merged_species_pct"]].copy()
     df["delta"] = df["merged_species_pct"] - df["gtdb_species_pct"]
     return df
@@ -231,7 +237,7 @@ def main():
 
     merge = load_merge()
     n_merge = build_fig3(merge)
-    assert n_merge == 554, f"expected 554 samples, got {n_merge}"
+    assert n_merge == 550, f"expected 550 samples, got {n_merge}"
 
     print("\nOutput PDFs:")
     for name in ("fig2_qc_quality.pdf", "fig3_kraken_classification.pdf"):

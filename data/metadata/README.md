@@ -11,7 +11,7 @@ Four reference TSV files plus an `ena_submission/` subfolder for ENA submission 
 
 ## ENA submission status
 
-All samples registered under ENA study **PRJEB111735** (registered as `Empty Quarter Microbial Genome Catalogue`, the project's pre-RAK-PR name; retitling deferred), child of umbrella **PRJEB104209** (`Rub' al Khali umbrella`).
+All samples registered under ENA study **PRJEB111735** (registered as `Empty Quarter Microbial Genome Catalogue`, the project's pre-RAK-PR name; sample `project name` attributes renamed to RAK-PR 2026-09-01, study retitle in the Webin portal 2026-09), child of umbrella **PRJEB104209** (`Rub' al Khali umbrella`).
 
 | Sample group | Count | ENA accessions |
 |---|---|---|

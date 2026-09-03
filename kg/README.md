@@ -1,6 +1,6 @@
 # RAK-PR Knowledge Graph
 
-Standalone semantic data resource for the Rub' al-Khali Pangenome Reference (RAK-PR).
+Semantic data resource for the Rub' al-Khali Pangenome Reference (RAK-PR): an extension of the Rub' al-Khali knowledge graph (https://rubalkhali.science/kb/), distributed as separate Turtle modules.
 Built to be consistent with the companion RAK data paper KG (https://rubalkhali.science/) —
 same SIO upper ontology, same `rak:` namespace — but as independent Turtle files.
 
@@ -123,9 +123,10 @@ cat kg/output/rakpr_tbox.ttl \
 
 ## Design Decisions
 
-- **Standalone KG**: separate Turtle files, not an extension to rubalkhali.science.
-  Uses the same `rak:` namespace for interoperability — classes can be cross-queried
-  by loading both KGs into a triple store.
+- **Extension, shipped separately**: RAK-PR's TBox extension and ABox modules extend the
+  rubalkhali.science KG (same `rak:` namespace, same SIO upper level, companion site/specimen
+  IRIs reused by IRI only) and are distributed as separate Turtle files that load into that
+  graph or stand alone in any triple store.
 - **SIO upper ontology**: follows the companion paper. Culture samples → `sio:SIO_001050`;
   measurement values → `sio:SIO_000070`; `isDerivedFrom` → `sio:SIO_000244`.
 - **ENVO**: env_broad_scale / env_local_scale / env_medium from ENA metadata.
