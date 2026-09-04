@@ -6,7 +6,9 @@
 #SBATCH --mem=16G
 #SBATCH --time=00:30:00
 #
-# ELK reasoner consistency check on the merged RAK-PR KG (TBox + all 6 ABox modules).
+# ELK reasoner consistency check on the merged graph: RAK-PR TBox + 5 ABox modules
+# + the companion TBox snapshot + SIO (both written to kg/validation/cache/ by merge_gate.sh;
+# the owl:imports in rakpr_tbox.ttl resolves to the snapshot through catalog-v001.xml).
 # Uses ROBOT (https://github.com/ontodev/robot) which bundles ELK.
 #
 # Usage:
@@ -40,6 +42,11 @@ if [ ! -s "$ROBOT" ]; then
     echo "  wget -O $ROBOT https://github.com/ontodev/robot/releases/download/v1.9.10/robot.jar"
     exit 2
 fi
+CACHE="$SCRIPT_DIR/cache"
+if [ ! -s "$CACHE/companion_tbox.ttl" ] || [ ! -s "$CACHE/sio-release.owl" ]; then
+    echo "ERROR: companion/SIO snapshots missing — run: bash kg/validation/merge_gate.sh"
+    exit 2
+fi
 
 echo "════════════════════════════════════════════════════════════════════"
 echo "RAK-PR ELK consistency check — ROBOT 1.9.10 / ELK"
@@ -48,12 +55,15 @@ echo "════════════════════════�
 
 java -jar "$ROBOT" \
     merge \
+        --catalog "$SCRIPT_DIR/catalog-v001.xml" \
         --input "$OUT/rakpr_tbox.ttl" \
         --input "$OUT/rakpr_sites_env_samples.ttl" \
         --input "$OUT/rakpr_cultures.ttl" \
         --input "$OUT/rakpr_dna_extraction.ttl" \
         --input "$OUT/rakpr_assemblies.ttl" \
         --input "$OUT/rakpr_drep_clusters.ttl" \
+        --input "$CACHE/companion_tbox.ttl" \
+        --input "$CACHE/sio-release.owl" \
     reason \
         --reasoner ELK \
         --output "$INFERRED"

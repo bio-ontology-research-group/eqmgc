@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- ROBOT/OWLAPI import catalog: resolves the companion TBox import in rakpr_tbox.ttl
+     to the local snapshot written by merge_gate.sh (imports stripped; SIO merged explicitly). -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="https://rubalkhali.science/kb/" uri="cache/companion_tbox.ttl"/>
+</catalog>

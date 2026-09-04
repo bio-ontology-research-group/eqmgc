@@ -60,9 +60,9 @@ def parse_latlon(s):
 
 
 ENVO_PROP = {
-    "env_broad_scale": RAK["RAK_2000107"],   # hasEnvBroadScale
-    "env_local_scale": RAK["RAK_2000108"],   # hasEnvLocalScale
-    "env_medium":      RAK["RAK_2000109"],   # hasEnvMedium
+    "env_broad_scale": RAK["RAK_2000207"],   # hasEnvBroadScale
+    "env_local_scale": RAK["RAK_2000208"],   # hasEnvLocalScale
+    "env_medium":      RAK["RAK_2000209"],   # hasEnvMedium
 }
 
 
@@ -110,7 +110,7 @@ def main():
         es_class = MATERIAL_CLASS.get(material, SIO["SIO_001050"])
         g.add((es, RDF.type, OWL.NamedIndividual))
         g.add((es, RDF.type, es_class))
-        g.add((es, RDFS.label, Literal(f"Environmental sample {sample_id}", lang="en")))
+        g.add((es, RDFS.label, Literal(f"Environmental sample {sample_id}")))
         g.add((es, DC["identifier"], Literal(sample_id)))
         if ena:
             g.add((es, RDFS.seeAlso, URIRef(f"https://identifiers.org/biosample/{ena}")))
@@ -119,7 +119,7 @@ def main():
             sp_counter += 1
             g.add((sp, RDF.type, OWL.NamedIndividual))
             g.add((sp, RDF.type, RAK["RAK_0000024"]))
-            g.add((sp, RDFS.label, Literal(f"Sampling process for {sample_id}", lang="en")))
+            g.add((sp, RDFS.label, Literal(f"Sampling process for {sample_id}")))
             g.add((sp, SIO["SIO_000291"], site_iri))   # hasTarget → site (companion pattern)
             g.add((sp, SIO["SIO_000229"], es))          # hasOutput → env sample
             g.add((es, SIO["SIO_000232"], sp))          # isOutputOf → sampling process

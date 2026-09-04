@@ -5,8 +5,6 @@ PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX rak:  <https://rubalkhali.science/kb/>
 PREFIX sio:  <http://semanticscience.org/resource/>
 PREFIX dc:   <http://purl.org/dc/elements/1.1/>
-PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
-PREFIX sf:   <http://www.opengis.net/ont/sf#>
 PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
 
 # Jena ShEx 4.10 bug: `IRI ?` / `LITERAL ?` / `xsd:* ?` raise spurious
@@ -15,23 +13,10 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
 # by construction, so widening is safe. See assemblies.shex header for the
 # original investigation.
 
-# 1. Sampling site — GeoSPARQL coordinates required
-<#SamplingSiteShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000002] ;          # sampling site
-    rdf:type IRI * ;
-    rdfs:label LITERAL ;
-    sio:SIO_000008 @<#PointShape> ;       # hasAttribute → location
-}
+# Sampling sites are companion individuals (RAK_1000041 …), referenced by IRI only;
+# RAK-PR emits no site or coordinate triples, so no site shape is defined here.
 
-# 2. GeoSPARQL Point
-<#PointShape> IRI EXTRA rdf:type {
-    rdf:type [sf:Point] ;
-    rdf:type IRI * ;
-    rdfs:label LITERAL ;
-    geo:asWKT LITERAL ;                   # WKT literal (POINT lon lat) — datatype geo:wktLiteral
-}
-
-# 3. Environmental sample
+# 1. Environmental sample
 <#EnvSampleShape> IRI EXTRA rdf:type {
     rdf:type [
         sio:SIO_001050        # specimen (default for pond water, biofilm, sediment, etc.)
@@ -44,8 +29,8 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
     dc:identifier xsd:string ;            # sample_id (ENA accession on seeAlso URL)
     rdfs:seeAlso IRI * ;                  # https://identifiers.org/biosample/{ERS}
     sio:SIO_000244 IRI ;                  # isDerivedFrom → companion site (RAK_1000xxx)
-    rak:RAK_2000107 IRI * ;               # hasEnvBroadScale → ENVO IRI
-    rak:RAK_2000108 IRI * ;               # hasEnvLocalScale → ENVO IRI
-    rak:RAK_2000109 IRI * ;               # hasEnvMedium → ENVO IRI
+    rak:RAK_2000207 IRI * ;               # hasEnvBroadScale → ENVO IRI
+    rak:RAK_2000208 IRI * ;               # hasEnvLocalScale → ENVO IRI
+    rak:RAK_2000209 IRI * ;               # hasEnvMedium → ENVO IRI
     dc:date xsd:date * ;
 }

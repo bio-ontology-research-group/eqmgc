@@ -1,7 +1,7 @@
 # RAK-PR IRI Registry
 
 Namespace: `https://rubalkhali.science/kb/` (prefix `rak:`)  
-Companion paper occupies ranges not listed here. RAK-PR-specific sub-ranges only.
+RAK-PR sub-ranges only; the companion KG's blocks are listed under "TBox ranges".
 
 All individual IRIs follow the companion KG sequential numbering convention.
 Each prefix encodes individual type; the 6-digit suffix is assigned sequentially
@@ -11,14 +11,14 @@ Each prefix encodes individual type; the 6-digit suffix is assigned sequentially
 
 | Sub-range           | Class       | Process type                | Max needed |
 |---------------------|-------------|-----------------------------|------------|
-| RAK_P500001–500999  | RAK_0000214 | Cultivation process         | 349        |
-| RAK_P501001–501999  | RAK_0000212 | ONT sequencing run          | ≤349       |
-| RAK_P502001–502999  | RAK_0000213 | PacBio sequencing run       | ≤349       |
-| RAK_P503001–503999  | RAK_0000205 | Genome assembly process     | 349        |
-| RAK_P504001–504999  | RAK_0000218 | Binning process             | ≤349       |
-| RAK_P505001–505999  | RAK_0000206 | QC assessment process       | 722        |
-| RAK_P506001–506999  | RAK_0000221 | Taxonomy assignment process | ≤722       |
-| RAK_P507001–507999  | RAK_0000226 | DNA extraction process      | 342        |
+| RAK_P500001–500999  | RAK_0001014 | Cultivation process         | 349        |
+| RAK_P501001–501999  | RAK_0001012 | ONT sequencing run          | ≤349       |
+| RAK_P502001–502999  | RAK_0001013 | PacBio sequencing run       | ≤349       |
+| RAK_P503001–503999  | RAK_0001005 | Genome assembly process     | 349        |
+| RAK_P504001–504999  | RAK_0001018 | Binning process             | ≤349       |
+| RAK_P505001–505999  | RAK_0001006 | QC assessment process       | 722        |
+| RAK_P506001–506999  | RAK_0001021 | Taxonomy assignment process | ≤722       |
+| RAK_P507001–507999  | RAK_0001026 | DNA extraction process      | 342        |
 | RAK_P508001–508999  | RAK_0000041 | DNA concentration measurement process | 342 |
 | RAK_P509001–509999  | RAK_0000024 | Sampling process            | 36         |
 
@@ -29,7 +29,7 @@ Sort key: sample_id (sampling), run_alias (sequencing), ASSEMBLYNAME (assembly/b
 | Sub-range           | Class                          | Material type        | Max needed |
 |---------------------|--------------------------------|----------------------|------------|
 | RAK_6100001–100999  | RAK_0000020/21/22 or SIO_001050 | Environmental sample | 36         |
-| RAK_6200001–200999  | RAK_0000201/202                | Culture sample       | 326        |
+| RAK_6200001–200999  | RAK_0001001/202                | Culture sample       | 326        |
 | RAK_6300001–300999  | RAK_0000040                    | DNA extract          | 342        |
 
 Sort key: sample_id (env samples), sample_name across all tracks (cultures), extraction_id (DNA extracts).
@@ -39,10 +39,10 @@ Sort key: sample_id (env samples), sample_name across all tracks (cultures), ext
 | Sub-range           | Class       | Dataset type                | Max needed |
 |---------------------|-------------|-----------------------------|------------|
 | RAK_7100001–100999  | RAK_0000063 | FASTQ Dataset (companion)   | 349        |
-| RAK_7200001–200999  | RAK_0000203 | Isolate/thermophilic genome | 203        |
-| RAK_7300001–300999  | RAK_0000217 | Metagenome assembly (draft) | 146        |
-| RAK_7400001–400999  | RAK_0000204 | MAG                         | 543        |
-| RAK_7500001–500999  | RAK_0000210 | dRep species cluster        | 171        |
+| RAK_7200001–200999  | RAK_0001003 | Isolate/thermophilic genome | 203        |
+| RAK_7300001–300999  | RAK_0001017 | Metagenome assembly (draft) | 146        |
+| RAK_7400001–400999  | RAK_0001004 | MAG                         | 543        |
+| RAK_7500001–500999  | RAK_0001010 | dRep species cluster        | 171        |
 
 Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), representative genome filename (clusters; dc:identifier = SC_001..SC_171).
 
@@ -50,11 +50,11 @@ Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), repres
 
 | Sub-range           | Class       | Value type                  | Max needed |
 |---------------------|-------------|-----------------------------|------------|
-| RAK_4100001–100999  | RAK_0000207 | CheckM2 completeness value (subclass of RAK_0000225) | 722 |
-| RAK_4101001–101999  | RAK_0000208 | CheckM2 contamination value | 722        |
-| RAK_4102001–102999  | RAK_0000209 | BUSCO completeness value    | 722        |
-| RAK_4103001–103999  | RAK_0000216 | Coverage value              | ≤349       |
-| RAK_4104001–104999  | RAK_0000222 | Taxonomy annotation         | ≤722       |
+| RAK_4100001–100999  | RAK_0001007 | CheckM2 completeness value (subclass of RAK_0001025) | 722 |
+| RAK_4101001–101999  | RAK_0001008 | CheckM2 contamination value | 722        |
+| RAK_4102001–102999  | RAK_0001009 | BUSCO completeness value    | 722        |
+| RAK_4103001–103999  | RAK_0001016 | Coverage value              | ≤349       |
+| RAK_4104001–104999  | RAK_0001022 | Taxonomy annotation         | ≤722       |
 | RAK_4105001–105999  | PATO_0000033 | DNA concentration quantity | 342        |
 
 Sort key: genome_id (from catalogue.tsv, QC-passing genomes only); extraction_id (DNA concentration).
@@ -67,9 +67,9 @@ Quality individuals are the per-genome × per-tool quality entities in the canon
 
 | Sub-range           | Class       | Quality type                       | Max needed |
 |---------------------|-------------|------------------------------------|------------|
-| RAK_5100001–100999  | RAK_0000228 | CheckM2 completeness quality       | 722        |
-| RAK_5101001–101999  | RAK_0000230 | Genome contamination quality       | 722        |
-| RAK_5102001–102999  | RAK_0000229 | BUSCO completeness quality         | 722        |
+| RAK_5100001–100999  | RAK_0001028 | CheckM2 completeness quality       | 722        |
+| RAK_5101001–101999  | RAK_0001030 | Genome contamination quality       | 722        |
+| RAK_5102001–102999  | RAK_0001029 | BUSCO completeness quality         | 722        |
 | RAK_5103001–103999  | RAK_0000043 | DNA concentration quality (companion class) | 322 |
 
 Sort key: genome_id (catalogue, qualities at RAK_5100001-102999); extraction_id
@@ -97,25 +97,42 @@ asserted by the companion KG, not re-asserted here.
 
 | IRI         | Label                       | Used by                       |
 |-------------|-----------------------------|-------------------------------|
-| RAK_S000001 | Flye 2.9.5                  | RAK_0000205 (ONT assembly)    |
-| RAK_S000002 | hifiasm 0.25.0              | RAK_0000205 (PacBio assembly) |
-| RAK_S000003 | MetaBat2 2.15.0             | RAK_0000218 (binning)         |
-| RAK_S000004 | CheckM2 1.0.2               | RAK_0000206 (QC)              |
-| RAK_S000005 | BUSCO 5.8.3                 | RAK_0000206 (QC)              |
-| RAK_S000006 | GTDB-Tk 2.6.1 (GTDB r226)   | RAK_0000221 (taxonomy)        |
+| RAK_S000001 | Flye 2.9.5                  | RAK_0001005 (ONT assembly)    |
+| RAK_S000002 | hifiasm 0.25.0              | RAK_0001005 (PacBio assembly) |
+| RAK_S000003 | MetaBat2 2.15.0             | RAK_0001018 (binning)         |
+| RAK_S000004 | CheckM2 1.0.2               | RAK_0001006 (QC)              |
+| RAK_S000005 | BUSCO 5.8.3                 | RAK_0001006 (QC)              |
+| RAK_S000006 | GTDB-Tk 2.6.1 (GTDB r226)   | RAK_0001021 (taxonomy)        |
 
 dRep 3.6.2 ran the species clustering on the 722 catalogue genomes (isolate assemblies + MAGs;
 metagenome assemblies are not clustered) but is **not instantiated** in the ABox — clusters
-(`RAK_0000210`) are pure grouping entities with `hasMember` + `isRepresentativeOf` only.
+(`RAK_0001010`) are pure grouping entities with `hasMember` + `isRepresentativeOf` only.
+
+## Device and kit individuals (RAK_D) — companion family; RAK-PR block RAK_D000101+
+
+| IRI         | Class       | Label                                          |
+|-------------|-------------|------------------------------------------------|
+| RAK_D000005 | RAK_0000052 | PowerSoil Pro Kit Instance (companion-owned, referenced only) |
+| RAK_D000101 | RAK_0001019 | Nanobind HT CBB Kit Instance                   |
+| RAK_D000102 | RAK_0001020 | Monarch HMW DNA Extraction Kit Instance        |
+| RAK_D000103 | RAK_0001024 | Promega Wizard HMW DNA Extraction Kit Instance |
+| RAK_D000104 | RAK_0001023 | Qubit Fluorometer Instance                     |
+
+Extraction processes link to the kit individual via `RAK_2000014`; concentration measurement
+processes link to the Qubit via `sio:SIO_000132`.
 
 ## TBox ranges
 
 | Range                    | Content                       |
 |--------------------------|-------------------------------|
-| RAK_0000200–RAK_0000299  | RAK-PR-specific classes        |
-| RAK_2000100–RAK_2000199  | RAK-PR-specific properties     |
+| RAK_0001000–RAK_0001099  | RAK-PR-specific classes        |
+| RAK_2000200–RAK_2000299  | RAK-PR-specific properties     |
 
-Companion uses RAK_0000001–RAK_0000199 (classes) and RAK_2000001–RAK_2000099 (properties).
+Companion KG (TBox v2.0.6, live 2026-09): classes RAK_0000001–RAK_0000591 (with gaps; QC ladder at
+RAK_0000200–0000224, XRF at 0000100–0000191 and 0000500–0000591, controls staged at 0000300–0000323),
+taxonomy classes RAK_0010001+, properties RAK_2000001–RAK_2000098. Individual blocks never overlap RAK-PR's
+(companion values/qualities/processes sit below RAK_4100001 / RAK_5100001 / RAK_P500001).
+`kg/validation/merge_gate.sh` re-checks both RAK-PR blocks against the live companion TBox.
 
 ## Cross-generator mapping files
 

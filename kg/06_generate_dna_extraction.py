@@ -39,15 +39,18 @@ CULTURE_MAP_IN  = Path(__file__).parent / "output" / "maps" / "culture_sample_ma
 OUT             = Path(__file__).parent / "output" / "rakpr_dna_extraction.ttl"
 EXTRACT_MAP_OUT = Path(__file__).parent / "output" / "maps" / "dna_extract_map.tsv"
 
-# Kit string in TSV → kit individual IRI (OWL 2 punning on TBox class IRI)
+# Kit string in TSV → (kit individual, kit class, label). Companion convention: one named
+# individual per kit, typed with the kit class. PowerSoil Pro reuses the companion's own
+# individual RAK_D000005 (referenced only, never described); RAK-PR mints its kits and the
+# Qubit in the RAK_D family at RAK_D000101–RAK_D000104 (see IRI_REGISTRY.md).
 KIT_MAP = {
-    "DNeasy PowerSoil Pro Kit":                  RAK["RAK_0000052"],
-    "Nanobind HT CBB Kit":                       RAK["RAK_0000219"],
-    "Monarch HMW DNA Extraction Kit for Tissue": RAK["RAK_0000220"],
-    "Promega Wizard HMW DNA Extraction Kit":     RAK["RAK_0000224"],
+    "DNeasy PowerSoil Pro Kit":                  (RAK["RAK_D000005"], None, None),
+    "Nanobind HT CBB Kit":                       (RAK["RAK_D000101"], RAK["RAK_0001019"], "Nanobind HT CBB Kit Instance"),
+    "Monarch HMW DNA Extraction Kit for Tissue": (RAK["RAK_D000102"], RAK["RAK_0001020"], "Monarch HMW DNA Extraction Kit Instance"),
+    "Promega Wizard HMW DNA Extraction Kit":     (RAK["RAK_D000103"], RAK["RAK_0001024"], "Promega Wizard HMW DNA Extraction Kit Instance"),
 }
 
-QUBIT = RAK["RAK_0000223"]   # Qubit fluorometer (singleton, OWL 2 punning on class IRI)
+QUBIT = RAK["RAK_D000104"]   # Qubit fluorometer instance (class RAK_0001023)
 
 
 def load_culture_map():
@@ -80,6 +83,10 @@ def main():
     extract_map  = {}   # run_alias → extract IRI string (for dna_extract_map.tsv)
     kit_iris_seen = set()
 
+    g.add((QUBIT, RDF.type, OWL.NamedIndividual))
+    g.add((QUBIT, RDF.type, RAK["RAK_0001023"]))
+    g.add((QUBIT, RDFS.label, Literal("Qubit Fluorometer Instance")))
+
     for row in rows:
         eid         = row["extraction_id"].strip()
         sample_name = row["sample_name"].strip()
@@ -93,7 +100,7 @@ def main():
 
         g.add((extract_iri, RDF.type, OWL.NamedIndividual))
         g.add((extract_iri, RDF.type, RAK["RAK_0000040"]))
-        g.add((extract_iri, RDFS.label, Literal(f"DNA extract {eid}", lang="en")))
+        g.add((extract_iri, RDFS.label, Literal(f"DNA extract {eid}")))
         g.add((extract_iri, DC["identifier"], Literal(eid)))
 
         # ── Extraction process ─────────────────────────────────────────────────
@@ -101,9 +108,9 @@ def main():
         ep_counter += 1
 
         g.add((ep_iri, RDF.type, OWL.NamedIndividual))
-        g.add((ep_iri, RDF.type, RAK["RAK_0000226"]))
+        g.add((ep_iri, RDF.type, RAK["RAK_0001026"]))
         g.add((ep_iri, RDFS.label,
-               Literal(f"DNA extraction process for {eid}", lang="en")))
+               Literal(f"DNA extraction process for {eid}")))
         g.add((ep_iri, SIO["SIO_000229"], extract_iri))     # hasOutput
         g.add((extract_iri, SIO["SIO_000232"], ep_iri))     # isOutputOf
 
@@ -112,10 +119,13 @@ def main():
             g.add((ep_iri, SIO["SIO_000230"], cs_iri))          # hasInput
             g.add((extract_iri, SIO["SIO_000244"], cs_iri))     # isDerivedFrom (shortcut)
 
-        kit_iri = KIT_MAP.get(kit_str)
-        if kit_iri:
-            if kit_iri not in kit_iris_seen:
+        kit = KIT_MAP.get(kit_str)
+        if kit:
+            kit_iri, kit_cls, kit_label = kit
+            if kit_cls is not None and kit_iri not in kit_iris_seen:
                 g.add((kit_iri, RDF.type, OWL.NamedIndividual))
+                g.add((kit_iri, RDF.type, kit_cls))
+                g.add((kit_iri, RDFS.label, Literal(kit_label)))
                 kit_iris_seen.add(kit_iri)
             g.add((ep_iri, RAK["RAK_2000014"], kit_iri))        # usesDNAExtractionKit
 
@@ -144,7 +154,7 @@ def main():
         g.add((cp_iri, RDF.type, OWL.NamedIndividual))
         g.add((cp_iri, RDF.type, RAK["RAK_0000041"]))
         g.add((cp_iri, RDFS.label,
-               Literal(f"DNA concentration measurement for {eid}", lang="en")))
+               Literal(f"DNA concentration measurement for {eid}")))
         g.add((cp_iri, SIO["SIO_000291"], extract_iri))     # hasTarget → bearer
         g.add((cp_iri, SIO["SIO_000132"], QUBIT))           # hasParticipant → Qubit
 
@@ -152,13 +162,13 @@ def main():
         g.add((cq_iri, RDF.type, OWL.NamedIndividual))
         g.add((cq_iri, RDF.type, RAK["RAK_0000043"]))       # DNA concentration quality (companion class ⊑ PATO_0000033)
         g.add((cq_iri, RDFS.label,
-               Literal(f"DNA concentration of {eid}", lang="en")))
+               Literal(f"DNA concentration of {eid}")))
 
         # Value (numeric record produced by the measurement)
         g.add((cv_iri, RDF.type, OWL.NamedIndividual))
         g.add((cv_iri, RDF.type, RAK["RAK_0000044"]))       # DNA concentration measurement value (companion class ⊑ SIO_000070)
         g.add((cv_iri, RDFS.label,
-               Literal(f"DNA concentration measurement value for {eid}", lang="en")))
+               Literal(f"DNA concentration measurement value for {eid}")))
         g.add((cv_iri, RAK["RAK_2000015"],
                Literal(conc_val, datatype=XSD.double)))     # hasDNAConcentration (numeric)
         g.add((cv_iri, SIO["SIO_000221"], OBO["UO_0000275"]))   # hasUnit → ng/µL

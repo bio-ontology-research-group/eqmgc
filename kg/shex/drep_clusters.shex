@@ -8,7 +8,7 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
 # 1. Species cluster (95% ANI; produced by dRep on the 722 catalogue genomes)
 <#dRepClusterShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000210] ;           # species cluster
+    rdf:type [rak:RAK_0001010] ;           # species cluster
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;             # SC_001 ... SC_171
@@ -20,9 +20,9 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 # Checked here only for the representative flag
 <#GenomeAssemblyShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000203     # genome assembly
-        rak:RAK_0000204     # MAG
+        rak:RAK_0001003     # genome assembly
+        rak:RAK_0001004     # MAG
     ] ;
     rdf:type IRI * ;
-    rak:RAK_2000105 IRI ? ;                # isRepresentativeOf → cluster (optional; only on rep)
+    rak:RAK_2000205 IRI ? ;                # isRepresentativeOf → cluster (optional; only on rep)
 }

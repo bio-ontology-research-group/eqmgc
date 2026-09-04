@@ -46,6 +46,7 @@ fi
 if [ ! -s "$MERGED" ] || [ "$OUT/rakpr_assemblies.ttl" -nt "$MERGED" ]; then
     echo "Merging 6 modules into $MERGED ..."
     java -jar "$ROBOT" merge \
+        --catalog "$SCRIPT_DIR/catalog-v001.xml" \
         --input "$OUT/rakpr_tbox.ttl" \
         --input "$OUT/rakpr_sites_env_samples.ttl" \
         --input "$OUT/rakpr_cultures.ttl" \

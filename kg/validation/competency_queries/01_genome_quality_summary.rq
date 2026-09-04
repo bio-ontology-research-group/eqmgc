@@ -13,22 +13,22 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 SELECT ?genomeId ?completeness ?contamination ?buscoCompleteness ?tier
 WHERE {
     ?genome dc:identifier ?genomeId ;
-            rak:RAK_2000103 ?tier .             # hasQualityTier
-    { ?genome a rak:RAK_0000203 } UNION { ?genome a rak:RAK_0000204 }
+            rak:RAK_2000203 ?tier .             # hasQualityTier
+    { ?genome a rak:RAK_0001003 } UNION { ?genome a rak:RAK_0001004 }
 
     ?genome sio:SIO_000008 ?compQual .          # hasAttribute → CheckM2 completeness quality
-    ?compQual a rak:RAK_0000228 ;
+    ?compQual a rak:RAK_0001028 ;
               sio:SIO_000216 ?compValue .       # hasMeasurementValue
-    ?compValue rak:RAK_2000100 ?completeness .  # hasCompleteness (numeric)
+    ?compValue rak:RAK_2000200 ?completeness .  # hasCompleteness (numeric)
 
     ?genome sio:SIO_000008 ?contQual .          # hasAttribute → contamination quality
-    ?contQual a rak:RAK_0000230 ;
+    ?contQual a rak:RAK_0001030 ;
               sio:SIO_000216 ?contValue .
-    ?contValue rak:RAK_2000101 ?contamination . # hasContamination
+    ?contValue rak:RAK_2000201 ?contamination . # hasContamination
 
     ?genome sio:SIO_000008 ?buscoQual .         # hasAttribute → BUSCO completeness quality
-    ?buscoQual a rak:RAK_0000229 ;
+    ?buscoQual a rak:RAK_0001029 ;
                sio:SIO_000216 ?buscoValue .
-    ?buscoValue rak:RAK_2000102 ?buscoCompleteness .
+    ?buscoValue rak:RAK_2000202 ?buscoCompleteness .
 }
 ORDER BY ?genomeId

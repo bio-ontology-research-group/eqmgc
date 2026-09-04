@@ -19,13 +19,13 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
 #
 # Notes:
 #  - Concentration is optional (absent for D-series HMW, 18 MR samples, 3 TOO HIGH, 4 placeholders)
-#  - Kit individuals use OWL 2 punning (class IRI = named individual IRI)
-#  - Qubit (RAK_0000223) is a singleton punned individual
+#  - Kits and the Qubit are named individuals in the companion's RAK_D family
+#    (RAK_D000005 companion PowerSoil Pro; RAK_D000101–104 RAK-PR), typed with their class
 #  - DNA concentration follows the canonical measurement split: separate quality + value individuals
 
 # 1. DNA extraction process
 <#ExtractionProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000226] ;
+    rdf:type [rak:RAK_0001026] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000230 IRI ;                              # hasInput → culture sample
@@ -50,7 +50,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000291 @<#DNAExtractShape> ;              # hasTarget → DNA extract (bearer)
-    sio:SIO_000132 [rak:RAK_0000223] ;                # hasParticipant → Qubit fluorometer
+    sio:SIO_000132 [rak:RAK_D000104] ;                # hasParticipant → Qubit fluorometer instance
     sio:SIO_000229 @<#ConcentrationValueShape> ;      # hasOutput → concentration value
 }
 

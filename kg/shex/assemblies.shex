@@ -16,10 +16,10 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 #    ReadsDataset → AssemblyProcess → MetagenomeAssembly(217)
 #                                          → BinningProcess(218) → MAG(204) → QCProcess
 #
-# RAK_0000203 (genome assembly) and RAK_0000217 (metagenome assembly) are siblings under SIO_000989.
-# RAK_0000204 (MAG) is a subclass of RAK_0000203.
+# RAK_0001003 (genome assembly) and RAK_0001017 (metagenome assembly) are siblings under SIO_000989.
+# RAK_0001004 (MAG) is a subclass of RAK_0001003.
 # ShEx checks explicit type assertions, so only nodes typed 203 or 204 satisfy QCProcessShape.
-# Coverage (RAK_0000216) is a direct attribute on 203/204 via sio:SIO_000008, NOT output of QCProcess.
+# Coverage (RAK_0001016) is a direct attribute on 203/204 via sio:SIO_000008, NOT output of QCProcess.
 #
 # ── Jena ShEx 4.10 cardinality workaround ────────────────────────────────────
 # `IRI ?` (cardinality 0..1) is reported as "Cardinality violation min=1: 0"
@@ -32,7 +32,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 
 # 1. Assembly process → outputs either a GenomeAssembly or a MetagenomeAssembly
 <#AssemblyProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000205] ;
+    rdf:type [rak:RAK_0001005] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000230 IRI + ;                           # hasInput → reads dataset(s)
@@ -44,11 +44,11 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 
 # 2. Genome assembly (isolate / thermophilic — direct QC target; bearer for QC qualities)
 <#GenomeAssemblyShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000203] ;
+    rdf:type [rak:RAK_0001003] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;
-    rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
+    rak:RAK_2000203 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#AssemblyProcessShape> ;        # isOutputOf → assembly process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
     sio:SIO_000008 IRI + ;                           # hasAttribute → coverage + QC qualities (validated via their own shapes; canonical direction is attribute → bearer, see companion measurements.shex on Jena ShEx mutual-recursion limits)
@@ -56,7 +56,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 
 # 3. Metagenome assembly (primary community assembly — input to binning, NOT a QC target)
 <#MetagenomeAssemblyShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000217] ;
+    rdf:type [rak:RAK_0001017] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;
@@ -66,7 +66,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 
 # 4. Binning process → takes metagenome assembly, outputs MAG(s)
 <#BinningProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000218] ;
+    rdf:type [rak:RAK_0001018] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000230 @<#MetagenomeAssemblyShape> ;     # hasInput → metagenome assembly
@@ -76,11 +76,11 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 
 # 5. MAG (metagenome-assembled genome — QC target, output of binning; bearer for QC qualities)
 <#MAGShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000204] ;
+    rdf:type [rak:RAK_0001004] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;
-    rak:RAK_2000103 xsd:string ? ;                   # hasQualityTier
+    rak:RAK_2000203 xsd:string ? ;                   # hasQualityTier
     sio:SIO_000232 @<#BinningProcessShape> ;         # isOutputOf → binning process
     sio:SIO_000244 IRI ;                             # isDerivedFrom → culture sample
     sio:SIO_000008 IRI + ;                           # hasAttribute → coverage + QC qualities (validated via their own shapes; canonical direction is attribute → bearer, see companion measurements.shex on Jena ShEx mutual-recursion limits)
@@ -90,13 +90,13 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 #    bearer = GenomeAssembly or MAG, NOT MetagenomeAssembly)
 #
 #    hasTarget points to a node satisfying QCTargetShape (single shape that
-#    accepts either rak:RAK_0000203 or rak:RAK_0000204). Avoids the
+#    accepts either rak:RAK_0001003 or rak:RAK_0001004). Avoids the
 #    same-predicate OneOf alternation that Jena ShEx 4.10 cannot validate
 #    efficiently — same family of issue as the Value↔Quality cycle. The
 #    target's own per-instance shape (GenomeAssemblyShape or MAGShape) is
 #    independently validated via its own shape-map focus.
 <#QCProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000206] ;
+    rdf:type [rak:RAK_0001006] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000291 @<#QCTargetShape> ;               # hasTarget → genome assembly OR MAG (type-discriminated)
@@ -110,8 +110,8 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 #     their own focuses in the shape map).
 <#QCTargetShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000203     # isolate / thermophilic genome assembly
-        rak:RAK_0000204     # MAG
+        rak:RAK_0001003     # isolate / thermophilic genome assembly
+        rak:RAK_0001004     # MAG
     ] ;
     rdf:type IRI * ;
 }
@@ -123,9 +123,9 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 #    carries full shape-checking. Same pattern as companion measurements.shex.
 <#QCQualityShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000228     # CheckM2 completeness quality
-        rak:RAK_0000229     # BUSCO completeness quality
-        rak:RAK_0000230     # genome contamination quality
+        rak:RAK_0001028     # CheckM2 completeness quality
+        rak:RAK_0001029     # BUSCO completeness quality
+        rak:RAK_0001030     # genome contamination quality
     ] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
@@ -136,33 +136,33 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 # 8. QC measurement value (numeric record)
 <#QCValueShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000207     # CheckM2 completeness measurement value
-        rak:RAK_0000208     # genome contamination measurement value
-        rak:RAK_0000209     # BUSCO completeness measurement value
+        rak:RAK_0001007     # CheckM2 completeness measurement value
+        rak:RAK_0001008     # genome contamination measurement value
+        rak:RAK_0001009     # BUSCO completeness measurement value
     ] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000221 [uo:0000187] ;                    # hasUnit → percent
     sio:SIO_000232 IRI ;                             # isOutputOf → QC process (IRI only — breaks Value↔Process cycle; canonical direction Process→Value is full-checked in QCProcessShape)
     sio:SIO_000215 @<#QCQualityShape> ;              # isMeasurementValueOf → quality (canonical direction)
-    (   rak:RAK_2000100 xsd:double                   # hasCompleteness
-      | rak:RAK_2000101 xsd:double                   # hasContamination
-      | rak:RAK_2000102 xsd:double                   # hasBUSCOCompleteness
+    (   rak:RAK_2000200 xsd:double                   # hasCompleteness
+      | rak:RAK_2000201 xsd:double                   # hasContamination
+      | rak:RAK_2000202 xsd:double                   # hasBUSCOCompleteness
     ) ;
 }
 
 # 8. Mean depth of coverage (direct attribute on genome/MAG; dimensionless fold ×, no hasUnit)
 <#CoverageValueShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000216] ;
+    rdf:type [rak:RAK_0001016] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    rak:RAK_2000106 xsd:double ;                     # hasMeanDepthOfCoverage
+    rak:RAK_2000206 xsd:double ;                     # hasMeanDepthOfCoverage
     sio:SIO_000011 IRI ;                             # isAttributeOf → genome assembly or MAG
 }
 
 # 9. Taxonomy assignment process (for QC-passing genomes and MAGs only)
 <#TaxonomyProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000221] ;
+    rdf:type [rak:RAK_0001021] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000291 IRI ;                             # hasTarget → genome or MAG
@@ -172,9 +172,9 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 
 # 9. Taxonomy annotation (output of taxonomy process; a statement about the genome's classification)
 <#TaxAnnotationShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000222] ;
+    rdf:type [rak:RAK_0001022] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;                          # human-readable name (e.g. "GTDB classification of ISO_001")
-    rak:RAK_2000110 xsd:string ;                     # hasGTDBClassification → full GTDB taxonomy string
+    rak:RAK_2000210 xsd:string ;                     # hasGTDBClassification → full GTDB taxonomy string
     sio:SIO_000232 @<#TaxonomyProcessShape> ;        # isOutputOf → taxonomy process
 }

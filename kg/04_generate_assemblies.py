@@ -31,14 +31,14 @@ IRI scheme (sequential, sorted by stable key; see IRI_REGISTRY.md):
 
 Process chains:
   Isolate / thermophilic (ASSEMBLY_TYPE = clone or isolate):
-    ReadsDataset → AssemblyProcess → GenomeAssembly (RAK_0000203)
+    ReadsDataset → AssemblyProcess → GenomeAssembly (RAK_0001003)
                                          → QCProcess → measurements
                                          → TaxonomyProcess → TaxAnnotation (if GTDB present)
 
   Enrichment / bad-quality isolate (ASSEMBLY_TYPE = primary metagenome):
-    ReadsDataset → AssemblyProcess → MetagenomeAssembly (RAK_0000217)
-                                         → BinningProcess (RAK_0000218)
-                                             → MAG (RAK_0000204)
+    ReadsDataset → AssemblyProcess → MetagenomeAssembly (RAK_0001017)
+                                         → BinningProcess (RAK_0001018)
+                                             → MAG (RAK_0001004)
                                                  → QCProcess → measurements
                                                  → TaxonomyProcess → TaxAnnotation (if GTDB present)
 """
@@ -236,16 +236,16 @@ def add_sequencing_run(g, row, maps, dna_extract_map):
     ena_run     = row.get("ena_run_accession", "").strip()
 
     rn = maps["run"][run_alias]
-    run_class = RAK["RAK_0000213"] if "PACBIO" in platform.upper() else RAK["RAK_0000212"]
+    run_class = RAK["RAK_0001013"] if "PACBIO" in platform.upper() else RAK["RAK_0001012"]
 
     g.add((rn, RDF.type, OWL.NamedIndividual))
     g.add((rn, RDF.type, run_class))
-    g.add((rn, RDFS.label, Literal(f"Sequencing run {run_alias}", lang="en")))
+    g.add((rn, RDFS.label, Literal(f"Sequencing run {run_alias}")))
     g.add((rn, DC["identifier"], Literal(run_alias)))
     if instrument:
-        g.add((rn, DC["description"], Literal(f"{platform} / {instrument}", lang="en")))
+        g.add((rn, DC["description"], Literal(f"{platform} / {instrument}")))
     if model:
-        g.add((rn, DC["description"], Literal(f"basecall model: {model}", lang="en")))
+        g.add((rn, DC["description"], Literal(f"basecall model: {model}")))
 
     extract = dna_extract_map.get(run_alias)
     if extract:
@@ -254,7 +254,7 @@ def add_sequencing_run(g, row, maps, dna_extract_map):
     rd = maps["reads"][run_alias]
     g.add((rd, RDF.type, OWL.NamedIndividual))
     g.add((rd, RDF.type, RAK["RAK_0000063"]))   # FASTQ Dataset — companion class
-    g.add((rd, RDFS.label, Literal(f"Reads dataset from run {run_alias}", lang="en")))
+    g.add((rd, RDFS.label, Literal(f"Reads dataset from run {run_alias}")))
     g.add((rd, DC["identifier"], Literal(run_alias)))
     if ena_run:
         g.add((rd, RDFS.seeAlso, URIRef(f"https://identifiers.org/insdc.run/{ena_run}")))
@@ -265,8 +265,8 @@ def add_sequencing_run(g, row, maps, dna_extract_map):
 def add_assembly_process(g, assemblyname, program, run_aliases, output_iri, maps):
     ap = maps["asm_proc"][assemblyname]
     g.add((ap, RDF.type, OWL.NamedIndividual))
-    g.add((ap, RDF.type, RAK["RAK_0000205"]))
-    g.add((ap, RDFS.label, Literal(f"Assembly process for {assemblyname}", lang="en")))
+    g.add((ap, RDF.type, RAK["RAK_0001005"]))
+    g.add((ap, RDFS.label, Literal(f"Assembly process for {assemblyname}")))
     g.add((ap, SIO["SIO_000229"], output_iri))   # hasOutput → assembly
     g.add((output_iri, SIO["SIO_000232"], ap))   # isOutputOf
     for run_alias in run_aliases:
@@ -284,13 +284,13 @@ def add_qc(g, genome_id, qc_row, genome_iri, maps):
     quality_tier  = qc_row.get("quality_tier", "").strip()
 
     if quality_tier:
-        g.add((genome_iri, RAK["RAK_2000103"], Literal(quality_tier)))
+        g.add((genome_iri, RAK["RAK_2000203"], Literal(quality_tier)))
 
     # ── QC measurement process (canonical measurement pattern; see schema doc Module 5)
     qp = maps["qc_proc"][genome_id]
     g.add((qp, RDF.type, OWL.NamedIndividual))
-    g.add((qp, RDF.type, RAK["RAK_0000206"]))
-    g.add((qp, RDFS.label, Literal(f"Quality assessment of {genome_id}", lang="en")))
+    g.add((qp, RDF.type, RAK["RAK_0001006"]))
+    g.add((qp, RDFS.label, Literal(f"Quality assessment of {genome_id}")))
     g.add((qp, SIO["SIO_000291"], genome_iri))     # hasTarget → bearer (genome / MAG)
     g.add((qp, SIO["SIO_000339"], SW_CHECKM2))     # isSpecifiedBy → CheckM2
     g.add((qp, SIO["SIO_000339"], SW_BUSCO))       # isSpecifiedBy → BUSCO
@@ -300,11 +300,11 @@ def add_qc(g, genome_id, qc_row, genome_iri, maps):
             g, genome_iri, qp,
             value_iri   = maps["qc_comp"][genome_id],
             quality_iri = maps["qc_comp_qual"][genome_id],
-            value_class = RAK["RAK_0000207"],
-            qual_class  = RAK["RAK_0000228"],     # CheckM2 completeness quality
+            value_class = RAK["RAK_0001007"],
+            qual_class  = RAK["RAK_0001028"],     # CheckM2 completeness quality
             value_label = f"CheckM2 completeness value of {genome_id}",
             qual_label  = f"CheckM2 completeness of {genome_id}",
-            value_prop  = RAK["RAK_2000100"],
+            value_prop  = RAK["RAK_2000200"],
             value_num   = float(completeness),
         )
 
@@ -313,11 +313,11 @@ def add_qc(g, genome_id, qc_row, genome_iri, maps):
             g, genome_iri, qp,
             value_iri   = maps["qc_cont"][genome_id],
             quality_iri = maps["qc_cont_qual"][genome_id],
-            value_class = RAK["RAK_0000208"],
-            qual_class  = RAK["RAK_0000230"],     # genome contamination quality
+            value_class = RAK["RAK_0001008"],
+            qual_class  = RAK["RAK_0001030"],     # genome contamination quality
             value_label = f"CheckM2 contamination value of {genome_id}",
             qual_label  = f"contamination of {genome_id}",
-            value_prop  = RAK["RAK_2000101"],
+            value_prop  = RAK["RAK_2000201"],
             value_num   = float(contamination),
         )
 
@@ -326,11 +326,11 @@ def add_qc(g, genome_id, qc_row, genome_iri, maps):
             g, genome_iri, qp,
             value_iri   = maps["qc_busco"][genome_id],
             quality_iri = maps["qc_busco_qual"][genome_id],
-            value_class = RAK["RAK_0000209"],
-            qual_class  = RAK["RAK_0000229"],     # BUSCO completeness quality
+            value_class = RAK["RAK_0001009"],
+            qual_class  = RAK["RAK_0001029"],     # BUSCO completeness quality
             value_label = f"BUSCO completeness value of {genome_id}",
             qual_label  = f"BUSCO completeness of {genome_id}",
-            value_prop  = RAK["RAK_2000102"],
+            value_prop  = RAK["RAK_2000202"],
             value_num   = float(busco_c),
         )
 
@@ -349,12 +349,12 @@ def emit_qc_measurement(g, bearer, process,
     # Quality individual
     g.add((quality_iri, RDF.type, OWL.NamedIndividual))
     g.add((quality_iri, RDF.type, qual_class))
-    g.add((quality_iri, RDFS.label, Literal(qual_label, lang="en")))
+    g.add((quality_iri, RDFS.label, Literal(qual_label)))
 
     # Value individual
     g.add((value_iri, RDF.type, OWL.NamedIndividual))
     g.add((value_iri, RDF.type, value_class))
-    g.add((value_iri, RDFS.label, Literal(value_label, lang="en")))
+    g.add((value_iri, RDFS.label, Literal(value_label)))
     g.add((value_iri, value_prop, Literal(value_num, datatype=XSD.double)))
     g.add((value_iri, SIO["SIO_000221"], UO["0000187"]))     # hasUnit → percent
 
@@ -381,9 +381,9 @@ def add_coverage(g, genome_id, coverage_str, maps):
     cv = maps["cov"][genome_id]
     gn = maps["genome"][genome_id]
     g.add((cv, RDF.type, OWL.NamedIndividual))
-    g.add((cv, RDF.type, RAK["RAK_0000216"]))
-    g.add((cv, RDFS.label, Literal(f"Mean depth of coverage of {genome_id}", lang="en")))
-    g.add((cv, RAK["RAK_2000106"], Literal(cov, datatype=XSD.double)))
+    g.add((cv, RDF.type, RAK["RAK_0001016"]))
+    g.add((cv, RDFS.label, Literal(f"Mean depth of coverage of {genome_id}")))
+    g.add((cv, RAK["RAK_2000206"], Literal(cov, datatype=XSD.double)))
     g.add((cv, SIO["SIO_000011"], gn))    # isAttributeOf → genome assembly or MAG
     g.add((gn, SIO["SIO_000008"], cv))    # hasAttribute → coverage value
 
@@ -395,17 +395,17 @@ def add_taxonomy(g, genome_id, gtdb_taxonomy, genome_iri, maps):
     ta = maps["tax_ann"][genome_id]
 
     g.add((tp, RDF.type, OWL.NamedIndividual))
-    g.add((tp, RDF.type, RAK["RAK_0000221"]))
-    g.add((tp, RDFS.label, Literal(f"Taxonomy assignment for {genome_id}", lang="en")))
+    g.add((tp, RDF.type, RAK["RAK_0001021"]))
+    g.add((tp, RDFS.label, Literal(f"Taxonomy assignment for {genome_id}")))
     g.add((tp, SIO["SIO_000291"], genome_iri))   # hasTarget → genome
     g.add((tp, SIO["SIO_000339"], SW_GTDBTK))    # isSpecifiedBy → GTDB-Tk
     g.add((tp, SIO["SIO_000229"], ta))           # hasOutput → taxonomy annotation
     g.add((ta, SIO["SIO_000232"], tp))           # isOutputOf → taxonomy process
 
     g.add((ta, RDF.type, OWL.NamedIndividual))
-    g.add((ta, RDF.type, RAK["RAK_0000222"]))
-    g.add((ta, RDFS.label, Literal(f"GTDB classification of {genome_id}", lang="en")))
-    g.add((ta, RAK["RAK_2000110"], Literal(gtdb_taxonomy)))   # hasGTDBClassification → full GTDB string
+    g.add((ta, RDF.type, RAK["RAK_0001022"]))
+    g.add((ta, RDFS.label, Literal(f"GTDB classification of {genome_id}")))
+    g.add((ta, RAK["RAK_2000210"], Literal(gtdb_taxonomy)))   # hasGTDBClassification → full GTDB string
 
 
 NCBI_SOURCE_GTDB = ("predicted via majority-vote mapping from GTDB classification "
@@ -460,7 +460,7 @@ def add_ncbi_taxon(g, node, entry):
     if not tax_id.isdigit():
         return 0
     g.add((node, RDF.type, OBO[f"NCBITaxon_{tax_id}"]))
-    g.add((node, RAK["RAK_2000111"], Literal(source, datatype=XSD.string)))
+    g.add((node, RAK["RAK_2000211"], Literal(source, datatype=XSD.string)))
     return 1
 
 
@@ -474,8 +474,8 @@ def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
 
     gn = maps["genome"][sample_alias]
     g.add((gn, RDF.type, OWL.NamedIndividual))
-    g.add((gn, RDF.type, RAK["RAK_0000203"]))
-    g.add((gn, RDFS.label, Literal(f"Genome assembly {sample_alias}", lang="en")))
+    g.add((gn, RDF.type, RAK["RAK_0001003"]))
+    g.add((gn, RDFS.label, Literal(f"Genome assembly {sample_alias}")))
     g.add((gn, DC["identifier"], Literal(sample_alias)))
     if ena_asm:
         g.add((gn, RDFS.seeAlso, URIRef(f"https://www.ebi.ac.uk/ena/browser/view/{ena_asm}")))
@@ -504,8 +504,8 @@ def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
 
     ma = maps["metasm"][assemblyname]
     g.add((ma, RDF.type, OWL.NamedIndividual))
-    g.add((ma, RDF.type, RAK["RAK_0000217"]))
-    g.add((ma, RDFS.label, Literal(f"Metagenome assembly {assemblyname}", lang="en")))
+    g.add((ma, RDF.type, RAK["RAK_0001017"]))
+    g.add((ma, RDFS.label, Literal(f"Metagenome assembly {assemblyname}")))
     g.add((ma, DC["identifier"], Literal(assemblyname)))
     if ena_asm:
         g.add((ma, RDFS.seeAlso, URIRef(f"https://www.ebi.ac.uk/ena/browser/view/{ena_asm}")))
@@ -522,8 +522,8 @@ def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
 
     bp = maps["bin_proc"][assemblyname]
     g.add((bp, RDF.type, OWL.NamedIndividual))
-    g.add((bp, RDF.type, RAK["RAK_0000218"]))
-    g.add((bp, RDFS.label, Literal(f"Binning process for {assemblyname}", lang="en")))
+    g.add((bp, RDF.type, RAK["RAK_0001018"]))
+    g.add((bp, RDFS.label, Literal(f"Binning process for {assemblyname}")))
     g.add((bp, SIO["SIO_000230"], ma))           # hasInput → metagenome assembly
     g.add((bp, SIO["SIO_000339"], SW_METABAT2))  # isSpecifiedBy → MetaBat2
 
@@ -533,8 +533,8 @@ def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
 
         mn = maps["genome"][genome_id]
         g.add((mn, RDF.type, OWL.NamedIndividual))
-        g.add((mn, RDF.type, RAK["RAK_0000204"]))
-        g.add((mn, RDFS.label, Literal(f"MAG {genome_id}", lang="en")))
+        g.add((mn, RDF.type, RAK["RAK_0001004"]))
+        g.add((mn, RDFS.label, Literal(f"MAG {genome_id}")))
         g.add((mn, DC["identifier"], Literal(genome_id)))
         if ena_mag:
             g.add((mn, RDFS.seeAlso, URIRef(f"https://www.ebi.ac.uk/ena/browser/view/{ena_mag}")))
@@ -566,7 +566,7 @@ def main():
     umbrella    = RAK["RAK_E000010"]
     g.add((rakpr_study, RDF.type, OWL.NamedIndividual))
     g.add((rakpr_study, RDF.type, SIO["SIO_001080"]))   # study
-    g.add((rakpr_study, RDFS.label, Literal("RAK-PR whole-genome sequencing study", lang="en")))
+    g.add((rakpr_study, RDFS.label, Literal("RAK-PR whole-genome sequencing study")))
     g.add((rakpr_study, DC["identifier"], Literal("PRJEB111735")))
     g.add((rakpr_study, RDFS.seeAlso, URIRef("https://identifiers.org/bioproject/PRJEB111735")))
     g.add((rakpr_study, SIO["SIO_000068"], umbrella))   # isPartOf → umbrella

@@ -71,6 +71,9 @@ data/metadata/ena_submission/modify_projname_preview.tsv
 # Local working notes (pending items, Zenodo checklist, audits)
 notes/
 
+# Companion TBox + SIO snapshots fetched by kg/validation/merge_gate.sh
+kg/validation/cache/
+
 # Editor cruft
 *.swp
 *.swo

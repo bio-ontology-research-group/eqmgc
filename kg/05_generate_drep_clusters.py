@@ -83,8 +83,8 @@ def main():
         cluster_counter += 1
 
         g.add((cl, RDF.type, OWL.NamedIndividual))
-        g.add((cl, RDF.type, RAK["RAK_0000210"]))
-        g.add((cl, RDFS.label, Literal(f"species cluster {sc_id}", lang="en")))
+        g.add((cl, RDF.type, RAK["RAK_0001010"]))
+        g.add((cl, RDFS.label, Literal(f"species cluster {sc_id}")))
         g.add((cl, DC["identifier"], Literal(sc_id)))
         g.add((cl, DC["source"], Literal(f"dRep secondary_cluster {cluster_id}")))
 
@@ -97,7 +97,7 @@ def main():
                 continue
             g.add((cl, SIO["SIO_000059"], gn))   # hasMember
             if genome_file == rep_filename:
-                g.add((gn, RAK["RAK_2000105"], cl))  # isRepresentativeOf
+                g.add((gn, RAK["RAK_2000205"], cl))  # isRepresentativeOf
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=str(OUT), format="turtle")

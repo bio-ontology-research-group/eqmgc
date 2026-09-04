@@ -1,7 +1,7 @@
 # CQ2: List every dRep species cluster with its identifier, representative
 # genome, and member count.
-# Exercises the cluster pattern (RAK_0000210 / SC_NNN) and the
-# isRepresentativeOf relation (RAK_2000105).
+# Exercises the cluster pattern (RAK_0001010 / SC_NNN) and the
+# isRepresentativeOf relation (RAK_2000205).
 # Expected rows: 171 (one per cluster).
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -12,10 +12,10 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
 SELECT ?clusterId ?representativeId (COUNT(?member) AS ?nMembers)
 WHERE {
-    ?cluster a rak:RAK_0000210 ;
+    ?cluster a rak:RAK_0001010 ;
              dc:identifier ?clusterId ;
              sio:SIO_000059 ?member .          # hasMember → genome / MAG
-    ?representative rak:RAK_2000105 ?cluster ; # isRepresentativeOf
+    ?representative rak:RAK_2000205 ?cluster ; # isRepresentativeOf
                     dc:identifier ?representativeId .
 }
 GROUP BY ?clusterId ?representativeId

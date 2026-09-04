@@ -13,18 +13,18 @@ same SIO upper ontology, same `rak:` namespace — but as independent Turtle fil
 | `rak:` | `https://rubalkhali.science/kb/` |
 | `sio:` | `http://semanticscience.org/resource/` |
 | `envo:` | `http://purl.obolibrary.org/obo/ENVO_` |
-| `micro:` | `http://purl.obolibrary.org/obo/MICRO_` |
-| `geo:` | `http://www.opengis.net/ont/geosparql#` |
+| `obo:` | `http://purl.obolibrary.org/obo/` (MicrO, PATO, UO, NCBITaxon terms) |
 
-New RAK-PR classes start at `RAK_0000200`; new properties at `RAK_2000100`.
-The companion paper uses up to `RAK_0000094` and `RAK_2000081`.
+RAK-PR classes occupy `RAK_0001000`–`RAK_0001099`, properties `RAK_2000200`–`RAK_2000299`.
+The companion KG (TBox v2.0.6) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
+properties up to `RAK_2000098`; `kg/validation/merge_gate.sh` checks the two sides never overlap.
 
 ---
 
 ## TBox
 
-RAK-PR adds 29 classes (`RAK_0000200`–`RAK_0000299`) and new properties
-(`RAK_2000100`+) to the Rub' al-Khali TBox. The authoritative class/property
+RAK-PR adds 29 classes (`RAK_0001000`–`RAK_0001099`) and new properties
+(`RAK_2000200`+) to the Rub' al-Khali TBox. The authoritative class/property
 reference is auto-generated from `schema.yml` into
 [`RAKPR_KG_schema.md`](RAKPR_KG_schema.md) by `sync_schema_doc.py` — consult
 that document rather than a duplicated table here, which would drift.
@@ -114,6 +114,7 @@ To merge all modules into a single file for Zenodo deposit:
 cat kg/output/rakpr_tbox.ttl \
     kg/output/rakpr_sites_env_samples.ttl \
     kg/output/rakpr_cultures.ttl \
+    kg/output/rakpr_dna_extraction.ttl \
     kg/output/rakpr_assemblies.ttl \
     kg/output/rakpr_drep_clusters.ttl \
     > kg/output/rakpr_full.ttl
@@ -132,13 +133,15 @@ cat kg/output/rakpr_tbox.ttl \
 - **ENVO**: env_broad_scale / env_local_scale / env_medium from ENA metadata.
   RAK-PR samples cover pond water, sediment, saline pan — different from companion
   paper's bulk desert soil.
-- **MICRO ontology**: culture medium terms (e.g., `MICRO:0000113` for TSB).
-- **GeoSPARQL**: site coordinates as WKT Point literals.
+- **MicrO ontology**: `hasCultureMedium` points directly at the MicrO class IRI (e.g. `obo:MICRO_0000113`, TSB).
+- **Sites**: the 5 sampling sites are companion individuals referenced by IRI; RAK-PR emits no site or coordinate triples.
+- **ENA links**: `rdfs:seeAlso` to identifiers.org for BioSamples, runs and the BioProject; ERZ and GCA assembly
+  accessions use the ENA browser URL because identifiers.org has no ERZ prefix.
 - **Quality pattern**: CheckM2 completeness/contamination and BUSCO completeness
   are represented as measurement value individuals linked to a quality assessment
   process, consistent with the `qc.shex` pattern in the companion paper.
 - **dRep clusters**: 95% ANI clusters; representative genome flagged via
-  `RAK_2000105` (isRepresentativeOf).
+  `RAK_2000205` (isRepresentativeOf).
 
 ---
 
@@ -156,8 +159,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?genome ?tier ?taxonomy ?cultureSample
 WHERE {
-  ?genome a rak:RAK_0000203 ;
-          rak:RAK_2000103 ?tier ;
+  ?genome a rak:RAK_0001003 ;
+          rak:RAK_2000203 ?tier ;
           dc:description ?taxonomy ;
           sio:SIO_000244 ?cultureSample .
   FILTER(?tier = "HQ")
@@ -173,8 +176,8 @@ PREFIX sio: <http://semanticscience.org/resource/>
 
 SELECT ?culture ?medium ?envSample
 WHERE {
-  ?culture a rak:RAK_0000200 ;
-           rak:RAK_2000104 ?mediumNode ;
+  ?culture a rak:RAK_0001000 ;
+           rak:RAK_2000204 ?mediumNode ;
            sio:SIO_000244 ?envSample .
   ?envSample sio:SIO_000244 rak:site_59 .
   ?mediumNode rdfs:label ?medium .
@@ -191,7 +194,7 @@ SELECT ?genome ?completeness ?contamination
 WHERE {
   rak:cluster_1_1 sio:SIO_000059 ?genome .
   ?qp sio:SIO_000291 ?genome .
-  ?cv a rak:RAK_0000207 ; rak:RAK_2000100 ?completeness ; sio:SIO_000232 ?qp .
-  ?contv a rak:RAK_0000208 ; rak:RAK_2000101 ?contamination ; sio:SIO_000232 ?qp .
+  ?cv a rak:RAK_0001007 ; rak:RAK_2000200 ?completeness ; sio:SIO_000232 ?qp .
+  ?contv a rak:RAK_0001008 ; rak:RAK_2000201 ?contamination ; sio:SIO_000232 ?qp .
 }
 ```

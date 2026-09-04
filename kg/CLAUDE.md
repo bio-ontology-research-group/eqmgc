@@ -91,26 +91,26 @@ companion individuals (`RAK_1000041`, `RAK_1000050`, `RAK_1000052`, `RAK_1000059
 ### ENVO annotation pattern — direct property assertions
 ENVO annotations use three dedicated object properties:
 ```turtle
-sample  rak:RAK_2000107  envo:01000179 .   # hasEnvBroadScale
-        rak:RAK_2000108  envo:01000935 .   # hasEnvLocalScale
-        rak:RAK_2000109  envo:00001998 .   # hasEnvMedium
+sample  rak:RAK_2000207  envo:01000179 .   # hasEnvBroadScale
+        rak:RAK_2000208  envo:01000935 .   # hasEnvLocalScale
+        rak:RAK_2000209  envo:00001998 .   # hasEnvMedium
 ```
 No intermediate named individual node. No `sio:SIO_000008`. No label.
 (Old pattern used `envo_{id}_{col}` nodes — this was wrong and has been removed.)
 
 ### Taxonomy at genome level only
-Culture samples (`RAK_0000201`/`RAK_0000202`) are NOT annotated with NCBITaxon.
+Culture samples (`RAK_0001001`/`RAK_0001002`) are NOT annotated with NCBITaxon.
 Taxonomy is assigned only at the genome/MAG level via two parallel tracks:
 
 **GTDB (process chain with provenance)** — primary classifier
-- `TaxonomyProcess (RAK_0000221 ← RAK_0000070)` `hasTarget → genome`, `isSpecifiedBy → RAK_S000006` (GTDB-Tk 2.6.1)
-- `hasOutput → TaxAnnotation (RAK_0000222 ← sio:SIO_001183 statement)`
-- The full GTDB taxonomy string lives on `rak:RAK_2000110 hasGTDBClassification` (xsd:string); `rdfs:label` is a human-readable name
-- `RAK_0000222` re-parented from `sio:SIO_000475` (biological quality) → `sio:SIO_001183` (statement) on 2026-05-10: the annotation is an *informational entity* (a record), not a *quality* of the genome
+- `TaxonomyProcess (RAK_0001021 ← sio:SIO_000667)` `hasTarget → genome`, `isSpecifiedBy → RAK_S000006` (GTDB-Tk 2.6.1)
+- `hasOutput → TaxAnnotation (RAK_0001022 ← sio:SIO_001183 statement)`
+- The full GTDB taxonomy string lives on `rak:RAK_2000210 hasGTDBClassification` (xsd:string); `rdfs:label` is a human-readable name
+- `RAK_0001022` re-parented from `sio:SIO_000475` (biological quality) → `sio:SIO_001183` (statement) on 2026-05-10: the annotation is an *informational entity* (a record), not a *quality* of the genome
 
 **NCBITaxon (direct type assertion)** — derived
 - `genome rdf:type obo:NCBITaxon_<id>` directly on the genome/MAG individual
-- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000111 hasNCBITaxonSource` (xsd:string)
+- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000211 hasNCBITaxonSource` (xsd:string)
 - Currently pending — emitted only once novel taxids land from ENA RT #868419
 
 ### NCBITaxon source routing
@@ -157,13 +157,13 @@ in `IRI_REGISTRY.md`. Key ranges:
 **IRI assignment must be deterministic**: always sort by the stable key before assigning
 counters. Cross-generator maps in `output/maps/` must match between generators.
 
-### GeoSPARQL coordinates
-Site coordinates are named individuals (`owl:NamedIndividual + sf:Point`) with IRIs
-`rak:loc_site_{site_id}`. Same pattern as companion KG. `rdfs:label` required (ShEx).
-Connected via `sio:SIO_000008` (hasAttribute) from the site individual.
+### Companion site reuse
+The 5 sampling sites are companion individuals (`RAK_1000041` …, typed and located by the
+companion). RAK-PR references them only as objects (`hasTarget`, `isDerivedFrom`) and emits no
+site, label or coordinate triples of its own.
 
 ### Coverage values
-Coverage (`RAK_0000216` mean depth of coverage, `RAK_2000106 hasMeanDepthOfCoverage xsd:double`) is a **direct attribute on the genome/MAG individual** via `sio:SIO_000008` (hasAttribute) — NOT an output of the QC process. Class parent: `sio:SIO_001109` (mean), because the value is a length-weighted mean of per-contig read depth — a computed statistic, not a measurement. Source: `COVERAGE` column in `assemblies.tsv` (isolates) and `mags.tsv` (MAGs); each value is `sum(depth_i × length_i) / sum(length_i)` from samtools `meandepth` or Flye `cov.`. Not in `catalogue.tsv`. No `sio:SIO_000221 hasUnit` triple — fold (×) is dimensionless and not represented in UO; the class label and property name carry the semantic.
+Coverage (`RAK_0001016` mean depth of coverage, `RAK_2000206 hasMeanDepthOfCoverage xsd:double`) is a **direct attribute on the genome/MAG individual** via `sio:SIO_000008` (hasAttribute) — NOT an output of the QC process. Class parent: `sio:SIO_001109` (mean), because the value is a length-weighted mean of per-contig read depth — a computed statistic, not a measurement. Source: `COVERAGE` column in `assemblies.tsv` (isolates) and `mags.tsv` (MAGs); each value is `sum(depth_i × length_i) / sum(length_i)` from samtools `meandepth` or Flye `cov.`. Not in `catalogue.tsv`. No `sio:SIO_000221 hasUnit` triple — fold (×) is dimensionless and not represented in UO; the class label and property name carry the semantic.
 
 ### DNA extraction — multiple extracts per culture sample
 326 culture samples yield **342 DNA extracts** (not 1:1). 15 culture samples have a D-series
@@ -190,18 +190,20 @@ DNA concentration measurements follow the **canonical 4-individual measurement s
 Numeric value (`RAK_2000015 hasDNAConcentration`, xsd:double) and unit (`UO_0000275` ng/µL) are
 on the **value individual only**, never on the quality. Bidirectional edges between every pair
 (bearer↔quality, quality↔value, process↔value) and `process hasTarget bearer`. Device:
-**Qubit fluorometer (`RAK_0000223`)** linked via `hasParticipant` on the process — dsDNA-specific,
+**Qubit fluorometer (`RAK_0001023`)** linked via `hasParticipant` on the process — dsDNA-specific,
 more accurate than Nanodrop for sequencing libraries. Samples with "TOO HIGH" Qubit readings
 have empty concentration (not substituted with Nanodrop): D3_6, R2_10, S1_9.
 
 ### Companion classes reused
 See `schema.yml` `companion_reuse` section. Key: do not redefine the reused classes in
-the RAK-PR TBox. Do not reuse `RAK_0000071`–`RAK_0000073`: the deployed graph carries
-conflicting axioms for those IRIs, and the conflict is documented in the project tracker.
+the RAK-PR TBox, and never assert `rdf:type`, `rdfs:label` or attributes on a companion
+individual. Computational processes are `sio:SIO_000667` (software execution), not the
+companion's `RAK_0000070` bioinformatic workflow (an information content entity).
+`kg/validation/merge_gate.sh` verifies every reused IRI still exists in the live companion TBox.
 
 ### Assembly hierarchy
-`RAK_0000203` (genome assembly) and `RAK_0000217` (metagenome assembly) are **siblings**
-under `sio:SIO_000989` (sequence assembly). `RAK_0000204` (MAG) is a child of `RAK_0000203`.
+`RAK_0001003` (genome assembly) and `RAK_0001017` (metagenome assembly) are **siblings**
+under `sio:SIO_000989` (sequence assembly). `RAK_0001004` (MAG) is a child of `RAK_0001003`.
 Only direct instances of 0000203 and 0000204 are QC targets — 0000217 is intermediate (input
 to binning only). Single-type assertion convention: assert only the most specific class on each
 individual (the parent classes are inferred via `rdfs:subClassOf`).
@@ -219,19 +221,19 @@ Coverage uses a simpler direct `hasAttribute` pattern (it is a computed statisti
 a measurement of an underlying quality).
 
 Four individuals per measurement: bearer (genome) / quality / value / process.
-- **Bearer**: `RAK_0000203` (assembly) or `RAK_0000204` (MAG) — `RAK_7200001+` / `RAK_7400001+`
+- **Bearer**: `RAK_0001003` (assembly) or `RAK_0001004` (MAG) — `RAK_7200001+` / `RAK_7400001+`
 - **Quality** classes (NEW):
-  - `RAK_0000227` genome completeness quality ← `obo:PATO_0001470` (ratio)
-  - `RAK_0000228` CheckM2 completeness quality ← `RAK_0000227`
-  - `RAK_0000229` BUSCO completeness quality ← `RAK_0000227`
-  - `RAK_0000230` genome contamination quality ← `obo:PATO_0015031` (contamination)
+  - `RAK_0001027` genome completeness quality ← `obo:PATO_0001470` (ratio)
+  - `RAK_0001028` CheckM2 completeness quality ← `RAK_0001027`
+  - `RAK_0001029` BUSCO completeness quality ← `RAK_0001027`
+  - `RAK_0001030` genome contamination quality ← `obo:PATO_0015031` (contamination)
 - **Quality individuals**: `RAK_5XXXXXX` (NEW range, mirrors companion):
   - `RAK_5100001+` CheckM2 completeness qualities (≤722)
   - `RAK_5101001+` contamination qualities (≤722)
   - `RAK_5102001+` BUSCO completeness qualities (≤722)
   - Aligned 1:1 with the corresponding RAK_4 value IRIs
-- **Value** classes: `RAK_0000207`/`208`/`209` ← `sio:SIO_000070` (unchanged)
-- **Process**: `RAK_0000206` ← `RAK_0000070` AND `sio:SIO_001054` (multi-parent;
+- **Value** classes: `RAK_0001007`/`208`/`209` ← `sio:SIO_000070` (unchanged)
+- **Process**: `RAK_0001006` ← `sio:SIO_000667` AND `sio:SIO_001054` (multi-parent;
   added SIO_001054 to enable the canonical pattern's property chain under ELK)
 
 Per measurement, gen 04 emits 12 triples (3 class assertions + 4 bidirectional edge
@@ -246,13 +248,13 @@ individuals** — different operational definitions (bacterial single-copy marke
 universal orthologs) measure different things, can disagree, hence different qualities.
 
 ### dRep species clusters — pure grouping, no process node
-Cluster individuals (`RAK_0000210`, `RAK_7500001+`) are pure grouping entities:
+Cluster individuals (`RAK_0001010`, `RAK_7500001+`) are pure grouping entities:
 - Sort key: representative genome filename (from `Wdb.csv`) — stable across re-runs
 - `dc:identifier`: `SC_001` … `SC_171`
 - `rdfs:label`: "species cluster SC_NNN"
 - `dc:source`: "dRep secondary_cluster {primary}_{sub}" (provenance to Cdb.csv)
 - `sio:SIO_000059` hasMember → each genome
-- `RAK_2000105` isRepresentativeOf → cluster (asserted on the rep genome only)
+- `RAK_2000205` isRepresentativeOf → cluster (asserted on the rep genome only)
 
 NO clustering process node. NO dRep software individual in the ABox. dRep version (3.6.2)
 and parameters (95% ANI, skani) are documented in the paper methods only. Rationale:
@@ -309,7 +311,7 @@ shape-map focus, so the union shape only needs the type discriminator.
 | `data/metadata/env_samples.tsv` | gen 02 | Env samples, sites, ENVO annotations |
 | `data/metadata/metadata_isolates.tsv` | gen 03 | 131 isolate cultures |
 | `data/metadata/metadata_enrichments.tsv` | gen 03 | 123 enrichment cultures |
-| `data/metadata/metadata_thermophilic.tsv` | gen 03 | 72 thermophilic cultures (typed RAK_0000201) |
+| `data/metadata/metadata_thermophilic.tsv` | gen 03 | 72 thermophilic cultures (typed RAK_0001001) |
 | `data/metadata/ena_submission/assemblies.tsv` | gen 04 | 349 assemblies; ASSEMBLY_TYPE discriminator; COVERAGE |
 | `data/metadata/ena_submission/mags.tsv` | gen 04 | 543 MAGs; parent_assembly_name; COVERAGE |
 | `catalogue.tsv` | gen 04 | 722 QC-passing genomes; checkm2/BUSCO/GTDB metrics |
@@ -323,16 +325,17 @@ shape-map focus, so the union shape only needs the type discriminator.
 
 ## Related resources
 
-The base Rub' al-Khali knowledge graph that RAK-PR extends is described in the
+The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v2.0.6) is described in the
 companion data paper and served live at:
 
 - Namespace: `https://rubalkhali.science/kb/` (shared with RAK-PR)
 - SPARQL endpoint: [`https://rubalkhali.science/sparql`](https://rubalkhali.science/sparql)
 - Web portal: [`https://rubalkhali.science/`](https://rubalkhali.science/)
 
-RAK-PR's TBox extension and ABox modules merge into this shared graph. The
-modules can be downloaded from the Zenodo deposit accompanying the RAK-PR
-paper or queried directly via the live endpoint above.
+RAK-PR's TBox extension and ABox modules are built to load into that graph (the named graph is the
+portal maintainer's choice) and ship in the Zenodo deposit accompanying the RAK-PR paper. They are
+not loaded on the public endpoint yet; `rakpr_tbox.ttl` imports the companion TBox and
+`kg/validation/merge_gate.sh` + `run_elk.sh` check the merge against the live companion TBox.
 
 ---
 

@@ -41,9 +41,9 @@ MAP_OUT = Path(__file__).parent / "output" / "maps" / "culture_sample_map.tsv"
 
 
 ENVO_PROP = {
-    "env_broad_scale": RAK["RAK_2000107"],   # hasEnvBroadScale
-    "env_local_scale": RAK["RAK_2000108"],   # hasEnvLocalScale
-    "env_medium":      RAK["RAK_2000109"],   # hasEnvMedium
+    "env_broad_scale": RAK["RAK_2000207"],   # hasEnvBroadScale
+    "env_local_scale": RAK["RAK_2000208"],   # hasEnvLocalScale
+    "env_medium":      RAK["RAK_2000209"],   # hasEnvMedium
 }
 
 
@@ -110,10 +110,10 @@ def main():
         cs_counter += 1
 
         if track in ("isolate", "thermophilic"):
-            culture_class = RAK["RAK_0000201"]
+            culture_class = RAK["RAK_0001001"]
             label_prefix  = "Isolation culture"
         else:
-            culture_class = RAK["RAK_0000202"]
+            culture_class = RAK["RAK_0001002"]
             label_prefix  = "Enrichment culture"
 
         g.add((cs, RDF.type, OWL.NamedIndividual))
@@ -126,7 +126,7 @@ def main():
             label += f" ({organism})"
         if strain and strain != sample_name:
             label += f" strain {strain}"
-        g.add((cs, RDFS.label, Literal(label, lang="en")))
+        g.add((cs, RDFS.label, Literal(label)))
         g.add((cs, DC["identifier"], Literal(sample_name)))
 
         ena = row.get("ena_accession", "").strip()
@@ -141,8 +141,8 @@ def main():
                 cp = RAK[f"RAK_P{cp_counter:06d}"]
                 cp_counter += 1
                 g.add((cp, RDF.type, OWL.NamedIndividual))
-                g.add((cp, RDF.type, RAK["RAK_0000214"]))
-                g.add((cp, RDFS.label, Literal(f"Cultivation process for {sample_name}", lang="en")))
+                g.add((cp, RDF.type, RAK["RAK_0001014"]))
+                g.add((cp, RDFS.label, Literal(f"Cultivation process for {sample_name}")))
                 g.add((cp, SIO["SIO_000230"], env_iri))   # hasInput → env sample
                 g.add((cp, SIO["SIO_000229"], cs))         # hasOutput → culture sample
                 g.add((cs, SIO["SIO_000232"], cp))         # isOutputOf
@@ -159,22 +159,16 @@ def main():
             if eu:
                 g.add((cs, prop, eu))
 
-        # Culture medium keyed by MICRO term ID (shared across same-medium samples)
-        medium_term  = row.get("culture_medium_term", "").strip()
-        medium_label = row.get("culture_medium", "").strip()
+        # Culture medium: direct link to the MicrO class IRI (no intermediate node)
+        medium_term = row.get("culture_medium_term", "").strip()
         if medium_term:
             mu, micro_id = micro_uri(medium_term)
             if mu and micro_id:
-                medium_node = RAK[f"medium_MICRO_{micro_id}"]
-                g.add((medium_node, RDF.type, OWL.NamedIndividual))
-                g.add((medium_node, RDF.type, mu))
-                if medium_label:
-                    g.add((medium_node, RDFS.label, Literal(medium_label, lang="en")))
-                g.add((cs, RAK["RAK_2000104"], medium_node))  # hasCultureMedium
+                g.add((cs, RAK["RAK_2000204"], mu))  # hasCultureMedium
 
         iso_src = row.get("isolation_source", "").strip()
         if iso_src:
-            g.add((cs, DC["description"], Literal(iso_src, lang="en")))
+            g.add((cs, DC["description"], Literal(iso_src)))
 
     MAP_OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(MAP_OUT, "w", newline="", encoding="utf-8") as fh:

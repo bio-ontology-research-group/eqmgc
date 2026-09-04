@@ -14,7 +14,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
 
 # 1. Cultivation process: EnvSample → CultivationProcess → CultureSample
 <#CultivationProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0000214] ;           # cultivation process
+    rdf:type [rak:RAK_0001014] ;           # cultivation process
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000230 IRI ;                   # hasInput → env sample
@@ -24,9 +24,9 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
 # 2. Culture sample (supertype; covers isolations and enrichments)
 <#CultureSampleShape> IRI EXTRA rdf:type {
     rdf:type [
-        rak:RAK_0000200     # culture sample
-        rak:RAK_0000201     # isolation culture
-        rak:RAK_0000202     # enrichment culture
+        rak:RAK_0001000     # culture sample
+        rak:RAK_0001001     # isolation culture
+        rak:RAK_0001002     # enrichment culture
     ] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
@@ -34,18 +34,11 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdfs:seeAlso IRI * ;                   # https://identifiers.org/biosample/{ERS}
     sio:SIO_000232 @<#CultivationProcessShape> ; # isOutputOf → cultivation process
     sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample (shortcut)
-    rak:RAK_2000104 @<#CultureMediumShape> ; # hasCultureMedium
-    rak:RAK_2000107 IRI * ;                # hasEnvBroadScale → ENVO IRI
-    rak:RAK_2000108 IRI * ;                # hasEnvLocalScale → ENVO IRI
-    rak:RAK_2000109 IRI * ;                # hasEnvMedium → ENVO IRI
+    rak:RAK_2000204 IRI ;                  # hasCultureMedium → MicrO class IRI (obo:MICRO_*)
+    rak:RAK_2000207 IRI * ;                # hasEnvBroadScale → ENVO IRI
+    rak:RAK_2000208 IRI * ;                # hasEnvLocalScale → ENVO IRI
+    rak:RAK_2000209 IRI * ;                # hasEnvMedium → ENVO IRI
     dc:date xsd:date * ;
     dc:description LITERAL * ;          # isolation_source free text
-}
-
-# 2. Culture medium (MICRO ontology term)
-<#CultureMediumShape> IRI EXTRA rdf:type {
-    rdf:type IRI + ;                       # MICRO class (e.g. obo:MICRO_0000113)
-    rdf:type IRI * ;
-    rdfs:label LITERAL * ;        # multiple labels per shared medium (one per culture that used it)
 }
 
