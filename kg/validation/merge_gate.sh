@@ -21,7 +21,7 @@ KGV="$REPO/kg/validation"
 CACHE="$KGV/cache"
 ENDPOINT="https://rubalkhali.science/sparql"
 ONTOLOGY_GRAPH="https://rubalkhali.science/ontology/"
-SIO_URL="https://raw.githubusercontent.com/MaastrichtU-IDS/semanticscience/master/ontology/sio/release/sio-release.owl"
+SIO_URL="http://semanticscience.org/ontology/sio/v1.59/sio-release.owl"   # the companion TBox import IRI; resolves to the current SIO release (1.61 on 2026-09-04)
 PY=/home/velazqal/miniconda3/envs/kg/bin/python
 
 mkdir -p "$CACHE"
@@ -57,6 +57,8 @@ while keep:
 comp.serialize(CACHE / "companion_tbox.ttl", format="turtle")
 versions = sorted(str(o) for o in comp.objects(URIRef(RAK), OWL.versionIRI))
 print(f"   companion TBox: {len(comp)} triples, versionIRI {versions}")
+sio = Graph(); sio.parse(CACHE / "sio-release.owl", format="xml")
+print(f"   SIO snapshot: versionInfo {[str(o) for o in sio.objects(None, OWL.versionInfo)][:1]} (the companion's v1.59 import IRI resolves to the current release file)")
 pinned = schema["meta"]["companion_tbox_version"].split()[0]
 if not any(v.rstrip("/").endswith(pinned) for v in versions):
     print(f"   WARNING: live versionIRI {versions} != schema.yml companion_tbox_version {pinned}")

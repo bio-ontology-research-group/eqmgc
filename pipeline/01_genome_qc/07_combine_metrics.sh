@@ -1,7 +1,7 @@
 #!/bin/bash
 # Combine CheckM2, GTDB-Tk, BUSCO, rRNA, and tRNA results
 # Quality tiers (MIMAG):
-#   HQ : completeness >=90%, contamination <=5%, all 3 rRNAs present, >=18 tRNAs
+#   HQ : completeness >=90%, contamination <=5%, all 3 rRNAs present, tRNAs for >=18 of the 20 standard amino acids
 #   NC : completeness >=90%, contamination <=5%  (missing rRNA/tRNA — near-complete)
 #   MQ : completeness >=50%, contamination <=10%
 #   LQ : everything else
@@ -105,16 +105,31 @@ def parse_rrna(gff_path):
     return r
 
 # ── tRNA ──────────────────────────────────────────────────────────────────────
+STANDARD_AA = {'Ala','Arg','Asn','Asp','Cys','Gln','Glu','Gly','His','Ile','Leu','Lys',
+               'Met','Phe','Pro','Ser','Thr','Trp','Tyr','Val'}
+AA_FOLD = {'fMet': 'Met', 'Ile2': 'Ile'}   # initiator Met and Ile2 (CAT-decoding) count for their amino acid
+
 def count_trnas(trna_path):
+    """Return (tRNA gene count, number of distinct standard amino acids with a tRNA).
+    tRNAscan-SE table: 3 header lines; column 5 = isotype. Undet/Sup/Sec are ignored."""
     if not os.path.exists(trna_path):
-        return 0
+        return 0, 0
     with open(trna_path) as f:
         lines = f.readlines()
-    return sum(1 for l in lines[3:] if l.strip())
+    genes, aa = 0, set()
+    for l in lines[3:]:
+        cols = l.split()
+        if len(cols) < 5:
+            continue
+        genes += 1
+        iso = AA_FOLD.get(cols[4], cols[4])
+        if iso in STANDARD_AA:
+            aa.add(iso)
+    return genes, len(aa)
 
 rrna = parse_rrna(os.path.join(rrna_dir, f"{genome_id}_rrna.gff"))
-n_trna = count_trnas(os.path.join(trna_dir, f"{genome_id}_trna.txt"))
-rrna_df = pd.DataFrame([{'key': genome_id, **rrna, 'n_trnas': n_trna}])
+n_trna, n_trna_aa = count_trnas(os.path.join(trna_dir, f"{genome_id}_trna.txt"))
+rrna_df = pd.DataFrame([{'key': genome_id, **rrna, 'n_trnas': n_trna, 'n_trna_aa': n_trna_aa}])
 
 # ── Merge ─────────────────────────────────────────────────────────────────────
 df = checkm2_df[['key','Completeness','Contamination']].merge(
@@ -133,7 +148,7 @@ def assign_quality(r):
     bc = r['busco_complete'] if pd.notna(r['busco_complete']) else 0
     if c >= 90 and x <= 5 and bc >= 90:
         rrna_ok = r['has_16S'] == 1 and r['has_23S'] == 1 and r['has_5S'] == 1
-        trna_ok = r['n_trnas'] >= 18
+        trna_ok = r['n_trna_aa'] >= 18   # MIMAG: tRNAs for at least 18 of the 20 standard amino acids
         return 'HQ' if (rrna_ok and trna_ok) else 'NC'
     elif c >= 50 and x <= 10 and bc >= 50:
         return 'MQ'
@@ -144,7 +159,7 @@ df['sample_id'] = genome_id
 
 cols = ['genome','sample_id','checkm2_completeness','checkm2_contamination',
         'busco_complete','busco_duplicated','gtdb_taxonomy',
-        'has_16S','has_23S','has_5S','n_trnas','quality_tier']
+        'has_16S','has_23S','has_5S','n_trnas','n_trna_aa','quality_tier']
 df[cols].to_csv(output_file, sep='\t', index=False)
 
 tier = df['quality_tier'].iloc[0]

@@ -11,6 +11,8 @@ Pilot flagging is skipped under SELECT=min — the pipeline is already validated
 RUN names the output set, so a re-selection does not overwrite an earlier run.
 EXCLUDE skips cluster ids (comma-separated) — use it to leave clusters whose
 worker is still running untouched, since the work dir is keyed by cluster id.
+IDX overrides the cluster table (default results/pangenome/qualifying_clusters.tsv,
+the upstream source; verified byte-identical to deposit/.../cluster_index.tsv).
 
 Run from the repo root.
 Writes results/graph_utility/${RUN}_holdouts.tsv
@@ -23,7 +25,7 @@ RUN = os.environ.get("RUN", "demoA")
 SELECT = os.environ.get("SELECT", "median")
 EXCLUDE = {c for c in os.environ.get("EXCLUDE", "").split(",") if c}
 
-IDX = Path("deposit/pangenome_graphs/cluster_index.tsv")
+IDX = Path(os.environ.get("IDX", "results/pangenome/qualifying_clusters.tsv"))
 NDB = Path("results/drep/data_tables/Ndb.csv")
 OUT = Path(f"results/graph_utility/{RUN}_holdouts.tsv")
 
@@ -32,9 +34,28 @@ for r in csv.DictReader(open(NDB)):
     ani[(r["reference"], r["querry"])] = float(r["ani"])
 
 
+def ndb_names(g: str):
+    """dRep file names for a catalogue genome id.
+
+    Binned genomes were fed to dRep as "<id>.fa"; genomes assembled as isolates
+    (MR59-/MR60-/R1_/R2_/S1_/sample*/D1_ ... and others) as "<id>_assembly.fa".
+    Looking up only "<id>.fa" silently misses 124 of the 585 members and every
+    isolate representative, which dropped 14 whole clusters and changed the
+    most-divergent pick in 3 more. Verified 2026-09-04: no genome id in the
+    catalogue has BOTH names in Ndb.csv, so trying both is unambiguous.
+    Same normalisation as kg/05_generate_drep_clusters.py.
+    """
+    return (f"{g}.fa", f"{g}_assembly.fa")
+
+
 def pair_ani(a: str, b: str):
-    v = [ani.get((f"{a}.fa", f"{b}.fa")), ani.get((f"{b}.fa", f"{a}.fa"))]
-    v = [x for x in v if x is not None]
+    v = []
+    for na in ndb_names(a):
+        for nb in ndb_names(b):
+            for key in ((na, nb), (nb, na)):
+                x = ani.get(key)
+                if x is not None:
+                    v.append(x)
     return sum(v) / len(v) if v else None
 
 
