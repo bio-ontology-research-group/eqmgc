@@ -1,0 +1,10 @@
+name: kg
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - rdflib=7.6.0
+  - pyyaml=6.0.3
+  # ShEx validation and ELK reasoning use Apache Jena 4.10 (kg/validation/fetch_shex_jars.groovy)
+  # and ROBOT 1.9.10 (kg/validation/robot.jar), which run on the system JDK, not on conda.

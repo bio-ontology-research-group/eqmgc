@@ -43,9 +43,12 @@ def ndb_names(g: str):
     isolate representative, which dropped 14 whole clusters and changed the
     most-divergent pick in 3 more. Verified 2026-09-04: no genome id in the
     catalogue has BOTH names in Ndb.csv, so trying both is unambiguous.
-    Same normalisation as kg/05_generate_drep_clusters.py.
+    Same normalisation as kg/05_generate_drep_clusters.py. The five Pass-2 reclassified
+    genomes (CO-7, Ht-24, Ht-35, NaB-5, NaB-P-2) keep their pre-rename bin-style name
+    "<id>.1.fa" in Ndb.csv (dRep was not re-run after the 2026-05-12 rename), so that form
+    is accepted too; no genome id carries more than one of the three forms.
     """
-    return (f"{g}.fa", f"{g}_assembly.fa")
+    return (f"{g}.fa", f"{g}_assembly.fa", f"{g}.1.fa")
 
 
 def pair_ani(a: str, b: str):

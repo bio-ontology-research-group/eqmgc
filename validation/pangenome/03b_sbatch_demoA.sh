@@ -17,8 +17,10 @@
 # Usage (from the repo root):
 #   sbatch --array=1-2   validation/pangenome/03b_sbatch_demoA.sh pilot   # pilot rows only
 #   sbatch --array=1-40  validation/pangenome/03b_sbatch_demoA.sh rest    # non-pilot rows
-#   sbatch --export=ALL,RUN=demoA4,ONLY=SC_047,SC_048 --array=1-2 \
+#   RUN=demoA4 ONLY=SC_047,SC_048 sbatch --array=1-2 \
 #          validation/pangenome/03b_sbatch_demoA.sh rest                  # subset re-run
+# Pass RUN/ONLY as an env prefix, NOT via --export: sbatch splits --export on
+# commas, so a comma-separated ONLY would be truncated to its first cluster.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 

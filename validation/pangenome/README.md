@@ -9,6 +9,33 @@ Outputs → `results/graph_utility/` (gitignored). Inputs: `deposit/pangenome_gr
 (61 graphs: GFA, bubble VCF, decomposed VCF, params, stats), `results/drep/` (ANI distances),
 `data/metadata/ena_submission/reads_runs.tsv` (real ONT reads for A2).
 
+## STATUS — 2026-09-04 — hold-out lookup fixed, demoA4 running
+
+`02_select_holdouts.py` looked members up in `Ndb.csv` as `{genome_id}.fa` only. Genomes assembled
+as isolates are stored there as `{genome_id}_assembly.fa` (174 of 722 in Ndb; 124 of the 585
+members of clusters with >=4 members). The lookup returned None for all of them, so 14 clusters
+whose REPRESENTATIVE is an isolate yielded no candidates at all and were dropped, and inside the
+clusters that did run a missed member could not be picked as most divergent.
+FIX: `pair_ani` now tries both names at both ends (same normalisation as `kg/05_generate_drep_clusters.py`);
+verified no genome id carries both names in Ndb, so the two-name lookup is unambiguous. `IDX` is now
+an env override defaulting to `results/pangenome/qualifying_clusters.tsv` (byte-identical to the
+deposit copy it used before). `03b` gained `ONLY=<comma-separated cluster ids>` to index a subset of
+the hold-out table. New `05_paper_numbers.py` prints the five §5 numbers from a `${RUN}_results.tsv`.
+
+`RUN=demoA4 SELECT=min` → `results/graph_utility/demoA4_holdouts.tsv`: **49 clusters** (was 35);
+0 clusters lack ANI — SC_125 and SC_139 resolve once their representative is read as
+`MR60-14_assembly.fa` / `MR60-9_assembly.fa`. Versus demoA3: 32 identical, 3 changed
+(SC_047 Ht-11.8 0.9932 → MR59-28 0.9918 · SC_048 Ht-16.11 0.9999 → **MR59-25 0.9523** ·
+SC_054 Hp-G.11 0.9496 → **D1_8 0.9475**), 14 new (SC_088, 094, 104, 105, 106, 115, 118, 122, 125,
+129, 134, 136, 139, 166). The most divergent hold-out overall is now SC_054 (0.9475), not SC_059.
+The 17 new/changed clusters were submitted as two arrays into `results/graph_utility/demoA4/`; the
+32 unchanged clusters are symlinks to `demoA3/`, so `RUN=demoA4 04_collect_demoA.py` collects the
+union. Job ids, index→cluster map, collection and reporting commands:
+`results/graph_utility/demoA4/COLLECT.md`. demoA3 outputs and TSVs are untouched.
+RESIDUAL (not fixed): `NaB-5`, `Ht-24`, `Ht-35`, `CO-7`, `NaB-P-2` are in `Cdb.csv` but have no
+pairwise row in `Ndb.csv` under either name, so they stay out of candidate selection in SC_031,
+SC_054, SC_106, SC_123. SC_054's new pick is conditional on Ht-24 being unknown.
+
 ## STATUS — 2026-08-30
 
 Demo B COMPUTED (`01_variant_stats.py` → `results/graph_utility/demoB_cluster_stats.tsv`):

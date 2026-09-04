@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the RAK-PR data descriptor and this repository."
+type: software
+title: "RAK-PR: processing, validation and knowledge-graph code for the Rub' al-Khali Pangenome Reference"
+version: 1.0.0-rc1
+date-released: 2026-09-04
+license: MIT
+repository-code: "https://github.com/bio-ontology-research-group/eqmgc"
+url: "https://rubalkhali.science/"
+keywords:
+  - bacterial genomes
+  - pangenome graphs
+  - knowledge graph
+  - Rub' al-Khali
+  - desert microbiome
+authors:
+  # author-controlled: replace with the final author list and ORCIDs before release
+  - family-names: "Lopez-Velazquez"
+    given-names: "Alejandra"
+    affiliation: "King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia"
+  - name: "Bio-Ontology Research Group, KAUST"
+preferred-citation:
+  type: article
+  title: "The Rub' al-Khali Pangenome Reference: cultured bacterial genomes, variation graphs and a knowledge graph"
+  journal: "Scientific Data"
+  year: 2026
+  notes: "Manuscript in preparation; citation to be updated on publication."
+  authors:
+    - family-names: "Lopez-Velazquez"
+      given-names: "Alejandra"

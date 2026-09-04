@@ -1,0 +1,17 @@
+{
+  "title": "RAK-PR: processing, validation and knowledge-graph code for the Rub' al-Khali Pangenome Reference",
+  "upload_type": "software",
+  "description": "Code behind the Rub' al-Khali Pangenome Reference (RAK-PR) data descriptor: genome assembly, quality control and MIMAG tiering (pipeline/01_genome_qc), dereplication and phylogeny (pipeline/02_dereplication, pipeline/03_phylogeny), PGGB pangenome-graph construction with VCF emission (pipeline/04_pangenome), the Kraken2 read-classification benchmark (validation/kraken2), the leave-one-out graph evaluation and graph round-trip check (validation/pangenome), and the OWL 2 knowledge-graph generators with ShEx, ELK and SPARQL competency validation (kg/).",
+  "creators": [
+    {"name": "Lopez-Velazquez, Alejandra", "affiliation": "King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia"},
+    {"name": "Bio-Ontology Research Group, KAUST"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["bacterial genomes", "pangenome graphs", "knowledge graph", "Rub' al-Khali", "desert microbiome", "Scientific Data"],
+  "related_identifiers": [
+    {"identifier": "https://www.ebi.ac.uk/ena/browser/view/PRJEB111735", "relation": "isSupplementTo", "resource_type": "dataset"},
+    {"identifier": "https://rubalkhali.science/", "relation": "isSupplementTo", "resource_type": "dataset"}
+  ],
+  "version": "1.0.0-rc1"
+}

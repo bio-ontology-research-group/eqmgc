@@ -1,0 +1,13 @@
+name: pggb
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # versions recorded in the released per-cluster parameter files (deposit/pangenome_graphs/params/*.yml)
+  - pggb=0.7.2
+  - wfmash=0.14.0
+  - seqwish=0.7.11
+  - smoothxg=0.8.2
+  - odgi=0.9.2
+  - vg=1.63.1
