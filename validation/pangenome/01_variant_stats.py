@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Demo B — within-species variant/SV characterization of the released pangenome graphs.
+"""Variant-content summary of the released pangenome graphs (within-species variants and SVs).
 
 Reads the deposited per-cluster VCFs and graph statistics; no graph tools needed.
 Run from the repo root. Pure stdlib; streams VCFs line by line.
@@ -11,8 +11,8 @@ Inputs  (all under deposit/pangenome_graphs/)
   cluster_index.tsv           per-cluster member list
 
 Outputs
-  results/graph_utility/demoB_cluster_stats.tsv   one row per cluster
-  stdout                                          aggregate summary for the paper
+  results/graph_utility/variant_content_cluster_stats.tsv   one row per cluster
+  stdout                                                    aggregate summary for the paper
 
 Definitions
   SNP    decomposed VCF record with len(REF)==len(ALT)==1
@@ -63,7 +63,7 @@ def main() -> None:
     assert len(clusters) == 61, f"expected 61 clusters, found {len(clusters)}"
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / "demoB_cluster_stats.tsv"
+    out_path = OUT_DIR / "variant_content_cluster_stats.tsv"
     cols = ["cluster_id", "n_members", "rep_length_bp", "graph_seq_bp", "accessory_frac",
             "snps", "indels", "svs", "sv_bp_total", "sv_max_bp"]
     sv_sizes_all: list[int] = []

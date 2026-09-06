@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Demo A — merge per-cluster metrics into one table and print the summary.
+"""Read-recovery test, step 4 — merge per-cluster metrics into one table and print the summary.
 
 Run from the repo root after the array finishes. RUN names the output set
-(default demoA); pass RUN=demoA_minani for the most-divergent selection.
+(default read_recovery).
 Writes results/graph_utility/${RUN}_results.tsv
 """
 import csv
@@ -10,7 +10,7 @@ import math
 import os
 from pathlib import Path
 
-RUN = os.environ.get("RUN", "demoA")
+RUN = os.environ.get("RUN", "read_recovery")
 HOLD = Path(f"results/graph_utility/{RUN}_holdouts.tsv")
 DEMO = Path(f"results/graph_utility/{RUN}")
 OUT = Path(f"results/graph_utility/{RUN}_results.tsv")
@@ -44,7 +44,7 @@ for cid, h in sorted(hold.items()):
         "delta_identity_pp": f"{g_id - lin_id:.3f}",
     }
     # three-arm rows (15 fields) also carry the multi-FASTA control and the
-    # matched-gate counts; two-arm rows from the earlier runs leave these blank.
+    # matched-gate counts; a two-arm row (10 fields) leaves these blank.
     if len(fields) >= 15:
         ex = dict(zip(THREE_ARM_COLS, fields[10:15]))
         tot = int(vals["lin_total"])

@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Demo A — print the five §5 numbers from a ${RUN}_results.tsv.
+"""Read-recovery test, step 5 — print the reported numbers from a ${RUN}_results.tsv.
 
 Read-only; writes nothing. Run from the repo root.
-  RUN=demoA4 python3 validation/pangenome/05_paper_numbers.py
+  python3 validation/pangenome/read_recovery/05_paper_numbers.py
 
 All percentages are the MATCHED-GATE columns (>=0.90 identity over the aligned
 block, same rule for minimap2 and giraffe) — lin_gated_pct / multi_gated_pct /
-graph_gated_pct. Rows that predate the three-arm worker have those blank and
-are skipped with a warning.
+graph_gated_pct. Two-arm rows have those blank and are skipped with a warning.
 """
 import csv
 import os
 from pathlib import Path
 
-RUN = os.environ.get("RUN", "demoA4")
+RUN = os.environ.get("RUN", "read_recovery")
 SRC = Path(f"results/graph_utility/{RUN}_results.tsv")
 
 rows = [r for r in csv.DictReader(open(SRC), delimiter="\t")]

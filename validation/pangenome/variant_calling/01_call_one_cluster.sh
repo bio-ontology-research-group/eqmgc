@@ -1,41 +1,46 @@
 #!/bin/bash
-# Experiment A worker — one leave-one-out VARIANT-CALLING comparison for one cluster.
-# Run from the repo root:  bash validation/pangenome/expA/01_expA_one.sh <CLUSTER> <HELDOUT> <REP>
+# Variant-calling worker — one leave-one-out variant-calling comparison for one cluster.
+# Run from the repo root:
+#   bash validation/pangenome/variant_calling/01_call_one_cluster.sh <CLUSTER> <HELDOUT> <REP>
 #
 # Question: does the N-1 PGGB graph reduce reference bias in VARIANT CALLING
-# relative to the single linear representative? (Demo A asked the same question
-# for read MAPPING and found graph == multi-FASTA.)
+# relative to the single linear representative?
 #
 # TRUTH  minimap2 asm10 --cs of the held-out ASSEMBLY vs the representative,
 #        variants from paftools.js call, in representative coordinates.
 #        Evaluable region = paftools' R lines (exactly-1-contig coverage).
 # ARM L  simulated held-out reads -> minimap2 -ax sr -> bcftools mpileup/call --ploidy 1.
-# ARM G  same reads -> vg giraffe on the N-1 PGGB graph -> vg pack -> vg call
-#        with the representative as reference path (same coordinates as TRUTH).
+#        ("linear representative")
+# ARM G0 same reads -> vg giraffe on the N-1 PGGB graph -> vg pack -> vg call on the
+#        un-augmented graph, representative as reference path. ("graph as built")
+# ARM G  the same alignments, but the graph is first augmented with them, so novel
+#        alleles can also be discovered. ("graph updated with reads")
 # STRATUM  every other member of the cluster aligned to the representative the
 #        same way; a truth variant is "shared" if its exact allele is carried by
 #        at least one other member (i.e. it is available in the N-1 panel/graph).
 #
-# Demo A's per-cluster artefacts (graph, GAM, BAMs, reads, FASTAs) are DELETED by
-# 03_demoA_one.sh, so nothing can be reused from disk. This script re-derives them
-# with the identical recipe: same bundle, same PGGB parameters (-p 90 -s 5000 -k 23),
-# same wgsim seed (-S 42) => byte-identical reads to Demo A.
+# The read-recovery worker deletes its per-cluster graph, GAM, BAMs, reads and FASTAs,
+# so nothing can be reused from disk. This script re-derives them with the identical
+# recipe: same bundle, same PGGB parameters (-p 90 -s 5000 -k 23), same wgsim seed
+# (-S 42) => byte-identical reads to the read-recovery test.
 #
-# Heavy intermediates go to $EXPA_WORK (default /ibex/user/velazqal/expA_work),
+# Heavy intermediates go to $EXPA_WORK (default /ibex/user/velazqal/variant_calling_work),
 # NOT into the repo: /ibex/project is at 100% use. Only small artefacts are kept
-# in results/graph_utility/expA/<CLUSTER>/.
+# in results/graph_utility/variant_calling/<CLUSTER>/.
 set -euo pipefail
 
 CLUSTER="${1:?cluster id}"; HELDOUT="${2:?held-out genome id}"; REP="${3:?representative id}"
 T="${SLURM_CPUS_PER_TASK:-8}"
 REPO="$PWD"
-K="$REPO/results/graph_utility/expA/$CLUSTER"
-W="${EXPA_WORK:-/ibex/user/velazqal/expA_work}/$CLUSTER"
+K="$REPO/results/graph_utility/variant_calling/$CLUSTER"
+W="${EXPA_WORK:-/ibex/user/velazqal/variant_calling_work}/$CLUSTER"
 
 mkdir -p "$K"
 if [ -f "$K/eval.json" ] && [ -z "${FORCE:-}" ]; then echo "SKIP $CLUSTER (eval.json present)"; exit 0; fi
 rm -rf "$W"; mkdir -p "$W"
-trap 'rm -rf "$W"' EXIT
+# clean the work dir on success; keep it on failure so the failing step can be inspected
+trap 'rc=$?; if [ $rc -eq 0 ]; then rm -rf "$W"; else echo "FAILED rc=$rc at line $LINENO; work dir kept: $W" >&2; fi' EXIT
+[ -n "${DEBUG:-}" ] && set -x
 
 source ~/miniconda3/etc/profile.d/conda.sh
 VG="$REPO/validation/pangenome/tools/vg"
@@ -78,7 +83,7 @@ k8 "$PAFTOOLS" call -l $MINLEN -L $MINLEN "$W/truth.paf" 2>/dev/null \
 norm_vcf "$W/truth.raw.vcf" "$K/truth.norm.vcf.gz"
 echo "-- truth: $(command grep -vc '^#' "$W/truth.raw.vcf" || true) raw records; evaluable intervals $(wc -l < "$K/evaluable.bed")"
 
-# --- 2. simulate reads from the held-out genome (identical to Demo A) --------
+# --- 2. simulate reads from the held-out genome (identical to the read-recovery test) --
 LEN=$(awk -F'\t' '{s+=$2} END{print s}' "$W/heldout.fa.fai")
 NREADS=$(( LEN * 20 / 300 ))
 wgsim -e 0.005 -r 0 -R 0 -X 0 -1 150 -2 150 -N "$NREADS" -S 42 \
@@ -115,21 +120,47 @@ echo "$ROUTE" > "$K/graph_route.txt"
 "$VG" paths -x "$CALLGBZ" -L > "$W/paths.txt" 2>/dev/null || true
 command grep -c "^${REP}#" "$W/paths.txt" > "$K/n_rep_paths.txt" || echo 0 > "$K/n_rep_paths.txt"
 
-"$VG" pack -x "$CALLGBZ" -g "$W/aln.gam" -Q 5 -o "$W/aln.pack" -t "$T" > "$W/vg_pack.log" 2>&1
-"$VG" snarls "$CALLGBZ" -t "$T" > "$W/snarls.pb" 2> "$W/vg_snarls.log"
-"$VG" call "$CALLGBZ" -k "$W/aln.pack" -r "$W/snarls.pb" -S "$REP" -d 1 -s "$HELDOUT" -t "$T" \
+# ARM G0 — genotyping only: no augmentation, so only alleles carried by the N-1 members
+# (bubbles already in the graph) can be called. A clonal panel yields no calls, by design.
+"$VG" pack -x "$CALLGBZ" -g "$W/aln.gam" -Q 5 -o "$W/aln0.pack" -t "$T" > "$W/vg_pack0.log" 2>&1
+"$VG" snarls "$CALLGBZ" -t "$T" > "$W/snarls0.pb" 2> "$W/vg_snarls0.log"
+"$VG" call "$CALLGBZ" -k "$W/aln0.pack" -r "$W/snarls0.pb" -S "$REP" -d 1 -s "$HELDOUT" -t "$T" \
+      > "$W/G0.raw.vcf" 2> "$K/vg_call0.log"
+echo "$(command grep -vc '^#' "$W/G0.raw.vcf" || true)" > "$K/n_graph0_calls_raw.txt"
+
+# ARM G — discovery + genotyping: augment the graph with the read alignments (novel alleles
+# become new bubbles, alleles carried by other members are genotyped as existing paths).
+"$VG" convert -p "$CALLGBZ" > "$W/graph.pg" 2> "$W/vg_convert.log"
+"$VG" augment "$W/graph.pg" "$W/aln.gam" -A "$W/aug.gam" -m 4 -q 5 -Q 5 -t "$T" \
+      > "$W/aug.pg" 2> "$K/vg_augment.log"
+"$VG" pack -x "$W/aug.pg" -g "$W/aug.gam" -Q 5 -o "$W/aln.pack" -t "$T" > "$W/vg_pack.log" 2>&1
+"$VG" snarls "$W/aug.pg" -t "$T" > "$W/snarls.pb" 2> "$W/vg_snarls.log"
+REFARGS=$(command grep "^${REP}#" "$W/paths.txt" | sed 's/^/-p /' | paste -s -d' ')
+# shellcheck disable=SC2086
+"$VG" call "$W/aug.pg" -k "$W/aln.pack" -r "$W/snarls.pb" $REFARGS -d 1 -s "$HELDOUT" -t "$T" \
       > "$W/G.raw.vcf" 2> "$K/vg_call.log"
+echo "$(command grep -vc '^#' "$W/G.raw.vcf" || true)" > "$K/n_graph_calls_raw.txt"
 
 # vg names contigs by path; TRUTH and ARM L use the full PanSN names from rep.fa.
 # Map on the last '#' field (contig names are unique within one genome).
-command grep -v '^#' "$W/G.raw.vcf" | cut -f1 | sort -u > "$W/g_contigs.txt"
-awk -F'\t' 'NR==FNR{k=$1; sub(/.*#/,"",k); full[k]=$1; next}
-            { k=$1; sub(/.*#/,"",k); if ($1 in full) print $1"\t"$1; else if (k in full) print $1"\t"full[k] }' \
-    "$W/rep.fa.fai" "$W/g_contigs.txt" > "$W/rename_chrs.tsv"
-echo "$(wc -l < "$W/g_contigs.txt") $(wc -l < "$W/rename_chrs.tsv")" > "$K/g_contig_match.txt"
-"$BCF" annotate --rename-chrs "$W/rename_chrs.tsv" "$W/G.raw.vcf" -Ou 2> "$W/annotate.log" \
-  | "$BCF" norm -f "$W/rep.fa" -m -any -a -c w -Ou 2>> "$W/norm.log" \
-  | "$BCF" view -i 'GT="alt"' -Oz -o "$K/G.norm.vcf.gz"
+finish_graph_vcf () {   # $1 raw vg-call VCF  $2 arm name (G0 | G)
+    local raw="$1" arm="$2"
+    { command grep -v '^#' "$raw" || true; } | cut -f1 | sort -u > "$W/${arm}_contigs.txt"
+    awk -F'\t' 'NR==FNR{ full[$1]=$1; k=$1; sub(/.*#/,"",k); short[k]=$1; next }
+                { if ($1 in full) print $1"\t"$1;
+                  else { k=$1; sub(/.*#/,"",k); if (k in short) print $1"\t"short[k] } }' \
+        "$W/rep.fa.fai" "$W/${arm}_contigs.txt" > "$W/${arm}_rename.tsv"
+    echo "$(wc -l < "$W/${arm}_contigs.txt") $(wc -l < "$W/${arm}_rename.tsv")" > "$K/${arm}_contig_match.txt"
+    if [ -s "$W/${arm}_rename.tsv" ]; then
+        "$BCF" annotate --rename-chrs "$W/${arm}_rename.tsv" "$raw" -Ou 2> "$W/${arm}_annotate.log" \
+          | "$BCF" norm -f "$W/rep.fa" -m -any -a -c w -Ou 2>> "$W/norm.log" \
+          | "$BCF" view -i 'GT="alt"' -Oz -o "$K/${arm}.norm.vcf.gz"
+    else   # no calls: header-only VCF so the evaluator scores recall 0 for this arm
+        "$BCF" view -h "$raw" -Oz -o "$K/${arm}.norm.vcf.gz" 2>> "$W/norm.log"
+    fi
+}
+finish_graph_vcf "$W/G0.raw.vcf" G0
+finish_graph_vcf "$W/G.raw.vcf"  G
 
 # --- 5. STRATUM: which truth alleles are carried by another cluster member ---
 conda activate autocycler
@@ -150,7 +181,7 @@ sort -u "$W/panel_alleles.tsv" | gzip -c > "$K/panel_alleles.tsv.gz"
 echo "-- panel alleles: $(zcat "$K/panel_alleles.tsv.gz" | wc -l)"
 
 # --- 6. evaluate -------------------------------------------------------------
-python3 "$REPO/validation/pangenome/expA/02_eval_vcf.py" \
+python3 "$REPO/validation/pangenome/variant_calling/02_eval_vcf.py" \
         "$K" "$CLUSTER" "$HELDOUT" "$REP" "$NREM" "$REPLEN"
 
 date

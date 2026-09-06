@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Experiment A evaluator — compare ARM L (linear) and ARM G (graph) calls to the
-assembly-derived truth set for one cluster.
+"""Variant-calling evaluator — compare the three arms (L linear representative,
+G0 graph as built, G graph updated with reads) to the assembly-derived truth set
+for one cluster.
 
 Usage: 02_eval_vcf.py <KEEPDIR> <CLUSTER> <HELDOUT> <REP> <N_REMAINING> <REP_LEN_BP>
 
-Reads, from KEEPDIR: truth.norm.vcf.gz, L.norm.vcf.gz, G.norm.vcf.gz,
+Reads, from KEEPDIR: truth.norm.vcf.gz, L.norm.vcf.gz, G0.norm.vcf.gz, G.norm.vcf.gz,
 evaluable.bed, panel_alleles.tsv.gz.  Writes eval.json and eval.txt.
 
 MATCHING RULE — a call matches a truth variant iff, after the SAME normalisation
@@ -29,6 +30,8 @@ from bisect import bisect_right
 
 MAX_INDEL = 50
 QUAL_MIN = 20.0
+DP_MIN = 5          # INFO/DP, applied to every arm alike (calls only; truth has no depth)
+ARMS = (("L", "L.norm.vcf.gz"), ("G0", "G0.norm.vcf.gz"), ("G", "G.norm.vcf.gz"))
 
 
 def open_maybe_gz(path):
@@ -96,7 +99,14 @@ def read_vcf(path, bed, qual_min=None):
                     q = float(qual)
                 except ValueError:
                     q = 0.0
-                if q < qual_min:
+                dp = None
+                for kv in f[7].split(";"):
+                    if kv.startswith("DP="):
+                        try:
+                            dp = int(kv[3:])
+                        except ValueError:
+                            dp = None
+                if q < qual_min or (dp is not None and dp < DP_MIN):
                     n_lowqual += 1
                     continue
             if not in_region(bed, chrom, pos):
@@ -148,7 +158,7 @@ def main():
         res[f"n_truth_{cls}_private"] = len(t) - len(shared)
         res[f"truth_{cls}_per_kb"] = round(1000 * len(t) / ev_bp, 4) if ev_bp else None
 
-    for arm, fname in (("L", "L.norm.vcf.gz"), ("G", "G.norm.vcf.gz")):
+    for arm, fname in ARMS:
         for tag, qmin in (("", QUAL_MIN), ("_nofilt", None)):
             calls, meta = read_vcf(f"{keep}/{fname}", bed, qual_min=qmin)
             res[f"{arm}{tag}_meta"] = meta
@@ -168,16 +178,17 @@ def main():
                         r = len(sub & c) / len(sub) if sub else None
                         res[f"{arm}_{cls}_recall_{stratum}"] = None if r is None else round(r, 4)
 
-    for cls in ("snv", "indel"):
-        for m in ("recall", "precision", "f1"):
-            a, b = res.get(f"G_{cls}_{m}"), res.get(f"L_{cls}_{m}")
-            res[f"GmL_{cls}_{m}"] = None if (a is None or b is None) else round(a - b, 4)
-        for stratum in ("shared", "private"):
-            a, b = res.get(f"G_{cls}_recall_{stratum}"), res.get(f"L_{cls}_recall_{stratum}")
-            res[f"GmL_{cls}_recall_{stratum}"] = None if (a is None or b is None) else round(a - b, 4)
+    for garm in ("G0", "G"):
+        for cls in ("snv", "indel"):
+            for m in ("recall", "precision", "f1"):
+                a, b = res.get(f"{garm}_{cls}_{m}"), res.get(f"L_{cls}_{m}")
+                res[f"{garm}mL_{cls}_{m}"] = None if (a is None or b is None) else round(a - b, 4)
+            for stratum in ("shared", "private"):
+                a, b = res.get(f"{garm}_{cls}_recall_{stratum}"), res.get(f"L_{cls}_recall_{stratum}")
+                res[f"{garm}mL_{cls}_recall_{stratum}"] = None if (a is None or b is None) else round(a - b, 4)
 
     for extra, fname in (("graph_route", "graph_route.txt"), ("n_rep_paths", "n_rep_paths.txt"),
-                         ("g_contig_match", "g_contig_match.txt")):
+                         ("g_contig_match", "G_contig_match.txt"), ("g0_contig_match", "G0_contig_match.txt")):
         try:
             res[extra] = open(f"{keep}/{fname}").read().strip()
         except OSError:
@@ -191,7 +202,7 @@ def main():
     for cls in ("snv", "indel"):
         lines.append(f"[{cls}] truth {res[f'n_truth_{cls}']} "
                      f"(shared {res[f'n_truth_{cls}_shared']} / private {res[f'n_truth_{cls}_private']})")
-        for arm in ("L", "G"):
+        for arm, _ in ARMS:
             lines.append(f"   {arm}: n={res[f'{arm}_{cls}_n']} TP={res[f'{arm}_{cls}_tp']} "
                          f"FP={res[f'{arm}_{cls}_fp']} FN={res[f'{arm}_{cls}_fn']} "
                          f"rec={res[f'{arm}_{cls}_recall']} prec={res[f'{arm}_{cls}_precision']} "

@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Demo A — choose one held-out member per cluster (>=4 members).
+"""Read-recovery test, step 1 — choose one held-out member per cluster (>=4 members).
 
-SELECT=median (default) holds out the median-ANI non-representative member.
-SELECT=min holds out the MOST DIVERGENT member instead: the median choice lands on
-a near-clone wherever the cluster is tight (28/33 hold-outs came out at >=0.999 ANI
-in the 2026-08-30 run, leaving the graph no headroom to show), so the divergence
-axis the demo is meant to sweep only exists under SELECT=min.
-Pilot flagging is skipped under SELECT=min — the pipeline is already validated.
+SELECT=min holds out the MOST DIVERGENT non-representative member and is the rule used
+for the reported run: it is the only selection that sweeps a range of divergences, since
+the median-ANI member is a near-clone wherever the cluster is tight.
+SELECT=median (default) holds out the median-ANI member and flags two pilot rows.
 
-RUN names the output set, so a re-selection does not overwrite an earlier run.
+RUN names the output set, so a re-selection does not overwrite an earlier one.
 EXCLUDE skips cluster ids (comma-separated) — use it to leave clusters whose
 worker is still running untouched, since the work dir is keyed by cluster id.
 IDX overrides the cluster table (default results/pangenome/qualifying_clusters.tsv,
-the upstream source; verified byte-identical to deposit/.../cluster_index.tsv).
+the upstream source; byte-identical to deposit/pangenome_graphs/cluster_index.tsv).
 
 Run from the repo root.
 Writes results/graph_utility/${RUN}_holdouts.tsv
@@ -21,7 +19,7 @@ import csv
 import os
 from pathlib import Path
 
-RUN = os.environ.get("RUN", "demoA")
+RUN = os.environ.get("RUN", "read_recovery")
 SELECT = os.environ.get("SELECT", "median")
 EXCLUDE = {c for c in os.environ.get("EXCLUDE", "").split(",") if c}
 
@@ -38,15 +36,13 @@ def ndb_names(g: str):
     """dRep file names for a catalogue genome id.
 
     Binned genomes were fed to dRep as "<id>.fa"; genomes assembled as isolates
-    (MR59-/MR60-/R1_/R2_/S1_/sample*/D1_ ... and others) as "<id>_assembly.fa".
-    Looking up only "<id>.fa" silently misses 124 of the 585 members and every
-    isolate representative, which dropped 14 whole clusters and changed the
-    most-divergent pick in 3 more. Verified 2026-09-04: no genome id in the
-    catalogue has BOTH names in Ndb.csv, so trying both is unambiguous.
-    Same normalisation as kg/05_generate_drep_clusters.py. The five Pass-2 reclassified
-    genomes (CO-7, Ht-24, Ht-35, NaB-5, NaB-P-2) keep their pre-rename bin-style name
-    "<id>.1.fa" in Ndb.csv (dRep was not re-run after the 2026-05-12 rename), so that form
-    is accepted too; no genome id carries more than one of the three forms.
+    (MR59-/MR60-/R1_/R2_/S1_/sample*/D1_ ... and others) as "<id>_assembly.fa"; the five
+    Pass-2 reclassified genomes (CO-7, Ht-24, Ht-35, NaB-5, NaB-P-2) keep their pre-rename
+    bin-style name "<id>.1.fa" (dRep was not re-run after the rename).
+    All three forms must be tried: 124 of the 585 members of clusters with >=4 members,
+    and every isolate representative, are stored under a non-default name. No genome id
+    in the catalogue carries more than one of the three forms, so the lookup is unambiguous.
+    Same normalisation as kg/05_generate_drep_clusters.py.
     """
     return (f"{g}.fa", f"{g}_assembly.fa", f"{g}.1.fa")
 

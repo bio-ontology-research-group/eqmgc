@@ -1,8 +1,8 @@
 #!/bin/bash
-# Demo A worker — one leave-one-out comparison for one cluster. Plain bash core
-# (the sbatch wrapper is 03b). Run from the repo root.
+# Read-recovery worker — one leave-one-out comparison for one cluster. Plain bash core
+# (the sbatch array driver is 03_sbatch_array.sh). Run from the repo root.
 #
-# Usage: bash validation/pangenome/03_demoA_one.sh <CLUSTER> <HELDOUT> <REP>
+# Usage: bash validation/pangenome/read_recovery/02_recover_one_cluster.sh <CLUSTER> <HELDOUT> <REP>
 #
 # THREE ARMS, all on the same simulated reads: (1) the single representative
 # FASTA, (2) the same N-1 remaining members as a plain linear multi-FASTA, and
@@ -25,7 +25,7 @@ T="${SLURM_CPUS_PER_TASK:-8}"
 source ~/miniconda3/etc/profile.d/conda.sh
 VG="$PWD/validation/pangenome/tools/vg"
 BUNDLE="results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
-W="results/graph_utility/${RUN:-demoA}/${CLUSTER}"
+W="results/graph_utility/${RUN:-read_recovery}/${CLUSTER}"
 mkdir -p "$W"
 
 conda activate autocycler   # wgsim, minimap2, samtools, bgzip
