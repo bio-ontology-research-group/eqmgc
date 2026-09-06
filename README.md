@@ -53,6 +53,7 @@ eqmgc/
 │   └── metadata/                ← sample metadata (culture conditions, etc.)
 │
 ├── pipeline/                    ← processing stages, numbered scripts, a README each
+│   ├── 00_assembly_binning/     ← hifiasm / Flye --meta assembly, MetaBAT2 binning
 │   ├── 01_genome_qc/            ← QC assessment + catalogue maintenance (entry point run_pipeline.sh)
 │   ├── 02_dereplication/        ← dRep at 95% ANI
 │   ├── 03_phylogeny/            ← GTDB-Tk MSA, IQ-TREE, iTOL tracks
@@ -146,6 +147,7 @@ versions and outputs. This section is the index and the order.
 
 | Step | Folder | What it produces |
 |---|---|---|
+| 0. Assembly and binning | `pipeline/00_assembly_binning/` | one assembly per isolate, MAG bins per enrichment |
 | 1. Genome quality assessment and tiering | `pipeline/01_genome_qc/` | `catalogue.tsv`, `data/all_qc_results.tsv` |
 | 2. Dereplication at 95 % ANI | `pipeline/02_dereplication/` | species clusters and representatives |
 | 3. Phylogeny of the representatives | `pipeline/03_phylogeny/` | marker alignment, tree, iTOL tracks |
@@ -190,6 +192,9 @@ All tools run via conda environments defined in `envs/`.
 
 | Tool | Version | Conda env |
 |---|---|---|
+| hifiasm | 0.25.0 | `conda activate assembly` |
+| Flye | 2.9.5 | `conda activate assembly` |
+| MetaBAT2, minimap2, samtools | see `envs/assembly.yml` | `conda activate assembly` |
 | CheckM2 | 1.0.2 | `conda activate qc` |
 | GTDB-Tk | 2.6.1 | `conda activate gtdbtk` |
 | BUSCO | 5.8.3 | `conda activate busco` |

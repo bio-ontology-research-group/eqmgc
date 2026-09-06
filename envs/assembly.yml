@@ -1,0 +1,15 @@
+name: assembly
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # pipeline/00_assembly_binning. The published assemblies were produced with these
+  # versions supplied as environment modules on the KAUST Ibex cluster; this file is the
+  # portable equivalent. MetaBAT2 was loaded from an unversioned module, so the exact
+  # patch version of that one tool is not recoverable from the run scripts.
+  - hifiasm=0.25.0
+  - flye=2.9.5
+  - metabat2
+  - minimap2
+  - samtools

@@ -9,7 +9,7 @@ The active processing pipeline for the Rub' al-Khali Pangenome Reference (RAK-PR
 
 The repo contains four logically separate workstreams that share metadata but are run independently:
 
-1. **`pipeline/`** — SLURM-based genome QC → dereplication → phylogeny → pangenome
+1. **`pipeline/`** — assembly and binning → genome QC → dereplication → phylogeny → pangenome
 2. **`validation/kraken2/`** — read-classification benchmark on 551 soil metagenomes (550 tested)
 3. **`kg/`** — OWL 2 DL knowledge graph generation (see its own `CLAUDE.md` before touching `kg/`)
 4. **`data/metadata/ena_submission/`** — ENA Webin submission scripts and manifests
@@ -21,6 +21,9 @@ All commands run from the repository root. `config.sh` finds the root itself (`B
 ## Common commands
 
 ```bash
+# Assembly and binning, one sample at a time (see pipeline/00_assembly_binning/README.md)
+bash pipeline/00_assembly_binning/01_assemble_isolate.sh <sample> <reads.fastq.gz> <out_dir>
+
 # Genome QC pipeline — 8-job SLURM DAG, processes all rows with status=pending
 cd "$BASE_DIR"
 bash pipeline/01_genome_qc/run_pipeline.sh           # submit all pending
@@ -70,7 +73,7 @@ Quality tiers (MIMAG + BUSCO): HQ/NC/MQ thresholds are encoded in `pipeline/01_g
 
 ## Conda environments
 
-Every environment name a script activates has a file in `envs/` (`qc`, `gtdbtk`, `busco`, `drep`, `phylogeny`, `pggb`, `kraken2`, `mapping`, `delly`, `kg`); scripts activate them with `source "$CONDA_BASE/etc/profile.d/conda.sh"; conda activate <env>`. Do not assume a tool is on PATH. vg 1.76.1 is the static binary `validation/pangenome/tools/vg` (gitignored).
+Every environment name a script activates has a file in `envs/` (`assembly`, `qc`, `gtdbtk`, `busco`, `drep`, `phylogeny`, `pggb`, `kraken2`, `mapping`, `delly`, `kg`); scripts activate them with `source "$CONDA_BASE/etc/profile.d/conda.sh"; conda activate <env>`. Do not assume a tool is on PATH. vg 1.76.1 is the static binary `validation/pangenome/tools/vg` (gitignored).
 
 Database and reads locations are set in `config.sh`.
 
