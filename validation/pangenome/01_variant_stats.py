@@ -39,7 +39,7 @@ SV_MIN = 50
 
 
 def stream_vcf(path: Path):
-    """Yield (ref, alts, contig_lengths_dict_done) minimally; header contigs first."""
+    """Yield (ref, alts, contig_lengths_dict, info) per record; header contigs are collected first."""
     contig_len = {}
     with open(path) as fh:
         for line in fh:
@@ -50,10 +50,16 @@ def stream_vcf(path: Path):
                 continue
             if line.startswith("#"):
                 continue
-            f = line.split("\t", 6)
+            f = line.rstrip("\n").split("\t", 8)
             if len(f) < 5:
                 continue
-            yield f[3], f[4].split(","), contig_len
+            yield f[3], f[4].split(","), contig_len, (f[7] if len(f) > 7 else "")
+
+
+def bubble_level(info: str) -> int:
+    """PGGB/vg deconstruct bubble VCFs tag nesting depth as INFO/LV; LV=0 = top-level bubble."""
+    m = re.search(r"(?:^|;)LV=(\d+)", info)
+    return int(m.group(1)) if m else 0
 
 
 def main() -> None:
@@ -65,8 +71,10 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUT_DIR / "variant_content_cluster_stats.tsv"
     cols = ["cluster_id", "n_members", "rep_length_bp", "graph_seq_bp", "accessory_frac",
-            "snps", "indels", "svs", "sv_bp_total", "sv_max_bp"]
+            "snps", "indels", "svs", "sv_bp_total", "sv_max_bp",
+            "svs_top", "svs_top_le1mb", "svs_top_gt1mb"]
     sv_sizes_all: list[int] = []
+    sv_top_le1mb_sizes: list[int] = []   # top-level (LV=0) alleles of 50 bp to 1 Mb — the paper's structural-variant count
     rows_out = []
 
     for cid in clusters:
@@ -75,19 +83,21 @@ def main() -> None:
         graph_bp = int(stats_rows[cid]["total_sequence_bp"])
 
         snps = indels = svs = sv_bp = sv_max = 0
+        svs_top = svs_top_le1mb = svs_top_gt1mb = 0
         rep_len = 0
-        # atomic variants -> SNP/indel counts
-        for ref, alts, contigs in stream_vcf(DEP / "vcf" / f"{cid}.decomposed.vcf"):
+        # atomic variants (decomposed track, alleles <= 50 bp) -> SNP and short non-SNV counts
+        for ref, alts, contigs, _info in stream_vcf(DEP / "vcf" / f"{cid}.decomposed.vcf"):
             for alt in alts:
                 m = max(len(ref), len(alt))
                 if len(ref) == 1 and len(alt) == 1:
                     snps += 1
                 elif m < SV_MIN:
                     indels += 1
-        # bubble VCF -> SVs + representative length from header contigs
+        # bubble VCF -> SV alleles (all nesting levels, and top-level only) + representative length
         contigs_seen: dict[str, int] = {}
-        for ref, alts, contigs in stream_vcf(DEP / "vcf" / f"{cid}.vcf"):
+        for ref, alts, contigs, info in stream_vcf(DEP / "vcf" / f"{cid}.vcf"):
             contigs_seen = contigs
+            top = bubble_level(info) == 0
             for alt in alts:
                 m = max(len(ref), len(alt))
                 if m >= SV_MIN:
@@ -95,13 +105,21 @@ def main() -> None:
                     sv_bp += m
                     sv_sizes_all.append(m)
                     sv_max = max(sv_max, m)
+                    if top:
+                        svs_top += 1
+                        if m <= 1_000_000:
+                            svs_top_le1mb += 1
+                            sv_top_le1mb_sizes.append(m)
+                        else:
+                            svs_top_gt1mb += 1
         rep_id = index_rows[cid]["representative_genome_id"]
         rep_len = sum(v for k, v in contigs_seen.items() if k.startswith(f"{rep_id}#"))
 
         acc = (graph_bp - rep_len) / graph_bp if graph_bp and rep_len else float("nan")
         acc = max(acc, 0.0)
         rows_out.append(dict(zip(cols, [cid, n_members, rep_len, graph_bp, f"{acc:.4f}",
-                                        snps, indels, svs, sv_bp, sv_max])))
+                                        snps, indels, svs, sv_bp, sv_max,
+                                        svs_top, svs_top_le1mb, svs_top_gt1mb])))
 
     with open(out_path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t", lineterminator="\n")
@@ -123,8 +141,15 @@ def main() -> None:
     gamma = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
 
     print(f"clusters: {len(rows_out)}")
-    print(f"totals:   {tot_snp:,} SNPs · {tot_indel:,} indels · {tot_sv:,} SVs (>= {SV_MIN} bp)")
-    print(f"SV size:  median {sorted(sv_sizes_all)[len(sv_sizes_all)//2]:,} bp · max {max(sv_sizes_all):,} bp")
+    tot_top, tot_le1, tot_gt1 = sum(col("svs_top", int)), sum(col("svs_top_le1mb", int)), sum(col("svs_top_gt1mb", int))
+    top_sizes = sorted(sv_top_le1mb_sizes)
+    med_top = (top_sizes[len(top_sizes) // 2] if len(top_sizes) % 2 else
+               (top_sizes[len(top_sizes) // 2 - 1] + top_sizes[len(top_sizes) // 2]) / 2)
+    print(f"totals:   {tot_snp:,} SNPs · {tot_indel:,} short non-SNV variants (< {SV_MIN} bp) · "
+          f"{tot_sv:,} SV alleles >= {SV_MIN} bp at any nesting level")
+    print(f"top-level SV alleles (INFO/LV=0): {tot_top:,} = {tot_le1:,} of {SV_MIN} bp-1 Mb (median {med_top:,.0f} bp) "
+          f"+ {tot_gt1:,} above 1 Mb   <- paper numbers")
+    print(f"SV size (all levels): median {sorted(sv_sizes_all)[len(sv_sizes_all)//2]:,} bp · max {max(sv_sizes_all):,} bp")
     print(f"accessory fraction: median {med_acc:.1%} · range {accs[0]:.1%}-{accs[-1]:.1%}")
     print(f"openness exponent (log graph bp ~ log members): gamma = {gamma:.3f}")
     print(f"wrote {out_path}")

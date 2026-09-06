@@ -14,15 +14,23 @@ Delly genotyping arm Dg is the linear counterpart of G0 rather than a de-novo ca
 Record layout (mirrors what `delly sr` itself emits, so Delly's own VCF parser accepts it):
   ALT      symbolic <DEL> / <INS>; REF = the single reference base at POS
   POS/END  DEL: END = POS + len(REF) - 1 (POS is the base before the deleted segment,
-           END the last deleted base);  INS: END = POS + 1
+           END the last deleted base, so END - POS = deleted length = SVLEN);
+           INS: END = POS, SVLEN = INSLEN = inserted length. Both mirror what `delly sr`
+           writes for its own DEL/INS calls on this data.
   INFO     PRECISE, SVTYPE, SVMETHOD, CHR2, END, PE=0, MAPQ=60, CT (3to5 for DEL, NtoN for
-           INS), CIPOS/CIEND=(-5,5), SRMAPQ=60, INSLEN, HOMLEN=0, SR=2, SRQ=1, CONSENSUS, CE
+           INS), CIPOS/CIEND=(-5,5), SRMAPQ=60, INSLEN, HOMLEN=0, SR=2, SRQ=1, SVLEN,
+           CONSENSUS, CONSBP, CE
   CONSENSUS  the alternative haplotype with flanks: ref[POS-1-F : POS-1] + ALT +
-           ref[POS-1+len(REF) : POS-1+len(REF)+F].  Delly realigns this contig to the genome to
-           place the breakpoints for split-read genotyping; without it Delly can only use
-           paired-end evidence, which for 2x150 bp / ~500 bp inserts sees almost no event
-           below a few hundred bp.  --no-consensus writes the same sites without it, for the
-           control that measures exactly that.
+           ref[POS-1+len(REF) : POS-1+len(REF)+F], with CONSBP = F + 1, the 0-based offset in
+           the consensus of the first base after the junction. Both conventions were read off
+           Delly's own discovery output on this dataset (left segment ends at POS inclusive;
+           the right segment resumes at END + 1). Delly realigns this contig to the genome to
+           place the breakpoints for split-read genotyping; without it Delly has only
+           paired-end evidence, which for 2x150 bp reads and wgsim's ~500 bp inserts sees
+           almost no event below a few hundred bp. --no-consensus writes the same sites
+           without it, for the control that measures exactly that.
+All panel SV alleles across the 48 clusters are in canonical anchor form (len(ALT)==1 for
+deletions, len(REF)==1 for insertions), so these END/SVLEN formulas are exact.
 
 Usage:
   python3 06b_make_sv_sites.py --panel <panel_alleles.tsv.gz> --fasta <rep.fa> \
@@ -101,6 +109,8 @@ def main():
         "##fileformat=VCFv4.2",
         "##source=06b_make_sv_sites.py (panel alleles of the N-1 cluster members)",
         '##FILTER=<ID=PASS,Description="All filters passed">',
+        '##INFO=<ID=CIPOS,Number=2,Type=Integer,Description="PE confidence interval around POS">',
+        '##INFO=<ID=CIEND,Number=2,Type=Integer,Description="PE confidence interval around END">',
         '##INFO=<ID=CHR2,Number=1,Type=String,Description="Chromosome for POS2 coordinate in case of a translocation">',
         '##INFO=<ID=POS2,Number=1,Type=Integer,Description="Genomic position for CHR2 in case of a translocation">',
         '##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the structural variant">',
@@ -110,6 +120,7 @@ def main():
         '##INFO=<ID=SR,Number=1,Type=Integer,Description="Split-read support">',
         '##INFO=<ID=SRQ,Number=1,Type=Float,Description="Split-read consensus alignment quality">',
         '##INFO=<ID=CONSENSUS,Number=1,Type=String,Description="Split-read consensus sequence">',
+        '##INFO=<ID=CONSBP,Number=1,Type=Integer,Description="Consensus SV breakpoint position">',
         '##INFO=<ID=CE,Number=1,Type=Float,Description="Consensus sequence entropy">',
         '##INFO=<ID=CT,Number=1,Type=String,Description="Paired-end signature induced connection type">',
         '##INFO=<ID=SVLEN,Number=1,Type=Integer,Description="Length of the SV">',
@@ -139,13 +150,14 @@ def main():
         else:
             nins += 1
             sid, svtype, ct = f"INS{nins:08d}", "INS", "NtoN"
-            end, svlen, inslen = pos + 1, d, d
+            end, svlen, inslen = pos, d, d
         info = ["PRECISE", f"SVTYPE={svtype}", "SVMETHOD=PANEL", f"CHR2={chrom}", f"END={end}",
                 "PE=0", "MAPQ=60", f"CT={ct}", "CIPOS=-5,5", "CIEND=-5,5", "SRMAPQ=60",
                 f"INSLEN={inslen}", "HOMLEN=0", "SR=2", "SRQ=1", f"SVLEN={svlen}"]
         if not a.no_consensus:
-            cons = seq[max(0, p0 - F):p0] + alt + seq[p0 + len(r):p0 + len(r) + F]
-            info += [f"CONSENSUS={cons}", "CE=1.9"]
+            lflank = seq[max(0, p0 - F):p0]
+            cons = lflank + alt + seq[p0 + len(r):p0 + len(r) + F]
+            info += [f"CONSENSUS={cons}", f"CONSBP={len(lflank) + 1}", "CE=1.9"]
         out.append(f"{chrom}\t{pos}\t{sid}\t{seq[p0]}\t<{svtype}>\t180\tPASS\t" + ";".join(info))
 
     with open(a.out, "w") as fh:

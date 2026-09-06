@@ -72,9 +72,11 @@ yet attributable to graph structure rather than to extra reference sequence.
 `01_variant_stats.py` reads the deposited VCFs and `graph_stats.tsv` and writes one row per
 cluster: SNP and indel counts from the decomposed VCF, SV count and size spectrum from the bubble
 VCF (≥ 50 bp), accessory fraction (graph sequence content minus representative length, over graph
-content) and a Heaps-style openness fit across the 61 clusters. Totals: 2,248,310 SNPs,
-400,822 indels and 28,443 SVs; median SV 926 bp; accessory fraction median 7.5 %, maximum 54.0 %;
-openness exponent γ = 0.155.
+content) and a Heaps-style fit of graph content against member count across the 61 clusters.
+Totals: 2,248,310 SNPs and 400,822 short non-SNV variants (< 50 bp, decomposed track); 22,369 top-level
+(INFO/LV = 0) SV alleles ≥ 50 bp in the bubble track, of which 22,334 are 50 bp–1 Mb (median 972 bp) and
+35 exceed 1 Mb (28,443 alleles when nested bubbles are included); accessory fraction median 7.5 %,
+maximum 54.0 %; exponent γ = 0.155.
 
 ## How to run
 
@@ -122,3 +124,43 @@ cluster ids) as an environment prefix. The variant-calling driver takes `ONLY` (
 PanTax (Genome Research 2026) · vg Giraffe, Siren et al. 2021 Science ·
 GraphAligner, Rautiainen & Marschall 2020 Genome Biology. vg + reference-bias background
 already cited in the Introduction.
+
+## Mapping-uniqueness test
+
+`mapping_uniqueness/` asks whether a released graph places reads both completely and
+uniquely. The read-recovery test holds a member out and asks about completeness; here the
+query member is deliberately present in two of the three references and the question is
+placement. Reads from one non-representative member (the read-recovery hold-out in the 49
+clusters that have one, otherwise the most divergent member by ANI, which covers the 12
+three-member clusters) are simulated with the same wgsim command and seed and mapped to
+three references: the representative's contigs alone (minimap2 `-ax sr`), all members'
+contigs concatenated — the unchanged input bundle — (minimap2 `-ax sr`), and the released
+`*.smooth.final.gfa` (vg autoindex `-w giraffe`, then vg giraffe). Metrics are counted once
+per read and reported as a percentage of all simulated reads: mapped; recovered (≥0.90
+identity over the aligned block, the read-recovery rule applied to BAM and GAM alike);
+mapping quality ≥20; recovered **and** MAPQ ≥20; and mapped with MAPQ 0, reported for all
+three references. Design, exact commands and versions: `mapping_uniqueness/README.md`.
+
+Results go to `results/graph_utility/mapping_uniqueness/` (`members.tsv`, per-cluster
+`metrics.tsv`, `mapping_uniqueness_results.tsv`, `summary.md`); heavy intermediates go to
+`/ibex/user/velazqal/mapping_uniqueness_work/`, not the repo. Commands:
+
+```bash
+mkdir -p results/graph_utility/mapping_uniqueness/logs
+python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py main \
+        --exclude SC_054,SC_059
+python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py big --only SC_054,SC_059
+sbatch --array=1-59 validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
+       results/graph_utility/mapping_uniqueness/tasks_main.tsv
+sbatch --array=1-2 --mem=96G --time=12:00:00 \
+       validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
+       results/graph_utility/mapping_uniqueness/tasks_big.tsv
+python3 validation/pangenome/mapping_uniqueness/03_collect.py
+```
+
+SC_054 (84 members, 481 MB GFA) and SC_059 (29 members, 175 MB GFA) are split into their
+own array because they need 96 G and 12 h; the other 59 fit the 8 CPU / 32 G / 4 h default.
+`00_make_tasklist.py` refuses to overwrite a task list, so no array can have its list
+changed underneath it. One caveat on the result: on SC_112, and only there, giraffe
+collected no fragment-length samples and fell back on single-end mapping, so the graph MAPQ
+columns of that row are without mate rescue and not comparable with the rest.
