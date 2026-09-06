@@ -1,7 +1,7 @@
 ---
 title: "RAK-PR Knowledge Graph"
 subtitle: "Schema Reference"
-author: "Desert Metagenomics Lab · KAUST"
+author: "Bio-Ontology Research Group · KAUST"
 date: "2026"
 geometry:
   - top=2.5cm
@@ -27,7 +27,7 @@ header-includes:
   - \fancyhf{}
   - \fancyhead[L]{\small\textit{RAK-PR Knowledge Graph — Schema Reference}}
   - \fancyhead[R]{\small\thepage}
-  - \fancyfoot[C]{\small Desert Metagenomics Lab · KAUST · 2026}
+  - \fancyfoot[C]{\small Bio-Ontology Research Group · KAUST · 2026}
   - \renewcommand{\headrulewidth}{0.4pt}
   - \renewcommand{\footrulewidth}{0.4pt}
   - \usepackage{mdframed}

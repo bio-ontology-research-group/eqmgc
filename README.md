@@ -237,4 +237,4 @@ Helpers in `pipeline/utils/`, run from the repository root with the Python 3 sta
 
 ---
 
-*RAK-PR — Desert Metagenomics Lab — KAUST — 2026*
+*RAK-PR — Bio-Ontology Research Group — KAUST — 2026*
