@@ -96,7 +96,7 @@ else:
 # ── 4. Append to all_qc_results.tsv (every genome, regardless of quality) ────
 ALL_QC_FIELDS = ["genome_id","batch","checkm2_completeness","checkm2_contamination",
                  "busco_complete","busco_duplicated","has_16S","has_23S","has_5S",
-                 "n_trnas","gtdb_taxonomy","quality_tier"]
+                 "n_trnas","n_trna_aa","gtdb_taxonomy","quality_tier"]
 
 write_header = not os.path.exists(ALL_QC) or os.path.getsize(ALL_QC) == 0
 
@@ -120,6 +120,7 @@ else:
         "has_23S":         row.get("has_23S", ""),
         "has_5S":          row.get("has_5S", ""),
         "n_trnas":         row.get("n_trnas", ""),
+        "n_trna_aa":       row.get("n_trna_aa", ""),
         "gtdb_taxonomy":        taxonomy,
         "quality_tier":    quality_tier,
     }

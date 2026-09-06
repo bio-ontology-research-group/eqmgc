@@ -35,8 +35,9 @@ reads → [03] RAK-PR database         → per-read output (results/validation/0
 
 Custom database (`02_build_eq_db.sh`): of the 171 representatives, 111 match a GTDB species exactly
 and keep its taxid; each of the 52 novel species gets a new species node under its genus, and each of
-the 8 novel genera gets a new genus and species node under its family, for 60 new nodes recorded in
-`genome_taxid_map.tsv`. Two separate classifications are merged per read
+the 8 novel genera gets a new genus and species node under its family: 60 new species nodes and 8 new
+genus nodes, recorded in `genome_taxid_map.tsv` and shipped with the augmented `names.dmp`/`nodes.dmp`
+in the Zenodo deposit (`kraken2_reference/`). Two separate classifications are merged per read
 instead of rebuilding one merged database (the 645 GB GTDB database is impractical to rebuild); the
 result is equivalent. No Bracken: classification rate only, no abundance estimation. Metric:
 species-level classification gain (merged minus GTDB-only), one-sided Wilcoxon signed-rank test

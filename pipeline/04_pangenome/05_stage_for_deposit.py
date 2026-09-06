@@ -108,8 +108,17 @@ def main():
                 row[2] = f"graphs/{row[0]}.gfa.gz"
             w.writerow(row)
 
-    # Carry the cluster membership manifest forward unchanged
-    shutil.copy2(QUAL, RELEASE / "cluster_index.tsv")
+    # Cluster membership manifest without the Slurm array index (internal to
+    # 03_sbatch_pggb.sh; meaningless in the public record)
+    with open(QUAL, newline="") as fh_in, \
+         open(RELEASE / "cluster_index.tsv", "w", newline="") as fh_out:
+        r = csv.reader(fh_in, delimiter="\t")
+        w = csv.writer(fh_out, delimiter="\t", lineterminator="\n")
+        header = next(r)
+        keep = [i for i, h in enumerate(header) if h != "array_idx"]
+        w.writerow([header[i] for i in keep])
+        for row in r:
+            w.writerow([row[i] for i in keep])
 
     print(f"  staged:  {n_ok}")
     print(f"  skipped: {n_skip}")
