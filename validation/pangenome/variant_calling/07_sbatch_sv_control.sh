@@ -9,18 +9,19 @@
 # explicitly: its main-test job is still running, and until it finishes there is nothing to
 # compare against.
 # Hold-outs come from results/graph_utility/read_recovery_holdouts.tsv, so all arms hold out the
-# same member of each cluster. Heavy intermediates go to $SVC_WORK
-# (default /ibex/user/velazqal/sv_control_work) and are deleted on success.
+# same member of each cluster. Heavy intermediates go to $WORK_DIR/sv_control_work
+# (WORK_DIR from config.sh) and are deleted on success.
 set -euo pipefail
+source "${BASE_DIR:-.}/config.sh"
 
 REPO="$PWD"
 HOLD="${HOLD:-results/graph_utility/read_recovery_holdouts.tsv}"
 VC="results/graph_utility/variant_calling"
 OUT="$VC/sv_control"
 LIST="$OUT/task_list_$(date +%Y%m%d_%H%M%S)_$$.tsv"   # one list per submission (arrays read it while later submissions run)
-LOGS="validation/pangenome/variant_calling/logs"
+LOGS="$BASE_DIR/logs/variant_calling"
 SKIP="${SKIP:-SC_054}"
-mkdir -p "$OUT" "$LOGS" "${SVC_WORK:-/ibex/user/velazqal/sv_control_work}"
+mkdir -p "$OUT" "$LOGS" "$WORK_DIR/sv_control_work"
 
 # task_list: cluster  heldout  rep
 awk -F'\t' 'NR>1 {print $1"\t"$4"\t"$3}' "$HOLD" \
@@ -38,4 +39,4 @@ echo "submitting $N cluster(s):"; cut -f1 "$LIST" | paste -s -d' '
 sbatch --job-name=sv_control --array="1-${N}%${THROTTLE:-12}" \
        --cpus-per-task="${CPUS:-8}" --mem="${MEM:-32G}" --time="${TIME:-04:00:00}" \
        --output="$LOGS/sv_control_%A_%a.out" --error="$LOGS/sv_control_%A_%a.err" \
-       --wrap "cd '$REPO' && read -r c h r <<< \"\$(sed -n \${SLURM_ARRAY_TASK_ID}p '$LIST' | tr '\t' ' ')\" && SVC_WORK='${SVC_WORK:-/ibex/user/velazqal/sv_control_work}' FORCE='${FORCE:-}' DEBUG='${DEBUG:-}' bash validation/pangenome/variant_calling/06_linear_sv_control.sh \"\$c\" \"\$h\" \"\$r\""
+       --wrap "cd '$REPO' && read -r c h r <<< \"\$(sed -n \${SLURM_ARRAY_TASK_ID}p '$LIST' | tr '\t' ' ')\" && FORCE='${FORCE:-}' DEBUG='${DEBUG:-}' bash validation/pangenome/variant_calling/06_linear_sv_control.sh \"\$c\" \"\$h\" \"\$r\""

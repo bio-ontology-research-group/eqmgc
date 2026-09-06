@@ -2,7 +2,7 @@
 """Make Fig. 2 (genome QC scatter) and Fig. 3 (read-classification gain).
 
 Reads only from existing repo tables. Writes vector PDFs to paper/figures/.
-Run from the repo root (BASE_DIR in config.sh).
+Run from the repo root.
 
 Outputs
 -------

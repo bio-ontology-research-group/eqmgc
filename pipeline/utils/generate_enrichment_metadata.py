@@ -12,8 +12,10 @@ import os
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
 
-BASE_DIR     = os.environ.get("BASE_DIR", os.getcwd())
+REPO = Path(__file__).resolve().parents[2]
+BASE_DIR     = str(REPO)
 CULTURE_COND = os.path.join(BASE_DIR, "data/metadata/culture_conditions.tsv")
 ENV_SAMPLES  = os.path.join(BASE_DIR, "data/metadata/env_samples.tsv")
 OUTPUT       = os.path.join(BASE_DIR, "data/metadata/metadata_enrichments.tsv")

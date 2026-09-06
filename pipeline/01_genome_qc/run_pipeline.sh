@@ -17,9 +17,9 @@
 set -euo pipefail
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# BASE_DIR, PARTITION come from config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 INPUTS="${BASE_DIR}/inputs.tsv"
-LOGS="${BASE_DIR}/logs"
+LOGS="${BASE_DIR}/logs/genome_qc"
 
 DRY_RUN=0
 [[ "${1:-}" == "--dry-run" ]] && DRY_RUN=1

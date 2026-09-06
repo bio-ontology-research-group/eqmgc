@@ -17,6 +17,7 @@ kg/
   sync_schema_doc.py         ← regenerates AUTO-GEN blocks in schema.md from schema.yml
   RAKPR_KG_schema.md/.pdf   ← schema reference document (partly auto-generated)
   IRI_REGISTRY.md            ← full sequential IRI sub-range table
+  run_generators.sh          ← runs the six generators in dependency order (01,02,03,06,04,05)
   01_generate_tbox.py        ← generates rakpr_tbox.ttl from schema.yml
   02_generate_sites_env_samples.py
   03_generate_culture_samples.py
@@ -31,7 +32,7 @@ kg/
     drep_clusters.shex
     dna_extraction.shex
     study.shex
-  validation/                ← Apache Jena ShEx 4.10 validator + shape maps + sbatch runner
+  validation/                ← Apache Jena ShEx 4.10 validator + shape maps + runners (see its README.md)
     shexvalidate.sh          (companion's launcher; copied)
     ShexValidate.java        (Jena entry-point; copied)
     fetch_shex_jars.groovy   (one-time jar primer; copied)
@@ -69,15 +70,19 @@ Do NOT run generators during planning; only run after the plan is fully agreed.
 ## Run order
 
 ```bash
-conda activate kg
-cd "$BASE_DIR/kg"
-python 01_generate_tbox.py
-python 02_generate_sites_env_samples.py   # writes output/maps/env_sample_map.tsv
-python 03_generate_culture_samples.py     # reads env_sample_map.tsv; writes culture_sample_map.tsv
-python 06_generate_dna_extraction.py      # reads culture_sample_map.tsv; writes dna_extract_map.tsv
-python 04_generate_assemblies.py          # reads culture_sample_map.tsv + dna_extract_map.tsv; writes genome_map.tsv
-python 05_generate_drep_clusters.py       # reads genome_map.tsv
+# from the repo root; activates the kg env and runs the six in this order
+bash kg/run_generators.sh
+
+# the same six, if run one at a time
+python3 kg/01_generate_tbox.py
+python3 kg/02_generate_sites_env_samples.py   # writes output/maps/env_sample_map.tsv
+python3 kg/03_generate_culture_samples.py     # reads env_sample_map.tsv; writes culture_sample_map.tsv
+python3 kg/06_generate_dna_extraction.py      # reads culture_sample_map.tsv; writes dna_extract_map.tsv
+python3 kg/04_generate_assemblies.py          # reads culture_sample_map.tsv + dna_extract_map.tsv; writes genome_map.tsv
+python3 kg/05_generate_drep_clusters.py       # reads genome_map.tsv
 ```
+
+Validation steps and their expected counts: `kg/validation/README.md`.
 
 ---
 
@@ -286,10 +291,14 @@ wrappers are edited without knowing them:
 3. **Path canonicalisation through filesystem symlinks**: Java's `Paths.get()`
    keeps absolute paths as typed but resolves relative paths through symlinks.
    The schema BASE IRI and the shape-map shape IRIs must match exactly or every
-   lookup fails with "No such shape". The sbatch wrappers (`kg/validation/run_*.sh`)
-   and `build_shape_maps.py` pin a single canonical path form as a constant to
-   guarantee consistency. Do not "tidy" this to dynamic path resolution — under
-   sbatch, `$0` resolves to a SLURM spool path.
+   lookup fails with "No such shape". Both sides therefore use one canonical form:
+   `kg/validation/run_*.sh` take `REPO="$BASE_DIR"` from `config.sh`, which computes it
+   with `pwd -P`, and `build_shape_maps.py` uses `Path(__file__).resolve()`; both yield
+   the physical `/ibex/project/...` form. Do not replace either with a plain `dirname`
+   or a relative path — under sbatch, `$0` resolves to a SLURM spool path, and a
+   `/ibex/scratch/...` string would no longer match the shape maps.
+   **Rebuild the shape maps (`python3 kg/validation/build_shape_maps.py`) whenever
+   `BASE_DIR` changes**; the `*.shexmap` files are gitignored and hold that string.
 
 After these fixes the 7-module ShEx validation finishes in ~13 s at 12 GB heap
 (`sbatch kg/validation/run_validation.sh`, 16 GB SBATCH allocation).

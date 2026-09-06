@@ -1,14 +1,19 @@
 #!/bin/bash
 #SBATCH --job-name=iqtree_rakpr
-#SBATCH --output=logs/iqtree_%j.out
-#SBATCH --error=logs/iqtree_%j.err
+#SBATCH --output=logs/phylogeny/iqtree_%j.out
+#SBATCH --error=logs/phylogeny/iqtree_%j.err
 #SBATCH --time=24:00:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=64G
 #SBATCH --partition=batch
 
-# BASE_DIR is set via config.sh — source it before submitting jobs
+# Usage:
+#   mkdir -p logs/phylogeny
+#   sbatch pipeline/03_phylogeny/02_iqtree.sh
+#   bash   pipeline/03_phylogeny/02_iqtree.sh
+
+source "${BASE_DIR:-.}/config.sh"
 MSA="${BASE_DIR}/results/phylogeny/gtdbtk/align/gtdbtk.bac120.user_msa.fasta.gz"
 OUT_DIR="${BASE_DIR}/results/phylogeny/iqtree"
 
@@ -38,4 +43,4 @@ cp "${OUT_DIR}/eqmgc_reps.treefile" "${OUT_DIR}/eqmgc_reps.nwk"
 echo ""
 echo "Tree: ${OUT_DIR}/eqmgc_reps.treefile"
 echo "iTOL: ${OUT_DIR}/eqmgc_reps.nwk"
-echo "Next: python3 ${BASE_DIR}/pipeline/03_phylogeny/generate_itol_annotations.py"
+echo "Next: python3 ${BASE_DIR}/pipeline/03_phylogeny/03_generate_itol_annotations.py"

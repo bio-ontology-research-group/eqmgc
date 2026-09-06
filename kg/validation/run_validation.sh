@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=rakpr_shex
-#SBATCH --output=logs/shex_%j.out
-#SBATCH --error=logs/shex_%j.err
+#SBATCH --output=logs/kg/shex_%j.out
+#SBATCH --error=logs/kg/shex_%j.err
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:30:00
@@ -11,7 +11,7 @@
 #
 # Usage:
 #   Interactive: bash kg/validation/run_validation.sh
-#   Cluster:     sbatch kg/validation/run_validation.sh
+#   Cluster:     mkdir -p logs/kg && sbatch kg/validation/run_validation.sh
 #
 # Prereq (one-time): Jena classpath must be primed at kg/validation/.shex_classpath
 # (run `groovy kg/validation/fetch_shex_jars.groovy` from project root if missing).
@@ -27,10 +27,11 @@
 
 set -u
 
+source "${BASE_DIR:-.}/config.sh"
+
 # ── Environment ──────────────────────────────────────────────────────────────
 # Java 17+ is required by Jena 4.10. Use the IBEX-provided JDK 19 directly so
 # the script does not depend on module/conda state of the submitter's shell.
-export JAVA_HOME=/sw/rl9c/java/19.0.1/rl9_binary/jdk-19.0.1
 export PATH="$JAVA_HOME/bin:$PATH"
 
 # 12 GB heap — sufficient after the assemblies.shex refactor that broke
@@ -40,14 +41,10 @@ export PATH="$JAVA_HOME/bin:$PATH"
 # assemblies validates in seconds at modest memory.
 export JAVA_FLAGS="-Xmx12g"
 
-# Project root pinned to the scratch absolute form. Reason: /ibex/scratch/projects
-# is a symlink to /ibex/project, and Java canonicalises *relative* paths through
-# that symlink while keeping absolute paths as-typed. Since build_shape_maps.py
-# emits shape-map IRIs under the scratch form, every path Jena ever sees must
-# stay in the same form, or shape-IRI lookups miss. Hardcoding here also makes
-# the script SLURM-safe (the dirname-of-$0 trick resolves to /var/spool/slurmd
-# under sbatch).
-REPO=/ibex/scratch/projects/c2014/alelopezv/eqmgc
+# REPO comes from BASE_DIR in config.sh (physical path); build_shape_maps.py
+# uses Path(__file__).resolve() so both sides produce the same string, which
+# Jena ShEx requires.
+REPO="$BASE_DIR"
 KG="$REPO/kg"
 SHEX="$KG/shex"
 KGV="$KG/validation"

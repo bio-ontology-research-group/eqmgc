@@ -34,8 +34,9 @@ import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
-R = "/ibex/scratch/projects/c2014/alelopezv/eqmgc"
+R = str(Path(__file__).resolve().parents[2])
 PANGENOME = os.path.join(R, "results", "pangenome")
 OUTDIR = os.path.join(PANGENOME, "gfa_roundtrip")
 PER_CLUSTER = os.path.join(OUTDIR, "per_cluster")
@@ -342,7 +343,8 @@ def submit_sbatch(cid, threads=4):
 #SBATCH --time=01:00:00
 #SBATCH --cpus-per-task={threads}
 set -euo pipefail
-source ~/miniconda3/etc/profile.d/conda.sh
+source "${{BASE_DIR:-.}}/config.sh"
+source "$CONDA_BASE/etc/profile.d/conda.sh"
 conda activate pggb
 python {script} --cluster {cid} --threads {threads} --no-monitor --force
 """

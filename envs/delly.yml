@@ -1,0 +1,10 @@
+name: delly
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # linear structural-variant genotyper control in validation/pangenome/variant_calling
+  # (06_linear_sv_control.sh); delly 2.6.0 needs htslib 1.24, which is why this is a separate env
+  - delly=2.6.0
+  - bcftools=1.24

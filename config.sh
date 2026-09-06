@@ -1,24 +1,28 @@
 #!/usr/bin/env bash
-# ============================================================
-# RAK-PR — User configuration
-# Edit this file for your system, then run:
-#   bash setup.sh
-# This applies your settings to all pipeline scripts.
-# ============================================================
+# RAK-PR site configuration. Every script sources this file.
+# Edit the database, reads and scratch locations for your site; BASE_DIR needs no editing.
 
-# ── Project root ─────────────────────────────────────────────
-# Absolute path to the directory containing this file.
-export BASE_DIR="/ibex/scratch/projects/c2014/alelopezv/eqmgc"
+# Repository root = the directory holding this file
+export BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
-# ── Conda ────────────────────────────────────────────────────
-export CONDA_BASE="/home/velazqal/miniconda3"
+# Conda installation; scripts run: source "$CONDA_BASE/etc/profile.d/conda.sh"; conda activate <env>
+export CONDA_BASE="${CONDA_BASE:-$HOME/miniconda3}"
 
-# ── Reference databases ──────────────────────────────────────
+# Scratch for the heavy intermediates of validation/pangenome (kept outside the repo)
+export WORK_DIR="${WORK_DIR:-/ibex/user/$USER}"
 
-# GTDB-Tk release r226 database
-# Download: https://gtdb.ecogenomic.org/downloads
+# SLURM partition used by the drivers
+export PARTITION="${PARTITION:-batch}"
+
+# Java 17+ for the knowledge-graph validation (ROBOT, Apache Jena ShEx)
+export JAVA_HOME="${JAVA_HOME:-/sw/rl9c/java/19.0.1/rl9_binary/jdk-19.0.1}"
+
+# GTDB-Tk release 226 database — https://gtdb.ecogenomic.org/downloads
 export GTDBTK_DB="/ibex/reference/KSL/gtdb-tk/release226"
 
-# Kraken2 GTDB r226 database
-# Download: https://benlangmead.github.io/aws-indexes/k2
+# Kraken2 GTDB r226 database — https://benlangmead.github.io/aws-indexes/k2
 export KRAKEN2_DB="/ibex/reference/KSL/kraken2/kraken2_dbs/gtdb"
+
+# Soil metagenome reads for validation/kraken2: <ID>_R1.fastq.gz and <ID>_R2.fastq.gz,
+# IDs in validation/kraken2/libraries_554.txt (ENA deposit pending)
+export READS_DIR="/ibex/scratch/projects/c2014/EmptyQuarter_Data/soil/wgs_assemblies/processed_reads"

@@ -25,7 +25,7 @@ Inputs (read-only):
     kg/output/rakpr_*.ttl, kg/shex/*.shex, kg/IRI_REGISTRY.md, kg/RAKPR_KG_schema.pdf,
     results/pangenome/release/   (produced by pipeline/04_pangenome/05_stage_for_deposit.py)
 
-Usage (from the repo root, BASE_DIR in config.sh):
+Usage (from the repo root):
     python3 pipeline/06_deposit/build_zenodo_deposit.py
 
 The script is idempotent and re-runnable; the directories it owns inside
@@ -541,7 +541,7 @@ RAK-PR modules merge into that graph.
 
 ## `pangenome_graphs/` — per-species pangenome graphs
 
-61 species-level pangenome graphs built with PGGB v0.7.4, one per dRep cluster
+61 species-level pangenome graphs built with PGGB v0.7.2, one per dRep cluster
 with at least three members. Each cluster includes a GFA 1.0 graph, a bubble
 VCF, an atomic-variant-decomposed VCF, a YAML of the exact PGGB invocation,
 and an odgi linear-layout PNG.

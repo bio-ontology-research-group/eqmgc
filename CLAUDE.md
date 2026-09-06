@@ -16,7 +16,7 @@ The repo contains four logically separate workstreams that share metadata but ar
 
 ## Where things run
 
-All pipelines run from a single working directory, configured via `config.sh` (`BASE_DIR` variable). Adjust `BASE_DIR` to point at your local checkout. The SLURM scripts source `config.sh`; always `cd "$BASE_DIR"` before launching pipeline scripts (`results/` and `logs/` are written there and are gitignored).
+All commands run from the repository root. `config.sh` finds the root itself (`BASE_DIR`) and exports the site paths (databases, reads, scratch, conda); every script sources it, so nothing has to be exported by hand. `results/` and `logs/<stage>/` are written at the root and are gitignored; `mkdir -p logs/<stage>` before `sbatch`. Every SLURM script also runs as `bash <script> <unit>` without a scheduler.
 
 ## Common commands
 
@@ -27,21 +27,15 @@ bash pipeline/01_genome_qc/run_pipeline.sh           # submit all pending
 bash pipeline/01_genome_qc/run_pipeline.sh --dry-run # preview without launching
 
 # Downstream stages (run after each batch finishes)
-sbatch pipeline/02_dereplication/drep.sh             # re-derplicates whole catalogue at 95% ANI
-sbatch pipeline/03_phylogeny/gtdbtk_reps.sh          # MSA on dRep reps
-sbatch pipeline/03_phylogeny/iqtree.sh               # tree from MSA
+sbatch pipeline/02_dereplication/01_drep.sh          # re-derplicates whole catalogue at 95% ANI
+sbatch pipeline/03_phylogeny/01_gtdbtk_reps.sh       # MSA on dRep reps
+sbatch pipeline/03_phylogeny/02_iqtree.sh            # tree from MSA
 # pangenome graphs — PGGB, one per dRep species cluster (see pipeline/04_pangenome/README.md)
 python pipeline/04_pangenome/01_select_clusters.py && python pipeline/04_pangenome/02_prepare_fastas.py
 sbatch pipeline/04_pangenome/03_sbatch_pggb.sh
 
-# KG generators (run sequentially, from kg/ — order matters, gen N reads maps from gen N-1)
-conda activate kg && cd "$BASE_DIR/kg"
-python 01_generate_tbox.py
-python 02_generate_sites_env_samples.py
-python 03_generate_culture_samples.py
-python 06_generate_dna_extraction.py
-python 04_generate_assemblies.py
-python 05_generate_drep_clusters.py
+# KG generators in dependency order (01, 02, 03, 06, 04, 05 — gen 04 reads the map written by gen 06)
+bash kg/run_generators.sh
 ```
 
 There is no test suite, no linter, and no build step. Validation of changes is empirical: run on a small batch and inspect outputs.
@@ -76,9 +70,9 @@ Quality tiers (MIMAG + BUSCO): HQ/NC/MQ thresholds are encoded in `pipeline/01_g
 
 ## Conda environments
 
-Each tool has a conda env defined in `envs/*.yml` (`qc`, `gtdbtk`, `busco`, `drep`, `phylogeny`, `kraken2`, plus `kg` for the KG subproject — created manually, see `kg/README.md`). SLURM scripts `conda activate` the appropriate env; do not assume a tool is on PATH.
+Every environment name a script activates has a file in `envs/` (`qc`, `gtdbtk`, `busco`, `drep`, `phylogeny`, `pggb`, `kraken2`, `mapping`, `delly`, `kg`); scripts activate them with `source "$CONDA_BASE/etc/profile.d/conda.sh"; conda activate <env>`. Do not assume a tool is on PATH. vg 1.76.1 is the static binary `validation/pangenome/tools/vg` (gitignored).
 
-GTDB-Tk reference DB: `/ibex/reference/KSL/gtdb-tk/release226/` (path baked into `config.sh`).
+Database and reads locations are set in `config.sh`.
 
 ## Knowledge graph subproject
 
@@ -86,14 +80,14 @@ GTDB-Tk reference DB: `/ibex/reference/KSL/gtdb-tk/release226/` (path baked into
 
 ## ENA submission
 
-`data/metadata/ena_submission/` holds the Webin manifests, submission logs and one-off scripts of the COMPLETED ENA submission: 349 sequencing runs and all 722 catalogue genomes (179 clone-or-isolate assemblies + 543 binned metagenomes) are publicly accessioned under study PRJEB111735 (child of umbrella PRJEB104209). These scripts are a record of a finished submission, not a reusable pipeline. `webin-cli.jar` at the repo root is the ENA CLI tool. Several large directories under here (`assembly_fastas/`, `manifests/`, `webin_reports/`, `coverage/`) are gitignored.
+`data/metadata/ena_submission/` holds the Webin manifests, submission logs and one-off scripts of the COMPLETED ENA submission: 349 sequencing runs and all 722 catalogue genomes (179 clone-or-isolate assemblies + 543 binned metagenomes) are publicly accessioned under study PRJEB111735. These scripts are a record of a finished submission, not a reusable pipeline (see its README). `webin-cli.jar` at the repo root is the ENA CLI tool. Several large directories under here (`assembly_fastas/`, `manifests/`, `webin_reports/`, `coverage/`) are gitignored.
 
 ## Validation benchmark (`validation/kraken2/`)
 
-Read-classification comparison: GTDB Kraken2 db vs. GTDB+EQ db. Classification ran on 554 libraries (`r1_list.txt`); step 07 restricts the summary to the 551 canonical soil metagenomes (`cohort_551.txt`) and the 550-sample test set reported in the paper. Steps 01/02 run in parallel, 03 depends on both, 04 is a dynamic-size array based on the intersection of completed samples from 01 and 03. Sample submission pattern is documented in the README — preserve the dependency chain when editing.
+Read-classification comparison: GTDB Kraken2 db vs. GTDB+EQ db. Classification ran on 554 libraries (`libraries_554.txt`, read paths built from `READS_DIR`); step 07 restricts the summary to the 551 canonical soil metagenomes (`cohort_551.txt`) and the 550-sample test set (`test_550.txt`) reported in the paper; steps 08–11 split the refinement gain by newly minted vs pre-existing taxids. Steps 01/02 run in parallel, 03 depends on both, 04 is a dynamic-size array based on the intersection of completed samples from 01 and 03. Sample submission pattern is documented in the README — preserve the dependency chain when editing.
 
 ## What's *not* in this repo
 
 - Functional annotation (Bakta, eggNOG, DRAM) runs in a separate folder and is not consumed by this pipeline — PGGB builds pangenome graphs directly from the assembled genomes.
 - Historical batch QC outputs from prior processing rounds. Their per-genome metrics have already been extracted into `inputs.tsv`/`catalogue.tsv`/`data/all_qc_results.tsv`.
-- The base Rub' al-Khali knowledge graph (introduced by the companion data paper). RAK-PR's KG modules extend that graph and share its namespace (`https://rubalkhali.science/kb/`); see [`https://rubalkhali.science/sparql`](https://rubalkhali.science/sparql).
+- The base Rub' al-Khali knowledge graph (introduced by the companion data paper). RAK-PR's KG modules extend that graph and share its namespace (`https://rubalkhali.science/kb/`); they are not yet loaded on its SPARQL endpoint (`https://rubalkhali.science/sparql`).

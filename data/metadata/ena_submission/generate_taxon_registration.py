@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Record of the completed ENA submission (taxon registration fulfilled 2026-07-07);
-site-specific paths are intentional. Not part of the reusable pipeline.
+Record of the completed ENA submission (taxon registration fulfilled 2026-07-07).
+Not part of the reusable pipeline. It reads the per-track BioSample tables
+isolates_ena.tsv and thermophilic_ena.tsv, which were later merged into cultures_ena.tsv.
 
 Generate taxon registration spreadsheet for ENA Webin Portal.
 Covers 64 clone-or-isolate assemblies needing new NCBI taxon entries.
@@ -100,7 +101,7 @@ def propose_taxon_name(sample_alias, gtdb_genus, gtdb_species, category, gtdb_fa
 
 
 # ── Load GTDB taxonomy from all_qc_results.tsv
-qc_path = "/ibex/project/c2014/alelopezv/eqmgc/data/all_qc_results.tsv"
+qc_path = REPO / "data/all_qc_results.tsv"
 qc_taxonomy = {}  # genome_id -> gtdb_taxonomy
 with open(qc_path) as f:
     reader = csv.DictReader(f, delimiter='\t')
@@ -110,8 +111,8 @@ with open(qc_path) as f:
 # ── Load isolation_source from BioSample registration files
 isolation_source = {}  # sample_alias -> isolation_source string
 for fpath in [
-    "/ibex/project/c2014/alelopezv/eqmgc/data/metadata/ena_submission/isolates_ena.tsv",
-    "/ibex/project/c2014/alelopezv/eqmgc/data/metadata/ena_submission/thermophilic_ena.tsv",
+    ENA_DIR / "isolates_ena.tsv",
+    ENA_DIR / "thermophilic_ena.tsv",
 ]:
     with open(fpath) as f:
         lines = f.readlines()
@@ -124,7 +125,7 @@ for fpath in [
             isolation_source[alias] = row.get('isolation_source', '').strip()
 
 # ── Load assemblies.tsv: clone or isolate rows only
-assemblies_path = "/ibex/project/c2014/alelopezv/eqmgc/data/metadata/ena_submission/assemblies.tsv"
+assemblies_path = ENA_DIR / "assemblies.tsv"
 clone_isolate = []  # list of (sample_alias, ers, gtdb_taxonomy)
 with open(assemblies_path) as f:
     reader = csv.DictReader(f, delimiter='\t')
@@ -180,7 +181,7 @@ cats = Counter(r['category'] for r in needs_registration)
 print(f"\nBreakdown: {dict(cats)}")
 
 # ── Write biosample_taxon_updates.tsv (one row per assembly)
-out_updates = "/ibex/project/c2014/alelopezv/eqmgc/data/metadata/ena_submission/biosample_taxon_updates.tsv"
+out_updates = ENA_DIR / "biosample_taxon_updates.tsv"
 with open(out_updates, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=['sample_alias', 'ERS', 'category', 'gtdb_genus',
                                        'gtdb_species', 'proposed_taxon_name', 'isolation_source', 'reason'],
@@ -228,7 +229,7 @@ def build_description(r):
 # ── Write taxon_registration.tsv (unique taxon names — for Webin Portal upload)
 # Webin Portal "Register taxonomy" → "Register using spreadsheet" template format:
 #   proposed_name | name_type | host | project_id | description
-out_reg = "/ibex/project/c2014/alelopezv/eqmgc/data/metadata/ena_submission/taxon_registration.tsv"
+out_reg = ENA_DIR / "taxon_registration.tsv"
 with open(out_reg, 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t')
     w.writerow(['proposed_name', 'name_type', 'host', 'project_id', 'description'])

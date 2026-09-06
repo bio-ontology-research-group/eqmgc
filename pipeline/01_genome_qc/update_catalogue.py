@@ -16,6 +16,7 @@ import csv
 import os
 import sys
 import re
+from pathlib import Path
 
 if len(sys.argv) < 2:
     print("ERROR: genome_id not provided")
@@ -24,7 +25,8 @@ if len(sys.argv) < 2:
 
 GENOME_ID = sys.argv[1]
 
-BASE_DIR = os.environ['BASE_DIR']
+REPO = Path(__file__).resolve().parents[2]
+BASE_DIR = str(REPO)
 INPUTS     = os.path.join(BASE_DIR, "inputs.tsv")
 CATALOGUE  = os.path.join(BASE_DIR, "catalogue.tsv")
 ALL_QC     = os.path.join(BASE_DIR, "data", "all_qc_results.tsv")

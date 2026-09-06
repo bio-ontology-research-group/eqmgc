@@ -7,7 +7,9 @@
 #SBATCH --partition=batch
 
 # BUSCO analysis — one genome per call (run as SLURM array from run_pipeline.sh)
-# Usage: bash 05_busco.sh <genome_id> <batch_dir>
+# Usage:
+#   sbatch 05_busco.sh <genome_id> <batch_dir>
+#   bash   05_busco.sh <genome_id> <batch_dir>
 
 if [ -z "$1" ] || [ -z "$2" ]; then
     echo "ERROR: Missing arguments"
@@ -19,14 +21,16 @@ GENOME_ID="$1"
 BATCH_DIR="$2"
 ASSEMBLY="${BATCH_DIR}/staging/${GENOME_ID}.fa"
 MAPPING_FILE="${BATCH_DIR}/lineage_mapping.tsv"
-# BASE_DIR is set via config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 BUSCO_DIR="${BASE_DIR}/results/qc/${GENOME_ID}/busco"
 BUSCO_DOWNLOADS="${BASE_DIR}/resources"
-LOGS="${BASE_DIR}/logs"
+LOGS="${BASE_DIR}/logs/genome_qc"
+JOB="${SLURM_JOB_ID:-local}"
+THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 mkdir -p "${BUSCO_DIR}" "${LOGS}"
 
-exec > "${LOGS}/busco_${GENOME_ID}_${SLURM_JOB_ID}.out" 2>&1
+exec > "${LOGS}/busco_${GENOME_ID}_${JOB}.out" 2>&1
 
 if [ ! -f "${ASSEMBLY}" ]; then
     echo "ERROR: Assembly not found: ${ASSEMBLY}"
@@ -57,7 +61,7 @@ busco \
     --out_path "${BUSCO_DIR}" \
     -m genome \
     -l "${LINEAGE}" \
-    -c ${SLURM_CPUS_PER_TASK} \
+    -c ${THREADS} \
     --download_path "${BUSCO_DOWNLOADS}" \
     --offline \
     -f

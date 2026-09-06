@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=rakpr_cq
-#SBATCH --output=logs/cq_%j.out
-#SBATCH --error=logs/cq_%j.err
+#SBATCH --output=logs/kg/cq_%j.out
+#SBATCH --error=logs/kg/cq_%j.err
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:30:00
@@ -12,7 +12,7 @@
 #
 # Usage:
 #   Interactive: bash kg/validation/run_competency.sh
-#   Cluster:     sbatch kg/validation/run_competency.sh
+#   Cluster:     mkdir -p logs/kg && sbatch kg/validation/run_competency.sh
 #
 # Prereq: kg/validation/robot.jar (ROBOT v1.9.10).
 #
@@ -22,12 +22,12 @@
 
 set -u
 
-export JAVA_HOME=/sw/rl9c/java/19.0.1/rl9_binary/jdk-19.0.1
+source "${BASE_DIR:-.}/config.sh"
+
 export PATH="$JAVA_HOME/bin:$PATH"
 
-# Project root pinned to the scratch absolute form — see run_validation.sh
-# header for the rationale. SLURM-safe and matches build_shape_maps.py.
-REPO=/ibex/scratch/projects/c2014/alelopezv/eqmgc
+# REPO comes from BASE_DIR in config.sh (physical path) — see run_validation.sh header.
+REPO="$BASE_DIR"
 SCRIPT_DIR="$REPO/kg/validation"
 ROBOT="$SCRIPT_DIR/robot.jar"
 OUT="$REPO/kg/output"
@@ -36,7 +36,7 @@ RESULTS="$SCRIPT_DIR/cq_results"
 MERGED="$OUT/rakpr_merged.ttl"
 
 cd "$REPO"
-mkdir -p logs "$RESULTS"
+mkdir -p logs/kg "$RESULTS"
 
 if [ ! -s "$ROBOT" ]; then
     echo "ERROR: $ROBOT not found"; exit 2

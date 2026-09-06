@@ -70,7 +70,7 @@ omits zero-valued fields, so a missing `mapping_quality` or `identity` is read a
 ## Commands
 
 ```bash
-mkdir -p results/graph_utility/mapping_uniqueness/logs
+mkdir -p logs/mapping_uniqueness
 
 # 61-cluster member record + one task list per submission (never overwritten)
 python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py pilot --only SC_004
@@ -95,7 +95,7 @@ Defaults per task: `--cpus-per-task=8 --mem=32G --time=04:00:00`; SC_054 (84 mem
 `dryrun_<CLUSTER>/`, which `03_collect.py` never reads.
 
 Heavy intermediates (reads, BAMs, GAM, vg indexes) go to
-`/ibex/user/velazqal/mapping_uniqueness_work/<CLUSTER>` (override with `WORKROOT`), deleted
+`$WORK_DIR/mapping_uniqueness_work/<CLUSTER>` (`WORK_DIR` from `config.sh`), deleted
 on success and kept on failure. `TMPDIR` is set there for `vg autoindex`.
 
 ## Outputs
@@ -112,5 +112,5 @@ on success and kept on failure. `TMPDIR` is set there for `vg autoindex`.
 ## Versions
 
 minimap2 2.28-r1209 · samtools 1.22.1 · wgsim (samtools distribution, conda env
-`autocycler`) · vg v1.76.1 (`validation/pangenome/tools/vg`, gitignored) · graphs built by
+`mapping`) · vg v1.76.1 (`validation/pangenome/tools/vg`, gitignored) · graphs built by
 PGGB with the release parameters `-p 90 -s 5000 -k 23`.

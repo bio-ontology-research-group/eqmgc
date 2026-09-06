@@ -7,7 +7,9 @@
 #SBATCH --partition=batch
 
 # rRNA and tRNA detection — one genome per call (run as SLURM array from run_pipeline.sh)
-# Usage: bash 06_rrna_trna.sh <genome_id> <batch_dir>
+# Usage:
+#   sbatch 06_rrna_trna.sh <genome_id> <batch_dir>
+#   bash   06_rrna_trna.sh <genome_id> <batch_dir>
 
 if [ -z "$1" ] || [ -z "$2" ]; then
     echo "ERROR: Missing arguments"
@@ -19,15 +21,17 @@ GENOME_ID="$1"
 BATCH_DIR="$2"
 ASSEMBLY="${BATCH_DIR}/staging/${GENOME_ID}.fa"
 MAPPING_FILE="${BATCH_DIR}/lineage_mapping.tsv"
-# BASE_DIR is set via config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 QC_DIR="${BASE_DIR}/results/qc/${GENOME_ID}"
 RRNA_DIR="${QC_DIR}/rrna"
 TRNA_DIR="${QC_DIR}/trna"
-LOGS="${BASE_DIR}/logs"
+LOGS="${BASE_DIR}/logs/genome_qc"
+JOB="${SLURM_JOB_ID:-local}"
+THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 mkdir -p "${RRNA_DIR}" "${TRNA_DIR}" "${LOGS}"
 
-exec > "${LOGS}/rrna_trna_${GENOME_ID}_${SLURM_JOB_ID}.out" 2>&1
+exec > "${LOGS}/rrna_trna_${GENOME_ID}_${JOB}.out" 2>&1
 
 if [ ! -f "${ASSEMBLY}" ]; then
     echo "ERROR: Assembly not found: ${ASSEMBLY}"
@@ -60,7 +64,7 @@ echo "=== Phase 1: barrnap (rRNA) ==="
 
 barrnap \
     --kingdom ${KINGDOM} \
-    --threads ${SLURM_CPUS_PER_TASK} \
+    --threads ${THREADS} \
     --outseq "${RRNA_DIR}/${GENOME_ID}_rrna.fa" \
     "${ASSEMBLY}" > "${RRNA_DIR}/${GENOME_ID}_rrna.gff"
 
@@ -75,7 +79,7 @@ echo "=== Phase 2: tRNAscan-SE (tRNA) ==="
 
 tRNAscan-SE \
     ${TRNA_MODE} \
-    --thread ${SLURM_CPUS_PER_TASK} \
+    --thread ${THREADS} \
     -o "${TRNA_DIR}/${GENOME_ID}_trna.txt" \
     -m "${TRNA_DIR}/${GENOME_ID}_trna_stats.txt" \
     "${ASSEMBLY}"

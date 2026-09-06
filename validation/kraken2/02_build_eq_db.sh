@@ -20,10 +20,15 @@
 #     This can be the combined_quality_report.tsv (columns: name, ..., gtdb_taxonomy)
 #
 # Downstream: 03_kraken2_eq.sh
+#
+# Usage: sbatch validation/kraken2/02_build_eq_db.sh
 
-module load kraken2/2.1.3/gnu-12.2.0
+source "${BASE_DIR:-.}/config.sh"
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+conda activate kraken2
 
-# BASE_DIR is set via config.sh — source it before submitting jobs
+THREADS="${SLURM_CPUS_PER_TASK:-32}"
+
 GENOME_DIR="${BASE_DIR}/results/drep/dereplicated_genomes"
 GTDB_REF_DB="${KRAKEN2_DB}"
 DB_DIR="${BASE_DIR}/results/validation/custom_db"
@@ -161,7 +166,7 @@ done
 echo "=== Building Kraken2 database ==="
 kraken2-build --build \
     --db ${DB_DIR} \
-    --threads ${SLURM_CPUS_PER_TASK}
+    --threads ${THREADS}
 
 # ── Step 5: Clean up intermediate files ──────────────────────────────────────
 echo "=== Cleaning up ==="

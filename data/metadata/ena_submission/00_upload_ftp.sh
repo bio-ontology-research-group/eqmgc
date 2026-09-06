@@ -1,25 +1,28 @@
 #!/bin/bash
 #SBATCH --job-name=ena_upload
-#SBATCH --output=logs/ena_upload_%j.out
-#SBATCH --error=logs/ena_upload_%j.err
+#SBATCH --output=logs/ena/upload_%j.out
+#SBATCH --error=logs/ena/upload_%j.err
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --time=12:00:00
 #
-# Record of the completed ENA reads upload (2026-04-30); site-specific paths
-# and Slurm headers are intentional. Not part of the reusable pipeline.
+# Record of the completed ENA reads upload (2026-04-30). Not part of the reusable pipeline.
 #
 # Upload all FASTQ files to ENA Webin upload area via FTP (curl).
 #
 # Usage (from the repo root):
+#   mkdir -p logs/ena
 #   WEBIN_PASS='yourpassword' sbatch data/metadata/ena_submission/00_upload_ftp.sh
 #
 # Run before 02_submit_webin.sh.
 
-TSV="/ibex/scratch/projects/c2014/alelopezv/eqmgc/data/metadata/ena_submission/reads_runs.tsv"
+source "${BASE_DIR:-.}/config.sh"
+
+ENA_DIR="${BASE_DIR}/data/metadata/ena_submission"
+TSV="${ENA_DIR}/reads_runs.tsv"
 WEBIN_USER="Webin-65194"
 WEBIN_HOST="webin2.ebi.ac.uk"
-LOG="/ibex/scratch/projects/c2014/alelopezv/eqmgc/data/metadata/ena_submission/upload_status.log"
+LOG="${ENA_DIR}/upload_status.log"
 
 if [ -z "${WEBIN_PASS}" ]; then
     echo "ERROR: Set WEBIN_PASS before submitting: WEBIN_PASS='yourpassword' sbatch $0"

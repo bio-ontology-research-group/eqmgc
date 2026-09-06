@@ -28,6 +28,7 @@ import os
 import sys
 import glob
 from collections import defaultdict
+from pathlib import Path
 
 if len(sys.argv) != 2:
     print(f"Usage: {sys.argv[0]} <sample_name>")
@@ -35,11 +36,11 @@ if len(sys.argv) != 2:
 
 SAMPLE = sys.argv[1]
 
-BASE_DIR = os.environ['BASE_DIR']
-GTDB_OUT_DIR  = f"{BASE_DIR}/results/validation/01_gtdb"
-EQ_OUT_DIR    = f"{BASE_DIR}/results/validation/02_eq"
-CUSTOM_DB_DIR = f"{BASE_DIR}/results/validation/custom_db"
-OUT_DIR       = f"{BASE_DIR}/results/validation/03_merged"
+REPO = Path(__file__).resolve().parents[2]
+GTDB_OUT_DIR  = f"{REPO}/results/validation/01_gtdb"
+EQ_OUT_DIR    = f"{REPO}/results/validation/02_eq"
+CUSTOM_DB_DIR = f"{REPO}/results/validation/custom_db"
+OUT_DIR       = f"{REPO}/results/validation/03_merged"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 

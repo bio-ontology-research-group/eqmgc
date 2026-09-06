@@ -7,7 +7,9 @@
 #SBATCH --partition=batch
 
 # Download all unique BUSCO lineages needed for the batch — runs once.
-# Usage: sbatch 04_download_busco_lineages.sh <batch_dir>
+# Usage:
+#   sbatch 04_download_busco_lineages.sh <batch_dir>
+#   bash   04_download_busco_lineages.sh <batch_dir>
 
 if [ -z "$1" ]; then
     echo "ERROR: batch_dir not provided"
@@ -17,12 +19,13 @@ fi
 
 BATCH_DIR="$1"
 MAPPING_FILE="${BATCH_DIR}/lineage_mapping.tsv"
-# BASE_DIR is set via config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 BUSCO_DOWNLOADS="${BASE_DIR}/resources"
-LOGS="${BASE_DIR}/logs"
+LOGS="${BASE_DIR}/logs/genome_qc"
+JOB="${SLURM_JOB_ID:-local}"
 
 mkdir -p "${LOGS}"
-exec > "${LOGS}/download_busco_${SLURM_JOB_ID}.out" 2>&1
+exec > "${LOGS}/download_busco_${JOB}.out" 2>&1
 
 if [ ! -f "${MAPPING_FILE}" ]; then
     echo "ERROR: Lineage mapping not found: ${MAPPING_FILE}"

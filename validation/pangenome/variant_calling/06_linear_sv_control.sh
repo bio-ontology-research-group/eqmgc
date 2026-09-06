@@ -32,12 +32,12 @@
 #
 # rep.fa / the simulated reads / lin.bam are regenerated with the identical recipe of
 # 01_call_one_cluster.sh (same bundle, same wgsim seed 42, same minimap2 -ax sr in the
-# autocycler env => minimap2 2.28), because 01 deletes its work dir. Delly needs an @RG SM tag,
+# mapping env => minimap2 2.28), because 01 deletes its work dir. Delly needs an @RG SM tag,
 # which minimap2 does not write: lin.rg.bam is lin.bam with a read group stamped on by
 # `samtools addreplacerg` — the alignment records themselves are untouched.
 #
+# Heavy intermediates go to $WORK_DIR/sv_control_work (WORK_DIR from config.sh).
 # Env knobs:
-#   SVC_WORK=<dir>   heavy intermediates (default /ibex/user/velazqal/sv_control_work)
 #   KEEP=1           keep the work dir on success (dev iteration; steps are resumable)
 #   REDO_PREP=1      rebuild reads/BAM even if they are already in the work dir
 #   FORCE=1          recompute even if Dg.vcf.gz exists
@@ -45,10 +45,11 @@ set -euo pipefail
 
 CLUSTER="${1:?cluster id}"; HELDOUT="${2:?held-out genome id}"; REP="${3:?representative id}"
 T="${SLURM_CPUS_PER_TASK:-8}"
+source "${BASE_DIR:-.}/config.sh"
 REPO="$PWD"
 VC="$REPO/results/graph_utility/variant_calling"
 K="$VC/sv_control/$CLUSTER"
-W="${SVC_WORK:-/ibex/user/velazqal/sv_control_work}/$CLUSTER"
+W="$WORK_DIR/sv_control_work/$CLUSTER"
 PANEL="$VC/$CLUSTER/panel_alleles.tsv.gz"
 SITEGEN="$REPO/validation/pangenome/variant_calling/06b_make_sv_sites.py"
 BUNDLE="$REPO/results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
@@ -60,11 +61,11 @@ if [ -f "$K/Dg.vcf.gz" ] && [ -z "${FORCE:-}" ]; then echo "SKIP $CLUSTER (Dg.vc
 trap 'rc=$?; if [ $rc -eq 0 ] && [ -z "${KEEP:-}" ]; then rm -rf "$W"; else echo "work dir kept: $W (rc=$rc)" >&2; fi' EXIT
 [ -n "${DEBUG:-}" ] && set -x
 
-source ~/miniconda3/etc/profile.d/conda.sh
+source "$CONDA_BASE/etc/profile.d/conda.sh"
 echo "=== $CLUSTER  heldout=$HELDOUT  rep=$REP  threads=$T  work=$W"
 date
 
-conda activate autocycler                               # minimap2 2.28, samtools, wgsim
+conda activate mapping                                  # minimap2 2.28, samtools 1.22.1 with wgsim
 
 # --- 0-2. rep.fa, held-out reads, linear BAM (identical recipe to 01_call_one_cluster.sh) ---
 if [ ! -s "$W/lin.rg.bam" ] || [ -n "${REDO_PREP:-}" ]; then
@@ -111,7 +112,7 @@ if [ ! -s "$W/member_bams.txt" ] || [ -n "${REDO_PREP:-}" ]; then
 fi
 [ -s "$W/member_bams.txt" ] || { echo "FATAL: no panel members for $CLUSTER" >&2; exit 1; }
 
-conda activate sv                                       # delly 2.6.0, bcftools 1.24, samtools 1.24
+conda activate delly                                    # delly 2.6.0, bcftools 1.24
 
 # --- 4. ARM D: Delly discovery against the single representative -------------
 delly sr -g "$W/rep.fa" -o "$W/D.bcf" -h "$T" "$W/lin.rg.bam" > "$K/delly_discovery.log" 2>&1 || {
@@ -149,6 +150,6 @@ bcftools index -f -t "$K/Dg.vcf.gz"
 echo "-- Dg: $(bcftools view -H "$K/Dg.vcf.gz" | wc -l) records"
 
 { delly 2>&1 | command grep -m1 Version; bcftools --version | head -1; \
-  conda activate autocycler; minimap2 --version | sed 's/^/minimap2 /'; } > "$K/versions.txt" 2>&1 || true
+  conda activate mapping; minimap2 --version | sed 's/^/minimap2 /'; } > "$K/versions.txt" 2>&1 || true
 date
 echo "DONE $CLUSTER"

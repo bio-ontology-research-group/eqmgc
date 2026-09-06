@@ -4,5 +4,5 @@ channels:
   - bioconda
   - defaults
 dependencies:
-  - drep>=3.4
-  - skani>=0.2
+  - drep=3.6.2
+  - skani

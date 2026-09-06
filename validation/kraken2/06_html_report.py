@@ -10,6 +10,7 @@ import io
 import base64
 import statistics
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -18,12 +19,12 @@ import matplotlib.ticker as mticker
 import numpy as np
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-BASE_DIR = os.environ['BASE_DIR']
-SUMMARY      = f"{BASE_DIR}/results/validation/03_merged/merge_summary.tsv"
-TAXID_MAP    = f"{BASE_DIR}/results/validation/custom_db/genome_taxid_map.tsv"
-GTDB_DIR     = f"{BASE_DIR}/results/validation/01_gtdb"
-MERGED_DIR   = f"{BASE_DIR}/results/validation/03_merged"
-OUT_HTML     = f"{BASE_DIR}/results/validation/report.html"
+REPO = Path(__file__).resolve().parents[2]
+SUMMARY      = f"{REPO}/results/validation/03_merged/merge_summary.tsv"
+TAXID_MAP    = f"{REPO}/results/validation/custom_db/genome_taxid_map.tsv"
+GTDB_DIR     = f"{REPO}/results/validation/01_gtdb"
+MERGED_DIR   = f"{REPO}/results/validation/03_merged"
+OUT_HTML     = f"{REPO}/results/validation/report.html"
 
 # ── Load data ─────────────────────────────────────────────────────────────────
 with open(SUMMARY) as f:

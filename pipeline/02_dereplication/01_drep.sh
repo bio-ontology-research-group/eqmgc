@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=drep
-#SBATCH --output=logs/drep_%j.out
-#SBATCH --error=logs/drep_%j.err
+#SBATCH --output=logs/drep/drep_%j.out
+#SBATCH --error=logs/drep/drep_%j.err
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=128G
 #SBATCH --time=24:00:00
@@ -11,12 +11,16 @@
 # Run manually after each new batch completes — always on the full catalogue
 # so new genomes can cluster with existing representatives.
 #
-# Usage: sbatch 08_drep.sh
+# Usage:
+#   mkdir -p logs/drep
+#   sbatch pipeline/02_dereplication/01_drep.sh
+#   bash   pipeline/02_dereplication/01_drep.sh
 
-# BASE_DIR is set via config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 CATALOGUE="${BASE_DIR}/catalogue.tsv"
 OUT_DIR="${BASE_DIR}/results/drep"
 GENOME_INFO="/tmp/drep_genome_info_$$.csv"
+THREADS="${SLURM_CPUS_PER_TASK:-32}"
 
 mkdir -p "${OUT_DIR}" "${BASE_DIR}/logs"
 
@@ -58,7 +62,7 @@ conda activate drep
 dRep dereplicate \
     "${OUT_DIR}" \
     -g "${GENOME_PATHS[@]}" \
-    -p ${SLURM_CPUS_PER_TASK} \
+    -p ${THREADS} \
     --genomeInfo "${GENOME_INFO}" \
     --ignoreGenomeQuality \
     -sa 0.95 \

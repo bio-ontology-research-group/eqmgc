@@ -16,7 +16,7 @@ fi
 
 GENOME_ID="$1"
 BATCH_DIR="$2"
-# BASE_DIR is set via config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 QC_DIR="${BASE_DIR}/results/qc/${GENOME_ID}"
 
 CHECKM2_REPORT="${BATCH_DIR}/checkm2/quality_report.tsv"

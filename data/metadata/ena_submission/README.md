@@ -1,0 +1,29 @@
+# ENA submission record
+
+Scripts and tables of the completed submission to ENA study PRJEB111735: 349 sequencing
+runs and all 722 catalogue genomes (179 clone-or-isolate assemblies, 543 binned genomes).
+This folder is a record, not a pipeline: nothing here needs to be rerun to reproduce the
+paper, and the accessions are already in the tracked tables below. Scripts read
+`config.sh` for paths and take the Webin password from the `WEBIN_PASS` environment
+variable; `webin-cli.jar` (gitignored, from ENA) sits at the repository root.
+
+## Order in which the scripts were used
+
+| script | step |
+|---|---|
+| `00_upload_ftp.sh` | upload of read files to the Webin FTP area (SLURM) |
+| `01_generate_manifests.py` | Webin-CLI manifests for the reads |
+| `02_submit_webin.sh`, `03_sbatch_submit.sh` | validate and submit manifests (plain bash, SLURM wrapper) |
+| `generate_taxon_registration.py` | taxon registration request for 64 novel strains |
+| `generate_binned_biosamples.py` | BioSample sheet for the binned genomes (ERC000050) |
+| `prep_bin_fastas.py` | gzip the bin FASTAs for submission |
+| `05_generate_assembly_manifests.py`, `06_generate_bin_manifests.py` | assembly manifests, primary and binned |
+| `parse_accessions.py` | fold accessioning e-mails into the tables |
+| `07_modify_biosamples.py`, `08_modify_project_name.py` | BioSample updates (taxids; project name) |
+
+## Tables (the record)
+
+`reads_runs.tsv` (runs), `assemblies.tsv` (349 primary assemblies), `mags.tsv` (543 bins),
+`cultures_ena.tsv` and `env_samples_ena.tsv` (BioSamples), `binned_biosamples.tsv`,
+`taxon_registration.tsv` and `taxids_received.tsv` (64 new taxids), `biosample_taxon_updates.tsv`.
+Manifests, receipts, e-mails and logs are gitignored.

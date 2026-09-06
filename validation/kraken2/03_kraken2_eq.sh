@@ -15,21 +15,30 @@
 # from GTDB vs custom DB and take the deeper (more specific) taxid for each read.
 #
 # Depends on: 02_build_eq_db.sh
+#
+# Usage:
+#   sbatch validation/kraken2/03_kraken2_eq.sh
+#   bash validation/kraken2/03_kraken2_eq.sh <index>
 
-module load kraken2/2.1.3/gnu-12.2.0
+source "${BASE_DIR:-.}/config.sh"
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+conda activate kraken2
 
-# BASE_DIR is set via config.sh — source it before submitting jobs
+TASK="${SLURM_ARRAY_TASK_ID:-${1:?usage: bash 03_kraken2_eq.sh <index>}}"
+THREADS="${SLURM_CPUS_PER_TASK:-16}"
+
 EQ_DB="${BASE_DIR}/results/validation/custom_db"
 OUT_DIR="${BASE_DIR}/results/validation/02_eq"
 
 mkdir -p ${OUT_DIR}
 
-# Get sample paths
-R1=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${BASE_DIR}/validation/kraken2/r1_list.txt)
-R2=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${BASE_DIR}/validation/kraken2/r2_list.txt)
-SAMPLE=$(basename ${R1} _R1.fastq.gz)
+# Get sample paths from the library list
+ID=$(sed -n "${TASK}p" "$BASE_DIR/validation/kraken2/libraries_554.txt")
+R1="$READS_DIR/${ID}_R1.fastq.gz"
+R2="$READS_DIR/${ID}_R2.fastq.gz"
+SAMPLE="$ID"
 
-echo "=== Sample ${SLURM_ARRAY_TASK_ID}: ${SAMPLE} ==="
+echo "=== Sample ${TASK}: ${SAMPLE} ==="
 
 if [ ! -f "${R1}" ] || [ ! -f "${R2}" ]; then
     echo "ERROR: Input files not found"
@@ -45,7 +54,7 @@ fi
 kraken2 \
     --db ${EQ_DB} \
     --paired ${R1} ${R2} \
-    --threads ${SLURM_CPUS_PER_TASK} \
+    --threads ${THREADS} \
     --gzip-compressed \
     --output ${OUT_DIR}/${SAMPLE}.kraken2.output \
     --report ${OUT_DIR}/${SAMPLE}.kraken2.report

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=pggb
-#SBATCH --output=results/pangenome/logs/pggb_%A_%a.out
-#SBATCH --error=results/pangenome/logs/pggb_%A_%a.err
+#SBATCH --output=logs/pangenome/pggb_%A_%a.out
+#SBATCH --error=logs/pangenome/pggb_%A_%a.err
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G
 #SBATCH --time=24:00:00
@@ -18,12 +18,18 @@
 #   awk -F'\t' 'NR>1 && $4 == 84 {print}' results/pangenome/qualifying_clusters.tsv
 #
 # Usage (from repo root, after running 01 + 02):
+#   mkdir -p logs/pangenome
 #   sbatch pipeline/04_pangenome/03_sbatch_pggb.sh
+#   bash   pipeline/04_pangenome/03_sbatch_pggb.sh <cluster_index>
 #
 # Re-run a single cluster (e.g., the failed one):
 #   sbatch --array=N pipeline/04_pangenome/03_sbatch_pggb.sh
 
 set -euo pipefail
+
+source "${BASE_DIR:-.}/config.sh"
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+conda activate pggb
 
 # On SLURM, the script body is staged under /var/spool/slurmd/, so we cannot
 # resolve the repo from BASH_SOURCE. Anchor on the directory from which sbatch
@@ -32,13 +38,15 @@ REPO="${SLURM_SUBMIT_DIR:-$PWD}"
 QUAL="$REPO/results/pangenome/qualifying_clusters.tsv"
 INPUTS="$REPO/results/pangenome/inputs"
 GRAPHS="$REPO/results/pangenome/graphs"
+TASK="${SLURM_ARRAY_TASK_ID:-${1:?usage: bash 03_sbatch_pggb.sh <cluster_index>}}"
+AJOB="${SLURM_ARRAY_JOB_ID:-local}"
 
 mkdir -p "$REPO/results/pangenome/logs"
 
 # ── Resolve this task's cluster from the qualifying list (skip header) ──
-LINE=$(awk -v t="$SLURM_ARRAY_TASK_ID" -F'\t' 'NR>1 && $1==t {print; exit}' "$QUAL")
+LINE=$(awk -v t="$TASK" -F'\t' 'NR>1 && $1==t {print; exit}' "$QUAL")
 if [ -z "$LINE" ]; then
-    echo "ERROR: no row for array_idx=$SLURM_ARRAY_TASK_ID in $QUAL" >&2
+    echo "ERROR: no row for array_idx=$TASK in $QUAL" >&2
     exit 1
 fi
 CID=$(echo "$LINE"     | cut -f2)
@@ -59,7 +67,7 @@ mkdir -p "$OUTDIR"
 # first run; the .fai + .gzi are reused on retries.
 if [ ! -s "${INPUT}.fai" ] || [ ! -s "${INPUT}.gzi" ]; then
     echo "[preflight] re-packing $INPUT with bgzip and indexing"
-    conda run -n pggb bash -c "
+    bash -c "
         set -e
         zcat '$INPUT' | bgzip -@ ${SLURM_CPUS_PER_TASK:-16} > '${INPUT}.bgz'
         mv '${INPUT}.bgz' '$INPUT'
@@ -68,7 +76,7 @@ if [ ! -s "${INPUT}.fai" ] || [ ! -s "${INPUT}.gzi" ]; then
 fi
 
 echo "===================================================================="
-echo "PGGB array task $SLURM_ARRAY_TASK_ID"
+echo "PGGB array task $TASK"
 echo "Cluster:   $CID  ($N_MEMBERS members)"
 echo "Input:     $INPUT"
 echo "Output:    $OUTDIR"
@@ -84,10 +92,10 @@ echo "===================================================================="
 # -k filter exact matches shorter than k bp during seqwish (23 = default)
 # -t threads
 # -D temporary directory (per-task scratch to avoid contention)
-TMPDIR_LOCAL="$REPO/results/pangenome/logs/pggb_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.tmp"
+TMPDIR_LOCAL="$REPO/results/pangenome/logs/pggb_${AJOB}_${TASK}.tmp"
 mkdir -p "$TMPDIR_LOCAL"
 
-conda run -n pggb pggb \
+pggb \
     -i "$INPUT" \
     -o "$OUTDIR" \
     -n "$N_MEMBERS" \

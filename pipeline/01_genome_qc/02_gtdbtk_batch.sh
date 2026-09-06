@@ -7,7 +7,9 @@
 #SBATCH --partition=batch
 
 # GTDB-Tk taxonomic classification — batch mode (all genomes at once)
-# Usage: sbatch 02_gtdbtk_batch.sh <batch_dir>
+# Usage:
+#   sbatch 02_gtdbtk_batch.sh <batch_dir>
+#   bash   02_gtdbtk_batch.sh <batch_dir>
 
 if [ -z "$1" ]; then
     echo "ERROR: batch_dir not provided"
@@ -18,12 +20,14 @@ fi
 BATCH_DIR="$1"
 STAGING="${BATCH_DIR}/staging"
 OUT_DIR="${BATCH_DIR}/gtdbtk"
-# BASE_DIR is set via config.sh — source it before submitting jobs
-LOGS="${BASE_DIR}/logs"
+source "${BASE_DIR:-.}/config.sh"
+LOGS="${BASE_DIR}/logs/genome_qc"
+JOB="${SLURM_JOB_ID:-local}"
+THREADS="${SLURM_CPUS_PER_TASK:-32}"
 
 mkdir -p "${OUT_DIR}" "${LOGS}"
 
-exec > "${LOGS}/gtdbtk_batch_${SLURM_JOB_ID}.out" 2>&1
+exec > "${LOGS}/gtdbtk_batch_${JOB}.out" 2>&1
 
 N=$(ls "${STAGING}"/*.fa | wc -l)
 
@@ -43,7 +47,7 @@ gtdbtk classify_wf \
     --genome_dir "${STAGING}" \
     --out_dir "${OUT_DIR}" \
     --extension fa \
-    --cpus ${SLURM_CPUS_PER_TASK} \
+    --cpus ${THREADS} \
     --pplacer_cpus 8 \
     --skip_ani_screen
 

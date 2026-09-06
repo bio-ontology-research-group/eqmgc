@@ -7,7 +7,9 @@
 #SBATCH --partition=batch
 
 # CheckM2 quality assessment — batch mode (all genomes at once)
-# Usage: sbatch 01_checkm2_batch.sh <batch_dir>
+# Usage:
+#   sbatch 01_checkm2_batch.sh <batch_dir>
+#   bash   01_checkm2_batch.sh <batch_dir>
 
 if [ -z "$1" ]; then
     echo "ERROR: batch_dir not provided"
@@ -18,12 +20,14 @@ fi
 BATCH_DIR="$1"
 STAGING="${BATCH_DIR}/staging"
 OUT_DIR="${BATCH_DIR}/checkm2"
-# BASE_DIR is set via config.sh — source it before submitting jobs
-LOGS="${BASE_DIR}/logs"
+source "${BASE_DIR:-.}/config.sh"
+LOGS="${BASE_DIR}/logs/genome_qc"
+JOB="${SLURM_JOB_ID:-local}"
+THREADS="${SLURM_CPUS_PER_TASK:-24}"
 
 mkdir -p "${OUT_DIR}" "${LOGS}"
 
-exec > "${LOGS}/checkm2_batch_${SLURM_JOB_ID}.out" 2>&1
+exec > "${LOGS}/checkm2_batch_${JOB}.out" 2>&1
 
 N=$(ls "${STAGING}"/*.fa | wc -l)
 
@@ -38,7 +42,7 @@ source "${CONDA_BASE}/etc/profile.d/conda.sh"
 conda activate qc
 
 checkm2 predict \
-    --threads ${SLURM_CPUS_PER_TASK} \
+    --threads ${THREADS} \
     --input "${STAGING}" \
     --output-directory "${OUT_DIR}" \
     -x fa \

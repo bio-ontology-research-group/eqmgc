@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Record of the completed ENA submission (543 binned BioSamples registered 2026-05-12);
-site-specific paths are intentional. Not part of the reusable pipeline.
+Record of the completed ENA submission (543 binned BioSamples registered 2026-05-12).
+Not part of the reusable pipeline.
 
 Generate ERC000050 binned metagenome BioSample spreadsheet for 548 bins.
 
@@ -17,15 +17,17 @@ import os
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
-sys.path.insert(0, "/ibex/project/c2014/alelopezv/eqmgc")
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO))
 from pipeline.utils.gtdb_to_ncbi_organism import GtdbToNcbi
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-ENA_DIR   = "/ibex/scratch/projects/c2014/alelopezv/eqmgc/data/metadata/ena_submission"
+ENA_DIR   = str(REPO / "data/metadata/ena_submission")
 MAGS_TSV     = os.path.join(ENA_DIR, "mags.tsv")
 CULTURES_TSV = os.path.join(ENA_DIR, "cultures_ena.tsv")
-BAC120       = "/ibex/project/c2014/alelopezv/eqmgc/resources/gtdb_mappings/bac120_metadata.tsv"
+BAC120       = str(REPO / "resources/gtdb_mappings/bac120_metadata.tsv")
 OUT_TSV   = os.path.join(ENA_DIR, "binned_biosamples.tsv")
 
 # ── Constants ─────────────────────────────────────────────────────────────────

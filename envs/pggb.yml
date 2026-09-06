@@ -11,3 +11,4 @@ dependencies:
   - smoothxg=0.8.2
   - odgi=0.9.2
   - vg=1.63.1
+  - bcftools=1.23      # small-variant arm of validation/pangenome/variant_calling

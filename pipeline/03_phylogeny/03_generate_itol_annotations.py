@@ -15,7 +15,8 @@ Design: one visual encoding per field so they don't compete:
   novelty  → tip symbol FILL COLOR (combined with shape into one symbol per tip)
   size     → grayscale bar chart (quantitative, no color clash)
 
-Usage: BASE_DIR=/ibex/scratch/projects/c2014/alelopezv/eqmgc python3 generate_itol_annotations.py
+Usage (run from the repo root):
+  python3 pipeline/03_phylogeny/03_generate_itol_annotations.py
 """
 
 import csv
@@ -23,8 +24,10 @@ import os
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
-BASE_DIR  = os.environ["BASE_DIR"]
+REPO = Path(__file__).resolve().parents[2]
+BASE_DIR  = str(REPO)
 CATALOGUE = os.path.join(BASE_DIR, "catalogue.tsv")
 WDB       = os.path.join(BASE_DIR, "results/drep/data_tables/Wdb.csv")
 CDB       = os.path.join(BASE_DIR, "results/drep/data_tables/Cdb.csv")

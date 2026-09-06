@@ -28,8 +28,8 @@ Design (per cluster with ≥4 members; hold-out = most divergent member, from
 Scripts: `01_call_one_cluster.sh` (one cluster), `03_sbatch_array.sh` (SLURM array driver, `ONLY=`,
 `MEM=`, `TIME=`, `DEBUG=1`), `04_collect.py` (aggregate to
 `results/graph_utility/variant_calling/variant_calling_results.tsv` + `summary.md`).
-Heavy intermediates live in `/ibex/user/velazqal/variant_calling_work/<cluster>` (override with
-`EXPA_WORK`) and are deleted on success.
+Heavy intermediates live in `$WORK_DIR/variant_calling_work/<cluster>` (`WORK_DIR` from
+`config.sh`) and are deleted on success.
 
 `05_sv_rescore.py` re-scores variants ≥ 50 bp from the same per-cluster outputs (tolerant match:
 same contig and type, start within ±20 bp, size within 10 %) →
@@ -56,7 +56,7 @@ against the **same single representative** and the **same reads**:
   can reach.
 
 `rep.fa`, the wgsim reads (seed 42) and `lin.bam` are regenerated with the commands of
-`01_call_one_cluster.sh` (autocycler env, minimap2 2.28) because that script deletes its work dir;
+`01_call_one_cluster.sh` (mapping env, minimap2 2.28) because that script deletes its work dir;
 `lin.flagstat` is identical to the main test's. `lin.rg.bam` is `lin.bam` with
 `samtools addreplacerg` adding the `@RG SM:` Delly requires; alignment records are unchanged.
 
@@ -91,8 +91,8 @@ Scripts: `06_linear_sv_control.sh` (one cluster), `06b_make_sv_sites.py` (the re
 site list), `07_sbatch_sv_control.sh` (SLURM array over every cluster with `eval.json`, `ONLY=`,
 `SKIP=`, `FORCE=`), `08_sv_control_score.py` -> `results/graph_utility/variant_calling/sv_control/`
 `sv_control_results.tsv` + `sv_control_summary.md`. `COLLECT.md` has the collection command.
-Versions: Delly 2.6.0, bcftools 1.24 / htslib 1.24 (conda env `sv`); minimap2 2.28 and wgsim from
-`autocycler`, as in the main test (which used bcftools 1.23.1 from `pggb`).
+Versions: Delly 2.6.0, bcftools 1.24 / htslib 1.24 (conda env `delly`); minimap2 2.28 and wgsim from
+`mapping`, as in the main test (which used bcftools 1.23.1 from `pggb`).
 
 Result on the same 48 clusters (4,150 truth SVs >= 50 bp, 3,412 shared with another member).
 Recall on shared SVs, pooled TP/3,412 and per-cluster median: L 87 (0.0255, median 0.023);

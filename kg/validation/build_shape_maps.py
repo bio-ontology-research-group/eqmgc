@@ -13,7 +13,9 @@ Output: kg/validation/<module>.shexmap (one per module).
 from pathlib import Path
 from rdflib import Graph, URIRef, RDF
 
-KG = Path("/ibex/scratch/projects/c2014/alelopezv/eqmgc/kg")
+# Physical path: matches BASE_DIR in config.sh (also computed with `pwd -P`), which
+# the kg/validation/run_*.sh scripts use — so Jena ShEx's shape-map IRI lookups match exactly.
+KG = Path(__file__).resolve().parents[1]
 OUT_DIR = KG / "validation"
 TTL_DIR = KG / "output"
 SHEX_DIR = KG / "shex"

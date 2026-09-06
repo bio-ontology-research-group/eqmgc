@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=ena_webin
-#SBATCH --output=logs/ena_webin_%j.out
-#SBATCH --error=logs/ena_webin_%j.err
+#SBATCH --output=logs/ena/webin_%j.out
+#SBATCH --error=logs/ena/webin_%j.err
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=12:00:00
@@ -60,7 +60,8 @@ fi
 
 CONTEXT="${CONTEXT:-reads}"
 
-SCRIPT_DIR=/ibex/scratch/projects/c2014/alelopezv/eqmgc/data/metadata/ena_submission
+source "${BASE_DIR:-.}/config.sh"
+SCRIPT_DIR="${BASE_DIR}/data/metadata/ena_submission"
 
 echo "Running Webin-CLI: MODE=${MODE}  CONTEXT=${CONTEXT}  MANIFEST_SUBDIR='${MANIFEST_SUBDIR}'"
 

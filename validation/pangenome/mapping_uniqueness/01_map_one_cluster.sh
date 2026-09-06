@@ -35,15 +35,16 @@
 # vg filter -q 20 is not used: identity and mapping quality are needed jointly per read,
 # and a filter pass cannot express the AND.
 #
-# Heavy intermediates live in $WORKROOT/<CLUSTER> and are deleted on success, kept on
-# failure. Only metrics.tsv, the flagstats and the small logs land in the repo results tree.
+# Heavy intermediates live in $WORK_DIR/mapping_uniqueness_work/<CLUSTER> and are deleted on
+# success, kept on failure. Only metrics.tsv, the flagstats and the small logs land in the repo
+# results tree.
 set -euo pipefail
 
 CLUSTER="${1:?cluster id}"; REP="${2:?representative id}"; MEMBER="${3:?query member id}"
 ANI="${4:?ani to rep}"; NMEM="${5:?n members}"; SOURCE="${6:?holdout|ani_min}"
 T="${SLURM_CPUS_PER_TASK:-8}"
 GATE="${GATE:-0.90}"
-WORKROOT="${WORKROOT:-/ibex/user/velazqal/mapping_uniqueness_work}"
+source "${BASE_DIR:-.}/config.sh"
 VG="$PWD/validation/pangenome/tools/vg"
 BUNDLE="results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
 
@@ -51,7 +52,7 @@ BUNDLE="results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
 # minutes. A capped run is written to a dryrun_ directory that 03_collect.py never reads.
 TAG="$CLUSTER"
 [ -n "${NREADS_CAP:-}" ] && TAG="dryrun_${CLUSTER}"
-W="${WORKROOT}/${TAG}"
+W="$WORK_DIR/mapping_uniqueness_work/${TAG}"
 OUT="results/graph_utility/mapping_uniqueness/${TAG}"
 
 [ -s "$BUNDLE" ] && [ -s "${BUNDLE}.fai" ] || { echo "FATAL: bundle/fai missing for $CLUSTER" >&2; exit 1; }
@@ -62,8 +63,8 @@ rm -rf "$W"; mkdir -p "$W" "$OUT"
 export TMPDIR="$W"           # vg autoindex and samtools scratch
 trap '[ $? -eq 0 ] && rm -rf "$W" || echo "KEPT work dir $W"' EXIT
 
-source ~/miniconda3/etc/profile.d/conda.sh
-conda activate autocycler    # wgsim, minimap2, samtools
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+conda activate mapping    # minimap2 2.28, samtools 1.22.1 with wgsim
 
 # --- references (a) and the query member's contigs, by PanSN prefix -----------
 awk -v g="$REP"    -F'\t' 'index($1, g"#")==1{print $1}' "${BUNDLE}.fai" > "$W/rep.paths"

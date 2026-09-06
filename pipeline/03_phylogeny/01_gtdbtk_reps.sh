@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=gtdbtk_reps
-#SBATCH --output=logs/gtdbtk_reps_%j.out
-#SBATCH --error=logs/gtdbtk_reps_%j.err
+#SBATCH --output=logs/phylogeny/gtdbtk_reps_%j.out
+#SBATCH --error=logs/phylogeny/gtdbtk_reps_%j.err
 #SBATCH --time=12:00:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
@@ -9,13 +9,17 @@
 #SBATCH --partition=batch
 
 # Run GTDB-Tk on dRep representative genomes to produce the MSA for IQ-TREE.
-# Run after 02_dereplication/drep.sh completes.
+# Run after 02_dereplication/01_drep.sh completes.
 #
-# Usage: sbatch gtdbtk_reps.sh
+# Usage:
+#   mkdir -p logs/phylogeny
+#   sbatch pipeline/03_phylogeny/01_gtdbtk_reps.sh
+#   bash   pipeline/03_phylogeny/01_gtdbtk_reps.sh
 
-# BASE_DIR is set via config.sh — source it before submitting jobs
+source "${BASE_DIR:-.}/config.sh"
 REPS_DIR="${BASE_DIR}/results/drep/dereplicated_genomes"
 OUT_DIR="${BASE_DIR}/results/phylogeny/gtdbtk"
+THREADS="${SLURM_CPUS_PER_TASK:-32}"
 
 mkdir -p "${OUT_DIR}" "${BASE_DIR}/logs"
 
@@ -44,11 +48,11 @@ gtdbtk classify_wf \
     --genome_dir "${REPS_DIR}" \
     --out_dir "${OUT_DIR}" \
     --extension fa \
-    --cpus ${SLURM_CPUS_PER_TASK} \
+    --cpus ${THREADS} \
     --pplacer_cpus 8 \
     --skip_ani_screen
 
 echo ""
 echo "GTDB-Tk complete: $(date)"
 echo "MSA: ${OUT_DIR}/align/gtdbtk.bac120.user_msa.fasta.gz"
-echo "Next: sbatch pipeline/03_phylogeny/iqtree.sh"
+echo "Next: sbatch pipeline/03_phylogeny/02_iqtree.sh"

@@ -11,7 +11,7 @@ Four reference TSV files plus an `ena_submission/` subfolder for ENA submission 
 
 ## ENA submission status
 
-All samples registered under ENA study **PRJEB111735** (registered as `Empty Quarter Microbial Genome Catalogue`, the project's pre-RAK-PR name; sample `project name` attributes renamed to RAK-PR 2026-09-01, study retitle in the Webin portal 2026-09), child of umbrella **PRJEB104209** (`Rub' al Khali umbrella`).
+All samples registered under ENA study **PRJEB111735** (registered as `Empty Quarter Microbial Genome Catalogue`, the project's pre-RAK-PR name; sample `project name` attributes renamed to RAK-PR 2026-09-01, study retitle in the Webin portal 2026-09).
 
 | Sample group | Count | ENA accessions |
 |---|---|---|
@@ -139,18 +139,20 @@ Note: C3 has no Rhizosphere samples (11 env samples total, not 12).
 
 ## ENA submission spreadsheets — `ena_submission/`
 
-ENA-formatted TSVs and XML files used for sample registration via the Webin Submissions Portal.
+ENA-formatted tables and the scripts of the completed submission; see
+`ena_submission/README.md` for the order in which the scripts were used.
 
 | File | Purpose |
 |---|---|
 | `env_samples_ena.tsv` | 36 environmental samples, GSC MIxS miscellaneous checklist (ERC000025) |
-| `isolates_ena.tsv` | 131 isolates, ENA default sample checklist (ERC000011) |
-| `enrichments_ena.tsv` | 123 enrichments, ENA default sample checklist (ERC000011) |
-| `thermophilic_ena.tsv` | 72 thermophilic isolates, ENA default sample checklist (ERC000011) |
-| `organism_taxid_map.tsv` | Mapping of organism names to NCBI tax IDs |
-| `*_update.submission.xml` + `*_update.sample.xml` | XML files for MODIFY submissions to update existing BioSamples |
-| `Webin-accessions-*.txt` | Receipts containing assigned ERS accessions per submission |
-| `Webin-receipt-*.xml` | Full ENA submission receipts |
+| `cultures_ena.tsv` | 326 culture samples (isolates, enrichments, thermophilic isolates), ENA default sample checklist (ERC000011) |
+| `binned_biosamples.tsv` | binned metagenome BioSamples, GSC MIxS MAG checklist (ERC000050) |
+| `reads_runs.tsv` | 349 sequencing runs with their file names and ENA run accessions |
+| `assemblies.tsv` | 349 primary assemblies: assembly type, coverage, ENA assembly accessions |
+| `mags.tsv` | 543 binned genomes: parent assembly, coverage, ENA accessions |
+| `taxon_registration.tsv`, `biosample_taxon_updates.tsv`, `taxids_received.tsv` | the 64 novel taxa requested from ENA, the BioSamples to update, and the taxids received |
+
+Manifests, Webin receipts, accession e-mails and submission logs are gitignored.
 
 **Submission notes:**
 - Env samples use **GSC MIxS miscellaneous (ERC000025)** to capture structured ENVO context

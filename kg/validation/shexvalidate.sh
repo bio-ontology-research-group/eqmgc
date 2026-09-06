@@ -1,5 +1,5 @@
 #!/bin/bash
-# scripts/validation/shexvalidate.sh
+# kg/validation/shexvalidate.sh
 #
 # Bash shim that runs ShexValidate.java in a fresh JVM with the Jena
 # classpath assembled from the Groovy Grape cache. The reason for this
@@ -12,7 +12,7 @@
 #   shexvalidate.sh <graph> <shapes> <shapeMap> [--list]
 # See ShexValidate.java for arg/output semantics.
 #
-# Prereq: a Groovy script under scripts/validation/ has previously @Grab-bed
+# Prereq: a Groovy script under kg/validation/ has previously @Grab-bed
 # jena-shex 4.10.0 (the file fetch_shex_jars.groovy primes this on first
 # install). After that, the classpath is just everything in ~/.groovy/grapes.
 #

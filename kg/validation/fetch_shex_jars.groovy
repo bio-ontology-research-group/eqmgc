@@ -1,8 +1,8 @@
-// Run once: `groovy scripts/validation/fetch_shex_jars.groovy`
+// Run once: `groovy kg/validation/fetch_shex_jars.groovy`
 //
 // Resolves Jena 4.10 ShEx + transitive deps via Grape (which uses Ivy and
 // honors version conflict resolution), then writes the deconflicted
-// classpath to scripts/validation/.shex_classpath for shexvalidate.sh.
+// classpath to kg/validation/.shex_classpath for shexvalidate.sh.
 //
 // We DON'T use a wildcard over the entire ~/.groovy/grapes cache because
 // that picks up duplicate-versioned dependencies (commons-codec 1.13 and
@@ -22,7 +22,7 @@ def jars = Grape.resolve(
 )
 
 def paths = jars.collect { new File(it).absolutePath }
-def out = new File('scripts/validation/.shex_classpath')
+def out = new File('kg/validation/.shex_classpath')
 out.text = paths.join(File.pathSeparator)
 
 println "Resolved ${paths.size()} JARs."

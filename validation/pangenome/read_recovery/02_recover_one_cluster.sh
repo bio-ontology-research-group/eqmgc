@@ -22,13 +22,14 @@ set -euo pipefail
 CLUSTER="${1:?cluster id}"; HELDOUT="${2:?held-out genome id}"; REP="${3:?representative id}"
 T="${SLURM_CPUS_PER_TASK:-8}"
 
-source ~/miniconda3/etc/profile.d/conda.sh
+source "${BASE_DIR:-.}/config.sh"
+source "$CONDA_BASE/etc/profile.d/conda.sh"
 VG="$PWD/validation/pangenome/tools/vg"
 BUNDLE="results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
 W="results/graph_utility/${RUN:-read_recovery}/${CLUSTER}"
 mkdir -p "$W"
 
-conda activate autocycler   # wgsim, minimap2, samtools, bgzip
+conda activate mapping   # minimap2 2.28, samtools 1.22.1 with wgsim, bgzip
 
 # --- split bundle by PanSN prefix -------------------------------------------
 awk -v g="$HELDOUT" -F'\t' 'index($1, g"#")==1{print $1}' "${BUNDLE}.fai" > "$W/heldout.paths"
@@ -47,7 +48,7 @@ pggb -i "$W/remaining.fa.gz" -o "$W/pggb" -t "$T" -p 90 -s 5000 -k 23 -n "$NREM"
 GFA=$(ls "$W"/pggb/*.smooth.final.gfa | head -1)
 
 # --- simulate reads from the held-out genome --------------------------------
-conda activate autocycler
+conda activate mapping
 samtools faidx "$W/heldout.fa"
 LEN=$(awk -F'\t' '{s+=$2} END{print s}' "$W/heldout.fa.fai")
 NREADS=$(( LEN * 20 / 300 ))

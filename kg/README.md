@@ -61,17 +61,14 @@ Seven shape modules in `shex/`:
 ## Requirements
 
 ```bash
-conda create -n kg python=3.11 rdflib -y
+conda env create -f envs/kg.yml      # Python 3.11, rdflib 7.6.0, PyYAML 6.0.3
 conda activate kg
 ```
 
-Validation tooling lives in `kg/validation/`. ShEx uses Apache Jena 4.10
-(Java), invoked through a small wrapper — primed once:
-```bash
-# ShEx: fetch the Jena 4.10 jars into the Groovy Grape cache
-groovy kg/validation/fetch_shex_jars.groovy
-# ELK: ROBOT 1.9.10 (bundles the ELK reasoner) — robot.jar already in kg/validation/
-```
+Validation tooling lives in `kg/validation/` (see its README): Apache Jena 4.10 ShEx
+(Java 17+, `JAVA_HOME` in `config.sh`) primed once with `groovy kg/validation/fetch_shex_jars.groovy`,
+and ROBOT 1.9.10 (`kg/validation/robot.jar`, gitignored, from
+https://github.com/ontodev/robot/releases/download/v1.9.10/robot.jar).
 
 ---
 
@@ -81,9 +78,9 @@ Run the six generators from the repo root, **in this order** — gen 04
 reads the DNA-extract map written by gen 06:
 
 ```bash
-cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
-conda activate kg
+bash kg/run_generators.sh        # runs the six lines below in this order
 
+conda activate kg
 python kg/01_generate_tbox.py
 python kg/02_generate_sites_env_samples.py
 python kg/03_generate_culture_samples.py
@@ -100,11 +97,15 @@ Three layers, each catching a distinct class of regression (see
 `RAKPR_KG_schema.md` § Validation). Run from the repo root:
 
 ```bash
+bash   kg/validation/merge_gate.sh         # 0. companion TBox + SIO snapshot, IRI-range check (network)
 python kg/validation/build_shape_maps.py   # regenerate shape maps from current TTL
 bash   kg/validation/run_validation.sh     # 1. ShEx structural conformance (Apache Jena 4.10)
 bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1.9.10)
 bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
+
+Expected: 82,280 triples, 11,866 individuals, 11,820 shape-mapped and conformant, ELK consistent
+(details in `kg/validation/README.md`).
 
 ### Merge for Zenodo deposit
 

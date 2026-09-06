@@ -13,6 +13,7 @@ import pandas as pd
 import sys
 import os
 import re
+from pathlib import Path
 
 if len(sys.argv) < 2:
     print("ERROR: batch_dir not provided")
@@ -22,7 +23,8 @@ if len(sys.argv) < 2:
 BATCH_DIR    = sys.argv[1]
 GTDBTK_DIR   = os.path.join(BATCH_DIR, "gtdbtk")
 OUTPUT_FILE  = os.path.join(BATCH_DIR, "lineage_mapping.tsv")
-BASE_DIR = os.environ['BASE_DIR']
+REPO = Path(__file__).resolve().parents[2]
+BASE_DIR = str(REPO)
 BUSCO_DOWNLOADS = os.path.join(BASE_DIR, "resources")
 
 if not os.path.isdir(GTDBTK_DIR):

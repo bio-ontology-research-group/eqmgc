@@ -6,13 +6,13 @@ Run after all 04_merge_perread.sh array tasks complete:
     python3 validation/kraken2/05_collect_summary.py
 """
 
-import os
 import glob
 import statistics
+from pathlib import Path
 from scipy.stats import wilcoxon
 
-BASE_DIR = os.environ['BASE_DIR']
-OUT_DIR  = f"{BASE_DIR}/results/validation/03_merged"
+REPO = Path(__file__).resolve().parents[2]
+OUT_DIR  = f"{REPO}/results/validation/03_merged"
 
 stats_files = sorted(glob.glob(f"{OUT_DIR}/*.stats.tsv"))
 print(f"Found {len(stats_files)} stats files")

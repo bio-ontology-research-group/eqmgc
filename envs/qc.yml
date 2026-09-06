@@ -4,8 +4,8 @@ channels:
   - bioconda
   - defaults
 dependencies:
-  - checkm2>=1.0
+  # checkm2 1.0.2 pins its own python (3.8) and pandas (1.4.0); adding python>=3.9
+  # or an unpinned pandas here makes the environment unsolvable
+  - checkm2=1.0.2
   - barrnap=0.9
   - trnascan-se=2.0.12
-  - pandas
-  - python>=3.9

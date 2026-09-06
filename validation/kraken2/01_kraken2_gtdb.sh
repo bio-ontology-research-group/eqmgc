@@ -12,21 +12,30 @@
 # Saves per-read output for downstream per-read merge with EQ DB (04_merge_perread.py)
 #
 # hash.k2d is 645GB — loaded fully into RAM for fast classification.
+#
+# Usage:
+#   sbatch validation/kraken2/01_kraken2_gtdb.sh
+#   bash validation/kraken2/01_kraken2_gtdb.sh <index>
 
-module load kraken2/2.1.3/gnu-12.2.0
+source "${BASE_DIR:-.}/config.sh"
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+conda activate kraken2
 
-# BASE_DIR is set via config.sh — source it before submitting jobs
+TASK="${SLURM_ARRAY_TASK_ID:-${1:?usage: bash 01_kraken2_gtdb.sh <index>}}"
+THREADS="${SLURM_CPUS_PER_TASK:-16}"
+
 KRAKEN_DB="${KRAKEN2_DB}"
 OUT_DIR="${BASE_DIR}/results/validation/01_gtdb"
 
 mkdir -p ${OUT_DIR} ${BASE_DIR}/logs/kraken2
 
-# Get sample paths from file lists (line number = array task ID)
-R1=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${BASE_DIR}/validation/kraken2/r1_list.txt)
-R2=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${BASE_DIR}/validation/kraken2/r2_list.txt)
-SAMPLE=$(basename ${R1} _R1.fastq.gz)
+# Get sample paths from the library list (line number = array task ID)
+ID=$(sed -n "${TASK}p" "$BASE_DIR/validation/kraken2/libraries_554.txt")
+R1="$READS_DIR/${ID}_R1.fastq.gz"
+R2="$READS_DIR/${ID}_R2.fastq.gz"
+SAMPLE="$ID"
 
-echo "=== Sample ${SLURM_ARRAY_TASK_ID}: ${SAMPLE} ==="
+echo "=== Sample ${TASK}: ${SAMPLE} ==="
 echo "R1: ${R1}"
 echo "R2: ${R2}"
 
@@ -43,7 +52,7 @@ fi
 kraken2 \
     --db ${KRAKEN_DB} \
     --paired ${R1} ${R2} \
-    --threads ${SLURM_CPUS_PER_TASK} \
+    --threads ${THREADS} \
     --gzip-compressed \
     --output ${OUT_DIR}/${SAMPLE}.kraken2.output \
     --report ${OUT_DIR}/${SAMPLE}.kraken2.report

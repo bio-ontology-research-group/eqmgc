@@ -24,16 +24,17 @@
 # recipe: same bundle, same PGGB parameters (-p 90 -s 5000 -k 23), same wgsim seed
 # (-S 42) => byte-identical reads to the read-recovery test.
 #
-# Heavy intermediates go to $EXPA_WORK (default /ibex/user/velazqal/variant_calling_work),
-# NOT into the repo: /ibex/project is at 100% use. Only small artefacts are kept
+# Heavy intermediates go to $WORK_DIR/variant_calling_work (WORK_DIR from config.sh),
+# not into the repo. Only small artefacts are kept
 # in results/graph_utility/variant_calling/<CLUSTER>/.
 set -euo pipefail
 
 CLUSTER="${1:?cluster id}"; HELDOUT="${2:?held-out genome id}"; REP="${3:?representative id}"
 T="${SLURM_CPUS_PER_TASK:-8}"
 REPO="$PWD"
+source "${BASE_DIR:-.}/config.sh"
 K="$REPO/results/graph_utility/variant_calling/$CLUSTER"
-W="${EXPA_WORK:-/ibex/user/velazqal/variant_calling_work}/$CLUSTER"
+W="$WORK_DIR/variant_calling_work/$CLUSTER"
 
 mkdir -p "$K"
 if [ -f "$K/eval.json" ] && [ -z "${FORCE:-}" ]; then echo "SKIP $CLUSTER (eval.json present)"; exit 0; fi
@@ -42,16 +43,18 @@ rm -rf "$W"; mkdir -p "$W"
 trap 'rc=$?; if [ $rc -eq 0 ]; then rm -rf "$W"; else echo "FAILED rc=$rc at line $LINENO; work dir kept: $W" >&2; fi' EXIT
 [ -n "${DEBUG:-}" ] && set -x
 
-source ~/miniconda3/etc/profile.d/conda.sh
 VG="$REPO/validation/pangenome/tools/vg"
-BCF="$HOME/miniconda3/envs/pggb/bin/bcftools"          # bcftools 1.23.1 (pggb env)
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+# bcftools 1.23 from the pggb env, called by full path so it stays the same
+# binary through the environment changes below
+BCF="$CONDA_BASE/envs/pggb/bin/bcftools"
 MINLEN=1000                                             # paftools -l / -L (drafts are fragmented;
                                                         # the 10k/50k defaults drop most contigs)
 
 echo "=== $CLUSTER  heldout=$HELDOUT  rep=$REP  threads=$T  work=$W"
 date
 
-conda activate autocycler                               # minimap2 2.28, paftools.js/k8, samtools, wgsim
+conda activate mapping                                  # minimap2 2.28, paftools.js/k8, samtools 1.22.1 with wgsim
 PAFTOOLS="$(command -v paftools.js)"
 
 norm_vcf () {   # $1 raw vcf  $2 out .vcf.gz   — one normalisation rule for all three arms
@@ -163,7 +166,7 @@ finish_graph_vcf "$W/G0.raw.vcf" G0
 finish_graph_vcf "$W/G.raw.vcf"  G
 
 # --- 5. STRATUM: which truth alleles are carried by another cluster member ---
-conda activate autocycler
+conda activate mapping
 : > "$W/panel_alleles.tsv"
 mkdir -p "$W/stratum"
 for M in $(cut -d'#' -f1 "$W/remaining.paths" | sort -u); do

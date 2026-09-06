@@ -1,15 +1,12 @@
-name: pangenome_validation
+name: mapping
 channels:
   - conda-forge
   - bioconda
   - defaults
 dependencies:
-  # read simulation, linear mapping, truth alignment and small-variant calling used by
-  # validation/pangenome/read_recovery and validation/pangenome/variant_calling
+  # read simulation and linear mapping for validation/pangenome
+  # (read_recovery, mapping_uniqueness, variant_calling)
   - minimap2=2.28      # also provides paftools.js and k8
-  - samtools=1.22
-  - bcftools=1.23
-  - wgsim=1.0
-  - delly=2.6.0        # linear structural-variant control
+  - samtools=1.22.1    # also provides wgsim
   # vg is not on conda: validation/pangenome/tools/vg is the static Linux binary of vg v1.76.1
   # (https://github.com/vgteam/vg/releases/tag/v1.76.1); the graphs themselves are built with envs/pggb.yml

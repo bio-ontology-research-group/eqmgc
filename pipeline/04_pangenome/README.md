@@ -28,7 +28,7 @@ holds genomes at ≥95% ANI, which is within PGGB's intended regime
 ## How to run
 
 ```bash
-cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
+cd "$BASE_DIR"   # repo root (config.sh)
 
 # 1. Build the cluster index
 python pipeline/04_pangenome/01_select_clusters.py

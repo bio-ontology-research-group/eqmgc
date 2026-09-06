@@ -16,13 +16,17 @@
 
 set -u
 
-REPO=/ibex/scratch/projects/c2014/alelopezv/eqmgc
+source "${BASE_DIR:-.}/config.sh"
+
+REPO="$BASE_DIR"
 KGV="$REPO/kg/validation"
 CACHE="$KGV/cache"
 ENDPOINT="https://rubalkhali.science/sparql"
 ONTOLOGY_GRAPH="https://rubalkhali.science/ontology/"
 SIO_URL="http://semanticscience.org/ontology/sio/v1.59/sio-release.owl"   # the companion TBox import IRI; resolves to the current SIO release (1.61 on 2026-09-04)
-PY=/home/velazqal/miniconda3/envs/kg/bin/python
+source "$CONDA_BASE/etc/profile.d/conda.sh"
+conda activate kg
+PY=python3
 
 mkdir -p "$CACHE"
 cd "$REPO"
@@ -33,10 +37,10 @@ curl -sf -m 300 -G --data-urlencode "query=CONSTRUCT { ?s ?p ?o } WHERE { GRAPH 
 [ -s "$CACHE/sio-release.owl" ] || curl -sfL -m 300 -o "$CACHE/sio-release.owl" "$SIO_URL" || { echo "ERROR: SIO download failed"; exit 2; }
 
 "$PY" - <<'EOF'
-import re, sys, yaml, collections
+import os, re, sys, yaml, collections
 from pathlib import Path
 from rdflib import Graph, RDF, RDFS, OWL, URIRef, BNode
-REPO = Path("/ibex/scratch/projects/c2014/alelopezv/eqmgc")
+REPO = Path(os.environ["BASE_DIR"])
 CACHE = REPO / "kg/validation/cache"
 RAK = "https://rubalkhali.science/kb/"
 schema = yaml.safe_load((REPO / "kg/schema.yml").read_text())

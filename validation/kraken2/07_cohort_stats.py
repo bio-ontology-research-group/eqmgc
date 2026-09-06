@@ -2,7 +2,7 @@
 """
 Restate the Kraken2 benchmark on the 551 canonical soil metagenomes.
 
-Classification (steps 01-05) ran on all 554 libraries in r1_list.txt. The paper
+Classification (steps 01-05) ran on all 554 libraries in libraries_554.txt. The paper
 reports the 551 canonical libraries (cohort_551.txt, the MAGs paper's sample set;
 drops 48PRR1, T8DDr2, T8DDr3, three libraries with non-canonical IDs) and tests
 the 550 of them with >= MIN_PAIRS read pairs (drops F5Dr1, 616 pairs).
@@ -15,13 +15,13 @@ Writes (tracked):
     validation/kraken2/kraken_stats.tsv         n, means, medians, deltas, Wilcoxon
 """
 
-import os
 import pandas as pd
+from pathlib import Path
 from scipy.stats import wilcoxon
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR = os.environ.get("BASE_DIR", os.path.dirname(os.path.dirname(HERE)))
-MERGE_TSV = f"{BASE_DIR}/results/validation/03_merged/merge_summary.tsv"
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+MERGE_TSV = f"{REPO}/results/validation/03_merged/merge_summary.tsv"
 COHORT_TXT = f"{HERE}/cohort_551.txt"
 OUT_SUMMARY = f"{HERE}/kraken_summary_551.tsv"
 OUT_STATS = f"{HERE}/kraken_stats.tsv"
@@ -77,7 +77,7 @@ def main():
     for s, r in excluded.itertuples(index=False):
         rows.append(("test_550", "excluded_sample", s, f"{r} read pairs"))
     rows.append(("cohort_551", "classified_libraries", n_all,
-                 "libraries classified in steps 01-05 (r1_list.txt)"))
+                 "libraries classified in steps 01-05 (libraries_554.txt)"))
     rows.append(("cohort_551", "dropped_non_canonical",
                  ",".join(sorted(set(pd.read_csv(MERGE_TSV, sep='\t')['sample']) - set(cohort))),
                  "non-canonical library IDs not in cohort_551.txt"))

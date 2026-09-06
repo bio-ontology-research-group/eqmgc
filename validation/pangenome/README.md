@@ -90,6 +90,7 @@ python3 validation/pangenome/gfa_roundtrip.py
 
 # read-recovery test
 RUN=read_recovery SELECT=min python3 validation/pangenome/read_recovery/01_select_holdouts.py
+mkdir -p logs/read_recovery
 sbatch --array=1-49 validation/pangenome/read_recovery/03_sbatch_array.sh rest
 python3 validation/pangenome/read_recovery/04_collect.py
 python3 validation/pangenome/read_recovery/05_paper_numbers.py
@@ -103,7 +104,7 @@ python3 validation/pangenome/variant_calling/05_sv_rescore.py
 `03_sbatch_array.sh` in `read_recovery/` takes `RUN` (output set) and `ONLY` (comma-separated
 cluster ids) as an environment prefix. The variant-calling driver takes `ONLY` (space-separated),
 `HOLD`, `CPUS`, `MEM`, `TIME`, `FORCE=1` and `DEBUG=1`, and puts its heavy intermediates in
-`$EXPA_WORK` (default `/ibex/user/velazqal/variant_calling_work`), not in the repo.
+`$WORK_DIR/variant_calling_work`, not in the repo (`WORK_DIR` from `config.sh`).
 `validation/pangenome/tools/vg` is the vg 1.76.1 binary and is gitignored.
 
 ## Results files
@@ -143,10 +144,10 @@ three references. Design, exact commands and versions: `mapping_uniqueness/READM
 
 Results go to `results/graph_utility/mapping_uniqueness/` (`members.tsv`, per-cluster
 `metrics.tsv`, `mapping_uniqueness_results.tsv`, `summary.md`); heavy intermediates go to
-`/ibex/user/velazqal/mapping_uniqueness_work/`, not the repo. Commands:
+`$WORK_DIR/mapping_uniqueness_work/`, not the repo (`WORK_DIR` from `config.sh`). Commands:
 
 ```bash
-mkdir -p results/graph_utility/mapping_uniqueness/logs
+mkdir -p logs/mapping_uniqueness
 python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py main \
         --exclude SC_054,SC_059
 python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py big --only SC_054,SC_059
