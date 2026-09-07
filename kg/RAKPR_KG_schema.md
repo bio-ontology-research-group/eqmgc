@@ -148,7 +148,7 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `RAK_0001009` | BUSCO completeness measurement value | `RAK_0001025` |  |
 | `RAK_0001016` | mean depth of coverage | `sio:SIO_001109` | Length-weighted mean of per-contig read depth (fold, ×). Computed as sum(depth_i × length_i) / sum(length_i) from samtools coverage `meandepth` (hifiasm/MAGs) or Flye `cov.` column (enrichment Flye). Stored as a direct hasAttribute on the genome assembly / MAG, NOT as output of QC process. |
 | `RAK_0001010` | dRep species cluster | `sio:SIO_001096` |  |
-| `RAK_0001027` | genome completeness quality | `obo:PATO_0001470` | BFO-realist quality of a genome representing the proportion of the expected gene set that is present. Inheres in the genome (RAK_0001003) or MAG (RAK_0001004); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses. |
+| `RAK_0001027` | genome completeness quality | `obo:PATO_0001470` | Quality of a genome representing the proportion of the expected gene set that is present (SIO measurement pattern). Attribute of the genome (RAK_0001003) or MAG (RAK_0001004); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses. |
 | `RAK_0001028` | CheckM2 completeness quality | `RAK_0001027` | Quality measured by CheckM2 using bacterial single-copy markers. Distinct quality from BUSCO completeness — same genome can have different values from each tool because they use different reference gene sets. |
 | `RAK_0001029` | BUSCO completeness quality | `RAK_0001027` | Quality measured by BUSCO using universal single-copy orthologs from OrthoDB. Distinct from CheckM2 completeness. |
 | `RAK_0001030` | genome contamination quality | `obo:PATO_0015031` | Quality of a genome representing the presence of foreign sequences. Currently measured only by CheckM2; flat class (no tool-specific subclass) until other contamination tools are added. Tool attribution captured via QC process isSpecifiedBy → CheckM2. |
@@ -598,12 +598,12 @@ rak:RAK_7200042  rak:RAK_2000205  rak:RAK_7500001 .   # representative genome
 
 \newpage
 
-# Module 5 — QC Measurement Pattern (canonical BFO-realist split)
+# Module 5 — QC Measurement Pattern (SIO measurement pattern, four individuals)
 
 **Generator:** `04_generate_assemblies.py` (`emit_qc_measurement` function) |
 **Reference:** companion `docs/MEASUREMENT_PATTERN.md` (PI audit completed 2026-05-07)
 
-CheckM2 completeness, BUSCO completeness, and CheckM2 contamination are reified using the **four-individual split** from the companion measurement pattern. This is the rigorous BFO-realist modelling — distinct from the simpler `hasAttribute` shortcut used for coverage.
+CheckM2 completeness, BUSCO completeness, and CheckM2 contamination are reified using the **four-individual split** of SIO's measurement pattern, as in the companion graph (a measuring process generates a value for a quality of a target), distinct from the simpler `hasAttribute` shortcut used for coverage.
 
 ## The four roles per measurement
 
@@ -614,7 +614,7 @@ CheckM2 completeness, BUSCO completeness, and CheckM2 contamination are reified 
 | **Value** | The *numeric record* produced by the measurement | sub of `sio:SIO_000070` | `RAK_4XXXXXX` |
 | **Process** | The *act of measuring* (the QC run) | `RAK_0001006` subClassOf `sio:SIO_000667` AND `sio:SIO_001054` | `RAK_P505001+` |
 
-The **quality is independent of the measurement**: the genome has *some* completeness even before CheckM2 runs (BFO realism — the disposition exists). The value is the *record* of one attempt to quantify it. CheckM2 and BUSCO produce *different quality individuals* on the same genome because they measure operationally different things (bacterial single-copy markers vs. universal single-copy orthologs).
+The **quality is independent of the measurement**: the genome has *some* completeness even before CheckM2 runs (the quality is an attribute of the target, not of the measurement). The value is the *record* of one attempt to quantify it. CheckM2 and BUSCO produce *different quality individuals* on the same genome because they measure operationally different things (bacterial single-copy markers vs. universal single-copy orthologs).
 
 ## Quality TBox
 
@@ -637,7 +637,7 @@ rak:RAK_P505001  rdf:type  rak:RAK_0001006 .              # process is QC proces
 rak:RAK_5100001  rdf:type  rak:RAK_0001028 .              # quality is CheckM2 completeness quality
 rak:RAK_4100001  rdf:type  rak:RAK_0001007 .              # value is CheckM2 completeness measurement value
 
-# Bearer ↔ Quality (BFO inherence; bidirectional)
+# Bearer ↔ Quality (hasAttribute / isAttributeOf; bidirectional)
 rak:RAK_7200042  sio:SIO_000008  rak:RAK_5100001 .        # bearer hasAttribute quality
 rak:RAK_5100001  sio:SIO_000011  rak:RAK_7200042 .        # quality isAttributeOf bearer
 

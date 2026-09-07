@@ -221,7 +221,7 @@ convention — sampling does not consume the site). `samplingProc hasOutput→En
 
 ### QC measurement pattern (canonical 4-individual split)
 Genome QC values (CheckM2 completeness, BUSCO completeness, contamination) follow the
-**BFO-realist measurement reification pattern**: bearer / quality / value / process.
+**SIO measurement pattern** (a measuring process generates a value for a quality of a target): target / quality / value / process.
 Coverage uses a simpler direct `hasAttribute` pattern (it is a computed statistic, not
 a measurement of an underlying quality).
 

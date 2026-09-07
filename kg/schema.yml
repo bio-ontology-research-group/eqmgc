@@ -236,15 +236,15 @@ classes:
     parent: "sio:SIO_001096"        # collection
 
   # ── Quality classes for canonical measurement pattern ───────────────────────
-  # These are the "quality" individuals' classes in the BFO-realist 4-individual
-  # split (bearer / quality / value / process). See companion docs/MEASUREMENT_PATTERN.md
+  # These are the "quality" individuals' classes in SIO's measurement pattern, four
+  # individuals per measurement (target / quality / value / measuring process). See companion docs/MEASUREMENT_PATTERN.md
   # and RAKPR_KG_schema.md Module 5 for the full pattern.
   # Quality individuals live at RAK_5XXXXXX (companion convention).
 
   - id: RAK_0001027
     label: genome completeness quality
     parent: "obo:PATO_0001470"      # ratio
-    note: BFO-realist quality of a genome representing the proportion of the expected gene set that is present. Inheres in the genome (RAK_0001003) or MAG (RAK_0001004); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses.
+    note: Quality of a genome representing the proportion of the expected gene set that is present (SIO measurement pattern). Attribute of the genome (RAK_0001003) or MAG (RAK_0001004); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses.
 
   - id: RAK_0001028
     label: CheckM2 completeness quality
@@ -419,7 +419,7 @@ iri_conventions:
   coverage_value:              "RAK_4103001+"   # sorted by ASSEMBLYNAME
   taxonomy_annotation:         "RAK_4104001+"   # sorted by genome_id (only if gtdb_taxonomy present)
   dna_concentration_quantity:  "RAK_4105001+"   # sorted by extraction_id (concentration-bearing only)
-  # Quality individuals (RAK_5XXXXXX) — BFO-realist measurement pattern; aligned 1:1 with value ranges
+  # Quality individuals (RAK_5XXXXXX) — SIO measurement pattern; aligned 1:1 with value ranges
   qc_completeness_quality:     "RAK_5100001+"   # CheckM2 completeness qualities (sorted by genome_id)
   qc_contamination_quality:    "RAK_5101001+"   # contamination qualities (sorted by genome_id)
   qc_busco_quality:            "RAK_5102001+"   # BUSCO completeness qualities (sorted by genome_id)
