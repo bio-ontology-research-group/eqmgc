@@ -6,7 +6,7 @@ written by `pipeline/03_phylogeny/`. Run from the repo root.
 
 ## Inputs
 
-- `data/all_qc_results.tsv` (722 catalogue genomes, quality tier)
+- `data/all_qc_results.tsv` (1,301 processed genomes with quality tier; LQ rows are filtered at plot time, leaving the 722 catalogue genomes)
 - `validation/kraken2/kraken_summary_551.tsv` (550 tested samples, `test_set` flag)
 
 ## Command

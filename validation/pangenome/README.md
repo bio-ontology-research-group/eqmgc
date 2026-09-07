@@ -63,9 +63,9 @@ median 0.9052 for L against 0.9060 for G, precision 0.9943 against 0.9332 — a 
 the graph worse on precision, since the graph as built cannot carry the strain's own private
 alleles. Structural variants ≥ 50 bp that are shared with another member: the graph as built (G0)
 recovers 884 of 3,412 (median 60 % per cluster, precision 0.69), the graph updated with reads (G)
-885 of 3,412, against 87 of 3,412 for the linear representative; private SVs are 0 for every arm. A linear structural-variant genotyper control —
-the SV counterpart of the multi-FASTA arm above — is still pending, so this SV difference is not
-yet attributable to graph structure rather than to extra reference sequence.
+885 of 3,412, against 87 of 3,412 for the linear representative; private SVs are 0 for every arm. The linear
+structural-variant genotyper control (Delly v2.6.0, `variant_calling/sv_control/sv_control_summary.md`) recovers 875 of 3,412
+when given the site list derived from the same members (median 0.67 per cluster) and 480 of 3,412 by discovery without a site list.
 
 ## Variant content of the released graphs
 

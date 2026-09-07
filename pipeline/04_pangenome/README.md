@@ -110,7 +110,7 @@ load-bearing ones are:
 
 - Methods §2.6 describes the construction (this pipeline; PGGB version,
   parameters, inclusion threshold).
-- Data Records §3 Pangenome graph subsection describes the deposit (61 GFA
-  files + per-cluster VCFs + stats summary; Zenodo + GitHub).
+- Data Records, Pangenome graph subsection, describes the deposit (`graphs.tar`,
+  `vcf.tar`, `viz.tar.gz`, one `pggb_params.yml`, `graph_stats.tsv`, `cluster_index.tsv`; Zenodo).
 - Technical Validation §4 can include the graph-stats distribution (nodes /
   edges / total length per cluster, summarised across the 61).

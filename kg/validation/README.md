@@ -1,6 +1,6 @@
 # Knowledge-graph validation
 
-Four checks on the modules in `kg/output/`, run in this order from the repo root after
+Five checks on the modules in `kg/output/`, run in this order from the repo root after
 `bash kg/run_generators.sh`. Each shell script runs with `bash` or `sbatch` (logs in `logs/kg/`).
 
 | step | command | what it checks |

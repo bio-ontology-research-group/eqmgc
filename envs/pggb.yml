@@ -4,7 +4,7 @@ channels:
   - bioconda
   - defaults
 dependencies:
-  # versions recorded in the released per-cluster parameter files (deposit/pangenome_graphs/params/*.yml)
+  # versions recorded in the released parameter file (deposit/pangenome_graphs/pggb_params.yml)
   - pggb=0.7.2
   - wfmash=0.14.0
   - seqwish=0.7.11
