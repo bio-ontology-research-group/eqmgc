@@ -8,7 +8,7 @@ per genome. Run from the repo root.
 
 ## Inputs
 
-- `inputs.tsv` (gitignored; template `inputs.tsv.example`): `genome_id`, `genome_path`, `batch`, `status`; rows with `status=pending` are processed
+- `inputs.tsv` (site-specific; create it from `inputs.tsv.example`): `genome_id`, `genome_path`, `batch`, `status`; rows with `status=pending` are processed
 - GTDB-Tk release 226 database (`GTDBTK_DB` in `config.sh`); BUSCO lineages are downloaded into `resources/lineages/` by step 04
 
 ## Commands

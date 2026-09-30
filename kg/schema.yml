@@ -8,7 +8,7 @@
 #   - Change a process chain topology → edit process_chains + update shex/ manually
 #   - IRI conventions → edit iri_conventions + update generator functions
 #
-# Shared namespace with the companion Rub' al-Khali KG (TBox v2.0.6, https://rubalkhali.science/sparql):
+# Shared namespace with the companion Rub' al-Khali KG (TBox v2.0.7, https://rubalkhali.science/sparql):
 #   RAK-PR classes:    RAK_0001000–RAK_0001099
 #   RAK-PR properties: RAK_2000200–RAK_2000299
 #   Companion classes occupy RAK_0000001–RAK_0000591 (with gaps) and RAK_0010001+; properties ≤ RAK_2000098.
@@ -19,15 +19,15 @@ meta:
   prefix: "rak"
   ontology_iri: "https://rubalkhali.science/kb/rakpr"
   version: "1.0.0"
-  modified: "2026-09-03"
+  modified: "2026-09-29"
   companion_tbox: "https://rubalkhali.science/kb/"
-  companion_tbox_version: "v2.0.6 (2026-06-30)"
+  companion_tbox_version: "v2.0.7 (live versionIRI on 2026-09-29)"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # COMPANION CLASSES REUSED IN RAK-PR
 # These are defined in rubalkhali.owl (companion TBox). RAK-PR generators
 # reference them directly by IRI — they are NOT redefined here.
-# All parent IDs verified against the live companion TBox (v2.0.6) and
+# All parent IDs verified against the live companion TBox (v2.0.7, merge_gate.sh 2026-09-29) and
 #   /ibex/scratch/projects/c2014/alelopezv/repos/empty-quarter-ecology-data/ontology/rubalkhali.owl
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -233,7 +233,7 @@ classes:
 
   - id: RAK_0001010
     label: dRep species cluster
-    parent: "sio:SIO_001096"        # collection
+    parent: "sio:SIO_000616"        # collection
 
   # ── Quality classes for canonical measurement pattern ───────────────────────
   # These are the "quality" individuals' classes in SIO's measurement pattern, four
@@ -363,7 +363,7 @@ software:
   - id: RAK_S000002
     label: "hifiasm 0.25.0"
     version: "0.25.0"
-    used_by: [RAK_0001005]          # genome assembly process (PacBio)
+    used_by: [RAK_0001005]          # genome assembly process (ONT, --ont; isolate and thermophilic tracks)
 
   - id: RAK_S000003
     label: "MetaBat2 2.15.0"
@@ -384,6 +384,11 @@ software:
     label: "GTDB-Tk 2.6.1 (GTDB r226)"
     version: "2.6.1"
     used_by: [RAK_0001021]          # taxonomy assignment process
+
+  - id: RAK_S000007
+    label: "Flye 2.9.1"
+    version: "2.9.1"
+    used_by: [RAK_0001005]          # genome assembly process; the 23 pilot-stage enrichment assemblies (15 ONT --nano-hq, 8 PacBio --pacbio-hifi; flye.log 2024-07)
 
   # dRep 3.6.2 ran the species clustering on the 722 catalogue genomes
   # (isolate assemblies + MAGs only; metagenome assemblies RAK_0001017 are not clustered).
@@ -479,7 +484,7 @@ process_chains:
 
   dna_extraction:
     description: >
-      Culture sample → DNA extract(s); concentration measured by Nanodrop.
+      Culture sample → DNA extract(s); concentration measured by Qubit.
       One culture sample can yield multiple DNA extracts (different extraction events / kits).
       D-series: D{id}_ONT and D{id}_PacBio share one DNA extract (Monarch HMW);
       the original run (same culture sample, different run alias) has its own extraction.
@@ -500,7 +505,7 @@ process_chains:
       hasParticipant: RAK_0001023             # sio:SIO_000132
       output_class: PATO_0000033             # concentration (PATO ontology; companion pattern)
       output_property: RAK_2000015           # hasDNAConcentration → xsd:double
-      unit: UO_0000275                       # nanogram per microliter
+      unit: UO_0010050                       # nanogram per microliter
       isAttributeOf: dna_extract             # sio:SIO_000011; bidirectional with hasAttribute
     sequencing_input_note: >
       SequencingRun hasInput DNAExtract (NOT culture sample directly).
@@ -525,7 +530,7 @@ process_chains:
       - process: RAK_0001006
         isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
         input: genome_assembly (RAK_0001003)   # hasTarget
-        output: qc_values (RAK_0001007/208/209)
+        output: qc_values (RAK_0001007/008/009)
       - coverage: genome_assembly (RAK_0001003) hasAttribute coverage_value (RAK_0001016)
         note: direct attribute (sio:SIO_000008); source = COVERAGE column in assemblies.tsv; NOT output of QC process
 
@@ -533,7 +538,7 @@ process_chains:
     description: "Enrichment or bad-quality isolate; ASSEMBLY_TYPE = primary metagenome"
     steps:
       - process: RAK_0001005
-        isSpecifiedBy: Flye 2.9.5 (all enrichments are ONT)
+        isSpecifiedBy: Flye 2.9.5 (enrichments) or hifiasm 0.25.0 (28 isolate-track cultures reclassified as primary metagenome)
         input: reads_dataset (RAK_0000063)
         output: metagenome_assembly (RAK_0001017)
       - process: RAK_0001018
@@ -543,7 +548,7 @@ process_chains:
       - process: RAK_0001006
         isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
         input: mag (RAK_0001004)    # hasTarget
-        output: qc_values (RAK_0001007/208/209)
+        output: qc_values (RAK_0001007/008/009)
       - coverage: mag (RAK_0001004) hasAttribute coverage_value (RAK_0001016)
         note: direct attribute (sio:SIO_000008); source = COVERAGE column in mags.tsv; NOT output of QC process
 
@@ -553,7 +558,7 @@ process_chains:
     process: RAK_0001021
     isSpecifiedBy: GTDB-Tk 2.6.1 (RAK_S000006)
     hasTarget: genome_assembly (RAK_0001003) or mag (RAK_0001004)
-    output: taxonomy_annotation (RAK_0001022)   # rdfs:label = full GTDB taxonomy string
+    output: taxonomy_annotation (RAK_0001022)   # RAK_2000210 = full GTDB taxonomy string; rdfs:label = readable name
     source_column: gtdb_taxonomy in catalogue.tsv
     condition: only created when gtdb_taxonomy is non-empty
 
@@ -660,7 +665,7 @@ data_sources:
     columns:
       extraction_id: "{sample_name}_dna for originals and regular runs; {D_id}_dna for shared D-series pairs; {run_alias}_dna for Ht-29 split D3"
       sample_name: links to culture_sample_map.tsv
-      kit: "kit name string → maps to RAK_0000052 / RAK_0001019 / RAK_0001020"
+      kit: "kit name string → maps to RAK_0000052 / RAK_0001019 / RAK_0001020 / RAK_0001024"
       run_aliases: "comma-separated run aliases sharing this extraction (e.g. D13_ONT,D13_PacBio)"
       dna_concentration_ng_ul: numeric value for RAK_2000015 on PATO_0000033 individual
     produces_map: output/maps/dna_extract_map.tsv   # columns: run_alias, extract_IRI

@@ -97,12 +97,13 @@ asserted by the companion KG, not re-asserted here.
 
 | IRI         | Label                       | Used by                       |
 |-------------|-----------------------------|-------------------------------|
-| RAK_S000001 | Flye 2.9.5                  | RAK_0001005 (ONT assembly)    |
-| RAK_S000002 | hifiasm 0.25.0              | RAK_0001005 (PacBio assembly) |
+| RAK_S000001 | Flye 2.9.5                  | RAK_0001005 (main-stage enrichment assemblies, ONT) |
+| RAK_S000002 | hifiasm 0.25.0              | RAK_0001005 (isolate and thermophilic assemblies, ONT) |
 | RAK_S000003 | MetaBat2 2.15.0             | RAK_0001018 (binning)         |
 | RAK_S000004 | CheckM2 1.0.2               | RAK_0001006 (QC)              |
 | RAK_S000005 | BUSCO 5.8.3                 | RAK_0001006 (QC)              |
 | RAK_S000006 | GTDB-Tk 2.6.1 (GTDB r226)   | RAK_0001021 (taxonomy)        |
+| RAK_S000007 | Flye 2.9.1                  | RAK_0001005 (23 pilot-stage enrichment assemblies, ONT and PacBio) |
 
 dRep 3.6.2 ran the species clustering on the 722 catalogue genomes (isolate assemblies + MAGs;
 metagenome assemblies are not clustered) but is **not instantiated** in the ABox — clusters

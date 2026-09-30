@@ -8,8 +8,10 @@ export BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # Conda installation; scripts run: source "$CONDA_BASE/etc/profile.d/conda.sh"; conda activate <env>
 export CONDA_BASE="${CONDA_BASE:-$HOME/miniconda3}"
 
-# Scratch for the heavy intermediates of validation/pangenome (kept outside the repo)
-export WORK_DIR="${WORK_DIR:-/ibex/user/$USER}"
+# Heavy intermediates of every validation test, as $WORK_DIR/<test>_work/, deleted once the test's tables are
+# tracked. Summaries and collected tables go to results/validation/<test>/. Override WORK_DIR to use another
+# filesystem (e.g. /ibex/user/$USER) when the project filesystem is short of space.
+export WORK_DIR="${WORK_DIR:-$BASE_DIR/results/work}"
 
 # SLURM partition used by the drivers
 export PARTITION="${PARTITION:-batch}"

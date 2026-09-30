@@ -4,19 +4,19 @@
 #   bash validation/pangenome/variant_calling/07_sbatch_sv_control.sh                   # every scored cluster
 #   ONLY="SC_047 SC_155" bash validation/pangenome/variant_calling/07_sbatch_sv_control.sh
 #
-# Clusters = those that already have results/graph_utility/variant_calling/<C>/eval.json, i.e.
+# Clusters = those that already have results/validation/pangenome/variant_calling/<C>/eval.json, i.e.
 # the ones the main test scored, so D/Dg can be put next to L/G0/G. SC_054 is excluded
 # explicitly: its main-test job is still running, and until it finishes there is nothing to
 # compare against.
-# Hold-outs come from results/graph_utility/read_recovery_holdouts.tsv, so all arms hold out the
+# Hold-outs come from results/validation/pangenome/read_recovery_holdouts.tsv, so all arms hold out the
 # same member of each cluster. Heavy intermediates go to $WORK_DIR/sv_control_work
 # (WORK_DIR from config.sh) and are deleted on success.
 set -euo pipefail
 source "${BASE_DIR:-.}/config.sh"
 
 REPO="$PWD"
-HOLD="${HOLD:-results/graph_utility/read_recovery_holdouts.tsv}"
-VC="results/graph_utility/variant_calling"
+HOLD="${HOLD:-results/validation/pangenome/read_recovery_holdouts.tsv}"
+VC="results/validation/pangenome/variant_calling"
 OUT="$VC/sv_control"
 LIST="$OUT/task_list_$(date +%Y%m%d_%H%M%S)_$$.tsv"   # one list per submission (arrays read it while later submissions run)
 LOGS="$BASE_DIR/logs/variant_calling"

@@ -31,7 +31,7 @@ THREADS="${SLURM_CPUS_PER_TASK:-32}"
 
 GENOME_DIR="${BASE_DIR}/results/drep/dereplicated_genomes"
 GTDB_REF_DB="${KRAKEN2_DB}"
-DB_DIR="${BASE_DIR}/results/validation/custom_db"
+DB_DIR="${BASE_DIR}/results/validation/kraken2/custom_db"
 TAXONOMY_TSV="${BASE_DIR}/data/all_qc_results.tsv"
 
 mkdir -p ${DB_DIR}/taxonomy ${DB_DIR}/library ${BASE_DIR}/logs/kraken2

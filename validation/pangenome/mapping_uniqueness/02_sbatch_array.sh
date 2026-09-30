@@ -17,13 +17,13 @@
 #   mkdir -p logs/mapping_uniqueness
 #   python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py pilot --only SC_004
 #   sbatch --array=1-1 validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-#          results/graph_utility/mapping_uniqueness/tasks_pilot.tsv
+#          results/validation/pangenome/mapping_uniqueness/tasks_pilot.tsv
 #   bash validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-#          results/graph_utility/mapping_uniqueness/tasks_pilot.tsv <index>
+#          results/validation/pangenome/mapping_uniqueness/tasks_pilot.tsv <index>
 # The two largest clusters need more than the defaults; override on the command line:
 #   sbatch --array=1-2 --mem=96G --time=12:00:00 \
 #          validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-#          results/graph_utility/mapping_uniqueness/tasks_big.tsv
+#          results/validation/pangenome/mapping_uniqueness/tasks_big.tsv
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 

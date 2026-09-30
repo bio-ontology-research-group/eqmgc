@@ -25,7 +25,7 @@ TASK="${SLURM_ARRAY_TASK_ID:-${1:?usage: bash 01_kraken2_gtdb.sh <index>}}"
 THREADS="${SLURM_CPUS_PER_TASK:-16}"
 
 KRAKEN_DB="${KRAKEN2_DB}"
-OUT_DIR="${BASE_DIR}/results/validation/01_gtdb"
+OUT_DIR="${BASE_DIR}/results/validation/kraken2/01_gtdb"
 
 mkdir -p ${OUT_DIR} ${BASE_DIR}/logs/kraken2
 

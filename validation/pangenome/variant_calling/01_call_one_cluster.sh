@@ -26,14 +26,14 @@
 #
 # Heavy intermediates go to $WORK_DIR/variant_calling_work (WORK_DIR from config.sh),
 # not into the repo. Only small artefacts are kept
-# in results/graph_utility/variant_calling/<CLUSTER>/.
+# in results/validation/pangenome/variant_calling/<CLUSTER>/.
 set -euo pipefail
 
 CLUSTER="${1:?cluster id}"; HELDOUT="${2:?held-out genome id}"; REP="${3:?representative id}"
 T="${SLURM_CPUS_PER_TASK:-8}"
 REPO="$PWD"
 source "${BASE_DIR:-.}/config.sh"
-K="$REPO/results/graph_utility/variant_calling/$CLUSTER"
+K="$REPO/results/validation/pangenome/variant_calling/$CLUSTER"
 W="$WORK_DIR/variant_calling_work/$CLUSTER"
 
 mkdir -p "$K"

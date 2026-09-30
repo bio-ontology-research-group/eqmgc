@@ -1,5 +1,8 @@
 # Variant calling — leave-one-out: pangenome graph vs linear representative
 
+**Exploratory, not reported in the paper** (PI decision 2026-09-16; see `../README.md`). Kept as an audit
+trail: every arm, filter and known discrepancy is documented below and nothing here supports a claim.
+
 Question: for a strain absent from the graph, does calling variants against the N−1 PGGB
 graph of its species cluster recover the strain's true variants better than calling against
 the single dRep representative?
@@ -12,7 +15,7 @@ Three arms, all on the same simulated reads and the same coordinate system:
   so alleles absent from the N−1 members can also be discovered.
 
 Design (per cluster with ≥4 members; hold-out = most divergent member, from
-`results/graph_utility/read_recovery_holdouts.tsv`):
+`results/validation/pangenome/read_recovery_holdouts.tsv`):
 
 | Step | Tool | Detail |
 |---|---|---|
@@ -27,15 +30,15 @@ Design (per cluster with ≥4 members; hold-out = most divergent member, from
 
 Scripts: `01_call_one_cluster.sh` (one cluster), `03_sbatch_array.sh` (SLURM array driver, `ONLY=`,
 `MEM=`, `TIME=`, `DEBUG=1`), `04_collect.py` (aggregate to
-`results/graph_utility/variant_calling/variant_calling_results.tsv` + `summary.md`).
+`results/validation/pangenome/variant_calling/variant_calling_results.tsv` + `summary.md`).
 Heavy intermediates live in `$WORK_DIR/variant_calling_work/<cluster>` (`WORK_DIR` from
 `config.sh`) and are deleted on success.
 
 `05_sv_rescore.py` re-scores variants ≥ 50 bp from the same per-cluster outputs (tolerant match:
 same contig and type, start within ±20 bp, size within 10 %) →
-`results/graph_utility/variant_calling/sv_results.tsv` + `sv_summary.md`.
+`results/validation/pangenome/variant_calling/sv_results.tsv` + `sv_summary.md`.
 
-Result on 48 of the 49 hold-out clusters (SC_054 did not complete within the 12 h wall time):
+Result on 48 of the 49 hold-out clusters (SC_054, 84 members, did not complete within 12 h or 36 h wall time):
 small variants — SNV recall median 0.9052 for L vs 0.9060 for G, precision 0.9943 vs 0.9332
 (a tie on recall, the graph worse on precision; the graph as built cannot call the strain's own
 private variants). Structural variants ≥ 50 bp that are shared with another member: G0 recovers
@@ -89,7 +92,7 @@ row adds Delly's `DUP` calls as insertions at their far end, as a sensitivity ch
 
 Scripts: `06_linear_sv_control.sh` (one cluster), `06b_make_sv_sites.py` (the rejected hand-made
 site list), `07_sbatch_sv_control.sh` (SLURM array over every cluster with `eval.json`, `ONLY=`,
-`SKIP=`, `FORCE=`), `08_sv_control_score.py` -> `results/graph_utility/variant_calling/sv_control/`
+`SKIP=`, `FORCE=`), `08_sv_control_score.py` -> `results/validation/pangenome/variant_calling/sv_control/`
 `sv_control_results.tsv` + `sv_control_summary.md`. `COLLECT.md` has the collection command.
 Versions: Delly 2.6.0, bcftools 1.24 / htslib 1.24 (conda env `delly`); minimap2 2.28 and wgsim from
 `mapping`, as in the main test (which used bcftools 1.23.1 from `pggb`).

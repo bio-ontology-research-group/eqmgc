@@ -11,7 +11,7 @@ Inputs  (all under deposit/pangenome_graphs/)
   cluster_index.tsv           per-cluster member list
 
 Outputs
-  results/graph_utility/variant_content_cluster_stats.tsv   one row per cluster
+  results/validation/pangenome/variant_content_cluster_stats.tsv   one row per cluster
   stdout                                                    aggregate summary for the paper
 
 Definitions
@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 DEP = Path("deposit/pangenome_graphs")
-OUT_DIR = Path("results/graph_utility")
+OUT_DIR = Path("results/validation/pangenome")
 SV_MIN = 50
 
 

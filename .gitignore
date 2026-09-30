@@ -4,6 +4,8 @@ logs/
 
 # Internal reports
 reports/
+# ...except the archived KG validation evidence (cited in the paper, shipped in the deposit)
+!kg/validation/reports/
 
 # Validation — the CODE is tracked (cited in Code Availability).
 # Only outputs and binaries are excluded.
@@ -68,6 +70,8 @@ data/metadata/ena_submission/modify_xml/
 data/metadata/ena_submission/modify_preview.tsv
 data/metadata/ena_submission/modify_xml_projname/
 data/metadata/ena_submission/modify_projname_preview.tsv
+data/metadata/ena_submission/modify_xml_program/
+data/metadata/ena_submission/modify_program_preview.tsv
 
 # Local working notes (pending items, Zenodo checklist, audits)
 notes/

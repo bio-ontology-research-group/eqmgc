@@ -12,7 +12,7 @@ from pathlib import Path
 from scipy.stats import wilcoxon
 
 REPO = Path(__file__).resolve().parents[2]
-OUT_DIR  = f"{REPO}/results/validation/03_merged"
+OUT_DIR  = f"{REPO}/results/validation/kraken2/03_merged"
 
 stats_files = sorted(glob.glob(f"{OUT_DIR}/*.stats.tsv"))
 print(f"Found {len(stats_files)} stats files")

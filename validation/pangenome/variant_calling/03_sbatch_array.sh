@@ -3,15 +3,15 @@
 # Run from the repo root:
 #   bash validation/pangenome/variant_calling/03_sbatch_array.sh                    # every cluster in the hold-out table
 #   ONLY="SC_019 SC_155" bash validation/pangenome/variant_calling/03_sbatch_array.sh   # subset
-# Hold-outs come from results/graph_utility/read_recovery_holdouts.tsv, so both tests
+# Hold-outs come from results/validation/pangenome/read_recovery_holdouts.tsv, so both tests
 # hold out the same member of each cluster.
 # Heavy intermediates go to $WORK_DIR/variant_calling_work (WORK_DIR from config.sh).
 set -euo pipefail
 source "${BASE_DIR:-.}/config.sh"
 
 REPO="$PWD"
-HOLD="${HOLD:-results/graph_utility/read_recovery_holdouts.tsv}"
-OUT="results/graph_utility/variant_calling"
+HOLD="${HOLD:-results/validation/pangenome/read_recovery_holdouts.tsv}"
+OUT="results/validation/pangenome/variant_calling"
 LIST="$OUT/task_list_$(date +%Y%m%d_%H%M%S)_$$.tsv"   # one list per submission (arrays read it while later submissions run)
 LOGS="$BASE_DIR/logs/variant_calling"
 mkdir -p "$OUT" "$LOGS" "$WORK_DIR/variant_calling_work"

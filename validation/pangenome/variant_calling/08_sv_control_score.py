@@ -34,7 +34,7 @@ Sizes: DEL = END - POS, INS = SVLEN (== INSLEN in Delly's output); POS follows t
 anchor-base convention as paftools' truth records, and the +-20 bp window absorbs the rest.
 
 Run from the repo root:  python3 validation/pangenome/variant_calling/08_sv_control_score.py
-Writes results/graph_utility/variant_calling/sv_control/sv_control_results.tsv (long format,
+Writes results/validation/pangenome/variant_calling/sv_control/sv_control_results.tsv (long format,
 one row per cluster x variant type x arm) and sv_control_summary.md.
 """
 import glob
@@ -44,7 +44,7 @@ import os
 import statistics as st
 from bisect import bisect_right
 
-ROOT = "results/graph_utility/variant_calling"
+ROOT = "results/validation/pangenome/variant_calling"
 SVC = f"{ROOT}/sv_control"
 MIN_SV = 50
 WINDOW = 20

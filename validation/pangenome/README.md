@@ -1,11 +1,14 @@
 # Pangenome graph utility — validation
 
-Three tests of the 61 released within-species pangenome graphs (`deposit/pangenome_graphs/`:
-GFA, bubble VCF, decomposed VCF, params, stats), plus a summary of their variant content.
+Three reported tests of the 61 released within-species pangenome graphs (`deposit/pangenome_graphs/`:
+GFA, bubble VCF, decomposed VCF, params, stats): round-trip, read recovery and mapping uniqueness.
+The variant-calling test and the variant-content summary below are **exploratory and not reported
+in the paper** (PI decision 2026-09-16: the descriptor validates reference utility, not downstream
+calling); their scripts and records stay as an audit trail.
 Other inputs: `results/pangenome/inputs/` (the PanSN member bundles the graphs were built from)
 and `results/drep/data_tables/Ndb.csv` (pairwise ANI).
-Outputs go to `results/graph_utility/` (gitignored), except the round-trip check, which writes to
-`results/pangenome/gfa_roundtrip/`. Run every command from the repo root.
+Outputs go to `results/validation/pangenome/`; heavy intermediates to `$WORK_DIR/<test>_work/`.
+Run every command from the repo root.
 
 ## Round-trip check
 
@@ -41,7 +44,7 @@ clusters better by ≥1 pp). Exemplars, single / multi-FASTA / graph: SC_059 (ho
 the graph matches the multi-FASTA of the same members to within 0.1 pp — construction is lossless
 with respect to read recovery, but read recovery does not by itself support a graph-structure claim.
 
-## Variant-calling test
+## Variant-calling test (exploratory, not reported)
 
 `variant_calling/` asks the same question for variant calls, on the same hold-outs and the same
 simulated reads. Three arms: **L**, the single linear representative (bcftools `mpileup -q 5 |
@@ -58,7 +61,7 @@ variants ≥ 50 bp by `05_sv_rescore.py` under a tolerant match (same contig and
 ±20 bp, size within 10 %). Truth variants are stratified into *shared* (the identical allele is
 carried by at least one other member, so it exists in the N−1 panel) and *private*.
 
-48 of the 49 clusters completed (SC_054 exceeded the 12 h wall time). Small variants: SNV recall
+48 of the 49 clusters completed (SC_054, 84 members, exceeded both the 12 h and a 36 h wall time). Small variants: SNV recall
 median 0.9052 for L against 0.9060 for G, precision 0.9943 against 0.9332 — a tie on recall, with
 the graph worse on precision, since the graph as built cannot carry the strain's own private
 alleles. Structural variants ≥ 50 bp that are shared with another member: the graph as built (G0)
@@ -105,26 +108,20 @@ python3 validation/pangenome/variant_calling/05_sv_rescore.py
 cluster ids) as an environment prefix. The variant-calling driver takes `ONLY` (space-separated),
 `HOLD`, `CPUS`, `MEM`, `TIME`, `FORCE=1` and `DEBUG=1`, and puts its heavy intermediates in
 `$WORK_DIR/variant_calling_work`, not in the repo (`WORK_DIR` from `config.sh`).
-`validation/pangenome/tools/vg` is the vg 1.76.1 binary and is gitignored.
+`validation/pangenome/tools/vg` is the vg 1.76.1 static binary (download it there from the vg releases).
 
 ## Results files
 
 | path | content |
 |---|---|
-| `results/graph_utility/variant_content_cluster_stats.tsv` | one row per cluster: SNP/indel/SV counts, accessory fraction |
-| `results/pangenome/gfa_roundtrip/gfa_roundtrip.tsv`, `summary.md` | round-trip check, one row per cluster |
-| `results/graph_utility/read_recovery_holdouts.tsv` | the 49 held-out members and their ANI to the representative |
-| `results/graph_utility/read_recovery_results.tsv` | one row per cluster: mapped fraction and gated recovery for the three arms |
-| `results/graph_utility/read_recovery/<CLUSTER>/` | per-cluster `metrics.tsv`, flagstats, vg/minimap2/pggb logs |
-| `results/graph_utility/variant_calling/variant_calling_results.tsv`, `summary.md` | SNV and indel recall/precision/F1 per arm |
-| `results/graph_utility/variant_calling/sv_results.tsv`, `sv_summary.md` | structural variants ≥ 50 bp per arm |
-| `results/graph_utility/variant_calling/<CLUSTER>/` | normalised truth and per-arm VCFs, evaluable region, panel alleles, `eval.json` |
-
-## Citations to fetch when drafting prose (PI list)
-
-PanTax (Genome Research 2026) · vg Giraffe, Siren et al. 2021 Science ·
-GraphAligner, Rautiainen & Marschall 2020 Genome Biology. vg + reference-bias background
-already cited in the Introduction.
+| `results/validation/pangenome/variant_content_cluster_stats.tsv` | one row per cluster: SNP/indel/SV counts, accessory fraction |
+| `results/validation/pangenome/gfa_roundtrip/gfa_roundtrip.tsv`, `summary.md` | round-trip check, one row per cluster |
+| `results/validation/pangenome/read_recovery_holdouts.tsv` | the 49 held-out members and their ANI to the representative |
+| `results/validation/pangenome/read_recovery_results.tsv` | one row per cluster: mapped fraction and gated recovery for the three arms |
+| `results/validation/pangenome/read_recovery/<CLUSTER>/` | per-cluster `metrics.tsv`, flagstats, vg/minimap2/pggb logs |
+| `results/validation/pangenome/variant_calling/variant_calling_results.tsv`, `summary.md` | SNV and indel recall/precision/F1 per arm |
+| `results/validation/pangenome/variant_calling/sv_results.tsv`, `sv_summary.md` | structural variants ≥ 50 bp per arm |
+| `results/validation/pangenome/variant_calling/<CLUSTER>/` | normalised truth and per-arm VCFs, evaluable region, panel alleles, `eval.json` |
 
 ## Mapping-uniqueness test
 
@@ -142,7 +139,7 @@ identity over the aligned block, the read-recovery rule applied to BAM and GAM a
 mapping quality ≥20; recovered **and** MAPQ ≥20; and mapped with MAPQ 0, reported for all
 three references. Design, exact commands and versions: `mapping_uniqueness/README.md`.
 
-Results go to `results/graph_utility/mapping_uniqueness/` (`members.tsv`, per-cluster
+Results go to `results/validation/pangenome/mapping_uniqueness/` (`members.tsv`, per-cluster
 `metrics.tsv`, `mapping_uniqueness_results.tsv`, `summary.md`); heavy intermediates go to
 `$WORK_DIR/mapping_uniqueness_work/`, not the repo (`WORK_DIR` from `config.sh`). Commands:
 
@@ -152,10 +149,10 @@ python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py main \
         --exclude SC_054,SC_059
 python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py big --only SC_054,SC_059
 sbatch --array=1-59 validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-       results/graph_utility/mapping_uniqueness/tasks_main.tsv
+       results/validation/pangenome/mapping_uniqueness/tasks_main.tsv
 sbatch --array=1-2 --mem=96G --time=12:00:00 \
        validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-       results/graph_utility/mapping_uniqueness/tasks_big.tsv
+       results/validation/pangenome/mapping_uniqueness/tasks_big.tsv
 python3 validation/pangenome/mapping_uniqueness/03_collect.py
 ```
 

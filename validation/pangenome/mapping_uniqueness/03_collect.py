@@ -2,10 +2,10 @@
 """Mapping-uniqueness test, step 3 — merge the per-cluster rows and write the summary.
 
 Run from the repo root after the arrays finish.
-Reads  results/graph_utility/mapping_uniqueness/members.tsv (the 61-cluster record)
-       results/graph_utility/mapping_uniqueness/<CLUSTER>/metrics.tsv (counts, self-contained)
-Writes results/graph_utility/mapping_uniqueness/mapping_uniqueness_results.tsv
-       results/graph_utility/mapping_uniqueness/summary.md
+Reads  results/validation/pangenome/mapping_uniqueness/members.tsv (the 61-cluster record)
+       results/validation/pangenome/mapping_uniqueness/<CLUSTER>/metrics.tsv (counts, self-contained)
+Writes results/validation/pangenome/mapping_uniqueness/mapping_uniqueness_results.tsv
+       results/validation/pangenome/mapping_uniqueness/summary.md
 
 Every count in metrics.tsv is a per-read count over all simulated reads; this converts
 each to a percentage of n_reads. Nothing here re-derives the metric definitions — see
@@ -14,7 +14,7 @@ each to a percentage of n_reads. Nothing here re-derives the metric definitions 
 import csv
 from pathlib import Path
 
-BASE = Path("results/graph_utility/mapping_uniqueness")
+BASE = Path("results/validation/pangenome/mapping_uniqueness")
 MEMBERS = BASE / "members.tsv"
 OUT = BASE / "mapping_uniqueness_results.tsv"
 SUMMARY = BASE / "summary.md"

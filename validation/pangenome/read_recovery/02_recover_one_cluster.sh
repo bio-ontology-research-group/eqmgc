@@ -26,7 +26,7 @@ source "${BASE_DIR:-.}/config.sh"
 source "$CONDA_BASE/etc/profile.d/conda.sh"
 VG="$PWD/validation/pangenome/tools/vg"
 BUNDLE="results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
-W="results/graph_utility/${RUN:-read_recovery}/${CLUSTER}"
+W="results/validation/pangenome/${RUN:-read_recovery}/${CLUSTER}"
 mkdir -p "$W"
 
 conda activate mapping   # minimap2 2.28, samtools 1.22.1 with wgsim, bgzip

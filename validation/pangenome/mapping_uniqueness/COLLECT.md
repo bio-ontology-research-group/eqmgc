@@ -6,7 +6,7 @@ Run this from the repo root once the arrays below have drained:
 python3 validation/pangenome/mapping_uniqueness/03_collect.py
 ```
 
-It writes `results/graph_utility/mapping_uniqueness/mapping_uniqueness_results.tsv` and
+It writes `results/validation/pangenome/mapping_uniqueness/mapping_uniqueness_results.tsv` and
 `summary.md`, and prints which clusters still lack a `metrics.tsv`. It never fails on a
 partial set, so it is safe to run early — just re-run it after the stragglers land.
 
@@ -32,9 +32,9 @@ Each array reads its own task list; no list is shared between submissions.
 ```bash
 squeue -u velazqal -n map_uniq
 sacct -j 51387283,51387342 --format=JobID,State,Elapsed,MaxRSS,ExitCode | grep -v '\.ba\|\.ex'
-ls results/graph_utility/mapping_uniqueness/SC_*/metrics.tsv | wc -l   # want 61
-find results/graph_utility/mapping_uniqueness/logs -name 'map_uniq_51387283_*.err' -size +0
-find results/graph_utility/mapping_uniqueness/logs -name 'map_uniq_51387342_*.err' -size +0
+ls results/validation/pangenome/mapping_uniqueness/SC_*/metrics.tsv | wc -l   # want 61
+find results/validation/pangenome/mapping_uniqueness/logs -name 'map_uniq_51387283_*.err' -size +0
+find results/validation/pangenome/mapping_uniqueness/logs -name 'map_uniq_51387342_*.err' -size +0
 ```
 
 At the end of the session 59 of 61 clusters had landed. SC_054 and SC_112 were still
@@ -45,7 +45,7 @@ pick both up.
 (`Fragment length distribution: mean=0, stdev=1`) and logged
 `warning[vg::giraffe]: Falling back on single-end mapping`. It is the only cluster of the
 61 to do so (`command grep -l "Falling back on single-end"
-results/graph_utility/mapping_uniqueness/*/vg_giraffe.log`), and it is unexplained: the
+results/validation/pangenome/mapping_uniqueness/*/vg_giraffe.log`), and it is unexplained: the
 graph contains the query member's own contigs, and minimap2 pairs the same reads at
 100.00 % properly paired against the concatenated members. The metric definitions are
 unchanged — everything is still counted once per read — but without mate rescue the graph
@@ -56,13 +56,13 @@ and `graph_mapq0_pct` for SC_112 as a floor, not a like-for-like value.
 ## If a task failed
 
 Its work dir under `/ibex/user/velazqal/mapping_uniqueness_work/<CLUSTER>` is kept (it is
-deleted only on success), and `results/graph_utility/mapping_uniqueness/<CLUSTER>/` holds
+deleted only on success), and `results/validation/pangenome/mapping_uniqueness/<CLUSTER>/` holds
 whatever logs it got to. Re-run one cluster with a fresh task list:
 
 ```bash
 python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py retry1 --only SC_NNN
 sbatch --array=1-1 validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-       results/graph_utility/mapping_uniqueness/tasks_retry1.tsv
+       results/validation/pangenome/mapping_uniqueness/tasks_retry1.tsv
 ```
 
 Most clusters finish in two to three minutes of node time (SC_004 at full depth, 503,632

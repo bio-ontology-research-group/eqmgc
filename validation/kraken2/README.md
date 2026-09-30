@@ -9,8 +9,8 @@ lineage-consistent one; the gain is tested across samples. Run every command fro
 ## Inputs
 
 - Reads: 554 paired-end Illumina soil metagenome libraries, `<ID>_R1.fastq.gz` and `<ID>_R2.fastq.gz`
-  in `READS_DIR` (`config.sh`); IDs in `libraries_554.txt`. The reads are not yet on ENA, so the
-  folder is site-local until the deposit lands.
+  in `READS_DIR` (`config.sh`); IDs in `libraries_554.txt`. The 551 cohort libraries are ENA study
+  PRJEB125153 (hold until 2026-11-01); accessions per library in `data/metadata/wgs_libraries.tsv`.
 - `cohort_551.txt`: the 551 canonical libraries reported (the MAGs paper's sample set; the other three
   carry non-canonical IDs). `test_550.txt`: the paired test set, cohort libraries with ≥ 10,000 read
   pairs (drops `F5Dr1`).
@@ -23,8 +23,8 @@ lineage-consistent one; the gain is tested across samples. Run every command fro
 ## Design
 
 ```
-reads → [01] GTDB r226 database      → per-read output (results/validation/01_gtdb/)
-reads → [03] RAK-PR database         → per-read output (results/validation/02_eq/)
+reads → [01] GTDB r226 database      → per-read output (results/validation/kraken2/01_gtdb/)
+reads → [03] RAK-PR database         → per-read output (results/validation/kraken2/02_eq/)
                  ↓
            [04] per-read merge: rescued  (GTDB unclassified, RAK-PR classified)
                                 refined  (RAK-PR deeper and a lineage-consistent descendant)
@@ -50,8 +50,8 @@ mkdir -p logs/kraken2
 sbatch --array=1-554 validation/kraken2/01_kraken2_gtdb.sh        # per library, GTDB database
 sbatch validation/kraken2/02_build_eq_db.sh                        # custom database (in parallel with 01)
 sbatch --array=1-554 validation/kraken2/03_kraken2_eq.sh           # after 01 and 02
-N=$(comm -12 <(ls results/validation/01_gtdb/*.kraken2.output | xargs -n1 basename | sed 's/.kraken2.output//' | sort) \
-            <(ls results/validation/02_eq/*.kraken2.output   | xargs -n1 basename | sed 's/.kraken2.output//' | sort) | wc -l)
+N=$(comm -12 <(ls results/validation/kraken2/01_gtdb/*.kraken2.output | xargs -n1 basename | sed 's/.kraken2.output//' | sort) \
+            <(ls results/validation/kraken2/02_eq/*.kraken2.output   | xargs -n1 basename | sed 's/.kraken2.output//' | sort) | wc -l)
 sbatch --array=1-$N validation/kraken2/04_merge_perread.sh         # per-read merge
 python3 validation/kraken2/05_collect_summary.py                   # all 554 libraries
 python3 validation/kraken2/06_html_report.py                       # optional report
@@ -63,10 +63,21 @@ python3 validation/kraken2/11_finalize_breakdown.py
 
 Each array script also runs for one library without SLURM: `bash <script> <line number>`.
 
-## Versions
+## Versions and index identity
 
 `envs/kraken2.yml`: Kraken2 2.1.3 (the published run used the IBEX module build of the same
 version). GTDB release 226.
+
+GTDB index: the pre-built GTDB r226 Kraken2 database installed by the KAUST Supercomputing Lab
+at `/ibex/reference/KSL/kraken2/kraken2_dbs/gtdb` (`KRAKEN2_DB` in `config.sh`; source noted
+there as the Langmead k2 index collection), `hash.k2d` 645 GB, read by the April 2026 run
+(`01_kraken2_gtdb.sh`, 700 GB allocation). The directory is not readable by the project account
+for listing or checksumming (verified 2026-09-29), so the build manifest and file digests must
+come from KSL; the run's own `kraken2` reports in `results/validation/kraken2/01_gtdb/` carry the
+database path and the classification totals. Custom database: built by `02_build_eq_db.sh` on
+2026-04-28 from the 171 representatives (`results/validation/kraken2/custom_db/`, 1.2 GB;
+`genome_taxid_map.tsv` and the augmented `names.dmp`/`nodes.dmp` are shipped in the deposit under
+`kraken2_reference/`).
 
 ## Results
 
@@ -81,11 +92,12 @@ refinement gain and 40 % of the total gain.
 
 | path | content |
 |---|---|
-| `results/validation/01_gtdb/`, `02_eq/` | per-library reports and per-read outputs for each database |
-| `results/validation/custom_db/` | the RAK-PR Kraken2 database; `genome_taxid_map.tsv` |
-| `results/validation/03_merged/` | per-library merged reports; `merge_summary.tsv` (554) |
+| `results/validation/kraken2/01_gtdb/`, `02_eq/` | per-library reports and per-read outputs for each database |
+| `results/validation/kraken2/custom_db/` | the RAK-PR Kraken2 database; `genome_taxid_map.tsv` |
+| `results/validation/kraken2/03_merged/` | per-library merged reports; `merge_summary.tsv` (554) |
 | `validation/kraken2/kraken_summary_551.tsv` (tracked) | one row per cohort library, `test_set` flag |
 | `validation/kraken2/kraken_stats.tsv` (tracked) | summary blocks for the 551 cohort and the 550 test set |
-| `results/kraken2/per_sample/`, `refinement_split.tsv`, `refinement_split_summary.md` | refinement split |
+| `results/validation/kraken2/per_sample/` | per-sample refinement split (regenerable by steps 08–10) |
+| `validation/kraken2/refinement_split.tsv`, `refinement_split_summary.md` (tracked) | per-sample and summary decomposition of the species-level gain: refined to minted taxids, refined to pre-existing GTDB species, rescued; closure check 0 violations |
 
 Run history: `COLLECT.md`.

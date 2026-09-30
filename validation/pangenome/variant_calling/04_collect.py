@@ -2,9 +2,9 @@
 """Variant-calling collector — aggregate per-cluster eval.json into one table and a summary.
 
 Run from the repo root:  python3 validation/pangenome/variant_calling/04_collect.py
-Reads   results/graph_utility/variant_calling/<CLUSTER>/eval.json
-        results/graph_utility/read_recovery_holdouts.tsv (member count and hold-out ANI)
-Writes  results/graph_utility/variant_calling/variant_calling_results.tsv and summary.md
+Reads   results/validation/pangenome/variant_calling/<CLUSTER>/eval.json
+        results/validation/pangenome/read_recovery_holdouts.tsv (member count and hold-out ANI)
+Writes  results/validation/pangenome/variant_calling/variant_calling_results.tsv and summary.md
 
 Clusters listed in the hold-out table without an eval.json are reported as missing, so
 the collector is safe to run on a partial set.
@@ -15,8 +15,8 @@ import json
 import os
 import statistics as st
 
-ROOT = "results/graph_utility/variant_calling"
-HOLD = os.environ.get("HOLD", "results/graph_utility/read_recovery_holdouts.tsv")
+ROOT = "results/validation/pangenome/variant_calling"
+HOLD = os.environ.get("HOLD", "results/validation/pangenome/read_recovery_holdouts.tsv")
 ARMS = ("L", "G0", "G")
 COLS = ["cluster", "heldout", "rep", "n_members", "ani_to_rep", "n_remaining", "evaluable_frac",
         "n_truth_snv", "n_truth_snv_shared", "n_truth_indel", "n_truth_indel_shared"]

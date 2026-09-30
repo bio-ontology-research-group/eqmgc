@@ -5,4 +5,4 @@ channels:
   - defaults
 dependencies:
   - drep=3.6.2
-  - skani
+  - skani=0.3.1

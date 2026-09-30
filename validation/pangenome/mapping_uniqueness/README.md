@@ -20,7 +20,7 @@ contains it:
 
 | source | clusters | rule |
 |---|---|---|
-| `holdout` | 49 | the member already held out by the read-recovery test (`results/graph_utility/read_recovery_holdouts.tsv`) |
+| `holdout` | 49 | the member already held out by the read-recovery test (`results/validation/pangenome/read_recovery_holdouts.tsv`) |
 | `ani_min` | 12 | the remaining (three-member) clusters: the non-representative member most divergent from the representative by dRep ANI (`results/drep/data_tables/Ndb.csv`) |
 
 ANI lookup tries all three dRep file-name forms (`{id}.fa`, `{id}_assembly.fa`,
@@ -79,12 +79,12 @@ python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py main \
 python3 validation/pangenome/mapping_uniqueness/00_make_tasklist.py big --only SC_054,SC_059
 
 sbatch --array=1-1  validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-       results/graph_utility/mapping_uniqueness/tasks_pilot.tsv
+       results/validation/pangenome/mapping_uniqueness/tasks_pilot.tsv
 sbatch --array=1-58 validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-       results/graph_utility/mapping_uniqueness/tasks_main.tsv
+       results/validation/pangenome/mapping_uniqueness/tasks_main.tsv
 sbatch --array=1-2 --mem=96G --time=12:00:00 \
        validation/pangenome/mapping_uniqueness/02_sbatch_array.sh \
-       results/graph_utility/mapping_uniqueness/tasks_big.tsv
+       results/validation/pangenome/mapping_uniqueness/tasks_big.tsv
 
 python3 validation/pangenome/mapping_uniqueness/03_collect.py
 ```
@@ -102,15 +102,15 @@ on success and kept on failure. `TMPDIR` is set there for `vg autoindex`.
 
 | path | content |
 |---|---|
-| `results/graph_utility/mapping_uniqueness/members.tsv` | the 61 query members, ANI to the representative, selection rule |
-| `results/graph_utility/mapping_uniqueness/tasks_*.tsv` | the task list each array read |
-| `results/graph_utility/mapping_uniqueness/<CLUSTER>/metrics.tsv` | one self-contained row of per-read counts |
-| `results/graph_utility/mapping_uniqueness/<CLUSTER>/` | `rep.flagstat`, `multi.flagstat`, `gam.stats`, `crosscheck.txt`, vg logs |
-| `results/graph_utility/mapping_uniqueness/mapping_uniqueness_results.tsv` | one row per cluster, every metric as a percentage of reads, plus the two graph-minus-reference deltas |
-| `results/graph_utility/mapping_uniqueness/summary.md` | medians and ranges across clusters |
+| `results/validation/pangenome/mapping_uniqueness/members.tsv` | the 61 query members, ANI to the representative, selection rule |
+| `results/validation/pangenome/mapping_uniqueness/tasks_*.tsv` | the task list each array read |
+| `results/validation/pangenome/mapping_uniqueness/<CLUSTER>/metrics.tsv` | one self-contained row of per-read counts |
+| `results/validation/pangenome/mapping_uniqueness/<CLUSTER>/` | `rep.flagstat`, `multi.flagstat`, `gam.stats`, `crosscheck.txt`, vg logs |
+| `results/validation/pangenome/mapping_uniqueness/mapping_uniqueness_results.tsv` | one row per cluster, every metric as a percentage of reads, plus the two graph-minus-reference deltas |
+| `results/validation/pangenome/mapping_uniqueness/summary.md` | medians and ranges across clusters |
 
 ## Versions
 
 minimap2 2.28-r1209 · samtools 1.22.1 · wgsim (samtools distribution, conda env
-`mapping`) · vg v1.76.1 (`validation/pangenome/tools/vg`, gitignored) · graphs built by
+`mapping`) · vg v1.76.1 (`validation/pangenome/tools/vg`) · graphs built by
 PGGB with the release parameters `-p 90 -s 5000 -k 23`.

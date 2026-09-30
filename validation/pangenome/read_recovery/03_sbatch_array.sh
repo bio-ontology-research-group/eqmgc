@@ -32,7 +32,7 @@ MODE="${1:?pilot|rest}"
 TASK="${SLURM_ARRAY_TASK_ID:-${2:?usage: bash 03_sbatch_array.sh <mode> <index>}}"
 export RUN="${RUN:-read_recovery}"
 ONLY="${ONLY:-}"
-TSV="results/graph_utility/${RUN}_holdouts.tsv"
+TSV="results/validation/pangenome/${RUN}_holdouts.tsv"
 
 if [ "$MODE" = pilot ]; then
     mapfile -t LINES < <(awk -F'\t' '{gsub(/\r$/,"")} NR>1 && $6!=""' "$TSV")

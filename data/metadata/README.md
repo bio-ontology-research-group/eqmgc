@@ -5,7 +5,7 @@ Metadata files for cultured isolates, enrichment samples, and thermophilic isola
 - **Sites 41, 59, 60** — desert oasis and saline pan sites (March 2023)
 - **Sites 50, 52** — campground sites for thermophilic soil isolates (October 2025)
 
-Four reference TSV files plus an `ena_submission/` subfolder for ENA submission spreadsheets and Webin receipts.
+Four reference TSV files, the soil metagenome library table `wgs_libraries.tsv`, and an `ena_submission/` subfolder for the ENA submission spreadsheets and scripts.
 
 ---
 
@@ -137,6 +137,17 @@ Note: C3 has no Rhizosphere samples (11 env samples total, not 12).
 
 ---
 
+### `wgs_libraries.tsv` — Soil metagenome libraries of the Kraken2 benchmark (551 rows)
+
+One row per library of the 551-library cohort (`validation/kraken2/cohort_551.txt`): ENA study
+PRJEB125153, BioSample, experiment and run accessions (three libraries were sequenced twice and carry
+two `;`-separated ERX/ERR values), instrument, library kit, sampling trip, `classification_test_set`
+(1 for the 550 benchmark libraries; F5Dr1 = 0, fewer than 10,000 read pairs) and `note`. Copied from
+the reads deposit record of the companion MAGs repository (`code/ena_deposit/wgs_runs.tsv`); shipped
+in the Zenodo deposit as `metagenome_libraries.tsv`.
+
+---
+
 ## ENA submission spreadsheets — `ena_submission/`
 
 ENA-formatted tables and the scripts of the completed submission; see
@@ -152,7 +163,6 @@ ENA-formatted tables and the scripts of the completed submission; see
 | `mags.tsv` | 543 binned genomes: parent assembly, coverage, ENA accessions |
 | `taxon_registration.tsv`, `biosample_taxon_updates.tsv`, `taxids_received.tsv` | the 64 novel taxa requested from ENA, the BioSamples to update, and the taxids received |
 
-Manifests, Webin receipts, accession e-mails and submission logs are gitignored.
 
 **Submission notes:**
 - Env samples use **GSC MIxS miscellaneous (ERC000025)** to capture structured ENVO context

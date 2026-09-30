@@ -21,7 +21,7 @@ from scipy.stats import wilcoxon
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-MERGE_TSV = f"{REPO}/results/validation/03_merged/merge_summary.tsv"
+MERGE_TSV = f"{REPO}/results/validation/kraken2/03_merged/merge_summary.tsv"
 COHORT_TXT = f"{HERE}/cohort_551.txt"
 OUT_SUMMARY = f"{HERE}/kraken_summary_551.tsv"
 OUT_STATS = f"{HERE}/kraken_stats.tsv"

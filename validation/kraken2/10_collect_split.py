@@ -17,7 +17,7 @@ import statistics as st
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-KDIR = f"{REPO}/results/kraken2"
+KDIR = f"{REPO}/results/validation/kraken2"
 PER_SAMPLE = f"{KDIR}/per_sample"
 SAMPLES_FILE = f"{REPO}/validation/kraken2/test_550.txt"
 OUT_TSV = f"{KDIR}/refinement_split.tsv"

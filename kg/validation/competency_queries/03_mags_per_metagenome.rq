@@ -2,7 +2,9 @@
 # count how many MAGs were binned from it.
 # Exercises the binning process chain: metagenome assembly → BinningProcess
 # (RAK_0001018) → MAG (RAK_0001004).
-# Expected: 170 metagenome-assembly rows, total MAG count = 543.
+# expected_rows: 156 (metagenome assemblies with at least one catalogue MAG; 169 co-assemblies
+#   exist, 13 yielded no QC-passing bin)
+# expected_sum: nMags=543 (mags.tsv row count)
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

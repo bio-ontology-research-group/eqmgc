@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a Delly-style site VCF from the panel alleles of one cluster.
 
-Input  results/graph_utility/variant_calling/<CLUSTER>/panel_alleles.tsv.gz
+Input  results/validation/pangenome/variant_calling/<CLUSTER>/panel_alleles.tsv.gz
        (CHROM, POS, REF, ALT for every allele any OTHER cluster member carries against the
        representative, produced by 01_call_one_cluster.sh step 5 with the same
        `bcftools norm -f rep.fa -m -any -a -c w`).

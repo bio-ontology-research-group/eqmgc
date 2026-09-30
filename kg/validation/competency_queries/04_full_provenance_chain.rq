@@ -3,7 +3,7 @@
 # to the genome / MAG. Demonstrates cross-domain queries across multiple
 # process chains.
 # For isolate genomes (clone-or-isolate): EnvSample → Culture → DNAExtract → Run → Reads → AssemblyProcess → Genome
-# Expected rows: 179 isolate-genome provenance chains.
+# expected_rows: 179 (isolate-genome provenance chains; clone-or-isolate rows in catalogue.tsv)
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

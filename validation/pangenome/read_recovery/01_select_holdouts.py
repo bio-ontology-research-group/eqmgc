@@ -13,7 +13,7 @@ IDX overrides the cluster table (default results/pangenome/qualifying_clusters.t
 the upstream source; byte-identical to deposit/pangenome_graphs/cluster_index.tsv).
 
 Run from the repo root.
-Writes results/graph_utility/${RUN}_holdouts.tsv
+Writes results/validation/pangenome/${RUN}_holdouts.tsv
 """
 import csv
 import os
@@ -25,7 +25,7 @@ EXCLUDE = {c for c in os.environ.get("EXCLUDE", "").split(",") if c}
 
 IDX = Path(os.environ.get("IDX", "results/pangenome/qualifying_clusters.tsv"))
 NDB = Path("results/drep/data_tables/Ndb.csv")
-OUT = Path(f"results/graph_utility/{RUN}_holdouts.tsv")
+OUT = Path(f"results/validation/pangenome/{RUN}_holdouts.tsv")
 
 ani = {}
 for r in csv.DictReader(open(NDB)):

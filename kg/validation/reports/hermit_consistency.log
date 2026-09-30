@@ -1,0 +1,4 @@
+HermiT (OWL 2 DL) consistency check — ROBOT 1.9.10, `robot reason --reasoner hermit`
+Input: merged RAK-PR TBox + five ABox modules + companion TBox v2.0.7 + SIO 1.61 (same merge as elk_consistency.log)
+Run: 2026-09-29 15:07–15:43, -Xmx48g, exit 0, inferred ontology 9.2 MB written
+RESULT: CONSISTENT (HermiT exit 0; no unsatisfiable classes; ROBOT emitted no warnings)

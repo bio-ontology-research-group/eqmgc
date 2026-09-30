@@ -2,7 +2,7 @@
 """Structural-variant re-scoring of the variant-calling test from the per-cluster outputs.
 
 Scores variants >= 50 bp (|len(REF) - len(ALT)| >= 50) that 02_eval_vcf.py leaves out.
-Truth, calls and panel alleles come from results/graph_utility/variant_calling/<CLUSTER>/ as
+Truth, calls and panel alleles come from results/validation/pangenome/variant_calling/<CLUSTER>/ as
 kept by 01_call_one_cluster.sh (truth.norm.vcf.gz, L/G0/G.norm.vcf.gz, panel_alleles.tsv.gz,
 evaluable.bed).
 
@@ -12,7 +12,7 @@ type (insertion vs deletion), start within +-WINDOW bp, and allele-length change
 Calls filtered QUAL >= 20 and INFO/DP >= 5 like the small-variant scoring.
 
 Run from the repo root:  python3 validation/pangenome/variant_calling/05_sv_rescore.py
-Writes results/graph_utility/variant_calling/sv_results.tsv and sv_summary.md
+Writes results/validation/pangenome/variant_calling/sv_results.tsv and sv_summary.md
 """
 import glob
 import gzip
@@ -21,7 +21,7 @@ import os
 import statistics as st
 from bisect import bisect_right
 
-ROOT = "results/graph_utility/variant_calling"
+ROOT = "results/validation/pangenome/variant_calling"
 MIN_SV = 50
 WINDOW = 20
 LEN_TOL = 0.10

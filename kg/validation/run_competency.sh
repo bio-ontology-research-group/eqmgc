@@ -17,8 +17,12 @@
 # Prereq: kg/validation/robot.jar (ROBOT v1.9.10).
 #
 # Output: kg/validation/cq_results/<query>.tsv (one TSV per query)
-# Exit:   0 if every query returns >=1 row; 1 if any returns 0 rows (likely a
-#         silent breakage in the ABox or shape; investigate the offending query).
+# Each query header declares its expected result:
+#   # expected_rows: N            exact row count
+#   # expected_sum: <column>=N    optional, sum of a numeric result column
+# Exit:   0 if every query matches its declared expectation; 1 otherwise
+#         (a mismatch means an incorrect or incomplete join in the ABox or a
+#         stale expectation; investigate before changing the header).
 
 set -u
 
@@ -42,8 +46,12 @@ if [ ! -s "$ROBOT" ]; then
     echo "ERROR: $ROBOT not found"; exit 2
 fi
 
-# ── Merge once ───────────────────────────────────────────────────────────────
-if [ ! -s "$MERGED" ] || [ "$OUT/rakpr_assemblies.ttl" -nt "$MERGED" ]; then
+# ── Merge once; rebuild when ANY module is newer than the cached merge ────────
+STALE=0
+for m in tbox sites_env_samples cultures dna_extraction assemblies drep_clusters; do
+    [ "$OUT/rakpr_$m.ttl" -nt "$MERGED" ] && STALE=1
+done
+if [ ! -s "$MERGED" ] || [ "$STALE" -eq 1 ]; then
     echo "Merging 6 modules into $MERGED ..."
     java -jar "$ROBOT" merge \
         --catalog "$SCRIPT_DIR/catalog-v001.xml" \
@@ -62,8 +70,8 @@ echo "RAK-PR competency queries — ROBOT 1.9.10 / Jena ARQ"
 echo "Started: $(date)"
 echo "Merged graph: $MERGED ($(du -h "$MERGED" | cut -f1))"
 echo "════════════════════════════════════════════════════════════════════"
-printf "%-44s %10s\n" "Query" "Rows"
-printf "%-44s %10s\n" "─────" "────"
+printf "%-36s %8s %8s %-22s %s\n" "Query" "Rows" "Expected" "Sum check" "Result"
+printf "%-36s %8s %8s %-22s %s\n" "─────" "────" "────────" "─────────" "──────"
 
 FAILED=0
 for q in "$QUERIES"/*.rq; do
@@ -71,11 +79,19 @@ for q in "$QUERIES"/*.rq; do
     out="$RESULTS/$name.tsv"
     java -jar "$ROBOT" query --input "$MERGED" --query "$q" "$out" >/dev/null 2>&1
     rows=$(( $(wc -l < "$out") - 1 ))   # subtract 1 for the TSV header
-    printf "%-44s %10d\n" "$name" "$rows"
-    if [ "$rows" -le 0 ]; then
-        FAILED=$((FAILED + 1))
-        echo "  ↑ WARNING: empty result — possible silent regression"
+    expected=$(sed -n 's/^# *expected_rows: *\([0-9]*\).*/\1/p' "$q" | head -1)
+    sumspec=$(sed -n 's/^# *expected_sum: *\([^ ]*\).*/\1/p' "$q" | head -1)
+    verdict="OK"; sumtxt="-"
+    [ -z "$expected" ] && { verdict="FAIL (no expected_rows)"; }
+    [ -n "$expected" ] && [ "$rows" -ne "$expected" ] && verdict="FAIL"
+    if [ -n "$sumspec" ]; then
+        col="${sumspec%%=*}"; want="${sumspec##*=}"
+        got=$(awk -F'\t' -v c="?$col" 'NR==1{for(i=1;i<=NF;i++) if($i==c) k=i} NR>1 && k{gsub(/"/,"",$k); s+=$k} END{print s+0}' "$out")
+        sumtxt="$col=$got/$want"
+        [ "$got" -ne "$want" ] && verdict="FAIL"
     fi
+    printf "%-36s %8d %8s %-22s %s\n" "$name" "$rows" "${expected:-?}" "$sumtxt" "$verdict"
+    [ "$verdict" != "OK" ] && FAILED=$((FAILED + 1))
 done
 
 echo

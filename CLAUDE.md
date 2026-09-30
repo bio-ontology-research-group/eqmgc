@@ -9,8 +9,8 @@ The active processing pipeline for the Rub' al-Khali Pangenome Reference (RAK-PR
 
 The repo contains four logically separate workstreams that share metadata but are run independently:
 
-1. **`pipeline/`** — assembly and binning → genome QC → dereplication → phylogeny → pangenome
-2. **`validation/kraken2/`** — read-classification benchmark on 551 soil metagenomes (550 tested)
+1. **`pipeline/`** — assembly and binning → genome QC → dereplication → phylogeny → pangenome → figures → deposit
+2. **`validation/`** — one folder per test of the catalogue: `kraken2/` (read-classification benchmark on 551 soil metagenomes, 550 tested, plus the held-out accuracy test), `pangenome/` (graph round-trip, read recovery, mapping uniqueness; the variant-calling work there is exploratory and not reported), `reference_utility/` (external-reference placement test), `genome_quality/` (consensus-error check). Each writes to `results/validation/<test>/`, heavy intermediates to `$WORK_DIR/<test>_work/`
 3. **`kg/`** — OWL 2 DL knowledge graph generation (see its own `CLAUDE.md` before touching `kg/`)
 4. **`data/metadata/ena_submission/`** — ENA Webin submission scripts and manifests
 

@@ -69,7 +69,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     rak:RAK_2000015 xsd:double ;                      # hasDNAConcentration (numeric)
-    sio:SIO_000221 [obo:UO_0000275] ;                 # hasUnit → ng/µL
+    sio:SIO_000221 [obo:UO_0010050] ;                 # hasUnit → ng/µL
     sio:SIO_000215 @<#ConcentrationQualityShape> ;    # isMeasurementValueOf → quality (canonical direction)
     sio:SIO_000232 @<#ConcentrationMeasProcessShape> ; # isOutputOf → concentration meas process
 }

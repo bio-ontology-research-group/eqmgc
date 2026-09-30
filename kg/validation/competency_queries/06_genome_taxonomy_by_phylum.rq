@@ -2,7 +2,9 @@
 # taxonomy annotation pattern: TaxonomyProcess (RAK_0001021) → TaxAnnotation
 # (RAK_0001022, sio:SIO_001183 statement) carrying RAK_2000210
 # hasGTDBClassification string. Parses the d__/p__ prefixes inline.
-# Expected: a row per unique phylum across the 722 catalogue genomes.
+# expected_rows: 6 (one per phylum among the 722 catalogue genomes: Bacillota, Pseudomonadota,
+#   Actinomycetota, Bacteroidota, Verrucomicrobiota, Spirochaetota)
+# expected_sum: nGenomes=722
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

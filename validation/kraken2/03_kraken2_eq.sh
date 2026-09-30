@@ -27,8 +27,8 @@ conda activate kraken2
 TASK="${SLURM_ARRAY_TASK_ID:-${1:?usage: bash 03_kraken2_eq.sh <index>}}"
 THREADS="${SLURM_CPUS_PER_TASK:-16}"
 
-EQ_DB="${BASE_DIR}/results/validation/custom_db"
-OUT_DIR="${BASE_DIR}/results/validation/02_eq"
+EQ_DB="${BASE_DIR}/results/validation/kraken2/custom_db"
+OUT_DIR="${BASE_DIR}/results/validation/kraken2/02_eq"
 
 mkdir -p ${OUT_DIR}
 

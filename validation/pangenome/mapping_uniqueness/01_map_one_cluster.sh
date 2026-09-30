@@ -53,7 +53,7 @@ BUNDLE="results/pangenome/inputs/${CLUSTER}/${CLUSTER}.fa.gz"
 TAG="$CLUSTER"
 [ -n "${NREADS_CAP:-}" ] && TAG="dryrun_${CLUSTER}"
 W="$WORK_DIR/mapping_uniqueness_work/${TAG}"
-OUT="results/graph_utility/mapping_uniqueness/${TAG}"
+OUT="results/validation/pangenome/mapping_uniqueness/${TAG}"
 
 [ -s "$BUNDLE" ] && [ -s "${BUNDLE}.fai" ] || { echo "FATAL: bundle/fai missing for $CLUSTER" >&2; exit 1; }
 GFA=$(ls results/pangenome/graphs/"$CLUSTER"/*.smooth.final.gfa)

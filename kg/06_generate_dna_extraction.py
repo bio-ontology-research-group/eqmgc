@@ -21,7 +21,7 @@ DNA concentration measurements follow the canonical 4-individual measurement pat
 (see RAKPR_KG_schema.md Module 5 and companion docs/MEASUREMENT_PATTERN.md).
 Bearer = DNA extract; Quality = RAK_0000043 (companion class ⊑ PATO_0000033);
 Value = RAK_0000044 (companion class ⊑ SIO_000070); Process = RAK_0000041.
-Numeric value (RAK_2000015) and unit (UO_0000275 ng/µL) on the value individual only.
+Numeric value (RAK_2000015) and unit (UO_0010050 ng/µL) on the value individual only.
 """
 
 import csv
@@ -171,7 +171,7 @@ def main():
                Literal(f"DNA concentration measurement value for {eid}")))
         g.add((cv_iri, RAK["RAK_2000015"],
                Literal(conc_val, datatype=XSD.double)))     # hasDNAConcentration (numeric)
-        g.add((cv_iri, SIO["SIO_000221"], OBO["UO_0000275"]))   # hasUnit → ng/µL
+        g.add((cv_iri, SIO["SIO_000221"], OBO["UO_0010050"]))   # hasUnit → ng/µL
 
         # Bearer ↔ Quality (BFO inherence; bidirectional)
         g.add((extract_iri, SIO["SIO_000008"], cq_iri))     # bearer hasAttribute quality

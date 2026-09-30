@@ -17,7 +17,7 @@ Usage:
     # by the sbatch jobs it submits for oversized graphs)
     python gfa_roundtrip.py --cluster SC_054 [--threads 4] [--no-monitor] [--force]
 
-Writes only under results/pangenome/gfa_roundtrip/:
+Writes only under results/validation/pangenome/gfa_roundtrip/:
     per_cluster/<CID>.tsv   one-row checkpoint per cluster
     gfa_roundtrip.tsv       61-row combined table (driver only)
     summary.md              short human summary (driver only)
@@ -37,8 +37,8 @@ import time
 from pathlib import Path
 
 R = str(Path(__file__).resolve().parents[2])
-PANGENOME = os.path.join(R, "results", "pangenome")
-OUTDIR = os.path.join(PANGENOME, "gfa_roundtrip")
+PANGENOME = os.path.join(R, "results", "pangenome")                      # pipeline output (graphs, qualifying clusters)
+OUTDIR = os.path.join(R, "results", "validation", "pangenome", "gfa_roundtrip")
 PER_CLUSTER = os.path.join(OUTDIR, "per_cluster")
 LOGDIR = os.path.join(OUTDIR, "logs")
 OGBUILT = os.path.join(OUTDIR, "og_built")

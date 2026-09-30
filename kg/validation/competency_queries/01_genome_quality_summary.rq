@@ -1,8 +1,8 @@
 # CQ1: For every catalogue genome (isolate assembly or MAG), return its
 # CheckM2 completeness, contamination, BUSCO completeness, and MIMAG tier.
-# Exercises the 4-individual canonical measurement pattern: bearer (genome)
+# Exercises the 4-individual canonical measurement pattern: target (genome)
 # → hasAttribute → quality → hasMeasurementValue → value (with numeric).
-# Expected rows: 722 (one per QC-passing catalogue genome).
+# expected_rows: 722 (one per QC-passing catalogue genome; catalogue.tsv row count)
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

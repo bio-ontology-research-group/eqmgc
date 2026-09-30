@@ -3,8 +3,8 @@
 ## Project in one sentence
 
 Build a formal OWL 2 DL knowledge graph for the Rub' al-Khali Pangenome Reference (RAK-PR)
-(RAK-PR): 36 environmental samples, 326 culture samples, 349 sequencing runs, 892 genome
-assemblies + MAGs, 171 dRep species clusters. Namespace shared with the companion RAK data
+(RAK-PR): 36 environmental samples, 326 culture samples, 349 sequencing runs, 722 catalogue
+genomes (179 assemblies + 543 MAGs), 171 dRep species clusters. Namespace shared with the companion RAK data
 paper (`https://rubalkhali.science/kb/`).
 
 ---
@@ -116,7 +116,7 @@ Taxonomy is assigned only at the genome/MAG level via two parallel tracks:
 **NCBITaxon (direct type assertion)** — derived
 - `genome rdf:type obo:NCBITaxon_<id>` directly on the genome/MAG individual
 - NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000211 hasNCBITaxonSource` (xsd:string)
-- Currently pending — emitted only once novel taxids land from ENA RT #868419
+- Emitted on all 722 genomes since 2026-08-31 (the 64 novel taxids from `taxids_received.tsv`)
 
 ### NCBITaxon source routing
 Routing key is **ASSEMBLY_TYPE column in assemblies.tsv** (not the metadata track):
@@ -187,12 +187,12 @@ where D3_ONT (Nanobind) and D3_PacBio (Monarch) used different kits → two sepa
 
 DNA concentration measurements follow the **canonical 4-individual measurement split**
 (see Module 5 of the schema doc and the QC measurement section below):
-- **Bearer**: DNA extract (`RAK_0000040`)
+- **Target**: DNA extract (`RAK_0000040`)
 - **Quality**: companion class `RAK_0000043` (DNA concentration quality ⊑ `obo:PATO_0000033`); IRI range `RAK_5103001+`
 - **Value**: companion class `RAK_0000044` (DNA concentration measurement value ⊑ `sio:SIO_000070`); IRI range `RAK_4105001+`
 - **Process**: companion class `RAK_0000041` (DNA concentration measurement process ⊑ `sio:SIO_001054`); IRI range `RAK_P508001+`
 
-Numeric value (`RAK_2000015 hasDNAConcentration`, xsd:double) and unit (`UO_0000275` ng/µL) are
+Numeric value (`RAK_2000015 hasDNAConcentration`, xsd:double) and unit (`UO_0010050` ng/µL) are
 on the **value individual only**, never on the quality. Bidirectional edges between every pair
 (bearer↔quality, quality↔value, process↔value) and `process hasTarget bearer`. Device:
 **Qubit fluorometer (`RAK_0001023`)** linked via `hasParticipant` on the process — dsDNA-specific,
@@ -209,7 +209,7 @@ companion's `RAK_0000070` bioinformatic workflow (an information content entity)
 ### Assembly hierarchy
 `RAK_0001003` (genome assembly) and `RAK_0001017` (metagenome assembly) are **siblings**
 under `sio:SIO_000989` (sequence assembly). `RAK_0001004` (MAG) is a child of `RAK_0001003`.
-Only direct instances of 0000203 and 0000204 are QC targets — 0000217 is intermediate (input
+Only direct instances of 0001003 and 0001004 are QC targets — 0001017 is intermediate (input
 to binning only). Single-type assertion convention: assert only the most specific class on each
 individual (the parent classes are inferred via `rdfs:subClassOf`).
 
@@ -225,8 +225,8 @@ Genome QC values (CheckM2 completeness, BUSCO completeness, contamination) follo
 Coverage uses a simpler direct `hasAttribute` pattern (it is a computed statistic, not
 a measurement of an underlying quality).
 
-Four individuals per measurement: bearer (genome) / quality / value / process.
-- **Bearer**: `RAK_0001003` (assembly) or `RAK_0001004` (MAG) — `RAK_7200001+` / `RAK_7400001+`
+Four individuals per measurement: target (genome) / quality / value / process.
+- **Target**: `RAK_0001003` (assembly) or `RAK_0001004` (MAG) — `RAK_7200001+` / `RAK_7400001+`
 - **Quality** classes (NEW):
   - `RAK_0001027` genome completeness quality ← `obo:PATO_0001470` (ratio)
   - `RAK_0001028` CheckM2 completeness quality ← `RAK_0001027`
@@ -334,7 +334,7 @@ shape-map focus, so the union shape only needs the type discriminator.
 
 ## Related resources
 
-The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v2.0.6) is described in the
+The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v2.0.7) is described in the
 companion data paper and served live at:
 
 - Namespace: `https://rubalkhali.science/kb/` (shared with RAK-PR)

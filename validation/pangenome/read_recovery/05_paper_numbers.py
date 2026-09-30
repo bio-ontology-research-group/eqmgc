@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 
 RUN = os.environ.get("RUN", "read_recovery")
-SRC = Path(f"results/graph_utility/{RUN}_results.tsv")
+SRC = Path(f"results/validation/pangenome/{RUN}_results.tsv")
 
 rows = [r for r in csv.DictReader(open(SRC), delimiter="\t")]
 two_arm = [r["cluster_id"] for r in rows if r["gated_graph_vs_multi_pp"] == ""]

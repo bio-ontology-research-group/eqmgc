@@ -19,7 +19,7 @@ For each read, keeps whichever database gives a DEEPER (more specific) rank:
                     filter's impact)
   - unchanged    : GTDB rank same or deeper than EQ                → keep GTDB
 
-Outputs (per sample, in results/validation/03_merged/):
+Outputs (per sample, in results/validation/kraken2/03_merged/):
   {sample}.kraken2.report   – merged Kraken2-style report
   {sample}.stats.tsv        – single-row stats (collected by 05_collect_summary.py)
 """
@@ -37,10 +37,10 @@ if len(sys.argv) != 2:
 SAMPLE = sys.argv[1]
 
 REPO = Path(__file__).resolve().parents[2]
-GTDB_OUT_DIR  = f"{REPO}/results/validation/01_gtdb"
-EQ_OUT_DIR    = f"{REPO}/results/validation/02_eq"
-CUSTOM_DB_DIR = f"{REPO}/results/validation/custom_db"
-OUT_DIR       = f"{REPO}/results/validation/03_merged"
+GTDB_OUT_DIR  = f"{REPO}/results/validation/kraken2/01_gtdb"
+EQ_OUT_DIR    = f"{REPO}/results/validation/kraken2/02_eq"
+CUSTOM_DB_DIR = f"{REPO}/results/validation/kraken2/custom_db"
+OUT_DIR       = f"{REPO}/results/validation/kraken2/03_merged"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 

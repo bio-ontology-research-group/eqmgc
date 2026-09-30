@@ -5,7 +5,7 @@ runs and all 722 catalogue genomes (179 clone-or-isolate assemblies, 543 binned 
 This folder is a record, not a pipeline: nothing here needs to be rerun to reproduce the
 paper, and the accessions are already in the tracked tables below. Scripts read
 `config.sh` for paths and take the Webin password from the `WEBIN_PASS` environment
-variable; `webin-cli.jar` (gitignored, from ENA) sits at the repository root.
+variable; `webin-cli.jar` (from ENA) sits at the repository root.
 
 ## Order in which the scripts were used
 
@@ -20,10 +20,10 @@ variable; `webin-cli.jar` (gitignored, from ENA) sits at the repository root.
 | `05_generate_assembly_manifests.py`, `06_generate_bin_manifests.py` | assembly manifests, primary and binned |
 | `parse_accessions.py` | fold accessioning e-mails into the tables |
 | `07_modify_biosamples.py`, `08_modify_project_name.py` | BioSample updates (taxids; project name) |
+| `09_modify_assembly_program.py` | analysis update 2026-09-30: PROGRAM "Flye 2.9.5" → "Flye 2.9.1" on the 23 pilot-stage assemblies and their 177 bins (verified in every flye.log; tables corrected first) |
 
 ## Tables (the record)
 
 `reads_runs.tsv` (runs), `assemblies.tsv` (349 primary assemblies), `mags.tsv` (543 bins),
 `cultures_ena.tsv` and `env_samples_ena.tsv` (BioSamples), `binned_biosamples.tsv`,
 `taxon_registration.tsv` and `taxids_received.tsv` (64 new taxids), `biosample_taxon_updates.tsv`.
-Manifests, receipts, e-mails and logs are gitignored.

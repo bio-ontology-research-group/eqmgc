@@ -74,9 +74,11 @@ SW_METABAT2 = RAK["RAK_S000003"]   # MetaBat2 2.15.0
 SW_CHECKM2  = RAK["RAK_S000004"]   # CheckM2 1.0.2
 SW_BUSCO    = RAK["RAK_S000005"]   # BUSCO 5.8.3
 SW_GTDBTK   = RAK["RAK_S000006"]   # GTDB-Tk 2.6.1
+SW_FLYE291  = RAK["RAK_S000007"]   # Flye 2.9.1 (pilot-stage enrichment assemblies)
 
 PROGRAM_TO_SOFTWARE = {
     "Flye 2.9.5":      SW_FLYE,
+    "Flye 2.9.1":      SW_FLYE291,
     "hifiasm 0.25.0":  SW_HIFIASM,
     "metabat2 2.15.0": SW_METABAT2,
 }

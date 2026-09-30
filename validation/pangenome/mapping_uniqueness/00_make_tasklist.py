@@ -3,7 +3,7 @@
 
 One row per released cluster (61). The query member is the one whose reads are simulated:
   source=holdout  the member already held out by the read-recovery test
-                  (results/graph_utility/read_recovery_holdouts.tsv, 49 clusters, >=4 members)
+                  (results/validation/pangenome/read_recovery_holdouts.tsv, 49 clusters, >=4 members)
   source=ani_min  otherwise (the 12 three-member clusters): the non-representative member
                   most divergent from the representative by dRep ANI.
 Both rules pick a non-representative member, so reference (a) — the representative alone —
@@ -15,8 +15,8 @@ validation/pangenome/read_recovery/01_select_holdouts.py (same normalisation as
 kg/05_generate_drep_clusters.py); it cannot be imported, so the two helpers are duplicated.
 
 Run from the repo root.
-Writes results/graph_utility/mapping_uniqueness/members.tsv  (all 61 clusters, the record)
-and   results/graph_utility/mapping_uniqueness/tasks_<NAME>.tsv  (the subset one array reads).
+Writes results/validation/pangenome/mapping_uniqueness/members.tsv  (all 61 clusters, the record)
+and   results/validation/pangenome/mapping_uniqueness/tasks_<NAME>.tsv  (the subset one array reads).
 
 A task list is never overwritten: pick a fresh NAME per submission.
 
@@ -30,8 +30,8 @@ from pathlib import Path
 
 IDX = Path("results/pangenome/qualifying_clusters.tsv")
 NDB = Path("results/drep/data_tables/Ndb.csv")
-HOLD = Path("results/graph_utility/read_recovery_holdouts.tsv")
-OUTDIR = Path("results/graph_utility/mapping_uniqueness")
+HOLD = Path("results/validation/pangenome/read_recovery_holdouts.tsv")
+OUTDIR = Path("results/validation/pangenome/mapping_uniqueness")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("name", help="task-list name; writes tasks_<name>.tsv, refuses to overwrite")

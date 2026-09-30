@@ -3,7 +3,7 @@
 
 Run from the repo root after the array finishes. RUN names the output set
 (default read_recovery).
-Writes results/graph_utility/${RUN}_results.tsv
+Writes results/validation/pangenome/${RUN}_results.tsv
 """
 import csv
 import math
@@ -11,9 +11,9 @@ import os
 from pathlib import Path
 
 RUN = os.environ.get("RUN", "read_recovery")
-HOLD = Path(f"results/graph_utility/{RUN}_holdouts.tsv")
-DEMO = Path(f"results/graph_utility/{RUN}")
-OUT = Path(f"results/graph_utility/{RUN}_results.tsv")
+HOLD = Path(f"results/validation/pangenome/{RUN}_holdouts.tsv")
+DEMO = Path(f"results/validation/pangenome/{RUN}")
+OUT = Path(f"results/validation/pangenome/{RUN}_results.tsv")
 
 MET_COLS = ["cluster_id", "heldout_id", "rep_id", "n_remaining",
             "lin_total", "lin_mapped", "lin_error_rate",

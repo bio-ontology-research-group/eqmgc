@@ -51,12 +51,14 @@ and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 | Enrichment cultures | 123 |
 | Sequencing runs (long-read) | 349 |
 | Genome assemblies (passing QC) | 722 |
-| — Isolate/thermophilic genomes | ~373 |
-| — MAGs (from enrichments) | ~350 |
+| — Isolate/thermophilic genome assemblies (`RAK_0001003`) | 179 |
+| — MAGs (`RAK_0001004`; 515 from enrichments, 28 from isolate cultures) | 543 |
 | dRep species clusters (95% ANI) | 171 |
 
 The KG is generated with Python + rdflib, uses the `rak:` namespace shared with the
-companion RAK data paper, and enables cross-querying at `https://rubalkhali.science/`.
+companion RAK data paper, and is built to load into the companion graph; it is not yet loaded on the
+public endpoint, and `kg/validation/merge_gate.sh` and `run_elk.sh` check the merge against the live
+companion TBox (v2.0.7).
 All 5 sites are modeled in both KGs; the shared namespace means companion site IRIs
 are reused directly — no `owl:sameAs` needed (see Module 1).
 
@@ -108,8 +110,6 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `envo:` | `http://purl.obolibrary.org/obo/ENVO_` |
 | `micro:` | `http://purl.obolibrary.org/obo/MICRO_` |
 | `uo:` | `http://purl.obolibrary.org/obo/UO_` |
-| `geo:` | `http://www.opengis.net/ont/geosparql#` |
-| `sf:` | `http://www.opengis.net/ont/sf#` |
 | `dc:` | `http://purl.org/dc/elements/1.1/` |
 
 \newpage
@@ -147,7 +147,7 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `RAK_0001008` | genome contamination measurement value | `sio:SIO_000070` |  |
 | `RAK_0001009` | BUSCO completeness measurement value | `RAK_0001025` |  |
 | `RAK_0001016` | mean depth of coverage | `sio:SIO_001109` | Length-weighted mean of per-contig read depth (fold, ×). Computed as sum(depth_i × length_i) / sum(length_i) from samtools coverage `meandepth` (hifiasm/MAGs) or Flye `cov.` column (enrichment Flye). Stored as a direct hasAttribute on the genome assembly / MAG, NOT as output of QC process. |
-| `RAK_0001010` | dRep species cluster | `sio:SIO_001096` |  |
+| `RAK_0001010` | dRep species cluster | `sio:SIO_000616` |  |
 | `RAK_0001027` | genome completeness quality | `obo:PATO_0001470` | Quality of a genome representing the proportion of the expected gene set that is present (SIO measurement pattern). Attribute of the genome (RAK_0001003) or MAG (RAK_0001004); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses. |
 | `RAK_0001028` | CheckM2 completeness quality | `RAK_0001027` | Quality measured by CheckM2 using bacterial single-copy markers. Distinct quality from BUSCO completeness — same genome can have different values from each tool because they use different reference gene sets. |
 | `RAK_0001029` | BUSCO completeness quality | `RAK_0001027` | Quality measured by BUSCO using universal single-copy orthologs from OrthoDB. Distinct from CheckM2 completeness. |
@@ -195,14 +195,17 @@ site individuals) are defined in the companion TBox and reused here; computation
 | `SIO_000230` | hasInput | Process → input material |
 | `SIO_000229` | hasOutput | Process → output material or value |
 | `SIO_000232` | isOutputOf | Material/value → process |
-| `SIO_000291` | hasTarget | QC/concentration process → genome or DNA extract |
+| `SIO_000291` | hasTarget | Sampling process → site; QC, taxonomy and concentration processes → genome or DNA extract |
 | `SIO_000339` | isSpecifiedBy | Process → software specification |
 | `SIO_000244` | isDerivedFrom | Provenance shortcut |
 | `SIO_000132` | hasParticipant | Concentration measurement process → Qubit device |
-| `SIO_000011` | isAttributeOf | Concentration quantity → DNA extract |
+| `SIO_000011` | isAttributeOf | Quality → genome or DNA extract; coverage value → genome |
 | `SIO_000008` | hasAttribute | DNA extract → concentration quality; genome → quality / coverage value |
 | `SIO_000059` | hasMember | Cluster → genome |
 | `SIO_000221` | hasUnit | Value → UO unit |
+| `SIO_000068` | isPartOf | `RAK_E000012` → `RAK_E000010` |
+| `SIO_000215` | isMeasurementValueOf | Value → quality |
+| `SIO_000216` | hasMeasurementValue | Quality → value |
 
 ## Companion-reused SIO classes
 
@@ -211,7 +214,7 @@ to keep individuals aligned with the companion KG vocabulary.
 
 | SIO ID | Label | Used for |
 |--------|-------|---------|
-| `SIO_001080` | study | `RAK_E000012` (RAK-PR BioProject PRJEB111735). The companion KG owns the sibling study individuals `RAK_E000010` (Rub' al~Khali umbrella, PRJEB104209) and `RAK_E000011` (amplicon study). |
+| `SIO_001080` | study | `RAK_E000012` (RAK-PR BioProject PRJEB111735). The companion KG owns the sibling study individuals `RAK_E000010` (Rub' al-Khali umbrella, PRJEB104209) and `RAK_E000011` (amplicon study). |
 
 ## Software specification individuals
 
@@ -227,6 +230,7 @@ One individual per tool version, linked from process nodes via `sio:SIO_000339` 
 | `RAK_S000004` | CheckM2 1.0.2 | `RAK_0001006` |
 | `RAK_S000005` | BUSCO 5.8.3 | `RAK_0001006` |
 | `RAK_S000006` | GTDB-Tk 2.6.1 (GTDB r226) | `RAK_0001021` |
+| `RAK_S000007` | Flye 2.9.1 | `RAK_0001005` |
 <!-- END-AUTO-GEN:software -->
 
 \newpage
@@ -236,9 +240,9 @@ One individual per tool version, linked from process nodes via `sio:SIO_000339` 
 | Module | Generator | Output | Contents |
 |--------|-----------|--------|----------|
 | TBox | `01_generate_tbox.py` | `rakpr_tbox.ttl` | Classes, properties, software individuals |
-| Sites + Env Samples | `02_generate_sites_env_samples.py` | `rakpr_sites_env_samples.ttl` | 5 sites, 36 env samples |
+| Sites + Env Samples | `02_generate_sites_env_samples.py` | `rakpr_sites_env_samples.ttl` | 36 env samples and 36 sampling processes (5 companion sites referenced by IRI) |
 | Culture Samples | `03_generate_culture_samples.py` | `rakpr_cultures.ttl` | 326 cultures |
-| DNA Extraction | `06_generate_dna_extraction.py` | `rakpr_dna_extraction.ttl` | 342 extracts + Qubit concentration values |
+| DNA Extraction | `06_generate_dna_extraction.py` | `rakpr_dna_extraction.ttl` | 342 extracts, 321 Qubit concentration measurements |
 | Assemblies + Runs | `04_generate_assemblies.py` | `rakpr_assemblies.ttl` | 722 genomes + 349 runs; also declares the study individual `RAK_E000012` and its `isPartOf` link to the umbrella |
 | dRep Clusters | `05_generate_drep_clusters.py` | `rakpr_drep_clusters.ttl` | 171 clusters |
 
@@ -322,7 +326,8 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 | `rak:RAK_2000207` | `envo:XXXXXXX` — hasEnvBroadScale (direct IRI) |
 | `rak:RAK_2000208` | `envo:XXXXXXX` — hasEnvLocalScale (direct IRI) |
 | `rak:RAK_2000209` | `envo:XXXXXXX` — hasEnvMedium (skipped if blank) |
-| `dc:identifier` | sample_id; ENA accession (ERS...) |
+| `dc:identifier` | sample_id |
+| `rdfs:seeAlso` | `https://identifiers.org/biosample/{ERS}` |
 | `sio:SIO_000244` | `rak:RAK_1000{site}` — isDerivedFrom companion site |
 | `dc:date` | collection_date |
 
@@ -350,8 +355,7 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 | `sio:SIO_000230` | CultivationProcess | hasInput → env sample |
 | `sio:SIO_000229` | CultivationProcess | hasOutput → culture sample |
 | `rdf:type` | CultureSample | `RAK_0001001` or `RAK_0001002` |
-| `rdf:type` | CultureSample | `obo:NCBITaxon_{id}` (when taxid available) |
-| `dc:identifier` | CultureSample | sample_name; ERS accession |
+| `dc:identifier` | CultureSample | sample_name |
 | `rdfs:seeAlso` | CultureSample | `https://identifiers.org/biosample/{ERS}` |
 | `sio:SIO_000232` | CultureSample | isOutputOf → cultivation process |
 | `sio:SIO_000244` | CultureSample | isDerivedFrom → env sample (shortcut) |
@@ -361,23 +365,22 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 | `rak:RAK_2000209` | CultureSample | hasEnvMedium → ENVO IRI |
 
 \begin{notebox}
-\textbf{NCBI taxid:} Read from \texttt{cultures\_ena.tsv} (\texttt{tax\_id} column).
-Novel strains (64 submitted to NCBI — \texttt{taxon\_registration.tsv}) are deferred
-until taxids are assigned.
+Culture samples carry no NCBITaxon type; taxonomy is asserted on genomes and MAGs only (Module 3).
 \end{notebox}
 
 ```turtle
-rak:cultproc_ISO001
+rak:RAK_P500001
     rdf:type  rak:RAK_0001014 ;
-    sio:SIO_000230  rak:es_RAK-PR_ENV_001 ;       # hasInput → env sample
-    sio:SIO_000229  rak:cs_ISO001 .               # hasOutput → culture sample
+    sio:SIO_000230  rak:RAK_6100009 ;             # hasInput → env sample
+    sio:SIO_000229  rak:RAK_6200001 .             # hasOutput → culture sample
 
-rak:cs_ISO001
-    rdf:type  rak:RAK_0001001 , obo:NCBITaxon_1648923 ;
-    dc:identifier  "ISO001" , "ERS99887766" ;
-    sio:SIO_000232  rak:cultproc_ISO001 ;
-    sio:SIO_000244  rak:es_RAK-PR_ENV_001 ;        # isDerivedFrom (shortcut)
-    rak:RAK_2000204 rak:medium_ISO001 .
+rak:RAK_6200001
+    rdf:type  rak:RAK_0001002 ;
+    dc:identifier  "C-1" ;
+    rdfs:seeAlso  <https://identifiers.org/biosample/ERS29724775> ;
+    sio:SIO_000232  rak:RAK_P500001 ;
+    sio:SIO_000244  rak:RAK_6100009 ;             # isDerivedFrom (shortcut)
+    rak:RAK_2000204  obo:MICRO_0002437 .
 ```
 
 \newpage
@@ -387,7 +390,7 @@ rak:cs_ISO001
 **Generator:** `06_generate_dna_extraction.py` |
 **Inputs:** `data/metadata/DNA_extraction.tsv`, `output/maps/culture_sample_map.tsv`
 
-342 DNA extracts, one extraction event per row, keyed by `extraction_id`
+342 DNA extracts (`RAK_6300001+`), 321 with a Qubit concentration, one extraction event per row, keyed by `extraction_id`
 (`{sample_name}_dna` scheme).
 Writes `output/maps/dna_extract_map.tsv` (run_alias → extract IRI), read by gen 04.
 
@@ -395,8 +398,8 @@ Writes `output/maps/dna_extract_map.tsv` (run_alias → extract IRI), read by ge
 
 ```
 CultureSample ←─ ExtractionProcess (RAK_0001026) ─→ DNAExtract (RAK_0000040)
-DNAExtract ←─ ConcentrationMeasProcess (RAK_0000041) ─→ ConcentrationQty (PATO_0000033)
-ConcentrationQty  sio:isAttributeOf  DNAExtract  (bidirectional with hasAttribute)
+DNAExtract ←─ ConcentrationMeasProcess (RAK_0000041) ─→ ConcentrationValue (RAK_0000044)
+DNAExtract ─hasAttribute→ ConcentrationQuality (RAK_0000043) ─hasMeasurementValue→ ConcentrationValue
 ```
 
 | Property | On | Value |
@@ -408,12 +411,13 @@ ConcentrationQty  sio:isAttributeOf  DNAExtract  (bidirectional with hasAttribut
 | `sio:SIO_000244` | DNAExtract | isDerivedFrom → culture sample (shortcut) |
 | `sio:SIO_000291` | ConcentrationMeasProcess | hasTarget → DNA extract |
 | `sio:SIO_000132` | ConcentrationMeasProcess | hasParticipant → Qubit (`RAK_0001023`) |
-| `sio:SIO_000229` | ConcentrationMeasProcess | hasOutput → concentration quantity |
-| `rak:RAK_2000015` | ConcentrationQty | hasDNAConcentration `xsd:double` (ng/µL) |
-| `sio:SIO_000011` | ConcentrationQty | isAttributeOf → DNA extract |
-| `sio:SIO_000008` | DNAExtract | hasAttribute → concentration quantity |
+| `sio:SIO_000229` | ConcentrationMeasProcess | hasOutput → concentration value (`RAK_0000044`, `RAK_4105001+`) |
+| `rak:RAK_2000015` | ConcentrationValue | hasDNAConcentration `xsd:double`; `sio:SIO_000221` → `obo:UO_0010050` (ng/µL) |
+| `sio:SIO_000215` | ConcentrationValue | isMeasurementValueOf → concentration quality |
+| `sio:SIO_000011` | ConcentrationQuality (`RAK_0000043`, `RAK_5103001+`) | isAttributeOf → DNA extract; `sio:SIO_000216` hasMeasurementValue → value |
+| `sio:SIO_000008` | DNAExtract | hasAttribute → concentration quality |
 
-Kit and device individuals follow the companion's `RAK_D` family, each typed with its kit class:
+Kit and device individuals follow the companion's `RAK_D` family, each typed with its kit or device class:
 `RAK_D000005` (DNeasy PowerSoil Pro, companion-owned, referenced only), `RAK_D000101` (Nanobind HT CBB,
 `RAK_0001019`), `RAK_D000102` (Monarch HMW, `RAK_0001020`), `RAK_D000103` (Promega Wizard HMW,
 `RAK_0001024`), `RAK_D000104` (Qubit fluorometer, `RAK_0001023`).
@@ -423,7 +427,7 @@ Kit and device individuals follow the companion's `RAK_D` family, each typed wit
 # Module 3 — Assemblies and Sequencing Runs
 
 **Generator:** `04_generate_assemblies.py` |
-**Inputs:** `catalogue.tsv`, `assemblies.tsv`, `mags.tsv`, `reads_runs.tsv`, `binned_biosamples.tsv`
+**Inputs:** `catalogue.tsv`, `assemblies.tsv`, `mags.tsv`, `reads_runs.tsv`, `binned_biosamples.tsv`, `output/maps/dna_extract_map.tsv`, `output/maps/culture_sample_map.tsv`
 
 \begin{notebox}
 \texttt{catalogue.tsv} is not modified. \texttt{PROGRAM}, \texttt{COVERAGE}, and
@@ -445,7 +449,9 @@ Kit and device individuals follow the companion's `RAK_D` family, each typed wit
 |----------|-------|
 | `sio:SIO_000230` | hasInput → DNA extract (`RAK_0000040`) |
 | `sio:SIO_000229` | hasOutput → FASTQ dataset (`RAK_0000063`, companion class) |
-| `dc:identifier` | run_alias; ERR accession |
+| `dc:identifier` | run_alias |
+| `dc:description` | platform / instrument; basecall model |
+| `rdfs:seeAlso` (on the reads dataset) | `https://identifiers.org/insdc.run/{ERR}` |
 
 ## Genome assemblies
 
@@ -465,14 +471,16 @@ Source: `assemblies.tsv` (ASSEMBLY_TYPE column determines path).
 |----------|----|-------|
 | `sio:SIO_000230` | AssemblyProcess | hasInput → FASTQ dataset(s) (`RAK_0000063`) |
 | `sio:SIO_000229` | AssemblyProcess | hasOutput → assembly (`RAK_0001003` or `RAK_0001017`) |
-| `sio:SIO_000339` | AssemblyProcess | isSpecifiedBy → `RAK_S000001` (Flye) or `RAK_S000002` (hifiasm) |
+| `sio:SIO_000339` | AssemblyProcess | isSpecifiedBy → `RAK_S000001` (Flye 2.9.5; 146 assemblies) or `RAK_S000002` (hifiasm 0.25.0; 202 assemblies, all from ONT reads) |
 | `sio:SIO_000230` | BinningProcess | hasInput → metagenome assembly (`RAK_0001017`) |
 | `sio:SIO_000229` | BinningProcess | hasOutput → MAG(s) (`RAK_0001004`) |
 | `sio:SIO_000339` | BinningProcess | isSpecifiedBy → `RAK_S000003` (MetaBat2) |
 | `sio:SIO_000232` | Genome / MAG | isOutputOf → assembly or binning process |
 | `sio:SIO_000244` | Genome / MAG | isDerivedFrom → culture sample (shortcut) |
 | `rak:RAK_2000203` | Genome / MAG | hasQualityTier ("HQ"/"MQ"/"NC") |
-| `rdfs:seeAlso` | Genome / MAG | `https://identifiers.org/insdc/{ENA_accession}` |
+| `rdfs:seeAlso` | Genome / MAG | `https://www.ebi.ac.uk/ena/browser/view/{GCA (isolates) or ERZ (MAGs, metagenome assemblies)}` |
+| `rdf:type` | Genome / MAG | `obo:NCBITaxon_{id}` |
+| `rak:RAK_2000211` | Genome / MAG | hasNCBITaxonSource (provenance string) |
 
 ## QC process
 
@@ -505,7 +513,7 @@ Only created when `gtdb_taxonomy` column in `catalogue.tsv` is non-empty.
 | `sio:SIO_000291` | TaxonomyProcess | hasTarget → genome (`RAK_0001003`) or MAG (`RAK_0001004`) |
 | `sio:SIO_000339` | TaxonomyProcess | isSpecifiedBy → `RAK_S000006` (GTDB-Tk 2.6.1) |
 | `sio:SIO_000229` | TaxonomyProcess | hasOutput → taxonomy annotation (`RAK_0001022`) |
-| `rdfs:label` | TaxAnnotation (`RAK_0001022`) | human-readable name, e.g. "GTDB classification of ISO_001" |
+| `rdfs:label` | TaxAnnotation (`RAK_0001022`) | human-readable name, e.g. "GTDB classification of C-1.1" |
 | `rak:RAK_2000210` | TaxAnnotation | hasGTDBClassification → full GTDB taxonomy string (xsd:string) |
 | `sio:SIO_000232` | TaxAnnotation | isOutputOf → taxonomy process |
 
@@ -513,55 +521,49 @@ Only created when `gtdb_taxonomy` column in `catalogue.tsv` is non-empty.
 
 ### NCBI classification — direct rdf:type
 
-NCBI taxids in this catalogue are **predicted by mapping GTDB classifications to closest-relative NCBI taxa** via majority vote on `bac120_metadata.tsv` r226 — not independently determined. Once novel taxids land (ENA RT #868419), genomes will be typed directly:
+NCBI taxids in this catalogue are **predicted by mapping GTDB classifications to closest-relative NCBI taxa** via majority vote on `bac120_metadata.tsv` r226 — not independently determined. All 722 genomes are typed; the 64 novel taxids registered 2026-07-07 come from `taxids_received.tsv`:
 
 ```turtle
-rak:RAK_7200042  rdf:type             obo:NCBITaxon_1648923 .
+rak:RAK_7200042  rdf:type             obo:NCBITaxon_334715 .
 rak:RAK_7200042  rak:RAK_2000211      "predicted via majority-vote mapping from GTDB classification using bac120_metadata.tsv r226" .
 ```
 
 No process chain — NCBITaxon typing is a direct class assertion, with provenance captured via the `hasNCBITaxonSource` data property on the genome.
 
+Genome MR59-38 as it appears in the module:
+
 ```turtle
-rak:run_ISO001_R1
-    rdf:type  rak:RAK_0001012 ;
-    sio:SIO_000230  rak:dna_ISO001 ;              # hasInput → DNA extract
-    sio:SIO_000229  rak:reads_ISO001_R1 .
+rak:RAK_P501170  rdf:type rak:RAK_0001012 ;
+    sio:SIO_000230 rak:RAK_6300171 ;              # hasInput → DNA extract
+    sio:SIO_000229 rak:RAK_7100178 ;              # hasOutput → reads
+    dc:identifier "MR59-38_ont" ; dc:description "OXFORD_NANOPORE / PromethION" .
 
-rak:asmproc_ISO001_bin1
-    rdf:type  rak:RAK_0001005 ;
-    sio:SIO_000230  rak:reads_ISO001_R1 ;
-    sio:SIO_000229  rak:genome_ISO001_bin1 ;
-    sio:SIO_000339  rak:software_flye_2_9_5 .
+rak:RAK_P503178  rdf:type rak:RAK_0001005 ;
+    sio:SIO_000230 rak:RAK_7100178 ;
+    sio:SIO_000229 rak:RAK_7200042 ;
+    sio:SIO_000339 rak:RAK_S000002 .              # hifiasm 0.25.0
 
-rak:genome_ISO001_bin1
-    rdf:type  rak:RAK_0001003 , obo:NCBITaxon_1648923 ;
-    rak:RAK_2000203  "HQ" ;
-    dc:description  "d__Bacteria;...;s__Bacillus paralicheniformis"@en ;
-    sio:SIO_000232  rak:asmproc_ISO001_bin1 ;
-    sio:SIO_000244  rak:cs_ISO001 .
+rak:RAK_7200042  rdf:type rak:RAK_0001003 , obo:NCBITaxon_334715 ;
+    dc:identifier "MR59-38" ;
+    rak:RAK_2000203 "HQ" ;
+    sio:SIO_000232 rak:RAK_P503178 ;
+    sio:SIO_000244 rak:RAK_6200156 ;
+    sio:SIO_000008 rak:RAK_4103511 , rak:RAK_5100511 , rak:RAK_5101511 , rak:RAK_5102511 .
 
-rak:qcproc_ISO001_bin1
-    rdf:type  rak:RAK_0001006 ;
-    sio:SIO_000291  rak:genome_ISO001_bin1 ;
-    sio:SIO_000339  rak:software_checkm2_1_0_2 , rak:software_busco_5_8_3 ;
-    sio:SIO_000229  rak:qcval_ISO001_bin1_completeness ,
-                    rak:qcval_ISO001_bin1_contamination ,
-                    rak:qcval_ISO001_bin1_busco .
+rak:RAK_P505511  rdf:type rak:RAK_0001006 ;
+    sio:SIO_000291 rak:RAK_7200042 ;
+    sio:SIO_000339 rak:RAK_S000004 , rak:RAK_S000005 ;
+    sio:SIO_000229 rak:RAK_4100511 , rak:RAK_4101511 , rak:RAK_4102511 .
 
-rak:genome_ISO001_bin1
-    sio:SIO_000008  rak:cov_ISO001_bin1 .   # hasAttribute → coverage (direct)
+rak:RAK_4103511  rdf:type rak:RAK_0001016 ;     # coverage, direct attribute
+    rak:RAK_2000206 "527.7"^^xsd:double ;
+    sio:SIO_000011 rak:RAK_7200042 .
 
-rak:cov_ISO001_bin1
-    rdf:type  rak:RAK_0001016 ;
-    rak:RAK_2000206  "45.2"^^xsd:double ;
-    sio:SIO_000011  rak:genome_ISO001_bin1 .
-
-rak:qcval_ISO001_bin1_completeness
-    rdf:type  rak:RAK_0001007 ;
-    rak:RAK_2000200  "97.8"^^xsd:double ;
-    sio:SIO_000221  obo:UO_0000187 ;
-    sio:SIO_000232  rak:qcproc_ISO001_bin1 .
+rak:RAK_4100511  rdf:type rak:RAK_0001007 ;     # CheckM2 completeness value
+    rak:RAK_2000200 "100.0"^^xsd:double ;
+    sio:SIO_000221 obo:UO_0000187 ;
+    sio:SIO_000215 rak:RAK_5100511 ;
+    sio:SIO_000232 rak:RAK_P505511 .
 ```
 
 \newpage
@@ -590,27 +592,27 @@ rak:RAK_7500001
     rdf:type        rak:RAK_0001010 ;
     rdfs:label      "species cluster SC_001"@en ;
     dc:identifier   "SC_001" ;
-    dc:source       "dRep secondary_cluster 1_1" ;
-    sio:SIO_000059  rak:RAK_7200042 , rak:RAK_7400107 .
+    dc:source       "dRep secondary_cluster 127_1" ;
+    sio:SIO_000059  rak:RAK_7400002 , rak:RAK_7400035 , ... .   # 13 members
 
-rak:RAK_7200042  rak:RAK_2000205  rak:RAK_7500001 .   # representative genome
+rak:RAK_7400002  rak:RAK_2000205  rak:RAK_7500001 .   # representative genome
 ```
 
 \newpage
 
-# Module 5 — QC Measurement Pattern (SIO measurement pattern, four individuals)
+# Module 5 — QC Measurement Pattern (SIO measurement design pattern, four individuals)
 
 **Generator:** `04_generate_assemblies.py` (`emit_qc_measurement` function) |
 **Reference:** companion `docs/MEASUREMENT_PATTERN.md` (PI audit completed 2026-05-07)
 
-CheckM2 completeness, BUSCO completeness, and CheckM2 contamination are reified using the **four-individual split** of SIO's measurement pattern, as in the companion graph (a measuring process generates a value for a quality of a target), distinct from the simpler `hasAttribute` shortcut used for coverage.
+CheckM2 completeness, BUSCO completeness, and CheckM2 contamination are reified using the **four-individual form** of SIO's measurement design pattern, as in the companion graph (a measuring process generates a value for a quality of a target), distinct from the simpler `hasAttribute` shortcut used for coverage.
 
 ## The four roles per measurement
 
 | Role | What it represents | Class hierarchy | IRI range |
 |------|-------------------|-----------------|-----------|
-| **Bearer** | The genome whose quality is measured | `RAK_0001003` (genome assembly) or `RAK_0001004` (MAG) | `RAK_7200001+` / `RAK_7400001+` |
-| **Quality** | The dispositional property *of the genome* | sub of a PATO quality class | `RAK_5XXXXXX` (NEW) |
+| **Target** | The genome whose quality is measured | `RAK_0001003` (genome assembly) or `RAK_0001004` (MAG) | `RAK_7200001+` / `RAK_7400001+` |
+| **Quality** | The quality *of the genome* (PATO quality) | sub of a PATO quality class | `RAK_5XXXXXX` (NEW) |
 | **Value** | The *numeric record* produced by the measurement | sub of `sio:SIO_000070` | `RAK_4XXXXXX` |
 | **Process** | The *act of measuring* (the QC run) | `RAK_0001006` subClassOf `sio:SIO_000667` AND `sio:SIO_001054` | `RAK_P505001+` |
 
@@ -627,9 +629,9 @@ The **quality is independent of the measurement**: the genome has *some* complet
 
 Contamination is flat (no tool-specific subclass) because only CheckM2 currently measures it. Tool attribution is captured via the QC process's `isSpecifiedBy` edge to the software individual.
 
-## Per-measurement triples (12 + 1 unit)
+## Per-measurement triples (12, including value and unit)
 
-For one CheckM2 completeness measurement on genome `ISO_001`:
+For one CheckM2 completeness measurement on MAG `C-1.1` (`RAK_7400001`):
 
 ```turtle
 # Class assertions (3)
@@ -637,9 +639,9 @@ rak:RAK_P505001  rdf:type  rak:RAK_0001006 .              # process is QC proces
 rak:RAK_5100001  rdf:type  rak:RAK_0001028 .              # quality is CheckM2 completeness quality
 rak:RAK_4100001  rdf:type  rak:RAK_0001007 .              # value is CheckM2 completeness measurement value
 
-# Bearer ↔ Quality (hasAttribute / isAttributeOf; bidirectional)
-rak:RAK_7200042  sio:SIO_000008  rak:RAK_5100001 .        # bearer hasAttribute quality
-rak:RAK_5100001  sio:SIO_000011  rak:RAK_7200042 .        # quality isAttributeOf bearer
+# Target ↔ Quality (hasAttribute / isAttributeOf; bidirectional)
+rak:RAK_7400001  sio:SIO_000008  rak:RAK_5100001 .        # target hasAttribute quality
+rak:RAK_5100001  sio:SIO_000011  rak:RAK_7400001 .        # quality isAttributeOf target
 
 # Quality ↔ Value (measurement-value pair; bidirectional)
 rak:RAK_4100001  sio:SIO_000215  rak:RAK_5100001 .        # value isMeasurementValueOf quality (canonical direction)
@@ -649,11 +651,11 @@ rak:RAK_5100001  sio:SIO_000216  rak:RAK_4100001 .        # quality hasMeasureme
 rak:RAK_P505001  sio:SIO_000229  rak:RAK_4100001 .        # process hasOutput value
 rak:RAK_4100001  sio:SIO_000232  rak:RAK_P505001 .        # value isOutputOf process
 
-# Process → Bearer (1)
-rak:RAK_P505001  sio:SIO_000291  rak:RAK_7200042 .        # process hasTarget bearer
+# Process → Target (1)
+rak:RAK_P505001  sio:SIO_000291  rak:RAK_7400001 .        # process hasTarget target
 
 # Numeric payload + unit on the VALUE only (2)
-rak:RAK_4100001  rak:RAK_2000200  "97.8"^^xsd:double .    # hasCompleteness
+rak:RAK_4100001  rak:RAK_2000200  "100.0"^^xsd:double .   # hasCompleteness
 rak:RAK_4100001  sio:SIO_000221   uo:UO_0000187 .         # hasUnit → percent
 
 # Process specifiers (software, asserted once per process for all 3 measurements)
@@ -663,13 +665,13 @@ rak:RAK_P505001  sio:SIO_000339   rak:RAK_S000005 .       # isSpecifiedBy BUSCO
 
 ## Why bidirectional edges are asserted explicitly
 
-ELK 0.4.3 (the project's deployment-gate reasoner) is OWL 2 EL — it has no inverse-property reasoning. Asserting `value isMeasurementValueOf quality` does **not** automatically give you `quality hasMeasurementValue value`. Both directions must appear in the data so SPARQL queries traversing either direction work without inference.
+ELK 0.4.3 (the project's consistency-check reasoner) is OWL 2 EL — it has no inverse-property reasoning. Asserting `value isMeasurementValueOf quality` does **not** automatically give you `quality hasMeasurementValue value`. Both directions must appear in the data so SPARQL queries traversing either direction work without inference.
 
 ## Why `RAK_0001006` is multi-parent
 
 `RAK_0001006 ← sio:SIO_000667, sio:SIO_001054`:
 - `sio:SIO_000667` (software execution) carries the computational nature shared with the assembly, binning and taxonomy processes
-- `sio:SIO_001054` (measuring) is required by the canonical measurement pattern; without it the property chain `hasMeasurementValue o isOutputOf o hasTarget subPropertyOf isAttributeOf` does not fire under ELK
+- `sio:SIO_001054` (measuring) types the QC run as a measuring process, as the companion's `RAK_0000041` is
 - the companion's `RAK_0000070` (bioinformatic workflow) is not used as a parent: SIO defines a workflow as an information content entity, and SIO declares objects and processes disjoint
 
 ## Coverage uses a different (simpler) pattern
@@ -678,41 +680,37 @@ Mean depth of coverage (`RAK_0001016`) is *not* a measurement in the strict sens
 
 ## Counts
 
-Adding the quality individuals contributes ~2,166 individuals to the ABox (722 genomes × 3 metrics) and ~6,498 new triples on top of the existing class assertions. This is the price of the rigorous pattern; the alternative is the looser `hasAttribute` shortcut, which loses the quality/value distinction.
+The quality individuals contribute 2,166 individuals to the ABox (722 genomes × 3 metrics) and 15,162 triples (five on each quality, plus the target's `hasAttribute` and the value's `isMeasurementValueOf` edge). This is the price of the rigorous pattern; the alternative is the looser `hasAttribute` shortcut, which loses the quality/value distinction.
 
 \newpage
 
 # Validation
 
-The KG is validated by three complementary layers, each catching a distinct class of regression. All three are run as sbatch wrappers under `kg/validation/`.
+The KG passes five checks, run in order by `kg/validation/run_all.sh` (bash or sbatch), which archives every log, shape map, profile report and query result in `kg/validation/reports/` (shipped in the deposit).
 
-## Layer 1 — Structural conformance (ShEx)
+## Merge gate
 
-Shapes in `kg/shex/`: `sites_env_samples.shex`, `cultures.shex`, `dna_extraction.shex`, `sequencing.shex`, `assemblies.shex`, `drep_clusters.shex`, `study.shex` (7 modules).
+`merge_gate.sh` fetches the live companion TBox (v2.0.7) and SIO 1.61, checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
 
-Validated with Apache Jena~v4.10.0 (`ShexValidate.java` + companion-provided shex jars). Per-module shape maps are regenerated from the current TTL by `build_shape_maps.py`.
+## Structural conformance (ShEx)
 
-```bash
-sbatch kg/validation/run_validation.sh
-```
+Shapes in `kg/shex/`: `sites_env_samples.shex`, `cultures.shex`, `dna_extraction.shex`, `sequencing.shex`, `assemblies.shex`, `drep_clusters.shex`, `study.shex` (7 shapes over the five ABox modules).
 
-## Layer 2 — Logical consistency (ELK)
+Validated with Apache Jena 4.10 (`ShexValidate.java` + companion-provided shex jars). Per-module shape maps are regenerated from the current TTL by `build_shape_maps.py`. 11,820 of the 11,867 individuals are shape-mapped; the 47 without a shape (36 sampling processes, 7 software, 4 instrument individuals) carry only a type and a label and are checked by ELK.
 
-TBox + merged ABox checked with the ELK reasoner under OWL~2~EL, invoked via ROBOT~v1.9.10.
+## Logical consistency (ELK)
 
-```bash
-sbatch kg/validation/run_elk.sh
-```
+RAK-PR TBox + six modules + companion TBox + SIO checked with ELK via ROBOT 1.9.10; writes `kg/output/rakpr_inferred.ttl`.
 
-## Layer 3 — Cross-domain expressivity (SPARQL competency questions)
+## Competency questions (SPARQL)
 
-Six SPARQL queries in `kg/validation/competency_queries/*.rq` exercise the full provenance chain, the four-individual measurement pattern, the species-cluster membership graph, and the GTDB taxonomy strings. Each must return at least one row.
+Six SPARQL queries in `kg/validation/competency_queries/*.rq` exercise the full provenance chain, the four-individual measurement pattern, the species-cluster membership graph, and the GTDB taxonomy strings. Each header declares `expected_rows` and, where useful, `expected_sum`, taken from the source tables; any mismatch fails the run (722 · 171 · 156 with 543 MAGs · 179 · 3 with 321 measurements · 6 with 722 genomes).
 
-```bash
-sbatch kg/validation/run_competency.sh
-```
+## Profile scope
 
-## Why three layers
+The merged graph is in OWL 2 DL and outside OWL 2 EL: 3,209 `xsd:double` values plus SIO's inverse, symmetric, cardinality and union axioms (`reports/owl_profile_EL_merged.txt`). ELK ignores those axioms; `HERMIT=1 bash kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run, consistent on 2026-09-29.
+
+## Why several checks
 
 ShEx catches *structural* regressions (missing predicates, cardinality violations). ELK catches *logical* regressions (disjoint class violations, unsatisfiable classes). Only the competency questions catch *semantic* regressions where the shape is permissive enough to accept a wrong edge target — for example, the 2026-05-13 detection of `SequencingRun hasInput CultureSample` (should have been `DNAExtract`), which both ShEx and ELK passed but CQ4 caught.
 
@@ -729,7 +727,7 @@ ShEx catches *structural* regressions (missing predicates, cardinality violation
 | Sites | 70 | 5 (companion IRIs reused directly; shared namespace, no owl:sameAs) |
 | Sequencing | 16S amplicon (Illumina) | Long-read WGS (ONT + PacBio) |
 | Taxonomy | 16S NCBI abundance profiles | GTDB-Tk strings + NCBITaxon class membership |
-| Quality metrics | DNA concentration, fragment length | CheckM2, BUSCO, coverage |
+| Quality metrics | DNA concentration, fragment length | CheckM2, BUSCO, coverage, DNA concentration (Qubit) |
 | Culture medium | Not applicable | MICRO ontology |
 | Clustering | Not applicable | dRep 95% ANI |
 
@@ -742,17 +740,17 @@ ShEx catches *structural* regressions (missing predicates, cardinality violation
 ```sparql
 PREFIX rak: <https://rubalkhali.science/kb/>
 PREFIX sio: <http://semanticscience.org/resource/>
-PREFIX dc:  <http://purl.org/dc/elements/1.1/>
 
-SELECT ?genome ?tier ?taxonomy ?site
+SELECT ?genome ?taxonomy ?site
 WHERE {
-  ?genome a rak:RAK_0001003 ;
-          rak:RAK_2000203 ?tier ;
-          dc:description ?taxonomy ;
+  ?genome rak:RAK_2000203 "HQ" ;
           sio:SIO_000244 ?culture .
+  ?taxproc a rak:RAK_0001021 ;
+           sio:SIO_000291 ?genome ;
+           sio:SIO_000229 ?annotation .
+  ?annotation rak:RAK_2000210 ?taxonomy .
   ?culture sio:SIO_000244 ?envSample .
   ?envSample sio:SIO_000244 ?site .
-  FILTER(?tier = "HQ")
 }
 ORDER BY ?taxonomy
 ```
@@ -760,9 +758,10 @@ ORDER BY ?taxonomy
 ## Full process chain for a genome
 
 ```sparql
-PREFIX rak: <https://rubalkhali.science/kb/>
-PREFIX sio: <http://semanticscience.org/resource/>
-PREFIX dc:  <http://purl.org/dc/elements/1.1/>
+PREFIX rak:  <https://rubalkhali.science/kb/>
+PREFIX sio:  <http://semanticscience.org/resource/>
+PREFIX dc:   <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?genome ?run ?platform ?software
 WHERE {
@@ -770,9 +769,10 @@ WHERE {
            sio:SIO_000230 ?reads ;
            sio:SIO_000229 ?genome ;
            sio:SIO_000339 ?sw .
-  ?seqrun  sio:SIO_000229 ?reads ;
-           sio:SIO_000230 ?culture ;
-           dc:description ?platform .
+  ?genome a rak:RAK_0001003 .
+  ?run sio:SIO_000229 ?reads ;
+       dc:description ?platform .
+  FILTER(!STRSTARTS(STR(?platform), "basecall"))
   ?sw rdfs:label ?software .
 }
 ```
@@ -819,20 +819,7 @@ ORDER BY DESC(?completeness)
 # Generation and Deposit
 
 ```bash
-conda activate kg
-
-python3 kg/01_generate_tbox.py
-python3 kg/02_generate_sites_env_samples.py
-python3 kg/03_generate_culture_samples.py
-python3 kg/06_generate_dna_extraction.py   # writes dna_extract_map.tsv
-python3 kg/04_generate_assemblies.py        # reads dna_extract_map.tsv
-python3 kg/05_generate_drep_clusters.py
-
-# Merge for Zenodo
-cat kg/output/rakpr_tbox.ttl \
-    kg/output/rakpr_sites_env_samples.ttl \
-    kg/output/rakpr_cultures.ttl \
-    kg/output/rakpr_dna_extraction.ttl \
-    kg/output/rakpr_assemblies.ttl \
-    kg/output/rakpr_drep_clusters.ttl > kg/output/rakpr_full.ttl
+bash kg/run_generators.sh                             # 01, 02, 03, 06, 04, 05 in dependency order
+bash kg/validation/run_all.sh                         # five checks, archived in kg/validation/reports/
+python3 pipeline/06_deposit/build_zenodo_deposit.py   # ships the six modules separately, plus the reports
 ```

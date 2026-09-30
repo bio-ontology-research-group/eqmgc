@@ -8,11 +8,11 @@ validation/kraken2/04_merge_perread.py (rescued / refined / filter_blocked /
 unchanged) against the same raw per-read outputs (01_gtdb/, 02_eq/), but
 additionally splits the RESCUED and REFINED categories by whether the final
 (EQ) taxid is one of the 68 taxids minted when building the custom EQ
-database (60 novel species + 8 novel genera, results/validation/custom_db/
+database (60 novel species + 8 novel genera, results/validation/kraken2/custom_db/
 genome_taxid_map.tsv) or a pre-existing GTDB r226 taxid.
 
-READ-ONLY against results/validation/**. Writes only to
-results/kraken2/per_sample/{sample}.split.tsv.
+READ-ONLY against results/validation/kraken2/**. Writes only to
+results/validation/kraken2/per_sample/{sample}.split.tsv.
 
 Run order: 08 (this script, per sample) via the 09_sbatch_split.sh array;
 then 10_collect_split.py; then 11_finalize_breakdown.py.
@@ -32,10 +32,10 @@ if len(sys.argv) != 2:
 
 SAMPLE = sys.argv[1]
 REPO = Path(__file__).resolve().parents[2]
-GTDB_OUT_DIR = f"{REPO}/results/validation/01_gtdb"
-EQ_OUT_DIR = f"{REPO}/results/validation/02_eq"
-CUSTOM_DB_DIR = f"{REPO}/results/validation/custom_db"
-OUT_DIR = f"{REPO}/results/kraken2/per_sample"
+GTDB_OUT_DIR = f"{REPO}/results/validation/kraken2/01_gtdb"
+EQ_OUT_DIR = f"{REPO}/results/validation/kraken2/02_eq"
+CUSTOM_DB_DIR = f"{REPO}/results/validation/kraken2/custom_db"
+OUT_DIR = f"{REPO}/results/validation/kraken2/per_sample"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 gtdb_file = f"{GTDB_OUT_DIR}/{SAMPLE}.kraken2.output"

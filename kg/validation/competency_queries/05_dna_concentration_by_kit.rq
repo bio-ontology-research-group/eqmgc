@@ -1,8 +1,9 @@
 # CQ5: Mean DNA concentration grouped by extraction kit. Exercises the DNA
 # extraction process pattern (RAK_0001026 → DNA extract → concentration
 # quality → concentration value → kit reference via RAK_2000014).
-# Expected: 4 kit rows (PowerSoil Pro, Nanobind HT CBB, Monarch HMW, Promega
-# Wizard); n_measurements summed = 321 (only extracts with concentration).
+# expected_rows: 3 (kits with at least one Qubit value; the fourth kit in DNA_extraction.tsv
+#   has no measured extract)
+# expected_sum: nMeasurements=321 (rows of DNA_extraction.tsv with a concentration)
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

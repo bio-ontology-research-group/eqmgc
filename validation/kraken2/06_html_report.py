@@ -20,11 +20,11 @@ import numpy as np
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 REPO = Path(__file__).resolve().parents[2]
-SUMMARY      = f"{REPO}/results/validation/03_merged/merge_summary.tsv"
-TAXID_MAP    = f"{REPO}/results/validation/custom_db/genome_taxid_map.tsv"
-GTDB_DIR     = f"{REPO}/results/validation/01_gtdb"
-MERGED_DIR   = f"{REPO}/results/validation/03_merged"
-OUT_HTML     = f"{REPO}/results/validation/report.html"
+SUMMARY      = f"{REPO}/results/validation/kraken2/03_merged/merge_summary.tsv"
+TAXID_MAP    = f"{REPO}/results/validation/kraken2/custom_db/genome_taxid_map.tsv"
+GTDB_DIR     = f"{REPO}/results/validation/kraken2/01_gtdb"
+MERGED_DIR   = f"{REPO}/results/validation/kraken2/03_merged"
+OUT_HTML     = f"{REPO}/results/validation/kraken2/report.html"
 
 # ── Load data ─────────────────────────────────────────────────────────────────
 with open(SUMMARY) as f:

@@ -2,7 +2,7 @@
 # genome, and member count.
 # Exercises the cluster pattern (RAK_0001010 / SC_NNN) and the
 # isRepresentativeOf relation (RAK_2000205).
-# Expected rows: 171 (one per cluster).
+# expected_rows: 171 (one per cluster; dRep Wdb.csv row count)
 
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

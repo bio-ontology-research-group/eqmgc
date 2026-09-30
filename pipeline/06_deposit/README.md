@@ -1,6 +1,6 @@
 # Zenodo data deposit
 
-Assembles the upload-ready deposit under `deposit/` (gitignored): four joined tables, the
+Assembles the upload-ready deposit under `deposit/`: four joined tables, the
 knowledge-graph modules and shapes, the released pangenome graphs, the Kraken2 reference
 extension, a data dictionary, the CC BY 4.0 license, a SHA-256 manifest and the deposit README
 with every count computed at build time. Idempotent; the files and directories it owns are
@@ -13,7 +13,7 @@ after `pipeline/04_pangenome/05_stage_for_deposit.py` and `kg/run_generators.sh`
   `catalogue.tsv`, `data/metadata/*.tsv`, `data/metadata/ena_submission/{assemblies,mags,cultures_ena}.tsv`
 - `results/drep/data_tables/{Cdb,Wdb}.csv`, `results/pangenome/cluster_index.tsv`
 - `results/pangenome/release/` (per-cluster GFA, VCFs, parameters, statistics)
-- `results/validation/custom_db/genome_taxid_map.tsv` and `taxonomy/{names,nodes}.dmp`
+- `results/validation/kraken2/custom_db/genome_taxid_map.tsv` and `taxonomy/{names,nodes}.dmp`
   (from `validation/kraken2/02_build_eq_db.sh`)
 - `kg/output/rakpr_*.ttl`, `kg/shex/*.shex`, `kg/IRI_REGISTRY.md`, `kg/RAKPR_KG_schema.pdf`
 - `LICENSE_CC-BY-4.0.txt` (the CC BY 4.0 legal code, verbatim from creativecommons.org)

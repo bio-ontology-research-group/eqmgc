@@ -47,7 +47,7 @@ CLUSTER="${1:?cluster id}"; HELDOUT="${2:?held-out genome id}"; REP="${3:?repres
 T="${SLURM_CPUS_PER_TASK:-8}"
 source "${BASE_DIR:-.}/config.sh"
 REPO="$PWD"
-VC="$REPO/results/graph_utility/variant_calling"
+VC="$REPO/results/validation/pangenome/variant_calling"
 K="$VC/sv_control/$CLUSTER"
 W="$WORK_DIR/sv_control_work/$CLUSTER"
 PANEL="$VC/$CLUSTER/panel_alleles.tsv.gz"

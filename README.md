@@ -62,9 +62,11 @@ eqmgc/
 │   ├── 06_deposit/              ← assembles the Zenodo data deposit
 │   └── utils/                   ← taxonomy and metadata helpers (see README "Utilities")
 │
-├── validation/
-│   ├── kraken2/                 ← read-classification benchmark, scripts 01-11 (+ COLLECT.md run log)
-│   └── pangenome/               ← graph correctness and reuse tests, one folder per test
+├── validation/                  ← one folder per test of the catalogue; outputs mirror it under results/validation/
+│   ├── kraken2/                 ← read-classification benchmark, scripts 01-11 (+ COLLECT.md run log); heldout_accuracy/
+│   ├── pangenome/               ← graph correctness and reuse tests, one folder per test (variant_calling/ is exploratory)
+│   ├── reference_utility/       ← external-reference placement test (Technical Validation §5.3)
+│   └── genome_quality/          ← consensus-error check of the assemblies
 │
 ├── kg/                          ← knowledge graph: schema.yml, generators 01-06, run_generators.sh
 │   ├── shex/                    ←   ShEx shapes
@@ -77,19 +79,17 @@ eqmgc/
 │   ├── gtdb_mappings/           ← GTDB→NCBI taxonomy mapping tables
 │   └── available_busco_lineages.txt
 │
-├── results/                     ← pipeline outputs (not tracked in git)
+├── results/                     ← pipeline and validation outputs
 │   ├── qc/                      ← per-genome QC outputs
 │   ├── batches/                 ← per-batch checkm2/gtdbtk/staging
 │   ├── drep/                    ← dRep dereplication outputs
 │   ├── phylogeny/               ← GTDB-Tk MSA + IQ-TREE outputs
 │   ├── pangenome/               ← PGGB per-cluster graphs + release/ (staged for the deposit)
-│   ├── validation/              ← Kraken2 per-read outputs and the custom database
-│   ├── kraken2/                 ← Kraken2 refinement split
-│   ├── graph_utility/           ← validation/pangenome outputs
+│   ├── validation/              ← one subfolder per validation test (kraken2/, pangenome/, reference_utility/, genome_quality/)
 │   └── annotation/              ← Bakta, DRAM, eggNOG (run externally, not consumed here)
 │
-├── deposit/                     ← Zenodo deposit built by pipeline/06_deposit (not tracked in git)
-└── logs/<stage>/                ← SLURM job logs (not tracked in git)
+├── deposit/                     ← Zenodo deposit built by pipeline/06_deposit
+└── logs/<stage>/                ← SLURM job logs
 ```
 
 ---
@@ -154,7 +154,8 @@ versions and outputs. This section is the index and the order.
 | 4. Pangenome graphs | `pipeline/04_pangenome/` | one PGGB graph per cluster, staged for the deposit |
 | 5. Knowledge graph | `kg/`, `kg/validation/` | Turtle modules; ShEx, ELK and SPARQL checks |
 | 6. Read-classification benchmark | `validation/kraken2/` | classification gain, 550 metagenomes |
-| 7. Graph correctness and reuse tests | `validation/pangenome/` | round-trip, read recovery, mapping uniqueness, variant calling |
+| 7. Graph correctness and reuse tests | `validation/pangenome/` | round-trip, read recovery, mapping uniqueness (the variant-calling folder is exploratory, not reported) |
+| 7b. Reference utility and genome quality | `validation/reference_utility/`, `validation/genome_quality/`, `validation/kraken2/heldout_accuracy/` | external-reference placement gain, consensus-error check, held-out classification accuracy |
 | 8. Figures and deposit | `pipeline/05_figures/`, `pipeline/06_deposit/` | paper figures, the Zenodo deposit |
 
 `data/metadata/ena_submission/` is the record of the completed ENA submission, not part of the

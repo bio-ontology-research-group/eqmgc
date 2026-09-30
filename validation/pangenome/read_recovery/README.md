@@ -46,20 +46,19 @@ bash validation/pangenome/read_recovery/02_recover_one_cluster.sh <CLUSTER> <HEL
 The driver takes `RUN` (which output set to use) and `MODE` (which rows of
 `<RUN>_holdouts.tsv` the array indexes) as an environment prefix; defaults per task are
 16 CPUs, 64 GB and 12 h. Unlike the other two tests, this worker keeps its intermediates
-(rebuilt graph, reads, BAMs, GAM) inside `results/graph_utility/<RUN>/<CLUSTER>/`, which is
-gitignored but on the project filesystem.
+(rebuilt graph, reads, BAMs, GAM) inside `results/validation/pangenome/<RUN>/<CLUSTER>/`.
 
 ## Outputs
 
 | path | content |
 |---|---|
-| `results/graph_utility/read_recovery_holdouts.tsv` | the 49 held-out members and their ANI to the representative |
-| `results/graph_utility/read_recovery/<CLUSTER>/metrics.tsv` | per-cluster counts for the three arms |
-| `results/graph_utility/read_recovery/<CLUSTER>/` | rebuilt graph, simulated reads, flagstats, vg, minimap2 and PGGB logs |
-| `results/graph_utility/read_recovery_results.tsv` | one row per cluster: mapped fraction and gated recovery per arm |
+| `results/validation/pangenome/read_recovery_holdouts.tsv` | the 49 held-out members and their ANI to the representative |
+| `results/validation/pangenome/read_recovery/<CLUSTER>/metrics.tsv` | per-cluster counts for the three arms |
+| `results/validation/pangenome/read_recovery/<CLUSTER>/` | rebuilt graph, simulated reads, flagstats, vg, minimap2 and PGGB logs |
+| `results/validation/pangenome/read_recovery_results.tsv` | one row per cluster: mapped fraction and gated recovery per arm |
 
 ## Versions
 
 minimap2 2.28-r1209 · samtools 1.22.1 · wgsim (samtools distribution, conda env `mapping`) ·
-vg v1.76.1 (`validation/pangenome/tools/vg`, gitignored) · graph rebuilds with `envs/pggb.yml`
+vg v1.76.1 (`validation/pangenome/tools/vg`) · graph rebuilds with `envs/pggb.yml`
 (PGGB 0.7.2).

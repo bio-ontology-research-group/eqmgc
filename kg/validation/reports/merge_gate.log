@@ -1,0 +1,8 @@
+── Snapshot companion ontology graph (https://rubalkhali.science/ontology/)
+   companion TBox: 1135 triples, versionIRI ['https://rubalkhali.science/kb/v2.0.7/']
+   SIO snapshot: versionInfo ['1.61'] (the companion's v1.59 import IRI resolves to the current release file)
+   RAK-PR terms: 41; declared by companion: 0 []
+   reused companion terms: 15; missing: []
+   subjects with >1 rdfs:label: 0 []
+   non-RAK_ local names in rak: namespace: 0 []
+MERGE GATE: PASS

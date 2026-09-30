@@ -28,7 +28,7 @@ Inputs (read-only):
     results/drep/data_tables/{Cdb,Wdb}.csv,
     results/pangenome/cluster_index.tsv,
     results/pangenome/release/   (produced by pipeline/04_pangenome/05_stage_for_deposit.py)
-    results/validation/custom_db/{genome_taxid_map.tsv,taxonomy/names.dmp,taxonomy/nodes.dmp}
+    results/validation/kraken2/custom_db/{genome_taxid_map.tsv,taxonomy/names.dmp,taxonomy/nodes.dmp}
                                  (produced by validation/kraken2/02_build_eq_db.sh)
     kg/output/rakpr_*.ttl, kg/shex/*.shex, kg/IRI_REGISTRY.md, kg/RAKPR_KG_schema.pdf
     pipeline/06_deposit/LICENSE_CC-BY-4.0.txt
@@ -57,7 +57,7 @@ from rdflib import OWL, RDF
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEPOSIT_DIR = REPO_ROOT / "deposit"
-CUSTOM_DB = REPO_ROOT / "results" / "validation" / "custom_db"
+CUSTOM_DB = REPO_ROOT / "results" / "validation" / "kraken2" / "custom_db"
 LICENSE_SRC = Path(__file__).resolve().parent / "LICENSE_CC-BY-4.0.txt"
 
 PAPER_TITLE = ("The Rub' al-Khali Pangenome Reference: cultured bacterial genomes, "
@@ -72,7 +72,7 @@ EXPECTED_GRAPHS = 61
 
 # Files and directories this script owns inside deposit/
 OWNED_FILES = ("genomes.tsv", "sites_environments.tsv", "cultures.tsv",
-               "drep_clusters.tsv", "DATA_DICTIONARY.tsv", "LICENSE",
+               "drep_clusters.tsv", "metagenome_libraries.tsv", "DATA_DICTIONARY.tsv", "LICENSE",
                "MANIFEST.tsv", "README.md", "UPLOAD_MANIFEST.txt")
 OWNED_DIRS = ("knowledge_graph", "pangenome_graphs", "kraken2_reference")
 
@@ -430,6 +430,28 @@ def build_drep_clusters_tsv() -> list[dict]:
     return out
 
 
+LIBRARY_COLS = ["library_id", "ena_study", "ena_biosample", "ena_experiment", "ena_run", "n_runs",
+                "instrument_model", "library_kit", "sampling_trip", "classification_test_set", "note"]
+EXPECTED_LIBRARIES = 551
+EXPECTED_TEST_LIBRARIES = 550
+
+
+def build_metagenome_libraries_tsv() -> list[dict]:
+    """The 551 soil metagenome libraries of the read-classification benchmark with their ENA
+    accessions (study PRJEB125153) and the test-set flag; source data/metadata/wgs_libraries.tsv."""
+    rows = read_tsv(REPO_ROOT / "data" / "metadata" / "wgs_libraries.tsv")
+    if len(rows) != EXPECTED_LIBRARIES:
+        raise ValueError(f"wgs_libraries.tsv has {len(rows)} rows, expected {EXPECTED_LIBRARIES}")
+    n_test = sum(r["classification_test_set"] == "1" for r in rows)
+    if n_test != EXPECTED_TEST_LIBRARIES:
+        raise ValueError(f"{n_test} test-set libraries, expected {EXPECTED_TEST_LIBRARIES}")
+    if list(rows[0].keys()) != LIBRARY_COLS:
+        raise ValueError(f"wgs_libraries.tsv columns {list(rows[0].keys())} != {LIBRARY_COLS}")
+    rows.sort(key=lambda r: r["library_id"])
+    write_tsv(DEPOSIT_DIR / "metagenome_libraries.tsv", rows, LIBRARY_COLS)
+    return rows
+
+
 def stage_knowledge_graph() -> dict:
     """Copy KG TTL files, ShEx shapes, IRI registry and schema PDF into
     deposit/knowledge_graph/ and count what they contain with rdflib."""
@@ -461,6 +483,17 @@ def stage_knowledge_graph() -> dict:
     for src in shex_files:
         shutil.copy2(src, shex_dst / src.name)
 
+    # Archived validation evidence: shape maps, conformance / reasoner / profile / query logs
+    # and the competency results, written by kg/validation/run_all.sh.
+    reports_src = REPO_ROOT / "kg" / "validation" / "reports"
+    report_files = sorted(p for p in reports_src.iterdir() if p.is_file()) if reports_src.is_dir() else []
+    if not report_files:
+        raise FileNotFoundError(f"no validation reports in {reports_src}; run kg/validation/run_all.sh")
+    val_dst = dst / "validation"
+    val_dst.mkdir()
+    for src in report_files:
+        shutil.copy2(src, val_dst / src.name)
+
     tbox = rdflib.Graph().parse(REPO_ROOT / "kg" / "output" / "rakpr_tbox.ttl", format="turtle")
     return {
         "per_module": per_module,
@@ -470,7 +503,8 @@ def stage_knowledge_graph() -> dict:
         "object_properties": len(set(tbox.subjects(RDF.type, OWL.ObjectProperty))),
         "datatype_properties": len(set(tbox.subjects(RDF.type, OWL.DatatypeProperty))),
         "n_shex": len(shex_files),
-        "n_files": len(KG_MODULES) + 2 + len(shex_files),
+        "n_reports": len(report_files),
+        "n_files": len(KG_MODULES) + 2 + len(shex_files) + len(report_files),
     }
 
 
@@ -711,6 +745,17 @@ DICTIONARY = [
     ("drep_clusters.tsv", "representative_genome_id", "string", "dRep representative genome (genomes.tsv genome_id)"),
     ("drep_clusters.tsv", "n_members", "integer", "Number of catalogue genomes in the cluster"),
     ("drep_clusters.tsv", "member_genome_ids", "string", "Member genome identifiers, comma-separated, sorted"),
+    ("metagenome_libraries.tsv", "library_id", "string", "Soil metagenome library identifier (the sample column of the Kraken2 benchmark tables)"),
+    ("metagenome_libraries.tsv", "ena_study", "string", "ENA study of the reads (PRJEB125153)"),
+    ("metagenome_libraries.tsv", "ena_biosample", "string", "ENA BioSample of the soil sample (ERS)"),
+    ("metagenome_libraries.tsv", "ena_experiment", "string", "ENA experiment accession(s) (ERX); two values separated by ';' where a library was sequenced twice"),
+    ("metagenome_libraries.tsv", "ena_run", "string", "ENA run accession(s) (ERR), in the same order as ena_experiment"),
+    ("metagenome_libraries.tsv", "n_runs", "integer", "Number of sequencing runs deposited for the library"),
+    ("metagenome_libraries.tsv", "instrument_model", "string", "Illumina instrument model(s) as registered at ENA"),
+    ("metagenome_libraries.tsv", "library_kit", "string", "Library preparation kit(s) as registered at ENA"),
+    ("metagenome_libraries.tsv", "sampling_trip", "string", "Sampling campaign of the soil sample (trip1, trip2, trip3)"),
+    ("metagenome_libraries.tsv", "classification_test_set", "integer", "1 if the library is in the 550-library test set of the read-classification benchmark, 0 otherwise"),
+    ("metagenome_libraries.tsv", "note", "string", "Reason for exclusion from the test set (empty for the 550 test libraries)"),
     ("pangenome_graphs/cluster_index.tsv", "cluster_id", "string", "Species cluster with a pangenome graph (three or more members)"),
     ("pangenome_graphs/cluster_index.tsv", "secondary_cluster", "string", "dRep secondary cluster identifier"),
     ("pangenome_graphs/cluster_index.tsv", "n_members", "integer", "Number of genomes in the graph"),
@@ -868,6 +913,13 @@ One row per dRep 95 % ANI species cluster: `cluster_id` (`SC_NNN`), the raw dRep
 secondary-cluster identifier, the representative genome, the member count and
 the comma-separated member list.
 
+### `metagenome_libraries.tsv` — {c['libraries']} rows
+
+The soil metagenome libraries of the read-classification benchmark, ENA study
+PRJEB125153: BioSample, experiment and run accessions, instrument and library
+kit, sampling campaign, and the test-set flag ({c['test_libraries']} libraries in
+the benchmark; the excluded library carries the reason in `note`).
+
 ---
 
 ## `knowledge_graph/` — RAK-PR knowledge graph
@@ -888,6 +940,7 @@ graph without IRI collisions.
 | `rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC, GTDB-Tk and NCBI Taxonomy assertions | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
 | `rakpr_drep_clusters.ttl` | {c['clusters']} species clusters with {c['genomes']} member links | {fmt(kg['per_module']['rakpr_drep_clusters.ttl'])} |
 | `shex/*.shex` | {kg['n_shex']} ShEx shape files, one per module plus the study individual | |
+| `validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and results | |
 | `IRI_REGISTRY.md` | Per-entity IRI allocation table | |
 | `RAKPR_KG_schema.pdf` | Schema reference: classes, properties, process chains, SPARQL examples | |
 
@@ -968,6 +1021,7 @@ def main() -> int:
     env = build_sites_environments_tsv()
     cultures, dna = build_cultures_tsv()
     clusters = build_drep_clusters_tsv()
+    libraries = build_metagenome_libraries_tsv()
 
     kg = stage_knowledge_graph()
     pg = stage_pangenome_graphs()
@@ -978,6 +1032,7 @@ def main() -> int:
         "sites_environments.tsv": ENV_COLS,
         "cultures.tsv": CULTURE_COLS,
         "drep_clusters.tsv": CLUSTER_COLS,
+        "metagenome_libraries.tsv": LIBRARY_COLS,
         "pangenome_graphs/cluster_index.tsv":
             list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "cluster_index.tsv", strip_cr=False)[0].keys()),
         "pangenome_graphs/graph_stats.tsv":
@@ -992,6 +1047,8 @@ def main() -> int:
         "env_samples": len(env),
         "cultures": len(cultures),
         "clusters": len(clusters),
+        "libraries": len(libraries),
+        "test_libraries": sum(r["classification_test_set"] == "1" for r in libraries),
         "tracks": Counter(g["cultivation_track"] for g in genomes),
         "tiers": Counter(g["quality_tier"] for g in genomes),
         "culture_tracks": Counter(r["cultivation_track"] for r in cultures),

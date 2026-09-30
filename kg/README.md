@@ -16,7 +16,7 @@ same SIO upper ontology, same `rak:` namespace — but as independent Turtle fil
 | `obo:` | `http://purl.obolibrary.org/obo/` (MicrO, PATO, UO, NCBITaxon terms) |
 
 RAK-PR classes occupy `RAK_0001000`–`RAK_0001099`, properties `RAK_2000200`–`RAK_2000299`.
-The companion KG (TBox v2.0.6) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
+The companion KG (TBox v2.0.7) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
 properties up to `RAK_2000098`; `kg/validation/merge_gate.sh` checks the two sides never overlap.
 
 ---
@@ -67,7 +67,7 @@ conda activate kg
 
 Validation tooling lives in `kg/validation/` (see its README): Apache Jena 4.10 ShEx
 (Java 17+, `JAVA_HOME` in `config.sh`) primed once with `groovy kg/validation/fetch_shex_jars.groovy`,
-and ROBOT 1.9.10 (`kg/validation/robot.jar`, gitignored, from
+and ROBOT 1.9.10 (`kg/validation/robot.jar`, from
 https://github.com/ontodev/robot/releases/download/v1.9.10/robot.jar).
 
 ---
@@ -104,7 +104,7 @@ bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1
 bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
 
-Expected: 82,280 triples, 11,866 individuals, 11,820 shape-mapped and conformant, ELK consistent
+Expected: 82,283 triples, 11,867 individuals, 11,820 shape-mapped and conformant, ELK consistent
 (details in `kg/validation/README.md`).
 
 ### Merge for Zenodo deposit
