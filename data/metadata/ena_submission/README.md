@@ -27,3 +27,8 @@ variable; `webin-cli.jar` (from ENA) sits at the repository root.
 `reads_runs.tsv` (runs), `assemblies.tsv` (349 primary assemblies), `mags.tsv` (543 bins),
 `cultures_ena.tsv` and `env_samples_ena.tsv` (BioSamples), `binned_biosamples.tsv`,
 `taxon_registration.tsv` and `taxids_received.tsv` (64 new taxids), `biosample_taxon_updates.tsv`.
+
+`COVERAGE` in `assemblies.tsv` and `mags.tsv` is the length-weighted mean depth of the sample's own reads mapped to its
+assembly with minimap2 2.24: from `samtools coverage` 1.16.1 (hifiasm and pilot assemblies and their bins; per-contig
+tables in `coverage/`, gitignored) or from the MetaBAT2 depth file of the binning run (main-stage enrichment assemblies and
+their bins). The mapping scripts were not kept; the Slurm logs of 30 April 2026 are in `logs/`.

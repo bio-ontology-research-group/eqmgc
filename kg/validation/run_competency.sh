@@ -77,7 +77,9 @@ FAILED=0
 for q in "$QUERIES"/*.rq; do
     name=$(basename "$q" .rq)
     out="$RESULTS/$name.tsv"
-    java -jar "$ROBOT" query --input "$MERGED" --query "$q" "$out" >/dev/null 2>&1
+    rm -f "$out"                        # never score a stale result if the query fails
+    java -jar "$ROBOT" query --input "$MERGED" --query "$q" "$out" 2>> "logs/kg/cq_errors.log" || true
+    [ -s "$out" ] || { printf "%-36s %8s %8s %-22s %s\n" "$name" 0 "?" "-" "FAIL (query error, see logs/kg/cq_errors.log)"; FAILED=$((FAILED + 1)); continue; }
     rows=$(( $(wc -l < "$out") - 1 ))   # subtract 1 for the TSV header
     expected=$(sed -n 's/^# *expected_rows: *\([0-9]*\).*/\1/p' "$q" | head -1)
     sumspec=$(sed -n 's/^# *expected_sum: *\([^ ]*\).*/\1/p' "$q" | head -1)

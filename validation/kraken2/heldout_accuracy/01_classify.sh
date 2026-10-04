@@ -35,6 +35,8 @@ OUT="results/validation/kraken2/heldout_accuracy"
 EQ_DB="results/validation/kraken2/custom_db"
 THREADS="${SLURM_CPUS_PER_TASK:-16}"
 mkdir -p "$W" "$OUT" logs/kraken2
+[ -r "$KRAKEN2_DB/taxo.k2d" ] || { echo "GTDB index not readable: $KRAKEN2_DB"; exit 1; }
+[ -r "$EQ_DB/taxo.k2d" ] || { echo "representative index not readable: $EQ_DB"; exit 1; }
 
 if [ -z "$LIST" ]; then
     LIST="$W/readsets.txt"

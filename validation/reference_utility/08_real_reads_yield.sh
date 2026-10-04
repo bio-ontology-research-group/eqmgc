@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=ru_real
-#SBATCH --output=logs/reference_utility/real_%j.out
-#SBATCH --error=logs/reference_utility/real_%j.err
+#SBATCH --output=logs/reference_utility/real_%A_%a.out
+#SBATCH --error=logs/reference_utility/real_%A_%a.err
 #SBATCH --partition=largemem
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=2900G
@@ -13,33 +13,51 @@
 # (primary alignment, identity >= 0.90, aligned fraction >= 0.90). Read origins are unknown, so this
 # is yield, not accuracy. No alignment file is kept.
 #
-# Usage:  sbatch validation/reference_utility/08_real_reads_yield.sh external|supplemented
+# Two stages. The subsampling is one array task per library on ordinary nodes; the mapping needs the
+# whole reference in memory (large-memory node) and concatenates the per-library subsamples once.
+#
+# Usage:  sbatch --array=1-551 --partition=batch --cpus-per-task=2 --mem=4G --time=03:00:00 \
+#             validation/reference_utility/08_real_reads_yield.sh subsample
+#         sbatch validation/reference_utility/08_real_reads_yield.sh external|supplemented
 # Reads:  $READS_DIR/<ID>_R{1,2}.fastq.gz for the IDs in validation/kraken2/cohort_551.txt
 #         $WORK_DIR/reference_utility_work/<arm>_ref.fa.gz
-# Writes: $WORK_DIR/reference_utility_work/real_R{1,2}.fq.gz      (shared subsample, built once)
-#         results/validation/reference_utility/<arm>.real_yield.tsv  (library, reads, accepted, accepted_bases)
+# Writes: $WORK_DIR/reference_utility_work/real/<ID>_R{1,2}.fq.gz        (per-library subsample)
+#         $WORK_DIR/reference_utility_work/real_R{1,2}.fq.gz             (concatenation, shared by both arms)
+#         results/validation/reference_utility/<arm>.real_yield.tsv       (library, reads mapped, accepted, accepted_bases)
+# Idempotent: existing subsamples and the concatenation are reused.
 
 set -euo pipefail
 source "${BASE_DIR:-.}/config.sh"
 source "$CONDA_BASE/etc/profile.d/conda.sh"
 conda activate mapping
 cd "$BASE_DIR"
-ARM="${1:?external|supplemented}"
+MODE="${1:?subsample|external|supplemented}"
 W="$WORK_DIR/reference_utility_work"
 OUT="results/validation/reference_utility"
-REF="$W/${ARM}_ref.fa.gz"
-T="${SLURM_CPUS_PER_TASK:-64}"
+LIBS="validation/kraken2/cohort_551.txt"
 N=1000000
-mkdir -p logs/reference_utility "$OUT"
+mkdir -p logs/reference_utility "$OUT" "$W/real"
 
-if [ ! -s "$W/real_R1.fq.gz" ]; then
-    echo "$(date) subsampling $N pairs per library"
-    : > "$W/real_R1.fq.gz"; : > "$W/real_R2.fq.gz"
-    while read -r ID; do
-        for k in 1 2; do
-            seqtk sample -s42 "$READS_DIR/${ID}_R$k.fastq.gz" "$N" | awk -v p="$ID" 'NR%4==1 {sub(/^@/, "@" p "|")} {print}' | gzip -c >> "$W/real_R$k.fq.gz"
-        done
-    done < validation/kraken2/cohort_551.txt
+if [ "$MODE" = "subsample" ]; then
+    ID=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$LIBS")
+    [ -s "$W/real/${ID}_R2.fq.gz" ] && { echo "$ID: exists"; exit 0; }
+    for k in 1 2; do
+        seqtk sample -s42 "$READS_DIR/${ID}_R$k.fastq.gz" "$N" | awk -v p="$ID" 'NR%4==1 {sub(/^@/, "@" p "|")} {print}' | gzip -c > "$W/real/${ID}_R$k.fq.gz.tmp"
+        mv "$W/real/${ID}_R$k.fq.gz.tmp" "$W/real/${ID}_R$k.fq.gz"
+    done
+    echo "$ID: $(( $(zcat "$W/real/${ID}_R1.fq.gz" | wc -l) / 4 )) pairs"
+    exit 0
+fi
+
+ARM="$MODE"; REF="$W/${ARM}_ref.fa.gz"; T="${SLURM_CPUS_PER_TASK:-64}"
+MISSING=$(while read -r ID; do [ -s "$W/real/${ID}_R2.fq.gz" ] || echo "$ID"; done < "$LIBS" | wc -l)
+[ "$MISSING" -eq 0 ] || { echo "$MISSING libraries without a subsample: run the subsample array first"; exit 1; }
+if [ ! -s "$W/real_R2.fq.gz" ]; then
+    echo "$(date) concatenating $(wc -l < "$LIBS") subsamples"
+    for k in 1 2; do
+        while read -r ID; do cat "$W/real/${ID}_R$k.fq.gz"; done < "$LIBS" > "$W/real_R$k.fq.gz.tmp"
+        mv "$W/real_R$k.fq.gz.tmp" "$W/real_R$k.fq.gz"
+    done
 fi
 
 echo "$(date) mapping to $ARM"

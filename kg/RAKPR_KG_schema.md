@@ -146,7 +146,7 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `RAK_0001007` | CheckM2 completeness measurement value | `RAK_0001025` |  |
 | `RAK_0001008` | genome contamination measurement value | `sio:SIO_000070` |  |
 | `RAK_0001009` | BUSCO completeness measurement value | `RAK_0001025` |  |
-| `RAK_0001016` | mean depth of coverage | `sio:SIO_001109` | Length-weighted mean of per-contig read depth (fold, ×). Computed as sum(depth_i × length_i) / sum(length_i) from samtools coverage `meandepth` (hifiasm/MAGs) or Flye `cov.` column (enrichment Flye). Stored as a direct hasAttribute on the genome assembly / MAG, NOT as output of QC process. |
+| `RAK_0001016` | mean depth of coverage | `sio:SIO_001109` | Length-weighted mean of per-contig read depth (fold, ×) from the sample's own reads mapped to its assembly with minimap2. Computed as sum(depth_i × length_i) / sum(length_i) from samtools coverage `meandepth` (hifiasm and pilot assemblies, and their bins) or the MetaBAT2 depth file `totalAvgDepth` (main-stage enrichment assemblies and their bins). Stored as a direct hasAttribute on the genome assembly / MAG, NOT as output of QC process. |
 | `RAK_0001010` | dRep species cluster | `sio:SIO_000616` |  |
 | `RAK_0001027` | genome completeness quality | `obo:PATO_0001470` | Quality of a genome representing the proportion of the expected gene set that is present (SIO measurement pattern). Attribute of the genome (RAK_0001003) or MAG (RAK_0001004); measured by tools like CheckM2 or BUSCO. Parent class for tool-specific subclasses. |
 | `RAK_0001028` | CheckM2 completeness quality | `RAK_0001027` | Quality measured by CheckM2 using bacterial single-copy markers. Distinct quality from BUSCO completeness — same genome can have different values from each tool because they use different reference gene sets. |
@@ -471,7 +471,7 @@ Source: `assemblies.tsv` (ASSEMBLY_TYPE column determines path).
 |----------|----|-------|
 | `sio:SIO_000230` | AssemblyProcess | hasInput → FASTQ dataset(s) (`RAK_0000063`) |
 | `sio:SIO_000229` | AssemblyProcess | hasOutput → assembly (`RAK_0001003` or `RAK_0001017`) |
-| `sio:SIO_000339` | AssemblyProcess | isSpecifiedBy → `RAK_S000001` (Flye 2.9.5; 146 assemblies) or `RAK_S000002` (hifiasm 0.25.0; 202 assemblies, all from ONT reads) |
+| `sio:SIO_000339` | AssemblyProcess | isSpecifiedBy → `RAK_S000001` (Flye 2.9.5; 123 main-stage enrichment assemblies), `RAK_S000007` (Flye 2.9.1; 23 pilot-stage enrichment assemblies, 15 ONT and 8 PacBio) or `RAK_S000002` (hifiasm 0.25.0; 202 assemblies, all from ONT reads) |
 | `sio:SIO_000230` | BinningProcess | hasInput → metagenome assembly (`RAK_0001017`) |
 | `sio:SIO_000229` | BinningProcess | hasOutput → MAG(s) (`RAK_0001004`) |
 | `sio:SIO_000339` | BinningProcess | isSpecifiedBy → `RAK_S000003` (MetaBat2) |
@@ -496,7 +496,7 @@ Metagenome assemblies (`RAK_0001017`) are not QC targets.
 | `sio:SIO_000229` | hasOutput → QC value nodes (`RAK_4100001+`, `RAK_4101001+`, `RAK_4102001+`) |
 | `sio:SIO_000339` | isSpecifiedBy → `RAK_S000004` (CheckM2), `RAK_S000005` (BUSCO) |
 
-Mean depth of coverage (`RAK_0001016`, `RAK_4103001+`) is a **direct attribute on the genome/MAG individual** — not an output of the QC process. The class is parented under `sio:SIO_001109` (mean) because the value is a length-weighted mean of per-contig read depth — a computed statistic, not a measurement. Source: `COVERAGE` column in `assemblies.tsv` (isolates) / `mags.tsv` (MAGs); each value computed as `sum(depth_i × length_i) / sum(length_i)` from samtools `meandepth` or Flye `cov.`. Linked via `sio:SIO_000008` (hasAttribute) on the genome/MAG; `sio:SIO_000011` (isAttributeOf) on the value. Numeric stored via `rak:RAK_2000206` (`hasMeanDepthOfCoverage`, `xsd:double`, fold ×).
+Mean depth of coverage (`RAK_0001016`, `RAK_4103001+`) is a **direct attribute on the genome/MAG individual** — not an output of the QC process. The class is parented under `sio:SIO_001109` (mean) because the value is a length-weighted mean of per-contig read depth — a computed statistic, not a measurement. Source: `COVERAGE` column in `assemblies.tsv` (isolates) / `mags.tsv` (MAGs); each value computed as `sum(depth_i × length_i) / sum(length_i)` from the sample's own reads mapped to its assembly with minimap2, summarized with samtools `meandepth` (hifiasm and pilot assemblies, 177 MAGs) or the MetaBAT2 depth file (main-stage enrichment assemblies, 366 MAGs). Linked via `sio:SIO_000008` (hasAttribute) on the genome/MAG; `sio:SIO_000011` (isAttributeOf) on the value. Numeric stored via `rak:RAK_2000206` (`hasMeanDepthOfCoverage`, `xsd:double`, fold ×).
 
 ## Taxonomy assignment
 

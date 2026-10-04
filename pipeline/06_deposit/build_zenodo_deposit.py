@@ -246,6 +246,9 @@ GENOME_COLS = [
     "checkm2_completeness", "checkm2_contamination",
     "busco_complete", "busco_duplicated",
     "has_16S", "has_23S", "has_5S", "n_trnas", "n_trna_aa",
+    "n_contigs", "n_circular_contigs",
+    "fulllength_protein_fraction",
+    "gunc_clade_separation_score", "gunc_pass",
     "gtdb_taxonomy", "drep_species_cluster", "is_representative",
     "ena_biosample_accession", "ena_run_accession", "ena_assembly_accession",
 ]
@@ -261,6 +264,21 @@ def build_genomes_tsv() -> list[dict]:
     culture_env, _ = load_culture_to_env_and_site()
     rep_set = set(c2r.values())
     catalogue_ids = load_catalogue_ids()
+    # consensus-error check (validation/genome_quality/): fraction of proteins at >= 90 % of their best hit's length
+    fl_path = REPO_ROOT / "validation" / "genome_quality" / "fulllength_per_genome.tsv"
+    if not fl_path.exists():
+        raise FileNotFoundError(f"missing {fl_path}; run validation/genome_quality/03_score.py")
+    full_length = {r["genome_id"]: r["frac_full_length"] for r in read_tsv(fl_path)}
+    # circularization criteria (validation/genome_quality/05_topology.py): contig count and assembler circular flags
+    topo_path = REPO_ROOT / "validation" / "genome_quality" / "topology_per_genome.tsv"
+    if not topo_path.exists():
+        raise FileNotFoundError(f"missing {topo_path}; run validation/genome_quality/05_topology.py")
+    topology = {r["genome_id"]: r for r in read_tsv(topo_path)}
+    # chimerism check (validation/genome_quality/07_gunc_summary.py)
+    gunc_path = REPO_ROOT / "validation" / "genome_quality" / "gunc_per_genome.tsv"
+    if not gunc_path.exists():
+        raise FileNotFoundError(f"missing {gunc_path}; run validation/genome_quality/07_gunc_summary.py")
+    gunc = {r["genome_id"]: r for r in read_tsv(gunc_path)}
 
     out = []
     n_env_resolved = 0
@@ -284,6 +302,11 @@ def build_genomes_tsv() -> list[dict]:
             "parent_environmental_sample": env_sample,
             "drep_species_cluster": sc_id,
             "is_representative": "true" if gid in rep_set else "false",
+            "fulllength_protein_fraction": full_length.get(gid, ""),
+            "n_contigs": topology[gid]["n_contigs"],
+            "n_circular_contigs": topology[gid]["n_circular_contigs"],
+            "gunc_clade_separation_score": gunc[gid]["clade_separation_score"],
+            "gunc_pass": "true" if gunc[gid]["pass.GUNC"] == "True" else "false",
             "ena_biosample_accession": accessions.get("ena_biosample_accession", ""),
             "ena_run_accession": accessions.get("ena_run_accession", ""),
             "ena_assembly_accession": accessions.get("ena_assembly_accession", ""),
@@ -703,6 +726,11 @@ DICTIONARY = [
     ("genomes.tsv", "has_5S", "0/1", "5S rRNA gene detected by barrnap v0.9"),
     ("genomes.tsv", "n_trnas", "integer", "tRNA genes predicted by tRNAscan-SE v2.0.12 (all isotypes)"),
     ("genomes.tsv", "n_trna_aa", "integer", "Standard amino acids (of 20) with at least one predicted tRNA; fMet counts as Met and Ile2 as Ile; the MIMAG tRNA criterion is n_trna_aa >= 18"),
+    ("genomes.tsv", "n_contigs", "integer", "Number of contigs in the deposited genome"),
+    ("genomes.tsv", "n_circular_contigs", "integer", "Contigs the assembler reported as circular (hifiasm contig-name suffix c; Flye assembly_info circ. = Y); a closed circular genome has n_contigs = 1 and n_circular_contigs = 1"),
+    ("genomes.tsv", "fulllength_protein_fraction", "float", "Consensus-error check: fraction of Bakta-predicted proteins whose length is at least 90 % of their best DIAMOND hit in the UniRef90-based protein clusters of Bakta 6.0 (Watson and Warr 2019 criterion); low values indicate frameshift errors in the consensus"),
+    ("genomes.tsv", "gunc_clade_separation_score", "float", "Chimerism check: GUNC v1.0.6 maximum clade separation score against proGenomes 2.1 (0 = all contigs assigned to one lineage)"),
+    ("genomes.tsv", "gunc_pass", "true/false", "GUNC verdict: false when the clade separation score exceeds 0.45 with a contamination portion above 0.05 at any taxonomic level"),
     ("genomes.tsv", "gtdb_taxonomy", "string", "GTDB-Tk v2.6.1 lineage against GTDB release 226 (d__;p__;c__;o__;f__;g__;s__)"),
     ("genomes.tsv", "drep_species_cluster", "string", "dRep v3.6.2 95% ANI species cluster (SC_001 to SC_171; join key into drep_clusters.tsv cluster_id)"),
     ("genomes.tsv", "is_representative", "true/false", "Genome is the dRep representative of its species cluster"),

@@ -1,10 +1,20 @@
-# Genome quality — consensus-error check
+# Genome quality — consensus error, circularization, chimerism
 
-The assemblies were not polished after hifiasm or Flye (Methods §2.4). The marker-based QC (CheckM2,
-BUSCO) does not detect the frameshift errors an unpolished long-read consensus can leave, so this test
-applies the full-length protein criterion (IDEEL, Watson & Warr 2019): take the best hit of every
-predicted protein in a protein reference and count the fraction whose length is at least 90 % of the
-hit. Frameshifts truncate proteins and lower that fraction.
+Three checks of the 722 catalogue genomes beyond the marker-based QC (CheckM2, BUSCO) of the pipeline.
+
+**Consensus error.** The assemblies were not polished after hifiasm or Flye (Methods §2.4), and marker
+completeness does not detect the frameshift errors an unpolished long-read consensus can leave. The
+full-length protein criterion (IDEEL, Watson & Warr 2019) does: take the best hit of every predicted
+protein in a protein reference and count the fraction whose length is at least 90 % of the hit.
+
+**Circularization.** A genome is closed when it is one contig that the assembler reported as circular
+(hifiasm contig-name suffix `c`; Flye `circ.` column of `assembly_info.txt`); bins inherit the flags of
+their contigs. The ENA chromosome lists of the single-contig single-organism assemblies must agree.
+
+**Chimerism.** GUNC 1.0.6 (Orakov et al. 2021) calls genes with Prodigal, maps them to the proGenomes 2.1
+clades and scores how far the contigs of a genome separate into distinct lineages (clade separation
+score); a genome fails at CSS > 0.45 with a contamination portion above 0.05. GUNC needs the contig of
+every gene, which Bakta locus tags do not carry, so it runs on the genome FASTA, not on the step-1 proteomes.
 
 ## Steps
 
@@ -13,16 +23,74 @@ hit. Frameshifts truncate proteins and lower that fraction.
 | 1 | `bash 01_collect_proteomes.sh` | links the existing Bakta protein predictions of the 722 genomes (annotation tree of the project data) |
 | 2 | `sbatch 02_diamond_fulllength.sh` | DIAMOND 2.1.16 blastp, sensitive, best hit vs the UniRef90-based protein sequence clusters of Bakta 6.0 |
 | 3 | `python3 03_score.py` | per-genome fraction of full-length proteins; summary by quality tier, cultivation track and assembler |
+| 4 | `sbatch 04_gtdb_control.sh` | the same measure on the GTDB r226 representative of each species shared with the catalogue (Prodigal proteins) |
+| 5 | `python3 05_topology.py` | contig count and circular-contig count per genome from the assembler flags; checks the ENA chromosome lists |
+| 6 | `bash 06_gunc.sh download`, then `sbatch 06_gunc.sh` | GUNC database (13 GB, deleted after step 7), then GUNC on every genome FASTA |
+| 7 | `python3 07_gunc_summary.py` | per-genome GUNC table and pass rates by tier and deposit type |
 
-Intermediates in `$WORK_DIR/genome_quality_work/` (proteins, hits), deleted after step 3.
+Intermediates in `$WORK_DIR/genome_quality_work/` (proteins, hits, GUNC database and outputs), deleted once the tables below are tracked.
 
 ## Outputs
 
 | path | content |
 |---|---|
 | `fulllength_per_genome.tsv` (here, tracked; also in results) | genome, tier, track, assembler, proteins, with hit, full-length, fractions |
-| `results/validation/genome_quality/summary.md` | medians and ranges per group |
+| `gtdb_controls.tsv`, `gtdb_controls_fulllength.tsv` | the 111 control genomes and their fractions |
+| `topology_per_genome.tsv` | genome, assembler, n_contigs, n_circular_contigs, topology |
+| `gunc_per_genome.tsv` | genome, tier, deposit type, GUNC clade separation score, contamination portion, pass |
+| `results/validation/genome_quality/summary.md` | medians and ranges per group (consensus error) |
 
-## Results
+## Results: circularization (2026-10-01)
 
-Pending.
+| | closed (one circular contig) | one linear contig | several contigs |
+|---|---|---|---|
+| single-organism assemblies (179) | 52 | 20 | 107 |
+| bins (543) | 218 | 64 | 261 |
+| all (722) | 270 | 84 | 368 |
+
+All 72 ENA chromosome lists agree with the assembler flags. Of the 368 fragmented genomes, 19 have every
+contig circular and 137 at least one.
+
+## Results: chimerism (2026-10-01, GUNC 1.0.6, proGenomes 2.1, Prodigal gene calls)
+
+| | n | pass | flagged |
+|---|---|---|---|
+| single-organism assemblies | 179 | 171 | 8 |
+| bins | 543 | 539 | 4 |
+| all | 722 | 710 (98.3 %) | 12 |
+
+Median clade separation score 0 (573 genomes resolve at kingdom level, no separation); 28 genomes
+above 0.3. Flagged, with the discordant portion of genes: MR59-77, MR59-83, MR60-9, S2_4, S2_6, P-G.2,
+NaB-G.22 at 3 to 4 %; MR59-32, MO-G.16, NaB-G.50 at 6 to 9 %; MR59-1 (26 %) and MR60-6 (21 %). CheckM2
+contamination is below 5 % in all but MO-G.16 (8.8 %), so these are lineage-discordant contigs that the
+marker-based measure does not see. Per-genome scores: `gunc_per_genome.tsv`; the deposit genome table
+carries `gunc_clade_separation_score` and `gunc_pass`. Reference representation (median 0.89, four
+genomes below 0.5) is adequate for the test across the catalogue.
+
+## Results (2026-10-01, 722 genomes, Bakta proteomes vs Bakta 6.0 PSC / UniRef90, DIAMOND 2.1.16 sensitive)
+
+| group | n | median full-length fraction | min | max |
+|---|---|---|---|---|
+| HQ | 521 | 0.943 | 0.685 | 0.982 |
+| NC | 4 | 0.920 | 0.906 | 0.973 |
+| MQ | 197 | 0.853 | 0.552 | 0.982 |
+| hifiasm 0.25.0 | 202 | 0.944 | | |
+| Flye 2.9.5 | 343 | 0.926 | | |
+| Flye 2.9.1 | 177 | 0.943 | | |
+
+94 % of HQ genomes are at or above 0.90, the range reported for polished isolate assemblies; HQ
+single-organism assemblies (0.942, n = 164) and HQ bins (0.945, n = 357) do not differ, nor do the
+assemblers. The fraction depends on read depth, not on the tool: median 0.863 below 20x (n = 209),
+0.944 to 0.947 above 20x (n = 513); Spearman rho with coverage 0.46, with CheckM2 completeness 0.36.
+The ten lowest values (0.55 to 0.62) are all MQ enrichment bins with 52 to 84 % completeness and a
+median depth of 4.3x. All stratified figures are recomputed by `03_score.py` into `summary.md`. Reading: the unpolished consensus of well-covered genomes carries no detectable
+frameshift burden; residual errors concentrate in low-depth MQ bins, which the tier already flags.
+Lineage novelty does not drive it: HQ genomes in GTDB-matched clusters 0.943 (n = 426) vs unmatched
+0.947 (n = 95); MQ 0.851 vs 0.855. Per-genome values: `fulllength_per_genome.tsv`.
+
+Control (step 4, 2026-10-01): the GTDB r226 representative genome of each of the 111 species shared
+with the catalogue, Prodigal 2.6.3 proteins, same search: median 0.951, range 0.682 to 0.988, 88 % at
+or above 0.90 (`gtdb_controls_fulllength.tsv`, tracked here). The RAK-PR HQ median (0.943, 94 % at or
+above 0.90) is therefore within the range of public reference assemblies of the same species; the
+measure itself varies between references (an *Escherichia coli* representative scores 0.78), which is
+why the control, not a literature range, is the comparison.

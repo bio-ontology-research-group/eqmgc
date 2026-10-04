@@ -63,6 +63,13 @@ python3 validation/kraken2/11_finalize_breakdown.py
 
 Each array script also runs for one library without SLURM: `bash <script> <line number>`.
 
+## Held-out classification accuracy
+
+`heldout_accuracy/` classifies simulated reads of known origin (the 49 held-out genomes of the
+reference-utility test, three seeds) against the same two databases and applies the same merge rule,
+scoring every read against its true species and genus. It supplies the accuracy result this benchmark
+cannot (see its README).
+
 ## Versions and index identity
 
 `envs/kraken2.yml`: Kraken2 2.1.3 (the published run used the IBEX module build of the same

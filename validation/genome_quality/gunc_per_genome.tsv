@@ -1,0 +1,723 @@
+genome_id	quality_tier	deposit_type	taxonomic_level	n_genes_called	n_genes_mapped	proportion_genes_retained_in_major_clades	clade_separation_score	contamination_portion	reference_representation_score	pass.GUNC	gtdb_taxonomy
+C-1.1	HQ	bin	kingdom	4257	4161	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+C-1.3	HQ	bin	kingdom	3238	3185	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-10.1	HQ	bin	kingdom	3546	3464	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Morganella;s__Morganella morganii
+C-10.2	HQ	bin	kingdom	4378	4221	1.0	0	0.0	0.84	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+C-10.4	HQ	bin	kingdom	5476	5381	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+C-10.5	MQ	bin	kingdom	3838	3686	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Brucella;s__Brucella sp006345815
+C-11.1	HQ	bin	kingdom	4889	4771	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+C-11.2	HQ	bin	kingdom	3548	3465	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Morganella;s__Morganella morganii
+C-12.1	HQ	bin	kingdom	4491	4300	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+C-12.2	MQ	bin	kingdom	4797	4651	1.0	0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+C-12.3	MQ	bin	kingdom	3963	3825	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Brucella;s__Brucella sp006345815
+C-12.4	HQ	bin	kingdom	4932	4747	1.0	0.0	0.0	0.73	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Lacrimispora;s__Lacrimispora amygdalina_A
+C-12.5	HQ	bin	kingdom	5477	5382	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+C-13.1	MQ	bin	family	4012	3937	0.95	0.19	0.04	0.86	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-13.2	HQ	bin	genus	3409	3316	0.89	0.06	0.02	0.68	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+C-14.1	HQ	bin	kingdom	4748	4602	1.0	0.0	0.0	0.74	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Lacrimispora;s__Lacrimispora amygdalina_A
+C-14.3	HQ	bin	kingdom	4491	4300	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+C-14.4	HQ	bin	order	4481	4345	0.98	0.04	0.06	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+C-15.2	MQ	bin	order	4407	4319	0.97	0.03	0.08	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Martelella;s__
+C-15.5	MQ	bin	order	3235	3124	0.98	0.06	0.07	0.78	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+C-15.6	HQ	bin	kingdom	4227	4158	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Aeromonas;s__Aeromonas veronii
+C-15.7	HQ	bin	kingdom	3547	3465	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Morganella;s__Morganella morganii
+C-16.1	HQ	bin	kingdom	5064	4906	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__Prescottella equi
+C-16.10	MQ	bin	kingdom	4951	4829	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-16.3	MQ	bin	order	2982	2898	0.98	0.05	0.08	0.81	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+C-16.6	HQ	bin	kingdom	2843	2754	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+C-16.9	HQ	bin	kingdom	4494	4300	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+C-17.1	HQ	bin	kingdom	3549	3466	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Morganella;s__Morganella morganii
+C-17.3	MQ	bin	order	4477	4308	0.98	0.08	0.06	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+C-18.1	HQ	bin	kingdom	4474	4289	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+C-18.2	MQ	bin	family	2324	2258	0.91	0.03	0.05	0.83	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+C-18.3	HQ	bin	order	4605	4428	0.98	0.05	0.06	0.79	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+C-18.5	MQ	bin	kingdom	4013	3881	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Brucella;s__Brucella sp006345815
+C-19.1	MQ	bin	kingdom	3871	3771	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-2.1	HQ	bin	kingdom	3236	3183	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-2.2	HQ	bin	kingdom	4343	4295	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E taetrolens
+C-2.3	MQ	bin	class	3083	2888	0.98	0.12	0.03	0.72	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Clostridium;s__
+C-2.4	HQ	bin	kingdom	5045	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-20.1	MQ	bin	order	4197	4051	0.98	0.03	0.05	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-20.3	MQ	bin	order	4029	3836	0.98	0.21	0.05	0.85	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Stappia;s__Stappia indica_A
+C-20.4	HQ	bin	kingdom	3237	3184	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-20.6	HQ	bin	kingdom	5047	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-21.1	HQ	bin	kingdom	3435	3041	1.0	0.0	0.0	0.5	True	d__Bacteria;p__Verrucomicrobiota;c__Verrucomicrobiia;o__Opitutales;f__Oceanipulchritudinaceae;g__;s__
+C-21.3	MQ	bin	genus	5190	4904	0.88	0.11	0.02	0.78	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-21.4	HQ	bin	kingdom	5044	4953	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-22.3	MQ	bin	kingdom	3227	3158	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis
+C-22.4	MQ	bin	kingdom	2838	2736	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-23.1	HQ	bin	genus	5349	5292	0.95	0.01	0.03	0.92	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Cupriavidus;s__Cupriavidus pauculus
+C-23.10	MQ	bin	family	3238	3000	0.71	0.18	0.06	0.43	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Rhodospirillaceae;g__;s__
+C-23.2	MQ	bin	family	4058	3963	0.95	0.35	0.02	0.86	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-23.3	HQ	bin	kingdom	3253	3191	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-23.4	MQ	bin	kingdom	2769	2642	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium aurum
+C-23.6	HQ	bin	genus	4573	4407	0.95	0.1	0.37	0.7	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_O;s__Paenibacillus_O pasadenensis
+C-23.8	HQ	bin	genus	3445	3336	0.89	0.05	0.02	0.68	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+C-23.9	HQ	bin	kingdom	4343	4294	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E taetrolens
+C-24.1	HQ	bin	kingdom	3877	3769	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Brucella;s__Brucella sp006345815
+C-24.2	HQ	bin	kingdom	4809	4721	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__Prescottella equi
+C-25.2	MQ	bin	kingdom	4636	4452	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+C-25.7	MQ	bin	genus	4160	4048	0.88	0.29	0.02	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-25.8	MQ	bin	kingdom	1989	1902	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001426925
+C-25.9	HQ	bin	kingdom	3248	3191	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-26.2	MQ	bin	kingdom	3553	3449	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-26.3	MQ	bin	family	4453	4203	0.94	0.29	0.03	0.82	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-27.1	HQ	bin	kingdom	3244	3185	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-27.12	HQ	bin	kingdom	3194	3023	1.0	0.0	0.0	0.59	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Rhodospirillaceae;g__;s__
+C-27.13	HQ	bin	kingdom	4343	4295	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E taetrolens
+C-27.2	HQ	bin	kingdom	5397	5342	1.0	0.0	0.0	0.96	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Cupriavidus;s__Cupriavidus pauculus
+C-27.4	HQ	bin	kingdom	2876	2790	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium aurum
+C-27.5	MQ	bin	order	3229	3121	0.97	0.03	0.04	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-27.7	MQ	bin	genus	3891	3686	0.93	0.11	0.41	0.67	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_O;s__Paenibacillus_O pasadenensis
+C-27.9	HQ	bin	genus	3425	3324	0.89	0.06	0.02	0.68	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+C-28.10	MQ	bin	order	2749	2669	0.98	0.02	0.03	0.88	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-28.5	HQ	bin	kingdom	3267	3086	1.0	0.0	0.0	0.59	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Rhodospirillaceae;g__;s__
+C-28.6	MQ	bin	kingdom	3354	3250	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-28.8	MQ	bin	kingdom	2829	2790	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+C-28.9	HQ	bin	kingdom	4343	4295	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E taetrolens
+C-29.1	HQ	bin	kingdom	5359	5307	1.0	0.0	0.0	0.96	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Cupriavidus;s__Cupriavidus pauculus
+C-29.3	HQ	bin	class	3987	3892	0.97	0.01	0.03	0.74	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Oceanimonas;s__
+C-29.4	MQ	bin	kingdom	2230	2114	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium aurum
+C-29.5	MQ	bin	order	4197	4062	0.98	0.29	0.04	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-29.7	HQ	bin	kingdom	3237	3182	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-29.8	MQ	bin	genus	3415	3308	0.92	0.19	0.05	0.69	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+C-3.1	HQ	bin	kingdom	4280	4198	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+C-3.2	MQ	bin	genus	4179	3954	0.78	0.33	0.04	0.6	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+C-3.5	MQ	bin	kingdom	3433	3293	1.0	0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+C-30.1	HQ	bin	kingdom	3869	3761	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Brucella;s__Brucella sp006345815
+C-30.2	MQ	bin	kingdom	3696	3617	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+C-30.3	MQ	bin	kingdom	3269	3181	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-30.4	MQ	bin	kingdom	2102	2026	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001426925
+C-30.5	MQ	bin	family	4011	3935	0.95	0.32	0.04	0.86	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+C-30.7	HQ	bin	genus	3297	3190	0.91	0.05	0.06	0.66	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+C-30.8	HQ	bin	kingdom	4004	3958	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Arthrobacter;s__
+C-4.2	HQ	bin	kingdom	4874	4755	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+C-4.4	MQ	bin	kingdom	1959	1920	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+C-4.5	HQ	bin	kingdom	5248	5136	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+C-5.7	HQ	bin	kingdom	4931	4738	1.0	0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+C-6.4	HQ	bin	kingdom	3546	3464	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Morganella;s__Morganella morganii
+C-6.5	HQ	bin	kingdom	4494	4300	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+C-7.2	HQ	bin	kingdom	5346	5302	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+C-7.3	HQ	bin	kingdom	5044	4953	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-7.4	HQ	bin	kingdom	3268	3195	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+C-8.1	HQ	bin	kingdom	5047	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+C-8.3	MQ	bin	class	5013	4714	0.98	0.11	0.02	0.72	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Clostridium;s__
+C-9.2	HQ	bin	kingdom	3549	3466	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Morganella;s__Morganella morganii
+C-9.4	MQ	bin	genus	4176	3897	0.77	0.16	0.05	0.58	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+CO-4.2	HQ	bin	kingdom	5476	5381	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+CO-5.1	HQ	bin	kingdom	5277	5191	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+CO-6.1	MQ	bin	kingdom	4875	4789	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+CO-7	HQ	single-organism assembly	kingdom	5482	5381	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+D10_ont.1	HQ	bin	kingdom	4425	4275	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D10_ont.2	MQ	bin	kingdom	3255	3172	1.0	0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingopyxis;s__Sphingopyxis terrae_A
+D11_ont.1	MQ	bin	kingdom	2829	2790	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D11_ont.12	MQ	bin	genus	5099	4895	0.93	0.1	0.04	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D11_ont.14	MQ	bin	family	5209	5033	0.92	0.01	0.4	0.69	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Lacrimispora;s__Lacrimispora amygdalina_A
+D11_ont.15	MQ	bin	order	4635	4337	0.93	0.31	0.08	0.6	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Acidaminobacteraceae;g__Fusibacter_C;s__
+D11_ont.16	HQ	bin	kingdom	5425	5368	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D11_ont.18	HQ	bin	kingdom	4328	4208	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D11_ont.19	HQ	bin	kingdom	3434	3392	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D11_ont.22	HQ	bin	kingdom	3632	3419	1.0	0.0	0.0	0.56	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Marinilabiliaceae;g__JAGPIS01;s__
+D11_ont.24	MQ	bin	genus	5259	5125	0.97	0.03	0.02	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D11_ont.25	HQ	bin	kingdom	2883	2794	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+D11_ont.26	HQ	bin	order	4483	4347	0.98	0.04	0.06	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+D11_ont.27	HQ	bin	kingdom	3338	3264	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D11_ont.3	HQ	bin	kingdom	5043	4952	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D11_ont.5	HQ	bin	kingdom	4077	3990	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Aeromonas;s__Aeromonas veronii
+D11_ont.7	HQ	bin	kingdom	4497	4303	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D11_ont.9	MQ	bin	family	3591	3379	0.81	0.14	0.12	0.61	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Oceanimonas;s__
+D11_pb.1	HQ	bin	kingdom	5045	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D11_pb.10	HQ	bin	kingdom	4559	4348	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D11_pb.2	MQ	bin	family	4434	4301	0.91	0.01	0.4	0.69	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Lacrimispora;s__Lacrimispora amygdalina_A
+D11_pb.3	HQ	bin	genus	4240	4150	0.95	0.04	0.04	0.85	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D11_pb.4	HQ	bin	class	3568	3370	0.94	0.01	0.19	0.53	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Marinilabiliaceae;g__JAGPIS01;s__
+D11_pb.7	HQ	bin	kingdom	4074	3987	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Aeromonas;s__Aeromonas veronii
+D11_pb.8	HQ	bin	order	4480	4343	0.98	0.04	0.06	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+D11_pb.9	HQ	bin	kingdom	2839	2751	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+D13_ont.1	HQ	bin	kingdom	3331	3258	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D13_ont.10	MQ	bin	kingdom	4918	4755	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D13_ont.13	MQ	bin	kingdom	3875	3789	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D13_ont.15	NC	bin	kingdom	3625	3506	1.0	0.0	0.0	0.74	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Rhodocyclaceae;g__Azonexus;s__
+D13_ont.16	MQ	bin	genus	5279	4968	0.92	0.13	0.05	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D13_ont.17	HQ	bin	order	6118	5932	0.93	0.07	0.03	0.82	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Azospirillales;f__Azospirillaceae;g__Azospirillum;s__
+D13_ont.19	HQ	bin	class	3204	3028	0.97	0.01	0.13	0.57	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Rhodospirillaceae;g__;s__
+D13_ont.22	MQ	bin	class	2643	2534	0.97	0.24	0.02	0.84	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+D13_ont.23	MQ	bin	kingdom	4080	3932	1.0	0.0	0.0	0.84	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Allorhizobium;s__
+D13_ont.27	HQ	bin	kingdom	5046	4953	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D13_ont.29	HQ	bin	kingdom	3428	3387	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D13_ont.3	HQ	bin	kingdom	4491	4300	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D13_ont.30	HQ	bin	genus	3429	3330	0.89	0.05	0.02	0.68	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+D13_ont.31	HQ	bin	order	4208	4015	0.95	0.02	0.02	0.71	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+D13_ont.4	MQ	bin	family	3963	3848	0.96	0.01	0.03	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+D13_ont.5	HQ	bin	kingdom	5352	5305	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D13_ont.6	HQ	bin	kingdom	3438	3040	1.0	0.0	0.0	0.5	True	d__Bacteria;p__Verrucomicrobiota;c__Verrucomicrobiia;o__Opitutales;f__Oceanipulchritudinaceae;g__;s__
+D13_ont.7	MQ	bin	kingdom	2688	2649	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D13_pb.10	HQ	bin	order	4307	4082	0.95	0.02	0.02	0.7	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+D13_pb.11	HQ	bin	kingdom	5045	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D13_pb.3	HQ	bin	kingdom	3436	3039	1.0	0.0	0.0	0.5	True	d__Bacteria;p__Verrucomicrobiota;c__Verrucomicrobiia;o__Opitutales;f__Oceanipulchritudinaceae;g__;s__
+D13_pb.4	HQ	bin	kingdom	5350	5304	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D13_pb.6	MQ	bin	kingdom	4046	3895	1.0	0.0	0.0	0.84	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Allorhizobium;s__
+D13_pb.9	MQ	bin	genus	3216	3106	0.9	0.28	0.02	0.68	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingomonas;s__
+D14_ont.2	HQ	bin	kingdom	2844	2756	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+D14_ont.5	HQ	bin	kingdom	3932	3849	1.0	0.0	0.0	0.77	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Oceanimonas;s__
+D14_ont.7	MQ	bin	kingdom	4196	4083	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+D15_ont.3	HQ	bin	kingdom	4403	4307	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+D15_ont.6	HQ	bin	kingdom	3188	3021	1.0	0.0	0.0	0.59	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Rhodospirillaceae;g__;s__
+D16_ont.1	HQ	bin	kingdom	2582	2509	1.0	0.0	0.0	0.75	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Demequinaceae;g__Demequina;s__Demequina sediminis
+D16_ont.14	HQ	bin	kingdom	3238	3184	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+D16_ont.17	MQ	bin	genus	5443	5142	0.9	0.04	0.05	0.82	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D16_ont.18	HQ	bin	kingdom	4343	4294	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E taetrolens
+D16_ont.19	MQ	bin	kingdom	5036	4917	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D16_ont.2	MQ	bin	kingdom	4190	4052	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+D16_ont.22	HQ	bin	kingdom	3465	3415	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D16_ont.23	MQ	bin	genus	5596	5168	0.8	0.17	0.04	0.63	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Roseibium;s__
+D16_ont.24	MQ	bin	order	3678	3455	0.91	0.02	0.06	0.67	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Parvibaculales;f__Parvibaculaceae;g__Parvibaculum;s__
+D16_ont.3	HQ	bin	kingdom	3440	3044	1.0	0.0	0.0	0.5	True	d__Bacteria;p__Verrucomicrobiota;c__Verrucomicrobiia;o__Opitutales;f__Oceanipulchritudinaceae;g__;s__
+D16_ont.30	HQ	bin	kingdom	4477	4292	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D16_ont.31	HQ	bin	kingdom	5393	5342	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D16_ont.4	HQ	bin	kingdom	3335	3262	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D16_ont.5	MQ	bin	kingdom	2831	2792	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D16_ont.6	HQ	bin	kingdom	4443	4292	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D16_ont.7	HQ	bin	kingdom	5048	4955	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D16_ont.8	HQ	bin	kingdom	5357	5142	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__Prescottella equi
+D16_pb.10	MQ	bin	kingdom	3828	3758	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+D16_pb.11	MQ	bin	kingdom	3941	3857	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+D16_pb.14	MQ	bin	order	2789	2696	0.97	0.04	0.05	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Roseibium;s__
+D16_pb.15	HQ	bin	kingdom	3434	3040	1.0	0.0	0.0	0.5	True	d__Bacteria;p__Verrucomicrobiota;c__Verrucomicrobiia;o__Opitutales;f__Oceanipulchritudinaceae;g__;s__
+D16_pb.2	HQ	bin	kingdom	4343	4295	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E taetrolens
+D16_pb.20	HQ	bin	kingdom	2581	2509	1.0	0.0	0.0	0.75	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Demequinaceae;g__Demequina;s__Demequina sediminis
+D16_pb.22	HQ	bin	kingdom	3237	3185	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+D16_pb.3	MQ	bin	kingdom	2830	2791	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D16_pb.4	HQ	bin	kingdom	4413	4266	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D16_pb.5	HQ	bin	kingdom	5047	4887	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__Prescottella equi
+D1_2.1	HQ	bin	kingdom	4061	4013	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+D1_2.5	HQ	bin	kingdom	4522	4397	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+D1_3.2	HQ	bin	kingdom	3931	3885	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+D1_6	HQ	single-organism assembly	kingdom	4389	4266	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+D1_7	HQ	single-organism assembly	kingdom	4433	4303	1.0	0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+D1_8	HQ	single-organism assembly	genus	6396	6196	0.98	0.29	0.1	0.79	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D1_ont.3	HQ	bin	kingdom	4544	4409	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+D21_ont.10	HQ	bin	kingdom	3352	3278	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D21_ont.12	HQ	bin	kingdom	4468	4328	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D21_ont.13	HQ	bin	kingdom	4497	4303	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D21_ont.17	HQ	bin	kingdom	5045	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D21_ont.2	HQ	bin	genus	4385	4282	0.95	0.05	0.04	0.85	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D21_ont.3	HQ	bin	kingdom	5457	5393	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D21_ont.6	HQ	bin	kingdom	4857	4768	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D21_ont.8	HQ	bin	kingdom	3395	3355	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D21_pb.1	HQ	bin	kingdom	4854	4764	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D21_pb.2	HQ	bin	kingdom	4461	4320	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D21_pb.3	HQ	bin	kingdom	3394	3355	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D23_ont.1	HQ	bin	kingdom	5347	5302	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D23_ont.10	HQ	bin	family	4561	4411	0.93	0.07	0.09	0.77	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+D23_ont.19	MQ	bin	kingdom	2830	2791	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D23_ont.2	HQ	bin	kingdom	5046	4955	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D23_ont.21	MQ	bin	kingdom	4285	4151	1.0	0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis
+D23_ont.24	MQ	bin	kingdom	3983	3898	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+D23_ont.25	HQ	bin	kingdom	3333	3258	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D23_ont.29	MQ	bin	order	2993	2858	0.95	0.05	0.02	0.76	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Caulobacterales;f__Caulobacteraceae;g__Brevundimonas;s__
+D23_ont.3	HQ	bin	kingdom	4834	4705	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+D23_ont.31	HQ	bin	kingdom	4891	4772	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+D23_ont.33	HQ	bin	kingdom	3397	3357	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D23_ont.37	HQ	bin	kingdom	5487	5387	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+D23_ont.39	HQ	bin	kingdom	2858	2769	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+D23_ont.4	HQ	bin	genus	4531	4332	0.94	0.05	0.04	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D23_ont.40	HQ	bin	family	4662	4530	0.84	0.02	0.08	0.7	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+D23_ont.41	HQ	bin	kingdom	4998	4897	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D23_ont.42	MQ	bin	kingdom	3507	3411	1.0	0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D23_ont.46	MQ	bin	family	3244	3164	0.85	0.35	0.12	0.68	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Oceanimonas;s__
+D23_ont.7	HQ	bin	kingdom	4631	4426	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D23_pb.1	HQ	bin	kingdom	2840	2752	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Filifactoraceae;g__Acetoanaerobium;s__Acetoanaerobium noterae
+D23_pb.2	HQ	bin	kingdom	5350	5306	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D23_pb.3	HQ	bin	kingdom	4563	4438	1.0	0.0	0.0	0.81	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+D23_pb.4	HQ	bin	kingdom	5047	4953	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D23_pb.7	HQ	bin	kingdom	4888	4770	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+D23_pb.8	HQ	bin	kingdom	5480	5381	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+D23_pb.9	HQ	bin	kingdom	4832	4704	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+D25_ont.11	HQ	bin	kingdom	3242	3187	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp001866135
+D25_ont.12	HQ	bin	kingdom	4407	4310	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+D25_ont.9	HQ	bin	kingdom	5163	4932	1.0	0.0	0.0	0.75	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Clostridium;s__
+D26_ont.1	HQ	bin	kingdom	5311	5184	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+D26_ont.3	MQ	bin	kingdom	3010	2923	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D2_1	HQ	single-organism assembly	kingdom	4320	4235	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D2_2	HQ	single-organism assembly	kingdom	4126	4058	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus vallismortis
+D2_4	HQ	single-organism assembly	kingdom	4104	4039	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus vallismortis
+D30_ont.1	HQ	bin	kingdom	4525	4393	1.0	0.0	0.0	0.84	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Stutzerimonas;s__Stutzerimonas sp003527165
+D30_ont.10	HQ	bin	kingdom	4938	4775	1.0	0.0	0.0	0.73	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Aquamicrobium_A;s__
+D30_ont.11	HQ	bin	genus	2847	2757	0.92	0.07	0.06	0.75	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Caulobacterales;f__Caulobacteraceae;g__Brevundimonas;s__
+D30_ont.15	MQ	bin	family	2222	2110	0.92	0.02	0.27	0.72	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Caulobacterales;f__Caulobacteraceae;g__Brevundimonas;s__
+D30_ont.16	MQ	bin	kingdom	3273	3225	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Dietzia;s__Dietzia maris
+D30_ont.17	MQ	bin	kingdom	3668	3586	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D30_ont.2	MQ	bin	family	3203	3090	0.88	0.18	0.14	0.68	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Aeromonadaceae;g__Oceanimonas;s__
+D30_ont.20	MQ	bin	order	4611	4533	0.98	0.02	0.05	0.89	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Stappia;s__Stappia indica_A
+D30_ont.21	HQ	bin	kingdom	5044	4953	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D30_ont.22	MQ	bin	family	2790	2618	0.91	0.22	0.05	0.69	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Citricoccus;s__Citricoccus sp036516315
+D30_ont.24	MQ	bin	genus	3428	3350	0.94	0.35	0.06	0.86	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingopyxis;s__Sphingopyxis terrae_A
+D30_ont.26	HQ	bin	kingdom	4353	4292	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+D30_ont.27	HQ	bin	kingdom	3083	3057	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Agromyces;s__Agromyces indicus
+D30_ont.28	HQ	bin	order	4508	4364	0.98	0.04	0.06	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+D30_ont.3	MQ	bin	kingdom	5340	5130	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+D30_ont.4	MQ	bin	order	5149	4884	0.95	0.04	0.1	0.7	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Chelativorans;s__
+D30_ont.7	HQ	bin	family	3253	3166	0.94	0.03	0.04	0.69	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Arthrobacter_F;s__
+D3_1	MQ	single-organism assembly	kingdom	4558	4469	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D3_2	HQ	single-organism assembly	kingdom	4500	4411	1.0	0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D3_3	HQ	single-organism assembly	kingdom	4368	4284	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D3_4	HQ	single-organism assembly	kingdom	4182	4123	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+D3_5.1	HQ	bin	kingdom	4088	4035	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+D3_6	HQ	single-organism assembly	kingdom	4288	4213	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+D3_ont.1	HQ	bin	kingdom	4305	4210	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D3_ont.11	HQ	bin	kingdom	4493	4302	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Providencia;s__Providencia hangzhouensis
+D3_ont.13	HQ	bin	kingdom	4079	4002	1.0	0.0	0.0	0.81	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Aidingimonas;s__
+D3_ont.15	MQ	bin	kingdom	3955	3899	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis
+D3_ont.16	HQ	bin	kingdom	5205	5079	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D3_ont.17	MQ	bin	genus	5122	4898	0.95	0.09	0.06	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+D3_ont.18	HQ	bin	kingdom	5046	4953	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D3_ont.2	MQ	bin	kingdom	2934	2894	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Photobacterium;s__Photobacterium halotolerans
+D3_ont.21	HQ	bin	genus	3528	3482	0.93	0.01	0.05	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+D3_ont.22	HQ	bin	kingdom	3332	3259	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D3_ont.27	MQ	bin	kingdom	4702	4559	1.0	0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__
+D3_ont.3	HQ	bin	kingdom	3754	3660	1.0	0.0	0.04	0.75	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Bisbaumannia;s__Bisbaumannia pacifica
+D3_ont.5	HQ	bin	kingdom	5410	5349	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D3_ont.9	HQ	bin	kingdom	2537	2496	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+D3_pb.1	HQ	bin	kingdom	5154	5008	1.0	0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__
+D3_pb.2	HQ	bin	kingdom	3331	3258	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+D3_pb.3	HQ	bin	kingdom	4302	4208	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D3_pb.4	HQ	bin	kingdom	3751	3656	1.0	0.0	0.04	0.75	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Bisbaumannia;s__Bisbaumannia pacifica
+D3_pb.5	HQ	bin	kingdom	5550	5416	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+D3_pb.6	HQ	bin	class	4097	4013	0.98	0.05	0.02	0.8	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Aidingimonas;s__
+D3_pb.7	HQ	bin	kingdom	4997	4910	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis
+D3_pb.8	MQ	bin	kingdom	2360	2319	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+D4_1	HQ	single-organism assembly	kingdom	5165	4919	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D4_2	HQ	single-organism assembly	kingdom	4543	4431	1.0	0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+D8_pb.10	MQ	bin	kingdom	4311	4244	1.0	0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D8_pb.2	HQ	bin	kingdom	4591	4467	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+D8_pb.3	HQ	bin	kingdom	5045	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+D8_pb.4	HQ	bin	kingdom	3473	3411	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingopyxis;s__Sphingopyxis terrae_A
+D8_pb.5	HQ	bin	kingdom	5442	5317	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis
+D9_ont.1	MQ	bin	kingdom	6617	4712	1.0	0	0.0	0.53	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__
+D9_pb.1	HQ	bin	kingdom	5349	5305	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+D9_pb.2	MQ	bin	family	2511	2424	0.94	0.18	0.06	0.72	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Devosiaceae;g__Devosia;s__Devosia salina
+D9_pb.3	MQ	bin	order	3538	3404	0.94	0.12	0.09	0.66	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__;s__
+D9_pb.4	MQ	bin	genus	3510	3424	0.94	0.16	0.04	0.83	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Xanthobacteraceae;g__Rhodopseudomonas;s__Rhodopseudomonas pentothenatexigens
+D9_pb.5	MQ	bin	kingdom	4632	4513	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+D9_pb.7	HQ	bin	kingdom	3472	3411	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingopyxis;s__Sphingopyxis terrae_A
+D9_pb.8	MQ	bin	kingdom	4620	4543	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Stappia;s__Stappia indica_A
+Hp-1.3	MQ	bin	kingdom	3579	3413	1.0	0.0	0.0	0.8	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor aquimarinus
+Hp-1.4	HQ	bin	kingdom	4404	4295	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Hp-10.1	HQ	bin	kingdom	4544	4409	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Hp-11.1	HQ	bin	kingdom	4247	4163	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-12.1	HQ	bin	kingdom	4376	4281	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Hp-13.1	HQ	bin	kingdom	4464	4331	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Hp-14.1	HQ	bin	kingdom	4527	4406	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-16.3	MQ	bin	genus	3743	3581	0.95	0.31	0.04	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Hp-17.1	HQ	bin	kingdom	4461	4320	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Hp-17.3	HQ	bin	kingdom	4277	4184	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-18.1	HQ	bin	kingdom	4465	4345	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-2.1	MQ	bin	kingdom	4029	3903	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Hp-2.6	HQ	bin	kingdom	3998	3962	1.0	0.0	0.0	0.97	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Hp-3.3	MQ	bin	kingdom	3816	3759	1.0	0.0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+Hp-3.4	HQ	bin	kingdom	2355	2327	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus haemolyticus
+Hp-3.6	HQ	bin	kingdom	4700	4553	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Hp-3.7	MQ	bin	kingdom	4091	3991	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Hp-3.8	MQ	bin	kingdom	4111	3991	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+Hp-4.15	HQ	bin	kingdom	4021	3962	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+Hp-4.2	MQ	bin	kingdom	3182	3112	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+Hp-4.7	MQ	bin	kingdom	3145	3055	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-5.3	HQ	bin	kingdom	4370	4274	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-6.1	HQ	bin	kingdom	4455	4305	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-8.1	HQ	bin	kingdom	3331	3258	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+Hp-9.1	HQ	bin	kingdom	3784	3721	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Oleiphilaceae;g__Marinobacter;s__Marinobacter sp029264995
+Hp-9.2	HQ	bin	kingdom	4510	4379	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Hp-9.3	MQ	bin	kingdom	3944	3826	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+Hp-G.11	MQ	bin	kingdom	2358	2294	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Hp-G.12	HQ	bin	kingdom	5358	5242	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Hp-G.2	HQ	bin	kingdom	4259	4219	1.0	0	0.0	0.97	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Enterobacter;s__Enterobacter hormaechei_C
+Hp-G.4	HQ	bin	kingdom	3799	3703	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus jordanicus
+Hp-G.9	HQ	bin	kingdom	4450	4269	1.0	0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__Rossellomorea;s__Rossellomorea marisflavi
+Ht-1.1	HQ	bin	kingdom	4529	4426	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Thalassospiraceae;g__Thalassospira;s__
+Ht-10.1	HQ	bin	kingdom	4421	4274	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-10.2	HQ	bin	kingdom	4110	4049	1.0	0.0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+Ht-11.1	HQ	bin	kingdom	3664	3589	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Moraxellaceae;g__Acinetobacter;s__Acinetobacter baumannii
+Ht-11.10	HQ	bin	kingdom	4735	4645	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+Ht-11.3	HQ	bin	kingdom	3646	3556	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus jordanicus
+Ht-11.5	MQ	bin	kingdom	3181	3121	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis
+Ht-11.8	MQ	bin	kingdom	4503	4294	1.0	0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__
+Ht-11.9	HQ	bin	genus	4601	4435	0.95	0.09	0.08	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-12.2	HQ	bin	kingdom	4699	4585	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Thalassospiraceae;g__Thalassospira;s__
+Ht-13.1	HQ	bin	kingdom	4462	4322	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-13.3	MQ	bin	kingdom	5059	4948	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Ht-14.1	HQ	bin	genus	4514	4342	0.93	0.03	0.04	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-14.2	HQ	bin	kingdom	5247	5135	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Ht-14.3	HQ	bin	kingdom	4431	4315	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-15.1	HQ	bin	kingdom	4870	4735	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+Ht-15.11	MQ	bin	genus	2738	2650	0.95	0.03	0.06	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-15.5	HQ	bin	kingdom	4357	4209	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-15.7	HQ	bin	kingdom	5381	5273	1.0	0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+Ht-16.10	HQ	bin	kingdom	4044	4012	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Ht-16.11	MQ	bin	kingdom	2244	2168	1.0	0.0	0.04	0.74	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Bisbaumannia;s__Bisbaumannia pacifica
+Ht-16.12	MQ	bin	kingdom	3060	3018	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+Ht-16.7	HQ	bin	kingdom	4329	4230	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-17.1	HQ	bin	kingdom	4463	4323	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-18.1	HQ	bin	kingdom	4338	4235	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-19.1	HQ	bin	kingdom	4464	4323	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-19.2	HQ	bin	kingdom	4677	4590	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+Ht-2.3	MQ	bin	kingdom	4567	4465	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Ht-2.4	HQ	bin	kingdom	4534	4427	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Thalassospiraceae;g__Thalassospira;s__
+Ht-20.1	HQ	bin	kingdom	4044	4012	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Ht-20.2	HQ	bin	kingdom	4460	4320	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-20.3	HQ	bin	kingdom	5264	5149	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Ht-21.2	HQ	bin	kingdom	4249	4142	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-21.3	HQ	bin	kingdom	4045	4013	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Ht-22.1	MQ	bin	genus	2479	2384	0.95	0.12	0.04	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Chromohalobacter;s__Chromohalobacter israelensis
+Ht-23.1	MQ	bin	kingdom	3831	3768	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+Ht-23.5	MQ	bin	kingdom	3766	3700	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis
+Ht-23.6	HQ	bin	genus	4595	4436	0.95	0.09	0.07	0.88	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-24	HQ	single-organism assembly	kingdom	4544	4409	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-25.2	HQ	bin	kingdom	4461	4321	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-25.3	HQ	bin	kingdom	4471	4350	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-26.1	HQ	bin	kingdom	5266	5151	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+Ht-26.2	HQ	bin	kingdom	4366	4262	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-27.1	HQ	bin	kingdom	2431	2401	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus haemolyticus
+Ht-27.3	HQ	bin	kingdom	5343	5236	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+Ht-27.4	HQ	bin	kingdom	4832	4731	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+Ht-27.5	HQ	bin	kingdom	3674	3595	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Moraxellaceae;g__Acinetobacter;s__Acinetobacter baumannii
+Ht-28.4	HQ	bin	kingdom	4045	4013	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Ht-28.7	HQ	bin	kingdom	2284	2245	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus epidermidis
+Ht-3.1	HQ	bin	kingdom	4429	4316	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-3.3	HQ	bin	kingdom	4723	4609	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Thalassospiraceae;g__Thalassospira;s__
+Ht-30.3	HQ	bin	kingdom	4544	4409	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-30.5	HQ	bin	kingdom	2350	2329	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Kocuria;s__Kocuria rhizophila_A
+Ht-31.1	HQ	bin	kingdom	4678	4591	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+Ht-31.2	HQ	bin	kingdom	4494	4350	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-32.1	MQ	bin	kingdom	4384	4241	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-32.2	MQ	bin	kingdom	3401	3266	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+Ht-32.3	HQ	bin	kingdom	4045	4012	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Ht-33.1	HQ	bin	kingdom	4044	4012	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+Ht-34.2	MQ	bin	kingdom	4617	4515	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+Ht-34.3	MQ	bin	kingdom	2910	2874	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+Ht-34.5	MQ	bin	kingdom	4013	3950	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+Ht-35	HQ	single-organism assembly	kingdom	3340	3263	0.99	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+Ht-36.2	HQ	bin	kingdom	4544	4409	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-4.3	HQ	bin	kingdom	4528	4428	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Thalassospiraceae;g__Thalassospira;s__
+Ht-5.3	HQ	bin	kingdom	4977	4885	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis
+Ht-5.4	HQ	bin	kingdom	4463	4323	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-6.1	HQ	bin	kingdom	2445	2401	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus haemolyticus
+Ht-6.3	MQ	bin	kingdom	3818	3681	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+Ht-7.2	MQ	bin	family	4282	4179	1.0	0.27	0.02	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+Ht-7.3	HQ	bin	kingdom	4526	4403	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+Ht-7.4	HQ	bin	kingdom	4461	4321	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+Ht-9.3	MQ	bin	kingdom	2569	2519	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+MO-1.1	HQ	bin	kingdom	5350	5306	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+MO-1.14	MQ	bin	kingdom	4610	4534	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Stappia;s__Stappia indica_A
+MO-1.15	NC	bin	kingdom	4314	4199	1.0	0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor rhodophyticola
+MO-1.16	MQ	bin	kingdom	4692	4555	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__
+MO-1.17	HQ	bin	kingdom	5569	5442	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis
+MO-1.2	HQ	bin	kingdom	3472	3412	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Sphingopyxis;s__Sphingopyxis terrae_A
+MO-1.20	HQ	bin	family	4821	4656	0.83	0.04	0.08	0.69	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+MO-1.21	HQ	bin	kingdom	4837	4707	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+MO-1.3	HQ	bin	kingdom	4927	4840	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Xanthobacteraceae;g__Rhodopseudomonas;s__Rhodopseudomonas pentothenatexigens
+MO-1.4	HQ	bin	kingdom	4682	4554	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+MO-1.6	NC	bin	kingdom	3643	3547	1.0	0.0	0.0	0.77	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Devosiaceae;g__Devosia;s__Devosia salina
+MO-1.7	HQ	bin	kingdom	5045	4954	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica
+MO-1.8	MQ	bin	kingdom	2797	2753	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Castellaniella;s__Castellaniella denitrificans
+MO-1.9	MQ	bin	family	4211	4082	0.95	0.37	0.02	0.85	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis
+MO-2.1	MQ	bin	kingdom	5373	5244	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+MO-2.2	HQ	bin	kingdom	4587	4512	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__
+MO-2.8	HQ	bin	kingdom	5350	5306	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+MO-2.9	MQ	bin	kingdom	4616	4480	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+MO-3.1	MQ	bin	kingdom	4617	4496	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis
+MO-3.2	HQ	bin	kingdom	4869	4719	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+MO-3.5	HQ	bin	kingdom	4582	4509	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__
+MO-3.7	MQ	bin	kingdom	5591	5429	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+MO-3.9	HQ	bin	kingdom	5347	5303	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Metapseudomonas;s__Metapseudomonas otitidis
+MO-4.1	HQ	bin	kingdom	5344	5236	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+MO-4.3	HQ	bin	kingdom	5071	4936	1.0	0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+MO-4.4	MQ	bin	kingdom	4135	3981	1.0	0	0.0	0.73	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Lacrimispora;s__Lacrimispora amygdalina_A
+MO-4.5	MQ	bin	genus	4233	4099	0.96	0.26	0.04	0.84	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+MO-5.1	HQ	bin	kingdom	5480	5381	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+MO-5.2	HQ	bin	kingdom	4889	4771	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+MO-5.3	HQ	bin	kingdom	4832	4704	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+MO-5.4	MQ	bin	kingdom	5076	4962	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+MO-5.6	MQ	bin	genus	4374	4155	0.81	0.32	0.05	0.67	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Pleomorphomonadaceae;g__Pleomorphomonas;s__
+MO-7.3	MQ	bin	kingdom	4685	4566	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+MO-7.4	HQ	bin	kingdom	5487	5329	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+MO-8.4	MQ	bin	kingdom	3719	3586	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+MO-8.5	HQ	bin	kingdom	5477	5382	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+MO-G.15	MQ	bin	kingdom	2341	2287	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides graminisolvens
+MO-G.16	MQ	bin	phylum	3150	2915	0.98	0.94	0.07	0.58	False	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Anaerovoracaceae;g__Aminipila;s__
+MO-G.20	HQ	bin	kingdom	4513	4474	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Enterobacter;s__Enterobacter kobei
+MO-G.21	HQ	bin	family	3154	2903	0.86	0.11	0.05	0.61	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__
+MO-G.24	HQ	bin	class	4012	3679	0.97	0.01	0.11	0.76	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Tissierellales;f__Tepidimicrobiaceae;g__Mt11;s__
+MO-G.27	MQ	bin	class	2989	2898	0.96	0.38	0.05	0.8	True	d__Bacteria;p__Spirochaetota;c__Spirochaetia;o__Sphaerochaetales;f__Sphaerochaetaceae;g__Sphaerochaeta;s__Sphaerochaeta associata
+MO-G.30	MQ	bin	genus	2923	2712	0.74	0.22	0.29	0.49	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Paludibacteraceae;g__Paludibacter;s__Paludibacter sp029973975
+MO-G.31	MQ	bin	kingdom	3096	2980	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Comamonas;s__Comamonas aquatica
+MO-G.32	MQ	bin	genus	3086	2987	0.94	0.02	0.03	0.78	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Comamonas;s__Comamonas jiangduensis
+MO-G.35	MQ	bin	class	3649	3412	0.95	0.11	0.03	0.6	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__;s__
+MO-G.38	MQ	bin	genus	3329	3255	0.88	0.33	0.1	0.81	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Citrobacter;s__Citrobacter youngae
+MO-G.39	MQ	bin	class	2583	2486	0.97	0.19	0.04	0.79	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Dysgonomonadaceae;g__Petrimonas;s__Petrimonas sulfuriphila
+MO-G.40	MQ	bin	genus	3224	3220	0.96	0.01	0.3	0.95	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Escherichia;s__Escherichia coli
+MO-G.46	HQ	bin	kingdom	2566	2427	1.0	0.0	0.0	0.58	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Oscillospirales;f__Ruminococcaceae;g__Pygmaiobacter;s__Pygmaiobacter massiliensis
+MO-G.48	MQ	bin	kingdom	2769	2646	1.0	0.0	0.0	0.74	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Tissierellales;f__Tissierellaceae;g__CABMKH01;s__CABMKH01 sp040797625
+MO-G.49	HQ	bin	family	3174	3081	0.96	0.1	0.07	0.88	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Tannerellaceae;g__Macellibacteroides;s__Macellibacteroides fermentans
+MO-G.50	MQ	bin	kingdom	2553	2497	1.0	0.0	0.0	0.8	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Moraxellaceae;g__Acinetobacter;s__Acinetobacter sp028621895
+MO-G.6	HQ	bin	kingdom	3784	3578	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Clostridium_J;s__Clostridium_J sulfidigenes
+MO-P-1.3	HQ	bin	kingdom	5442	5317	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis
+MO-P-2.2	MQ	bin	kingdom	5392	5262	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+MO-P-2.4	HQ	bin	kingdom	4577	4505	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__
+MO-P-3.2	MQ	bin	kingdom	5374	5245	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+MO-P-3.3	HQ	bin	kingdom	4578	4506	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__
+MO-P-4.1	HQ	bin	kingdom	4646	4521	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+MO-P-4.4	HQ	bin	kingdom	5343	5236	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+MO-P-4.6	HQ	bin	kingdom	4866	4698	1.0	0.0	0.0	0.73	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Lacrimispora;s__Lacrimispora amygdalina_A
+MO-P-5.1	HQ	bin	kingdom	4865	4733	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+MO-P-5.3	HQ	bin	kingdom	4890	4771	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+MO-P-5.4	HQ	bin	kingdom	5248	5136	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+MO-P-6.2	HQ	bin	kingdom	5130	4974	1.0	0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+MO-P-6.3	HQ	bin	kingdom	4625	4499	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+MO-P-6.4	HQ	bin	kingdom	5343	5236	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+MO-P-7.2	HQ	bin	kingdom	4591	4467	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+MO-P-7.3	HQ	bin	kingdom	4438	4292	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+MO-P-8.1	HQ	bin	kingdom	5606	5427	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis
+MR59-1	HQ	single-organism assembly	genus	10686	6406	0.98	0.46	0.26	0.47	False	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus epidermidis
+MR59-10.2	HQ	bin	kingdom	3803	3661	1.0	0.0	0.0	0.69	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Kineococcaceae;g__Kineococcus;s__
+MR59-10.3	HQ	bin	kingdom	3521	3407	0.99	0.0	0.0	0.73	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__;s__
+MR59-100	HQ	single-organism assembly	kingdom	4194	4130	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+MR59-101	HQ	single-organism assembly	kingdom	3291	3246	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-104.3	HQ	bin	kingdom	3225	3180	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-105	HQ	single-organism assembly	kingdom	3225	3180	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-106	HQ	single-organism assembly	kingdom	3291	3244	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-107	HQ	single-organism assembly	kingdom	3284	3231	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-109.9	HQ	bin	kingdom	4057	3915	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Vreelandella;s__
+MR59-13	HQ	single-organism assembly	genus	9264	8837	0.95	0.21	0.28	0.76	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Domibacillaceae;g__Domibacillus;s__
+MR59-14	HQ	single-organism assembly	kingdom	4974	4802	1.0	0.0	0.0	0.81	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__
+MR59-15	HQ	single-organism assembly	family	3727	3556	0.96	0.06	0.02	0.7	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__
+MR59-16	HQ	single-organism assembly	kingdom	5217	5029	1.0	0.0	0.0	0.73	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__Metabacillus niabensis
+MR59-19	HQ	single-organism assembly	kingdom	4504	4436	1.0	0	0.0	0.96	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Enterobacter;s__Enterobacter hormaechei_C
+MR59-2	HQ	single-organism assembly	genus	6759	6223	0.92	0.06	0.05	0.74	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Streptosporangiales;f__Streptosporangiaceae;g__Nocardiopsis_A;s__Nocardiopsis_A halophila
+MR59-21	HQ	single-organism assembly	kingdom	5981	5690	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__Metabacillus halosaccharovorans
+MR59-22	HQ	single-organism assembly	kingdom	5669	5491	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus sp017303275
+MR59-23	HQ	single-organism assembly	kingdom	4367	4312	1.0	0	0.0	0.96	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Enterobacter;s__Enterobacter hormaechei_C
+MR59-24	HQ	single-organism assembly	genus	4688	4509	0.94	0.03	0.08	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+MR59-25	HQ	single-organism assembly	kingdom	3591	3533	1.0	0.0	0.04	0.77	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Bisbaumannia;s__Bisbaumannia pacifica
+MR59-26.16	HQ	bin	kingdom	2814	2747	1.0	0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Lactobacillales;f__Enterococcaceae;g__Enterococcus;s__Enterococcus faecalis
+MR59-27	HQ	single-organism assembly	kingdom	3591	3533	1.0	0.0	0.04	0.77	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Bisbaumannia;s__Bisbaumannia pacifica
+MR59-28	HQ	single-organism assembly	kingdom	5180	5014	1.0	0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__
+MR59-29	HQ	single-organism assembly	kingdom	2870	2820	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Moraxellaceae;g__Psychrobacter;s__Psychrobacter immobilis_A
+MR59-3	HQ	single-organism assembly	kingdom	4001	3868	1.0	0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Vreelandella;s__
+MR59-31	HQ	single-organism assembly	kingdom	4271	4194	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus vallismortis
+MR59-32	HQ	single-organism assembly	family	5126	4873	0.99	0.68	0.09	0.9	False	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Enterobacter;s__Enterobacter hormaechei_C
+MR59-34	HQ	single-organism assembly	kingdom	4194	3943	1.0	0.0	0.0	0.59	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__YIM-B00363;g__Paenibacillus_AE;s__
+MR59-35	HQ	single-organism assembly	kingdom	5190	4871	1.0	0.0	0.0	0.59	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__YIM-B00363;g__Paenibacillus_AE;s__
+MR59-37	HQ	single-organism assembly	kingdom	3717	3640	1.0	0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus safensis
+MR59-38	HQ	single-organism assembly	kingdom	3302	3259	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio proteolyticus
+MR59-39	HQ	single-organism assembly	kingdom	4517	4442	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E lundensis
+MR59-4	HQ	single-organism assembly	kingdom	2537	2496	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+MR59-40.1	HQ	bin	kingdom	4078	3882	1.0	0.0	0.0	0.64	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__SA4;g__Bacillus_BS;s__
+MR59-43	HQ	single-organism assembly	kingdom	4219	4160	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus mojavensis
+MR59-45	HQ	single-organism assembly	kingdom	4755	4587	1.0	0	0.0	0.84	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AZ;s__
+MR59-46	HQ	single-organism assembly	kingdom	4893	4705	1.0	0.0	0.0	0.73	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__Metabacillus crassostreae
+MR59-47	HQ	single-organism assembly	kingdom	4015	3965	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus vallismortis
+MR59-48	HQ	single-organism assembly	kingdom	6340	5808	1.0	0.0	0.0	0.64	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__Bacillus_BW;s__Bacillus_BW pakistanensis
+MR59-49	MQ	single-organism assembly	kingdom	4877	4704	1.0	0.0	0.0	0.72	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__;s__
+MR59-5	HQ	single-organism assembly	genus	3316	3258	0.95	0.01	0.02	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-50	HQ	single-organism assembly	kingdom	2745	2678	1.0	0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus succinus
+MR59-51	HQ	single-organism assembly	genus	6642	5816	0.89	0.35	0.36	0.65	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Sediminibacillus;s__Sediminibacillus dalangtanensis
+MR59-52.2	MQ	bin	kingdom	3231	3196	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-53	HQ	single-organism assembly	kingdom	2667	2615	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+MR59-54	HQ	single-organism assembly	genus	3339	3284	0.92	0.04	0.02	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-55	HQ	single-organism assembly	kingdom	3169	3135	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-56	HQ	single-organism assembly	family	5796	5757	0.91	0.21	0.05	0.84	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-57	HQ	single-organism assembly	kingdom	4096	3946	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Vreelandella;s__
+MR59-58	HQ	single-organism assembly	kingdom	3299	3254	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-6	HQ	single-organism assembly	kingdom	4315	4163	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Cytophagales;f__Hymenobacteraceae;g__Pontibacter;s__
+MR59-60	HQ	single-organism assembly	kingdom	4001	3871	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Vreelandella;s__
+MR59-61.5	HQ	bin	kingdom	3505	3391	0.99	0.0	0.0	0.73	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__;s__
+MR59-62	HQ	single-organism assembly	kingdom	4252	4191	1.0	0.0	0.03	0.8	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Billgrantia;s__Billgrantia azerbaijanica
+MR59-63-1	HQ	single-organism assembly	kingdom	4627	4413	1.0	0.0	0.0	0.7	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Oleiphilaceae;g__Marinobacter;s__Marinobacter xestospongiae
+MR59-63-2	HQ	single-organism assembly	family	4708	4470	0.87	0.07	0.13	0.63	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Oleiphilaceae;g__Marinobacter;s__Marinobacter xestospongiae
+MR59-64.4	HQ	bin	kingdom	4436	4348	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+MR59-65.1	HQ	bin	kingdom	4067	4012	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+MR59-66	HQ	single-organism assembly	kingdom	5572	5452	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus pseudoceanisediminis
+MR59-67.2	HQ	bin	kingdom	3572	3454	0.99	0.0	0.0	0.73	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__;s__
+MR59-67.3	HQ	bin	kingdom	5341	5133	1.0	0.0	0.0	0.74	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__Metabacillus litoralis_B
+MR59-68.1	HQ	bin	kingdom	4968	4798	1.0	0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_H;g__Bacillus_I;s__Bacillus_I filamentosa
+MR59-69	HQ	single-organism assembly	genus	9586	8812	0.94	0.27	0.13	0.69	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_H;g__Bacillus_I;s__Bacillus_I filamentosa
+MR59-7	HQ	single-organism assembly	kingdom	4898	4680	1.0	0.0	0.0	0.77	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__Rossellomorea;s__
+MR59-70.1	HQ	bin	kingdom	4679	4477	1.0	0.0	0.0	0.78	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__Rossellomorea;s__
+MR59-70.2	HQ	bin	kingdom	2588	2542	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus succinus
+MR59-71	MQ	single-organism assembly	kingdom	3887	3806	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Sediminibacillus_A;s__
+MR59-72	HQ	single-organism assembly	kingdom	4594	4454	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius
+MR59-73	HQ	single-organism assembly	kingdom	5112	4887	1.0	0.0	0.0	0.72	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__Metabacillus crassostreae
+MR59-74	HQ	single-organism assembly	kingdom	2582	2535	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+MR59-75.1	HQ	bin	kingdom	2583	2536	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+MR59-76	HQ	single-organism assembly	kingdom	2792	2707	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__
+MR59-77	HQ	single-organism assembly	family	3102	2903	0.87	0.51	0.03	0.76	False	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__
+MR59-78	HQ	single-organism assembly	kingdom	3284	3245	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-79	HQ	single-organism assembly	kingdom	2535	2495	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+MR59-80	HQ	single-organism assembly	kingdom	3346	3291	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-81	HQ	single-organism assembly	family	7595	7248	0.95	0.11	0.04	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-82	HQ	single-organism assembly	kingdom	3193	3154	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-83	HQ	single-organism assembly	order	3638	3550	0.93	0.73	0.03	0.87	False	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio proteolyticus
+MR59-84	HQ	single-organism assembly	kingdom	3723	3647	1.0	0	0.0	0.94	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Billgrantia;s__Billgrantia gudaonensis
+MR59-85	HQ	single-organism assembly	kingdom	3697	3631	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Modicisalibacter;s__
+MR59-87	HQ	single-organism assembly	kingdom	3225	3180	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR59-88	HQ	single-organism assembly	kingdom	3397	3361	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-89	HQ	single-organism assembly	kingdom	4219	4163	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+MR59-9	HQ	single-organism assembly	kingdom	4444	4334	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+MR59-90	HQ	single-organism assembly	kingdom	2714	2648	1.0	0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus succinus
+MR59-91.1	MQ	bin	kingdom	4803	4662	1.0	0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_H;g__Bacillus_I;s__Bacillus_I filamentosa
+MR59-92	HQ	single-organism assembly	kingdom	4547	4361	1.0	0.0	0.0	0.78	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__Rossellomorea;s__
+MR59-93	HQ	single-organism assembly	kingdom	2581	2534	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+MR59-95	HQ	single-organism assembly	genus	3323	3267	0.94	0.01	0.02	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+MR59-96	HQ	single-organism assembly	kingdom	3922	3814	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Vreelandella;s__
+MR59-97	HQ	single-organism assembly	kingdom	4135	4076	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+MR59-98	MQ	single-organism assembly	kingdom	2727	2667	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus succinus
+MR59-99	HQ	single-organism assembly	kingdom	3227	3181	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR60-1.1	HQ	bin	kingdom	5545	5442	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+MR60-1.2	HQ	bin	kingdom	3065	3014	0.99	0.0	0.0	0.87	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Halomonas;s__Halomonas caseinilytica
+MR60-10	HQ	single-organism assembly	kingdom	3039	2938	1.0	0	0.0	0.88	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Microbacteriaceae;g__Microbacterium;s__Microbacterium sp003293595
+MR60-11.2	HQ	bin	kingdom	4681	4479	1.0	0.0	0.0	0.78	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__Bacillaceae_B;g__Rossellomorea;s__
+MR60-12	HQ	single-organism assembly	kingdom	4051	4018	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+MR60-13	HQ	single-organism assembly	genus	5373	5072	0.96	0.38	0.04	0.81	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+MR60-14	HQ	single-organism assembly	kingdom	6483	5394	1.0	0.0	0.0	0.76	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+MR60-15	HQ	single-organism assembly	class	8661	7412	0.99	0.31	0.03	0.7	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A pacificus
+MR60-16	HQ	single-organism assembly	kingdom	3874	3726	1.0	0.0	0.04	0.74	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Bisbaumannia;s__Bisbaumannia pacifica
+MR60-17	HQ	single-organism assembly	phylum	17008	13867	0.98	0.25	0.39	0.63	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus safensis
+MR60-18	MQ	single-organism assembly	kingdom	3374	3238	1.0	0.0	0.0	0.7	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__;s__
+MR60-19	HQ	single-organism assembly	kingdom	4211	4130	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+MR60-2	MQ	single-organism assembly	genus	4644	4471	0.87	0.01	0.07	0.75	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Allorhizobium;s__
+MR60-20	HQ	single-organism assembly	kingdom	6061	5886	1.0	0	0.0	0.9	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Streptomycetales;f__Streptomycetaceae;g__Streptomyces;s__Streptomyces sp001865245
+MR60-21	MQ	single-organism assembly	kingdom	3989	3918	1.0	0.0	0.0	0.84	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Pararheinheimera;s__Pararheinheimera sp020217005
+MR60-22	HQ	single-organism assembly	kingdom	4619	4406	1.0	0.0	0.0	0.82	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+MR60-24	HQ	single-organism assembly	kingdom	3942	3885	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+MR60-25	HQ	single-organism assembly	kingdom	5395	5172	1.0	0.0	0.0	0.74	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Metabacillus;s__Metabacillus litoralis_B
+MR60-26	HQ	single-organism assembly	kingdom	5630	5465	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Brevibacillales;f__Brevibacillaceae;g__Brevibacillus;s__Brevibacillus parabrevis
+MR60-27	MQ	single-organism assembly	kingdom	3850	3762	1.0	0.0	0.0	0.78	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Rheinheimera;s__
+MR60-28	MQ	single-organism assembly	genus	4777	4607	0.87	0.01	0.07	0.75	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Allorhizobium;s__
+MR60-29	MQ	single-organism assembly	order	4928	4742	0.96	0.03	0.03	0.71	True	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Allorhizobium;s__
+MR60-3	HQ	single-organism assembly	kingdom	3426	3335	1.0	0.0	0.0	0.8	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Arthrobacter_D;s__
+MR60-3-2	HQ	single-organism assembly	kingdom	3426	3335	1.0	0.0	0.0	0.8	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Arthrobacter_D;s__
+MR60-30	HQ	single-organism assembly	kingdom	4664	4591	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__
+MR60-4	MQ	single-organism assembly	kingdom	3878	3817	1.0	0.0	0.0	0.84	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Pararheinheimera;s__Pararheinheimera sp020217005
+MR60-5	HQ	single-organism assembly	kingdom	4163	4111	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+MR60-6	HQ	single-organism assembly	class	7327	6425	0.98	0.47	0.21	0.72	False	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus safensis
+MR60-7	MQ	single-organism assembly	kingdom	4023	3926	1.0	0.0	0.0	0.8	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Rheinheimera;s__
+MR60-8	HQ	single-organism assembly	kingdom	4420	4273	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+MR60-9	HQ	single-organism assembly	family	8465	7931	0.95	0.51	0.03	0.79	False	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A cereus
+NaB-1.2	HQ	bin	kingdom	4642	4517	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-1.3	HQ	bin	kingdom	4270	4209	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+NaB-1.4	MQ	bin	kingdom	3796	3689	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+NaB-2.1	MQ	bin	kingdom	3141	3101	1.0	0.0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+NaB-2.3	HQ	bin	kingdom	4616	4492	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-3.1	MQ	bin	kingdom	5065	4953	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+NaB-5	HQ	single-organism assembly	kingdom	4855	4765	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B
+NaB-6.4	HQ	bin	kingdom	4701	4556	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-6.5	HQ	bin	kingdom	5265	5151	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A paranthracis
+NaB-6.6	MQ	bin	kingdom	3164	3100	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Prescottella;s__
+NaB-7.1	HQ	bin	kingdom	4367	4276	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Stutzerimonas;s__Stutzerimonas sp003527165
+NaB-7.2	HQ	bin	kingdom	4595	4468	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-8.1	HQ	bin	kingdom	4340	4237	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+NaB-G.1	HQ	bin	kingdom	3562	3241	1.0	0.0	0.0	0.52	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Tissierellales;f__JAOAQY01;g__;s__
+NaB-G.10	MQ	bin	class	2245	2159	0.96	0.08	0.07	0.68	True	d__Bacteria;p__Actinomycetota;c__Coriobacteriia;o__Coriobacteriales;f__Eggerthellaceae;g__Gordonibacter;s__Gordonibacter sp034932485
+NaB-G.13	MQ	bin	kingdom	2281	2233	1.0	0.0	0.0	0.79	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Moraxellaceae;g__Acinetobacter;s__Acinetobacter sp028621895
+NaB-G.17	MQ	bin	genus	1627	1560	0.53	0.05	0.58	0.31	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Oscillospirales;f__Ruminococcaceae;g__Pygmaiobacter;s__Pygmaiobacter sp023460035
+NaB-G.18	MQ	bin	genus	2567	2499	0.91	0.03	0.03	0.75	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Comamonas;s__
+NaB-G.20	MQ	bin	kingdom	2750	2685	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides graminisolvens
+NaB-G.22	MQ	bin	phylum	3381	3098	0.99	0.75	0.03	0.68	False	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides sedimenti
+NaB-G.25	HQ	bin	kingdom	2537	2453	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Lactobacillales;f__Enterococcaceae;g__Enterococcus_B;s__Enterococcus_B lactis
+NaB-G.30	MQ	bin	family	2270	2105	0.88	0.14	0.4	0.56	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Paludibacteraceae;g__Paludibacter;s__
+NaB-G.34	MQ	bin	kingdom	4702	4549	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Clostridium_J;s__Clostridium_J ihumii
+NaB-G.35	HQ	bin	phylum	3023	2931	0.98	0.06	0.04	0.82	True	d__Bacteria;p__Spirochaetota;c__Spirochaetia;o__Sphaerochaetales;f__Sphaerochaetaceae;g__Sphaerochaeta;s__Sphaerochaeta associata
+NaB-G.37	MQ	bin	class	3075	2980	0.96	0.02	0.05	0.79	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Dysgonomonadaceae;g__Petrimonas;s__Petrimonas sulfuriphila
+NaB-G.42	MQ	bin	kingdom	3688	3660	1.0	0.0	0.0	0.97	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Citrobacter_B;s__Citrobacter_B koseri
+NaB-G.46	HQ	bin	family	2722	2672	0.93	0.05	0.03	0.89	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Eubacteriales;f__Eubacteriaceae;g__Eubacterium_O;s__Eubacterium_O aggregans
+NaB-G.49	MQ	bin	kingdom	3179	3093	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Comamonas;s__Comamonas aquatica
+NaB-G.50	MQ	bin	phylum	2868	2643	0.97	0.92	0.06	0.57	False	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Anaerovoracaceae;g__Aminipila;s__
+NaB-G.55	HQ	bin	kingdom	2701	2634	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Oscillospirales;f__Acutalibacteraceae;g__Faecalispora;s__Faecalispora merdae
+NaB-G.57	MQ	bin	genus	3818	3768	0.88	0.21	0.08	0.83	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Citrobacter;s__Citrobacter braakii
+NaB-G.58	MQ	bin	genus	3149	3051	0.95	0.12	0.06	0.88	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Tannerellaceae;g__Macellibacteroides;s__Macellibacteroides fermentans
+NaB-P-1.3	HQ	bin	genus	4604	4486	0.95	0.01	0.04	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-P-1.4	HQ	bin	kingdom	4353	4292	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+NaB-P-1.5	HQ	bin	kingdom	5477	5382	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+NaB-P-2	HQ	single-organism assembly	kingdom	5477	5382	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+NaB-P-3.2	NC	bin	genus	4663	4514	0.95	0.06	0.04	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-P-3.3	HQ	bin	kingdom	4479	4354	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+NaB-P-4.1	HQ	bin	kingdom	4623	4496	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-P-4.2	HQ	bin	kingdom	5099	4961	1.0	0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni
+NaB-P-5.3	HQ	bin	kingdom	5345	5229	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+NaB-P-6.1	HQ	bin	kingdom	4670	4545	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-P-7.2	MQ	bin	kingdom	5309	5192	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae
+NaB-P-7.3	HQ	bin	kingdom	4657	4531	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+NaB-P-8.1	HQ	bin	kingdom	4661	4532	1.0	0.0	0.0	0.86	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici
+P-G.12	HQ	bin	family	3194	3089	0.95	0.08	0.07	0.87	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Tannerellaceae;g__Macellibacteroides;s__Macellibacteroides fermentans
+P-G.13	MQ	bin	kingdom	2785	2727	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides graminisolvens
+P-G.15	HQ	bin	kingdom	3259	3105	1.0	0.0	0.0	0.88	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Mycobacteriales;f__Mycobacteriaceae;g__Corynebacterium;s__Corynebacterium glutamicum
+P-G.19	MQ	bin	family	2029	1890	0.82	0.19	0.11	0.51	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Actinomycetaceae;g__Changpingibacter;s__Changpingibacter yushuensis
+P-G.2	HQ	bin	genus	3917	3823	0.94	0.5	0.03	0.88	False	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Peptostreptococcaceae;g__Terrisporobacter;s__Terrisporobacter petrolearius
+P-G.22	HQ	bin	kingdom	2885	2696	1.0	0.0	0.0	0.58	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Peptostreptococcales;f__Anaerovoracaceae;g__Aminipila;s__
+P-G.25	HQ	bin	kingdom	2678	2626	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Oscillospirales;f__Acutalibacteraceae;g__Faecalispora;s__Faecalispora merdae
+P-G.26	HQ	bin	family	2163	2073	0.96	0.07	0.13	0.84	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Lactobacillales;f__Streptococcaceae;g__Lactococcus;s__Lactococcus garvieae
+P-G.4	HQ	bin	family	2552	2464	0.9	0.08	0.03	0.73	True	d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Actinomycetaceae;g__Pauljensenia;s__Pauljensenia polynesiensis
+P-G.5	MQ	bin	genus	3190	3030	0.93	0.15	0.02	0.75	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Comamonas;s__Comamonas jiangduensis
+P-G.6	MQ	bin	class	3216	3098	0.99	0.21	0.03	0.85	True	d__Bacteria;p__Bacillota;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Proteiniclasticum;s__Proteiniclasticum sp003514505
+P-G.8	MQ	bin	kingdom	3400	3313	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Comamonas;s__Comamonas aquatica
+P-G.9	HQ	bin	kingdom	4358	4343	1.0	0.0	0.0	0.98	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Escherichia;s__Escherichia coli
+R1_1	MQ	single-organism assembly	kingdom	4400	4330	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R1_2	HQ	single-organism assembly	kingdom	4176	4116	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R1_3	HQ	single-organism assembly	kingdom	4386	4254	1.0	0.0	0.0	0.84	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+R1_4	HQ	single-organism assembly	kingdom	4111	4055	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R1_5	HQ	single-organism assembly	kingdom	4200	4123	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R1_6	HQ	single-organism assembly	kingdom	4535	4424	1.0	0.0	0.0	0.75	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Brevibacillales;f__Brevibacillaceae;g__Brevibacillus;s__
+R1_7.1	HQ	bin	kingdom	4373	4252	1.0	0.0	0.0	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+R1_7.2	HQ	bin	kingdom	4064	4012	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R1_8	HQ	single-organism assembly	kingdom	4591	4433	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+R2_1	HQ	single-organism assembly	kingdom	4357	4257	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+R2_10	HQ	single-organism assembly	kingdom	4693	4565	1.0	0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R2_11	HQ	single-organism assembly	kingdom	4410	4310	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+R2_12	HQ	single-organism assembly	kingdom	4355	4255	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+R2_13	HQ	single-organism assembly	kingdom	4213	4152	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R2_2	HQ	single-organism assembly	kingdom	4360	4260	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+R2_3	HQ	single-organism assembly	kingdom	4106	4051	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R2_4	HQ	single-organism assembly	kingdom	4932	4573	1.0	0.0	0.0	0.66	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Ectobacillus;s__
+R2_5	HQ	single-organism assembly	kingdom	4252	4167	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R2_6	HQ	single-organism assembly	kingdom	4574	4420	1.0	0.0	0.0	0.89	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R2_7	HQ	single-organism assembly	kingdom	4264	4168	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R2_8	HQ	single-organism assembly	kingdom	4098	4045	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R2_9	HQ	single-organism assembly	kingdom	4401	4338	1.0	0.0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus inaquosorum
+R4_1	HQ	single-organism assembly	genus	6132	5840	0.99	0.31	0.13	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+R4_2	HQ	single-organism assembly	kingdom	4412	4328	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R4_3	HQ	single-organism assembly	kingdom	4396	4306	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+R4_4	HQ	single-organism assembly	kingdom	4339	4254	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R4_5	MQ	single-organism assembly	kingdom	4677	4583	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R4_7	HQ	single-organism assembly	kingdom	4592	4417	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+R4_8	HQ	single-organism assembly	kingdom	4337	4253	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+R4_9	HQ	single-organism assembly	kingdom	4398	4309	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+S1_1	HQ	single-organism assembly	kingdom	4133	4085	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus rugosus
+S1_10	HQ	single-organism assembly	kingdom	4579	4441	1.0	0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+S1_2	HQ	single-organism assembly	kingdom	4571	4433	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+S1_4	HQ	single-organism assembly	kingdom	4215	4154	1.0	0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+S1_5	HQ	single-organism assembly	kingdom	4219	4148	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S1_6	HQ	single-organism assembly	kingdom	4039	3993	1.0	0	0.0	0.95	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus vallismortis
+S1_7	HQ	single-organism assembly	kingdom	4286	4222	1.0	0.0	0.0	0.96	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+S1_8	HQ	single-organism assembly	kingdom	4730	4551	1.0	0.0	0.0	0.83	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sonorensis_A
+S1_9	HQ	single-organism assembly	kingdom	4506	4381	1.0	0.0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+S2_1	HQ	single-organism assembly	kingdom	4487	4371	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+S2_2	HQ	single-organism assembly	kingdom	4363	4266	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+S2_3	MQ	single-organism assembly	kingdom	4679	4401	1.0	0.0	0.0	0.87	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S2_4	HQ	single-organism assembly	genus	4843	4625	0.95	0.6	0.04	0.86	False	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S2_5	HQ	single-organism assembly	kingdom	3867	3812	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus spizizenii
+S2_6	HQ	single-organism assembly	genus	5039	4638	0.91	0.97	0.03	0.79	False	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S3_2	HQ	single-organism assembly	genus	5495	5143	0.99	0.43	0.12	0.85	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S3_3	HQ	single-organism assembly	kingdom	4562	4456	1.0	0	0.0	0.91	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+S3_4	HQ	single-organism assembly	kingdom	4338	4254	1.0	0.0	0.0	0.92	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus paralicheniformis
+S3_5	HQ	single-organism assembly	kingdom	4014	3971	1.0	0	0.0	0.97	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+S3_6	HQ	single-organism assembly	kingdom	4090	4046	1.0	0	0.0	0.97	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+S3_7	HQ	single-organism assembly	kingdom	4263	4203	1.0	0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S3_8	HQ	single-organism assembly	kingdom	4075	4031	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+S4_1	HQ	single-organism assembly	kingdom	4572	4431	1.0	0.0	0.0	0.9	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii
+S4_2	HQ	single-organism assembly	kingdom	4050	4002	1.0	0.0	0.0	0.94	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+sample11	HQ	single-organism assembly	kingdom	2552	2504	1.0	0	0.0	0.9	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Idiomarina;s__Idiomarina sp034422975
+sample12	HQ	single-organism assembly	class	5718	5121	0.99	0.13	0.02	0.75	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halomonadaceae;g__Vreelandella;s__
+sample14.1	HQ	bin	kingdom	4099	4045	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus sp026790065
+sample14.2	HQ	bin	kingdom	3183	3142	1.0	0.0	0.0	0.93	True	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Vibrionaceae;g__Salinivibrio;s__Salinivibrio kushneri
+sample31	HQ	single-organism assembly	genus	4193	4062	0.94	0.01	0.13	0.84	True	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Sediminibacillus;s__Sediminibacillus dalangtanensis

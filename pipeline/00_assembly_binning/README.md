@@ -33,11 +33,14 @@ published run used.
 
 ## Versions
 
-`envs/assembly.yml`: hifiasm 0.25.0 (`--ont`), Flye 2.9.5 (`--nano-hq --meta`), MetaBAT2
-(`--unbinned`, depths from `jgi_summarize_bam_contig_depths`), minimap2 (`-ax map-ont`),
-samtools. The catalogue was assembled with these versions as cluster environment modules;
-the environment file is the portable equivalent. The MetaBAT2 module carried no version
-number, so that one tool's exact version is not recoverable.
+`envs/assembly.yml`: hifiasm 0.25.0 (`--ont`); Flye 2.9.5 (`--nano-hq --meta`) for the 123
+main-stage enrichment assemblies and Flye 2.9.1 for the 23 pilot-stage ones (15 ONT `--nano-hq`,
+8 PacBio `--pacbio-hifi`, all `--meta`; from every `flye.log`); MetaBAT2 2.15 (`--unbinned`,
+depths from `jgi_summarize_bam_contig_depths` 2.15), minimap2 2.24 (`-ax map-ont`), samtools
+1.16.1. The catalogue was assembled with these versions as cluster environment modules; the
+environment file is the portable equivalent. The binning versions are named in the surviving
+binning logs (February 2026 run) and were the only installed or default module versions during
+the 2025 binning runs; no binning log of those runs survives.
 
 ## Outputs
 

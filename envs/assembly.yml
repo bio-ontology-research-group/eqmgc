@@ -6,10 +6,11 @@ channels:
 dependencies:
   # pipeline/00_assembly_binning. The published assemblies were produced with these
   # versions supplied as environment modules on the KAUST Ibex cluster; this file is the
-  # portable equivalent. MetaBAT2 was loaded from an unversioned module, so the exact
-  # patch version of that one tool is not recoverable from the run scripts.
+  # portable equivalent. The 23 pilot-stage enrichment assemblies used Flye 2.9.1 (flye.log);
+  # the binning versions are those named in the surviving binning logs (Feb 2026) and were the
+  # only installed or default module versions during the 2025 binning runs.
   - hifiasm=0.25.0
   - flye=2.9.5
-  - metabat2
-  - minimap2
-  - samtools
+  - metabat2=2.15
+  - minimap2=2.24
+  - samtools=1.16.1

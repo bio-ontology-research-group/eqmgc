@@ -16,6 +16,8 @@
 #
 # Usage: bash kg/validation/run_all.sh        (from the repo root; network access for step 1)
 #        HERMIT=1 bash kg/validation/run_all.sh
+#        HERMIT_ONLY=1 bash kg/validation/run_all.sh   (just the HermiT step on the cached merge inputs;
+#                             run it on a compute node: sbatch --mem=64G --time=03:00:00 --wrap "HERMIT_ONLY=1 bash kg/validation/run_all.sh")
 # Exit:  0 if every step passed, otherwise the number of failed steps.
 # Idempotent: reports/ is rewritten on every run.
 
@@ -35,13 +37,23 @@ TMP="${TMPDIR:-/tmp}/rakpr_validation_$$"
 
 cd "$REPO"
 mkdir -p "$REPORTS" "$TMP" logs/kg
-find "$REPORTS" -maxdepth 1 -type f ! -name hermit_consistency.log -delete
-
 FAILED=0
 step() {  # step <name> <command...>
     local name=$1; shift
     if "$@" > "$REPORTS/$name.log" 2>&1; then echo "[PASS] $name"; else echo "[FAIL] $name (see reports/$name.log)"; FAILED=$((FAILED + 1)); fi
 }
+MERGED="$TMP/full_merge.owl"
+merge_all() {
+    java -jar "$ROBOT" merge --catalog "$KGV/catalog-v001.xml" \
+        --input "$OUT/rakpr_tbox.ttl" --input "$OUT/rakpr_sites_env_samples.ttl" \
+        --input "$OUT/rakpr_cultures.ttl" --input "$OUT/rakpr_dna_extraction.ttl" \
+        --input "$OUT/rakpr_assemblies.ttl" --input "$OUT/rakpr_drep_clusters.ttl" \
+        --input "$CACHE/companion_tbox.ttl" --input "$CACHE/sio-release.owl" \
+        --output "$MERGED" > "$TMP/merge.log" 2>&1
+}
+
+if [ "${HERMIT_ONLY:-0}" != "1" ]; then
+find "$REPORTS" -maxdepth 1 -type f ! -name hermit_consistency.log -delete
 
 step merge_gate         bash "$KGV/merge_gate.sh"
 python3 "$KGV/build_shape_maps.py" > "$TMP/shape_maps.log" 2>&1 && cp "$KGV"/*.shexmap "$REPORTS/"
@@ -51,18 +63,16 @@ step competency_queries bash "$KGV/run_competency.sh"
 cp "$KGV"/cq_results/*.tsv "$REPORTS/"
 
 # OWL 2 profile reports on the merged graph ELK reasons over.
-MERGED="$TMP/full_merge.owl"
-java -jar "$ROBOT" merge --catalog "$KGV/catalog-v001.xml" \
-    --input "$OUT/rakpr_tbox.ttl" --input "$OUT/rakpr_sites_env_samples.ttl" \
-    --input "$OUT/rakpr_cultures.ttl" --input "$OUT/rakpr_dna_extraction.ttl" \
-    --input "$OUT/rakpr_assemblies.ttl" --input "$OUT/rakpr_drep_clusters.ttl" \
-    --input "$CACHE/companion_tbox.ttl" --input "$CACHE/sio-release.owl" \
-    --output "$MERGED" > "$TMP/merge.log" 2>&1 || { echo "[FAIL] merge for profile reports"; FAILED=$((FAILED + 1)); }
+merge_all || { echo "[FAIL] merge for profile reports"; FAILED=$((FAILED + 1)); }
 for prof in EL DL; do
     java -jar "$ROBOT" validate-profile --profile "$prof" --input "$MERGED" \
         --output "$REPORTS/owl_profile_${prof}_merged.txt" > /dev/null 2>&1
     echo "[INFO] $(head -1 "$REPORTS/owl_profile_${prof}_merged.txt")"
 done
+else
+    merge_all || { echo "[FAIL] merge for HermiT"; exit 1; }
+    HERMIT=1
+fi
 
 # Optional: HermiT covers the axioms outside OWL 2 EL that ELK ignores (see the EL profile report).
 if [ "${HERMIT:-0}" = "1" ]; then

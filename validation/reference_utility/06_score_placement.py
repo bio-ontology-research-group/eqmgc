@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
 """Score read placement in one arm against the simulated origin of every read (§5.3 rules).
 
-Truth: wgsim encodes the source contig and the 1-based start of read 1 and end of read 2 in the
-read name; read 1 originates forward from the start, read 2 reverse ending at the end.
+Truth: wgsim encodes the source contig, the 1-based start of the forward mate and the end of the
+reverse mate in the read name, and assigns the forward mate to read 1 or read 2 at random; a mate
+therefore matches its origin if it covers either interval in that interval's orientation. The
+orientation of a placement on the held-out assembly is the read's strand on the reference contig
+composed with the strand of the projection block.
 Projection: the asm20 alignments of the hit reference contigs to the held-out assemblies
 (05_map_arm.sh, PAF with CIGAR) give a piecewise map from reference to held-out coordinates.
 Per read (each mate scored once):
   unmapped          no alignment
   filter_failing    no alignment with identity >= 0.90 and aligned fraction >= 0.90
                     (identity = (A - NM) / A over M/I/D/=/X; aligned fraction over M/I/=/X / read length)
-  ambiguous         tied best alignments (equal AS) that project to distinct held-out loci
-  unscorable        the projection of the placement is itself ambiguous (two held-out loci)
-  correct           >= 90 % of the read's bases project onto its simulated origin, same orientation
+  correct           every tied best placement projects, with >= 90 % of the read's bases and in the same
+                    orientation, onto the simulated origin or onto a copy of it (internal repeats of the
+                    hold-out, holdout_repeats.paf: copies of a homologous locus share one coordinate)
+  ambiguous         tied best placements of which some but not all are consistent with the origin, or which
+                    project to two or more distinct held-out loci none of which is the origin
+  unscorable        no tied placement is consistent with the origin and at least one projects to two or
+                    more distinct held-out loci (the projection itself is undecidable)
   wrong             everything else, including placements on contigs without homology to the hold-out
+Two projected loci on the same held-out contig overlapping by at least half a read are one locus; a
+projection that collapses into an insertion of the alignment (target span below half the query span)
+is no projection.
 Endpoints per read set and pooled, GTDB-matched and unmatched clusters separately: correct fraction of
 all simulated reads, correct base fraction, precision = correct / (correct + wrong).
 
 Usage:  python3 06_score_placement.py external|supplemented
 Reads:  $WORK_DIR/reference_utility_work/<arm>.bam, <arm>.projection.paf
-        results/validation/reference_utility/holdout_truth.tsv
+        results/validation/reference_utility/holdout_truth.tsv, holdout_repeats.paf
 Writes: results/validation/reference_utility/<arm>.per_readset.tsv
 """
 import bisect, csv, os, re, subprocess, sys
@@ -70,27 +80,50 @@ class Block:
 
 
 def load_projection(paf):
+    """Blocks per query contig, sorted by query start, with the start list and the longest block for bisection."""
     blocks = defaultdict(list)
     with open(paf) as fh:
         for line in fh:
             f = line.rstrip("\n").split("\t")
             blocks[f[0]].append(Block(f))
-    for k in blocks:
-        blocks[k].sort(key=lambda b: b.qs)
-    return blocks
+    index = {}
+    for k, bl in blocks.items():
+        bl.sort(key=lambda b: b.qs)
+        index[k] = (bl, [b.qs for b in bl], max(b.qe - b.qs for b in bl))
+    return index
 
 
-def project_interval(blocks, contig, rs, re_):
-    """Return list of (tname, tstart, tend) loci the reference interval projects to (may be several)."""
+def project_interval(index, contig, rs, re_):
+    """Return list of (tname, tstart, tend, covered_query_bases, block_strand) loci the reference interval projects to."""
     loci = []
-    for b in blocks.get(contig, []):
+    if contig not in index:
+        return loci
+    bl, starts, longest = index[contig]
+    lo, hi = bisect.bisect_left(starts, rs - longest), bisect.bisect_left(starts, re_)
+    for b in bl[lo:hi]:
         if b.qe <= rs or b.qs >= re_:
             continue
         a, z = b.project(max(rs, b.qs)), b.project(min(re_, b.qe) - 1)
         if a is None or z is None:
             continue
-        loci.append((b.tname, min(a, z), max(a, z) + 1, min(re_, b.qe) - max(rs, b.qs)))
+        covered = min(re_, b.qe) - max(rs, b.qs)
+        if max(a, z) + 1 - min(a, z) < 0.5 * covered:
+            continue                                  # the interval sits in an insertion of the alignment
+        loci.append((b.tname, min(a, z), max(a, z) + 1, covered, b.strand))
     return loci
+
+
+def distinct(loci):
+    """Collapse loci to the distinct ones: two loci on the same held-out contig whose projected intervals
+    overlap by at least half a read are one locus (copies of a homologous locus share one coordinate)."""
+    reps = []
+    for l in loci:
+        for r in reps:
+            if l[0] == r[0] and (l[0] == "NA" or min(l[2], r[2]) - max(l[1], r[1]) >= 0.5 * READLEN):
+                break
+        else:
+            reps.append(l)
+    return reps
 
 
 def cigar_stats(cig):
@@ -108,6 +141,7 @@ def main():
     arm = sys.argv[1]
     truth = {r["cluster"]: r for r in csv.DictReader(open(OUT / "holdout_truth.tsv"), delimiter="\t")}
     blocks = load_projection(WORK / f"{arm}.projection.paf")
+    repeats = load_projection(OUT / "holdout_repeats.paf")
     counts = defaultdict(Counter)                     # readset -> verdict counts
     bases = defaultdict(lambda: [0, 0])               # readset -> [correct bases, total bases]
     proc = subprocess.Popen(["samtools", "view", str(WORK / f"{arm}.bam")], stdout=subprocess.PIPE, text=True)
@@ -118,7 +152,11 @@ def main():
         m = NAME_RE.match(name)
         readset, contig, p1, p2 = m["set"], m["contig"], int(m["p1"]), int(m["p2"])
         cluster = readset.split(".s")[0]
-        origin = (contig, p1 - 1, p1 - 1 + READLEN, "+") if mate == 1 else (contig, p2 - READLEN, p2, "-")
+        origins = [(contig, p1 - 1, p1 - 1 + READLEN, "+"), (contig, p2 - READLEN, p2, "-")]
+        for o in list(origins):                      # copies of the origin inside the hold-out
+            for x in project_interval(repeats, o[0], o[1], o[2]):
+                if x[3] >= 0.5 * READLEN:
+                    origins.append((x[0], x[1], x[2], o[3] if x[4] == "+" else ("-" if o[3] == "+" else "+")))
         bases[readset][1] += READLEN
         if not alns:
             counts[readset]["unmapped"] += 1; return
@@ -126,19 +164,23 @@ def main():
         good = [a for a in alns if a["AS"] == best and a["ident"] >= GATE_ID and a["af"] >= GATE_AF]
         if not good:
             counts[readset]["filter_failing"] += 1; return
-        loci = []
+        def on_origin(l):                            # overlap of a projected locus with its best origin copy
+            return max((max(0, min(l[2], o[2]) - max(l[1], o[1])) for o in origins if l[0] == o[0] and l[3] == o[3]), default=0)
+        per_aln = []                                 # per tied placement: distinct projected loci, best overlap
         for a in good:
-            pl = project_interval(blocks, a["rname"], a["rs"], a["re"])
-            pl = [x for x in pl if x[3] >= 0.5 * (a["re"] - a["rs"])]
-            if len({(x[0], x[1] // 1000) for x in pl}) > 1:
-                counts[readset]["unscorable"] += 1; return
-            loci.append((pl[0][0], pl[0][1], pl[0][2], a["strand"]) if pl else ("NA", 0, 0, a["strand"]))
-        if len({(l[0], l[1] // 1000) for l in loci}) > 1:
-            counts[readset]["ambiguous"] += 1; return
-        t, s, e, strand = loci[0]
-        ov = max(0, min(e, origin[2]) - max(s, origin[1])) if t == origin[0] else 0
-        if ov >= GATE_ORIGIN * READLEN and strand == origin[3]:
-            counts[readset]["correct"] += 1; bases[readset][0] += ov
+            pl = [x for x in project_interval(blocks, a["rname"], a["rs"], a["re"]) if x[3] >= 0.5 * (a["re"] - a["rs"])]
+            loci = distinct([(x[0], x[1], x[2], a["strand"] if x[4] == "+" else ("-" if a["strand"] == "+" else "+")) for x in pl]) \
+                or [("NA", 0, 0, a["strand"])]
+            per_aln.append((loci, max(on_origin(l) for l in loci)))
+        hits = [ov >= GATE_ORIGIN * READLEN for _, ov in per_aln]
+        if all(hits):
+            counts[readset]["correct"] += 1; bases[readset][0] += max(ov for _, ov in per_aln)
+        elif any(hits):
+            counts[readset]["ambiguous"] += 1
+        elif any(len(loci) > 1 for loci, _ in per_aln):
+            counts[readset]["unscorable"] += 1
+        elif len(distinct([l for loci, _ in per_aln for l in loci])) > 1:
+            counts[readset]["ambiguous"] += 1
         else:
             counts[readset]["wrong"] += 1
 

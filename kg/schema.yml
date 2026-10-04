@@ -229,7 +229,7 @@ classes:
   - id: RAK_0001016
     label: mean depth of coverage
     parent: "sio:SIO_001109"        # mean (central tendency)
-    note: Length-weighted mean of per-contig read depth (fold, ×). Computed as sum(depth_i × length_i) / sum(length_i) from samtools coverage `meandepth` (hifiasm/MAGs) or Flye `cov.` column (enrichment Flye). Stored as a direct hasAttribute on the genome assembly / MAG, NOT as output of QC process.
+    note: Length-weighted mean of per-contig read depth (fold, ×) from the sample's own reads mapped to its assembly with minimap2. Computed as sum(depth_i × length_i) / sum(length_i) from samtools coverage `meandepth` (hifiasm and pilot assemblies, and their bins) or the MetaBAT2 depth file `totalAvgDepth` (main-stage enrichment assemblies and their bins). Stored as a direct hasAttribute on the genome assembly / MAG, NOT as output of QC process.
 
   - id: RAK_0001010
     label: dRep species cluster
