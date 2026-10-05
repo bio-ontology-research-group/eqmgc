@@ -200,5 +200,5 @@ LQ genomes with no reliable taxonomy are assigned `"Bacterium"` and have no stra
 | NB-Pyruvate (NBP) | nutrient broth | MICRO:0000082 |
 | Nutrient Agar (NA) | nutrient agar 1.5% | MICRO:0000553 |
 | M9-based enrichment media | supplemented M9 medium | MICRO:0002437 |
-| Simulated Medium (SIM, SIM-A) | generic culture medium | MICRO:0000067 |
+| Simulated Medium (SIM) | generic culture medium | MICRO:0000067 |
 | LB-based enrichment media (G samples) | LB medium | MICRO:0000562 |

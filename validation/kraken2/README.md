@@ -1,7 +1,8 @@
 # Kraken2 classification benchmark
 
-Tests whether adding the 171 RAK-PR representative genomes to a GTDB r226 Kraken2 database
-improves species-level read classification of Rub' al-Khali soil metagenomes. Every library is
+Measures how many additional species-level labels the 171 RAK-PR representative genomes add to a
+GTDB r226 Kraken2 classification of Rub' al-Khali soil metagenomes (label yield under a merge rule,
+not accuracy; the held-out correctness check is in `heldout_accuracy/`). Every library is
 classified twice, against GTDB alone and against a database built from the RAK-PR
 representatives; the two per-read assignments are merged by keeping the deeper,
 lineage-consistent one; the gain is tested across samples. Run every command from the repo root.
@@ -29,7 +30,7 @@ reads → [03] RAK-PR database         → per-read output (results/validation/k
            [04] per-read merge: rescued  (GTDB unclassified, RAK-PR classified)
                                 refined  (RAK-PR deeper and a lineage-consistent descendant)
                                 unchanged otherwise
-           [05] aggregate + Wilcoxon (554)   [07] cohort tables (551; test n = 550)
+           [05] aggregate per sample (554)   [07] cohort tables (551; test n = 550)
            [08–11] refinement gain split: newly minted RAK-PR taxids vs pre-existing GTDB taxids
 ```
 
@@ -38,10 +39,11 @@ and keep its taxid; each of the 52 novel species gets a new species node under i
 the 8 novel genera gets a new genus and species node under its family: 60 new species nodes and 8 new
 genus nodes, recorded in `genome_taxid_map.tsv` and shipped with the augmented `names.dmp`/`nodes.dmp`
 in the Zenodo deposit (`kraken2_reference/`). Two separate classifications are merged per read
-instead of rebuilding one merged database (the 645 GB GTDB database is impractical to rebuild); the
-result is equivalent. No Bracken: classification rate only, no abundance estimation. Metric:
-species-level classification gain (merged minus GTDB-only), one-sided Wilcoxon signed-rank test
-over the 550 test samples.
+instead of rebuilding one merged database (the 645 GB GTDB database is impractical to rebuild); a
+combined index would assign reads by a single lowest common ancestor and could differ. No Bracken:
+classification rate only, no abundance estimation. Metric: species-level classification gain (merged
+minus GTDB-only) per sample. The merge rule can only add labels, so every sample gains by
+construction; no significance test is reported.
 
 ## Commands
 
@@ -77,11 +79,11 @@ version). GTDB release 226.
 
 GTDB index: the pre-built GTDB r226 Kraken2 database installed by the KAUST Supercomputing Lab
 at `/ibex/reference/KSL/kraken2/kraken2_dbs/gtdb` (`KRAKEN2_DB` in `config.sh`; source noted
-there as the Langmead k2 index collection), `hash.k2d` 645 GB, read by the April 2026 run
-(`01_kraken2_gtdb.sh`, 700 GB allocation). The directory is not readable by the project account
-for listing or checksumming (verified 2026-09-29), so the build manifest and file digests must
-come from KSL; the run's own `kraken2` reports in `results/validation/kraken2/01_gtdb/` carry the
-database path and the classification totals. Custom database: built by `02_build_eq_db.sh` on
+there as the Langmead k2 index collection), read by the April 2026 run (`01_kraken2_gtdb.sh`,
+700 GB allocation). `gtdb_index_manifest.tsv` (tracked here; `12_index_manifest.sh`) records the
+build options Kraken2 stored with the index (k 35, l 31, spaced and toggle masks, 181,961 taxonomy
+nodes, table size) and the size, modification time and MD5 digest of each of its 16 files
+(`hash.k2d` 691,496,649,904 bytes, built 2025-06-01). Custom database: built by `02_build_eq_db.sh` on
 2026-04-28 from the 171 representatives (`results/validation/kraken2/custom_db/`, 1.2 GB;
 `genome_taxid_map.tsv` and the augmented `names.dmp`/`nodes.dmp` are shipped in the deposit under
 `kraken2_reference/`).
@@ -89,7 +91,7 @@ database path and the classification totals. Custom database: built by `02_build
 ## Results
 
 Species-level classification 52.33 % → 53.26 % on the 550 test samples: mean gain 0.93 pp, median
-0.81 pp, 550 of 550 samples positive, one-sided Wilcoxon signed-rank p = 4.3 × 10⁻⁹²; refined
+0.81 pp (nonnegative in every sample by construction of the merge rule); refined
 reads 0.97 %, rescued 0.08 %; overall classification 79.04 % → 79.12 %. Of the species-level gain,
 a mean 0.31 pp comes from reads refined to newly minted RAK-PR species, 0.56 pp from reads refined
 to pre-existing GTDB species and 0.07 pp from rescued reads; minted taxids carry 36 % of the

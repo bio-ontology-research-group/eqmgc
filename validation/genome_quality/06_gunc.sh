@@ -10,7 +10,7 @@
 # Chimerism check: GUNC 1.0.6 (Orakov et al. 2021, Genome Biol 22, 178) on the 722 catalogue genomes
 # against the proGenomes 2.1 reference. GUNC calls genes with Prodigal, maps them to reference clades and
 # scores how far the contigs of a genome separate into distinct lineages (clade separation score, CSS); a
-# genome fails at CSS > 0.45 with a contamination portion above 0.05 at any taxonomic level. GUNC needs
+# genome fails at CSS > 0.45 at any taxonomic level. GUNC needs
 # the contig of every gene, which Prodigal headers carry and Bakta locus tags do not, so the genome FASTA
 # is the input, not the proteomes of step 1.
 #

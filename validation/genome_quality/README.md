@@ -13,7 +13,7 @@ their contigs. The ENA chromosome lists of the single-contig single-organism ass
 
 **Chimerism.** GUNC 1.0.6 (Orakov et al. 2021) calls genes with Prodigal, maps them to the proGenomes 2.1
 clades and scores how far the contigs of a genome separate into distinct lineages (clade separation
-score); a genome fails at CSS > 0.45 with a contamination portion above 0.05. GUNC needs the contig of
+score); a genome fails at CSS > 0.45 at any taxonomic level. GUNC needs the contig of
 every gene, which Bakta locus tags do not carry, so it runs on the genome FASTA, not on the step-1 proteomes.
 
 ## Steps
@@ -78,9 +78,10 @@ genomes below 0.5) is adequate for the test across the catalogue.
 | Flye 2.9.5 | 343 | 0.926 | | |
 | Flye 2.9.1 | 177 | 0.943 | | |
 
-94 % of HQ genomes are at or above 0.90, the range reported for polished isolate assemblies; HQ
-single-organism assemblies (0.942, n = 164) and HQ bins (0.945, n = 357) do not differ, nor do the
-assemblers. The fraction depends on read depth, not on the tool: median 0.863 below 20x (n = 209),
+94 % of HQ genomes are at or above 0.90; HQ single-organism assemblies (0.942, n = 164) and HQ bins
+(0.945, n = 357) have the same median, and the assembler medians (hifiasm 0.944, Flye 2.9.1 0.943,
+Flye 2.9.5 0.926) differ less than the depth strata below; depth was not adjusted for in the assembler
+comparison. The fraction depends on read depth: median 0.863 below 20x (n = 209),
 0.944 to 0.947 above 20x (n = 513); Spearman rho with coverage 0.46, with CheckM2 completeness 0.36.
 The ten lowest values (0.55 to 0.62) are all MQ enrichment bins with 52 to 84 % completeness and a
 median depth of 4.3x. All stratified figures are recomputed by `03_score.py` into `summary.md`. Reading: the unpolished consensus of well-covered genomes carries no detectable

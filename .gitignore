@@ -72,6 +72,7 @@ data/metadata/ena_submission/modify_xml_projname/
 data/metadata/ena_submission/modify_projname_preview.tsv
 data/metadata/ena_submission/modify_xml_program/
 data/metadata/ena_submission/modify_program_preview.tsv
+data/metadata/ena_submission/modify_xml_description/
 
 # Local working notes (pending items, Zenodo checklist, audits)
 notes/
