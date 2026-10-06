@@ -14,10 +14,10 @@ Five checks on the modules in `kg/output/`, run in this order from the repo root
 
 ## Coverage policy
 
-The shape maps cover 11,820 of the 11,867 individuals: every individual that carries a measurement
-or a link between records. The 47 without a shape are the 36 sampling processes (typed by the
-reused companion class `RAK_0000024`), the seven software individuals and the four instrument
-individuals; they carry only a type and a label and are checked by ELK alone.
+The shape maps cover 12,575 of the 12,622 individuals: every individual minted by the RAK-PR
+generators except the 36 sampling processes (typed by the reused companion class `RAK_0000024`),
+the seven software and the four instrument individuals, which are typed by reused classes and are
+checked by ELK alone.
 
 ## Profile scope
 
@@ -26,7 +26,7 @@ reasons recorded in `reports/owl_profile_EL_merged.txt`: the 3,209 measurement v
 `xsd:double` (EL has no double datatype) and SIO's inverse, symmetric, cardinality and union axioms.
 ELK ignores those axioms, so its consistency result covers the EL fragment. `HERMIT=1 bash
 kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run over the same merge (about 40 min, 48 GB);
-`reports/hermit_consistency.log` records the 2026-09-29 run: consistent.
+`reports/hermit_consistency.log` records the 2026-10-06 run: consistent.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run over the same merge (abou
 
 ## Expected result
 
-82,283 triples and 11,867 individuals across the six modules; 11,820 individuals shape-mapped
+85,270 triples and 12,622 individuals across the six modules; 12,575 individuals shape-mapped
 and conformant; ELK consistent; six competency queries at their expected values (722 · 171 ·
 156 with 543 MAGs · 179 · 3 with 321 measurements · 6 with 722 genomes). Step 3 finishes in
 about 15 s with a 12 GB heap; `run_all.sh` in about 6 min.

@@ -760,7 +760,7 @@ DICTIONARY = [
     ("cultures.tsv", "env_broad_scale", "string", "MIxS broad-scale environmental context of the source sample, ENVO term"),
     ("cultures.tsv", "env_local_scale", "string", "MIxS local environmental context of the source sample, ENVO term"),
     ("cultures.tsv", "env_medium", "string", "MIxS environmental medium of the source sample, ENVO term"),
-    ("cultures.tsv", "culture_medium", "string", "Growth medium as used (name and supplements). Standard media by DSMZ number: R2A 830, NBP 1509, TSB 545, LB 381, marine broth 514, nutrient agar; SIM (simulated desert medium) per litre: tryptone 8 g, yeast extract 1.5 g, glucose 0.5 g, soluble starch 0.5 g, sodium pyruvate 0.3 g, casamino acids 0.1 g, NaCl 70 g, Na2SO4 7 g, MgSO4 3 g, K2SO4 1.3 g, CaCl2 1 g, SrSO4 0.01 g, Na2SiO3 0.01 g, H3BO3 0.01 g, NaBr 0.01 g, NH4Cl 5.5 mg, NaNO2 1.5 mg, RbCl 1.5 mg, Li2SO4 1.1 mg, agar 15 g for plates"),
+    ("cultures.tsv", "culture_medium", "string", "Growth medium as used (name and supplements). Standard media by DSMZ number: R2A 830, NBP 1509, TSB 545, LB 381, marine broth 514; nutrient agar (thermophilic track) with 25 g/L agar; SIM (simulated desert medium) per litre: tryptone 8 g, yeast extract 1.5 g, glucose 0.5 g, soluble starch 0.5 g, sodium pyruvate 0.3 g, casamino acids 0.1 g, NaCl 70 g, Na2SO4 7 g, MgSO4 3 g, K2SO4 1.3 g, CaCl2 1 g, SrSO4 0.01 g, Na2SiO3 0.01 g, H3BO3 0.01 g, NaBr 0.01 g, NH4Cl 5.5 mg, NaNO2 1.5 mg, RbCl 1.5 mg, Li2SO4 1.1 mg, agar 15 g for plates"),
     ("cultures.tsv", "culture_medium_term", "string", "MICRO ontology term for the base medium"),
     ("cultures.tsv", "n_dna_extractions", "integer", "Number of DNA extractions of this culture recorded in the knowledge graph"),
     ("cultures.tsv", "dna_extraction_kit", "string", "DNA extraction kit(s), one per extraction, separated by '; '"),
@@ -963,11 +963,11 @@ graph without IRI collisions.
 |---|---|---|
 | `rakpr_tbox.ttl` | TBox extension: {kg['classes']} classes, {kg['object_properties']} object and {kg['datatype_properties']} datatype properties, software individuals | {fmt(kg['per_module']['rakpr_tbox.ttl'])} |
 | `rakpr_sites_env_samples.ttl` | 5 sampling sites (reused) and {c['env_samples']} environmental samples | {fmt(kg['per_module']['rakpr_sites_env_samples.ttl'])} |
-| `rakpr_cultures.ttl` | {c['cultures']} cultures and their cultivation processes | {fmt(kg['per_module']['rakpr_cultures.ttl'])} |
+| `rakpr_cultures.ttl` | {c['cultures']} cultures and their cultivation processes, and the 33 culture media (individuals typed by their MicrO class) | {fmt(kg['per_module']['rakpr_cultures.ttl'])} |
 | `rakpr_dna_extraction.ttl` | {dna['n_extractions']} DNA extracts, {dna['n_with_concentration']} Qubit concentration measurements | {fmt(kg['per_module']['rakpr_dna_extraction.ttl'])} |
-| `rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC, GTDB-Tk and NCBI Taxonomy assertions | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
+| `rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC and GTDB-Tk annotations, and one organism individual per genome typed by its NCBI taxon | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
 | `rakpr_drep_clusters.ttl` | {c['clusters']} species clusters with {c['genomes']} member links | {fmt(kg['per_module']['rakpr_drep_clusters.ttl'])} |
-| `shex/*.shex` | {kg['n_shex']} ShEx shape files, one per module plus the study individual | |
+| `shex/*.shex` | {kg['n_shex']} ShEx shape files: sites and environmental samples, cultures, DNA extraction, sequencing, assemblies, species clusters and the study individual | |
 | `validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and results | |
 | `IRI_REGISTRY.md` | Per-entity IRI allocation table | |
 | `RAKPR_KG_schema.pdf` | Schema reference: classes, properties, process chains, SPARQL examples | |

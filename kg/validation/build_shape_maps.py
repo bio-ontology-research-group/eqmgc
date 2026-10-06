@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generate shape maps for each RAK-PR ABox module from the emitted Turtle.
 
-For each (module.ttl, shape_file, shape_name → class_iri) mapping below,
+For each (module.ttl, shape_file, shape_name → selector) mapping below,
 this script finds all subjects in the TTL with rdf:type matching the class
 and writes one line per (subject, shape) to a .shexmap file. Jena ShEx is
 strict about the FOCUS triple-pattern syntax — explicit enumeration is
-robust and simple.
+robust and simple. A selector prefixed with IRI_PREFIX selects subjects by
+IRI prefix instead (organisms and media carry variable OBO types).
 
 Output: kg/validation/<module>.shexmap (one per module).
 """
@@ -24,8 +25,9 @@ RAK = "https://rubalkhali.science/kb/"
 SIO = "http://semanticscience.org/resource/"
 SF  = "http://www.opengis.net/ont/sf#"
 OBO = "http://purl.obolibrary.org/obo/"
+IRI_PREFIX = "iri-prefix:"   # selector marker: subjects whose IRI starts with the given string
 
-# (ttl_file, shex_file, [(shape_name, [class_iri, ...])])
+# (ttl_file, shex_file, [(shape_name, [class_iri | IRI_PREFIX + iri_start, ...])])
 PLAN = [
     ("rakpr_sites_env_samples.ttl", "sites_env_samples.shex", [
         ("EnvSampleShape",    [SIO + "SIO_001050",
@@ -38,6 +40,7 @@ PLAN = [
         ("CultureSampleShape",      [RAK + "RAK_0001000",
                                      RAK + "RAK_0001001",
                                      RAK + "RAK_0001002"]),
+        ("CultureMediumShape",      [IRI_PREFIX + RAK + "RAK_65"]),
     ]),
     ("rakpr_dna_extraction.ttl", "dna_extraction.shex", [
         ("ExtractionProcessShape",         [RAK + "RAK_0001026"]),
@@ -49,6 +52,7 @@ PLAN = [
     ("rakpr_assemblies.ttl", "assemblies.shex", [
         ("AssemblyProcessShape",     [RAK + "RAK_0001005"]),
         ("GenomeAssemblyShape",      [RAK + "RAK_0001003"]),
+        ("OrganismShape",            [IRI_PREFIX + RAK + "RAK_64"]),
         ("MetagenomeAssemblyShape",  [RAK + "RAK_0001017"]),
         ("BinningProcessShape",      [RAK + "RAK_0001018"]),
         ("MAGShape",                 [RAK + "RAK_0001004"]),
@@ -95,7 +99,12 @@ def main():
         for shape_name, class_iris in shapes:
             seen = set()
             for cls in class_iris:
-                for s in g.subjects(RDF.type, URIRef(cls)):
+                if cls.startswith(IRI_PREFIX):
+                    start = cls[len(IRI_PREFIX):]
+                    subjects = sorted({s for s in g.subjects() if str(s).startswith(start)}, key=str)
+                else:
+                    subjects = g.subjects(RDF.type, URIRef(cls))
+                for s in subjects:
                     if str(s) not in seen:
                         seen.add(str(s))
                         lines.append(f"<{s}>@<file://{shex_path.absolute()}#{shape_name}>")

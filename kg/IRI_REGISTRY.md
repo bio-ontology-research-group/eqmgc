@@ -29,10 +29,12 @@ Sort key: sample_id (sampling), run_alias (sequencing), ASSEMBLYNAME (assembly/b
 | Sub-range           | Class                          | Material type        | Max needed |
 |---------------------|--------------------------------|----------------------|------------|
 | RAK_6100001–100999  | RAK_0000020/21/22 or SIO_001050 | Environmental sample | 36         |
-| RAK_6200001–200999  | RAK_0001001/202                | Culture sample       | 326        |
+| RAK_6200001–200999  | RAK_0001001/002                | Culture sample       | 326        |
 | RAK_6300001–300999  | RAK_0000040                    | DNA extract          | 342        |
+| RAK_6400001–400999  | obo:NCBITaxon_* (⊑ obo:OBI_0100026) | Organism, one per catalogue genome | 722 |
+| RAK_6500001–500999  | obo:MICRO_*                    | Culture medium, one per distinct medium string | 33 |
 
-Sort key: sample_id (env samples), sample_name across all tracks (cultures), extraction_id (DNA extracts).
+Sort key: sample_id (env samples), sample_name across all tracks (cultures), extraction_id (DNA extracts), genome_id (organisms), culture_medium string (media).
 
 ## Dataset individuals (RAK_7)
 
@@ -129,7 +131,7 @@ processes link to the Qubit via `sio:SIO_000132`.
 | RAK_0001000–RAK_0001099  | RAK-PR-specific classes        |
 | RAK_2000200–RAK_2000299  | RAK-PR-specific properties     |
 
-Companion KG (TBox v2.0.6, live 2026-09): classes RAK_0000001–RAK_0000591 (with gaps; QC ladder at
+Companion KG (TBox v3.0.1, live 2026-10-06): classes RAK_0000001–RAK_0000591 (with gaps; QC ladder at
 RAK_0000200–0000224, XRF at 0000100–0000191 and 0000500–0000591, controls staged at 0000300–0000323),
 taxonomy classes RAK_0010001+, properties RAK_2000001–RAK_2000098. Individual blocks never overlap RAK-PR's
 (companion values/qualities/processes sit below RAK_4100001 / RAK_5100001 / RAK_P500001).

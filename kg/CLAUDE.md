@@ -2,7 +2,7 @@
 
 ## Project in one sentence
 
-Build a formal OWL 2 DL knowledge graph for the Rub' al-Khali Pangenome Reference (RAK-PR)
+Build a formal OWL 2 DL knowledge graph for the Rub' al-Khali Pangenome Reference
 (RAK-PR): 36 environmental samples, 326 culture samples, 349 sequencing runs, 722 catalogue
 genomes (179 assemblies + 543 MAGs), 171 dRep species clusters. Namespace shared with the companion RAK data
 paper (`https://rubalkhali.science/kb/`).
@@ -102,10 +102,19 @@ sample  rak:RAK_2000207  envo:01000179 .   # hasEnvBroadScale
 ```
 No intermediate named individual node. No `sio:SIO_000008`. No label.
 (Old pattern used `envo_{id}_{col}` nodes — this was wrong and has been removed.)
+The ENVO terms classify the sample's context, so the class IRI is the right object. Material participants of a
+process (culture media, extraction kits) are individuals typed by their class, see the next section.
 
-### Taxonomy at genome level only
+### Culture media — individuals typed by their MicrO class
+One culture-medium individual per distinct `culture_medium` string (`RAK_6500001+`, sorted by that string; 33),
+`rdf:type obo:MICRO_<id>` from `culture_medium_term`, `rdfs:label` = the string (name plus supplements for the
+enrichment media). `culture sample rak:RAK_2000204 medium`; range of `RAK_2000204` is `obo:MICRO_0000067`.
+Changed 2026-10-06 (PI review O11a); before, the object was the MicrO class IRI itself. Media and kits follow the
+same pattern; ENVO terms do not.
+
+### Taxonomy: GTDB on the genome, NCBI taxon on the organism
 Culture samples (`RAK_0001001`/`RAK_0001002`) are NOT annotated with NCBITaxon.
-Taxonomy is assigned only at the genome/MAG level via two parallel tracks:
+Two tracks: GTDB-Tk annotates the genome/MAG; the NCBI taxon types the organism individual derived from the culture.
 
 **GTDB (process chain with provenance)** — primary classifier
 - `TaxonomyProcess (RAK_0001021 ← sio:SIO_000667)` `hasTarget → genome`, `isSpecifiedBy → RAK_S000006` (GTDB-Tk 2.6.1)
@@ -113,10 +122,15 @@ Taxonomy is assigned only at the genome/MAG level via two parallel tracks:
 - The full GTDB taxonomy string lives on `rak:RAK_2000210 hasGTDBClassification` (xsd:string); `rdfs:label` is a human-readable name
 - `RAK_0001022` re-parented from `sio:SIO_000475` (biological quality) → `sio:SIO_001183` (statement) on 2026-05-10: the annotation is an *informational entity* (a record), not a *quality* of the genome
 
-**NCBITaxon (direct type assertion)** — derived
-- `genome rdf:type obo:NCBITaxon_<id>` directly on the genome/MAG individual
-- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000211 hasNCBITaxonSource` (xsd:string)
-- Emitted on all 722 genomes since 2026-08-31 (the 64 novel taxids from `taxids_received.tsv`)
+**NCBITaxon (type of the organism individual)** — derived
+- One organism individual per catalogue genome (`RAK_6400001+`, sorted by genome_id), typed `obo:NCBITaxon_<id>`;
+  `genome sio:SIO_000244 organism` and `organism sio:SIO_000244 culture sample`; the genome keeps its direct
+  `isDerivedFrom` to the culture (shortcut), so every genome has two `isDerivedFrom` objects
+- The taxon types the organism because a bacterium has a taxon and a sequence record does not (PI review O11a,
+  2026-10-06; until then the genome itself was typed `obo:NCBITaxon_<id>`)
+- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000211 hasNCBITaxonSource` (xsd:string) on the organism; domain `obo:OBI_0100026` organism, the OBI class under which NCBITaxon organisms are placed
+- No TBox existential axioms: the required links are checked by the ShEx shapes (OrganismShape, two `isDerivedFrom` on genomes)
+- 722 organisms typed, one per genome (the type sat on the genome itself from 2026-08-31 to 2026-10-06); the 64 novel taxids come from `taxids_received.tsv`
 
 ### NCBITaxon source routing
 Routing key is **ASSEMBLY_TYPE column in assemblies.tsv** (not the metadata track):
@@ -132,6 +146,8 @@ in `IRI_REGISTRY.md`. Key ranges:
 |--------|-------|--------|
 | RAK_6  | 100001+ | Env samples (sorted by sample_id) |
 | RAK_6  | 200001+ | Culture samples (sorted by sample_name, all tracks) |
+| RAK_6  | 400001+ | Organisms, one per catalogue genome (sorted by genome_id; typed obo:NCBITaxon_<id>) |
+| RAK_6  | 500001+ | Culture media, one per distinct medium string (typed obo:MICRO_<id>) |
 | RAK_7  | 100001+ | FASTQ datasets (companion `RAK_0000063` instances) |
 | RAK_7  | 200001+ | Isolate genomes |
 | RAK_7  | 300001+ | Metagenome assemblies |
@@ -325,8 +341,8 @@ shape-map focus, so the union shape only needs the type discriminator.
 | `data/metadata/ena_submission/mags.tsv` | gen 04 | 543 MAGs; parent_assembly_name; COVERAGE |
 | `catalogue.tsv` | gen 04 | 722 QC-passing genomes; checkm2/BUSCO/GTDB metrics |
 | `data/metadata/ena_submission/reads_runs.tsv` | gen 04 | 349 sequencing runs; platform |
-| `data/metadata/ena_submission/cultures_ena.tsv` | gen 04 (pending) | tax_id for clone-or-isolate genomes |
-| `data/metadata/ena_submission/binned_biosamples.tsv` | gen 04 (pending) | tax_id for primary-metagenome MAGs; ERS accessions |
+| `data/metadata/ena_submission/cultures_ena.tsv` | gen 04 | tax_id for clone-or-isolate genomes |
+| `data/metadata/ena_submission/binned_biosamples.tsv` | gen 04 | tax_id for primary-metagenome MAGs; ERS accessions |
 | `results/drep/data_tables/Cdb.csv` + `Wdb.csv` | gen 05 | dRep species clusters |
 | `data/metadata/DNA_extraction.tsv` | gen 06 | 342 DNA extracts (one row each); keyed by extraction_id ({sample}_dna scheme) |
 
@@ -334,7 +350,7 @@ shape-map focus, so the union shape only needs the type discriminator.
 
 ## Related resources
 
-The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v2.0.7) is described in the
+The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v3.0.1) is described in the
 companion data paper and served live at:
 
 - Namespace: `https://rubalkhali.science/kb/` (shared with RAK-PR)
@@ -354,5 +370,5 @@ not loaded on the public endpoint yet; `rakpr_tbox.ttl` imports the companion TB
 - Do not redefine reused classes in the RAK-PR TBox. The reuse list is in `schema.yml` under `companion_reuse`.
 - Do not reuse `RAK_0000071`–`RAK_0000073` (conflicting axioms in the deployed graph).
 - Do not add `owl:sameAs` for the 5 sampling sites — the shared namespace makes the IRIs identical already.
-- Do not annotate culture samples with NCBITaxon. Taxonomy lives at the genome / MAG level only.
+- Do not annotate culture samples or genomes with NCBITaxon. The taxon types the organism individual derived from the culture; GTDB-Tk annotations stay on the genome / MAG.
 - Do not create intermediate ENVO named individuals; use direct property assertions (see "ENVO annotation pattern" above).

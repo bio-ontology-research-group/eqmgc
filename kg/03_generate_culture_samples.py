@@ -15,6 +15,8 @@ Output:
 IRI scheme (sequential, sorted by stable key; see IRI_REGISTRY.md):
   Env samples:           RAK_6100001+  sorted by sample_id  (must match gen 02)
   Culture samples:       RAK_6200001+  sorted by sample_name across all three tracks
+  Culture media:         RAK_6500001+  sorted by culture_medium string (one individual per distinct medium,
+                                       typed by its MicrO class; rdfs:label = the medium string)
   Cultivation processes: RAK_P500001+  same sort order as culture samples
 """
 
@@ -101,6 +103,28 @@ def main():
 
     sample_map = {}   # sample_name → IRI string (written to culture_sample_map.tsv)
 
+    # Culture media: one individual per distinct culture_medium string, typed by its MicrO class.
+    # The medium string is the stable key; each string must map to exactly one MicrO term.
+    medium_term_of = {}
+    for row in all_cultures:
+        name = row.get("culture_medium", "").strip()
+        term = row.get("culture_medium_term", "").strip()
+        if not name:
+            continue
+        if name in medium_term_of and medium_term_of[name] != term:
+            raise SystemExit(f"culture_medium {name!r} maps to two MicrO terms: {medium_term_of[name]} / {term}")
+        medium_term_of[name] = term
+    medium_iri = {}
+    for i, name in enumerate(sorted(medium_term_of), start=500001):   # RAK_6500001+
+        mu, _ = micro_uri(medium_term_of[name])
+        if mu is None:
+            raise SystemExit(f"culture_medium {name!r} has no MICRO term")
+        m = RAK[f"RAK_6{i:06d}"]
+        medium_iri[name] = m
+        g.add((m, RDF.type, OWL.NamedIndividual))
+        g.add((m, RDF.type, mu))
+        g.add((m, RDFS.label, Literal(name)))
+
     for row in all_cultures:
         sample_name = row["sample_name"].strip()
         track       = row["_track"]
@@ -159,12 +183,10 @@ def main():
             if eu:
                 g.add((cs, prop, eu))
 
-        # Culture medium: direct link to the MicrO class IRI (no intermediate node)
-        medium_term = row.get("culture_medium_term", "").strip()
-        if medium_term:
-            mu, micro_id = micro_uri(medium_term)
-            if mu and micro_id:
-                g.add((cs, RAK["RAK_2000204"], mu))  # hasCultureMedium
+        # Culture medium: link to the medium individual (RAK_6500001+)
+        medium_name = row.get("culture_medium", "").strip()
+        if medium_name:
+            g.add((cs, RAK["RAK_2000204"], medium_iri[medium_name]))  # hasCultureMedium
 
         iso_src = row.get("isolation_source", "").strip()
         if iso_src:
@@ -179,7 +201,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     g.serialize(destination=str(OUT), format="turtle")
     print(
-        f"Written: {OUT}  ({len(g)} triples, {len(all_cultures)} culture samples)\n"
+        f"Written: {OUT}  ({len(g)} triples, {len(all_cultures)} culture samples, {len(medium_iri)} culture media)\n"
         f"Written: {MAP_OUT}  ({len(sample_map)} entries)"
     )
 

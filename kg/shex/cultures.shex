@@ -34,11 +34,18 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdfs:seeAlso IRI * ;                   # https://identifiers.org/biosample/{ERS}
     sio:SIO_000232 @<#CultivationProcessShape> ; # isOutputOf → cultivation process
     sio:SIO_000244 IRI ;                   # isDerivedFrom → env sample (shortcut)
-    rak:RAK_2000204 IRI ;                  # hasCultureMedium → MicrO class IRI (obo:MICRO_*)
+    rak:RAK_2000204 @<#CultureMediumShape> ; # hasCultureMedium → culture-medium individual (RAK_6500001+)
     rak:RAK_2000207 IRI * ;                # hasEnvBroadScale → ENVO IRI
     rak:RAK_2000208 IRI * ;                # hasEnvLocalScale → ENVO IRI
     rak:RAK_2000209 IRI * ;                # hasEnvMedium → ENVO IRI
     dc:date xsd:date * ;
     dc:description LITERAL * ;          # isolation_source free text
+}
+
+# 3. Culture medium: one individual per distinct medium, typed by its MicrO class
+<#CultureMediumShape> IRI EXTRA rdf:type {
+    rdf:type [micro:~] ;                   # obo:MICRO_* class
+    rdf:type IRI * ;
+    rdfs:label LITERAL ;                   # medium name as recorded in the metadata
 }
 

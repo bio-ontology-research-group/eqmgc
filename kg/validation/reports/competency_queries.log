@@ -1,8 +1,7 @@
-Merging 6 modules into /ibex/project/c2014/alelopezv/eqmgc/kg/output/rakpr_merged.ttl ...
 ════════════════════════════════════════════════════════════════════
 RAK-PR competency queries — ROBOT 1.9.10 / Jena ARQ
-Started: Thu Oct  1 02:43:56 PM +03 2026
-Merged graph: /ibex/project/c2014/alelopezv/eqmgc/kg/output/rakpr_merged.ttl (4.8M)
+Started: Tue Oct  6 10:52:33 AM +03 2026
+Merged graph: /ibex/project/c2014/alelopezv/eqmgc/kg/output/rakpr_merged.ttl (4.9M)
 ════════════════════════════════════════════════════════════════════
 Query                                    Rows Expected Sum check              Result
 ─────                      ──── ──────── ───────── ──────
@@ -14,4 +13,4 @@ Query                                    Rows Expected Sum check              Re
 06_genome_taxonomy_by_phylum                6        6 nGenomes=722/722       OK
 
 Results in /ibex/project/c2014/alelopezv/eqmgc/kg/validation/cq_results/
-Finished: Thu Oct  1 02:49:32 PM +03 2026
+Finished: Tue Oct  6 10:56:34 AM +03 2026

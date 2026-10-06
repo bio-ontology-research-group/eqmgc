@@ -2,8 +2,9 @@
 #
 # Merge gate: RAK-PR modules against the LIVE companion TBox (https://rubalkhali.science/kb/).
 #
-# 1. Snapshots the companion ontology graph and SIO into kg/validation/cache/ (gitignored)
-#    and records the companion owl:versionIRI.
+# 1. Locates the named graph that carries the companion ontology header (<https://rubalkhali.science/kb/>
+#    owl:versionIRI; since release 3.0.1 the TBox, its imports and the ABox share one graph), snapshots the
+#    companion's own TBox terms from it and SIO into kg/validation/cache/ (gitignored), and records the versionIRI.
 # 2. Fails if any RAK-PR class/property IRI is already declared by the companion,
 #    if any reused companion IRI is missing from the companion TBox,
 #    or if any RAK-PR subject carries more than one rdfs:label.
@@ -22,7 +23,7 @@ REPO="$BASE_DIR"
 KGV="$REPO/kg/validation"
 CACHE="$KGV/cache"
 ENDPOINT="https://rubalkhali.science/sparql"
-ONTOLOGY_GRAPH="https://rubalkhali.science/ontology/"
+COMPANION_ONTOLOGY="https://rubalkhali.science/kb/"
 SIO_URL="http://semanticscience.org/ontology/sio/v1.59/sio-release.owl"   # the companion TBox import IRI; resolves to the current SIO release (1.61 on 2026-09-04)
 source "$CONDA_BASE/etc/profile.d/conda.sh"
 conda activate kg
@@ -31,9 +32,27 @@ PY=python3
 mkdir -p "$CACHE"
 cd "$REPO"
 
-echo "── Snapshot companion ontology graph ($ONTOLOGY_GRAPH)"
-curl -sf -m 300 -G --data-urlencode "query=CONSTRUCT { ?s ?p ?o } WHERE { GRAPH <$ONTOLOGY_GRAPH> { ?s ?p ?o } }" \
+echo "── Locate the named graph carrying the companion ontology header (<$COMPANION_ONTOLOGY> owl:versionIRI)"
+ONTOLOGY_GRAPH=$(curl -sf -m 300 -G \
+     --data-urlencode "query=SELECT ?g WHERE { GRAPH ?g { <$COMPANION_ONTOLOGY> <http://www.w3.org/2002/07/owl#versionIRI> ?v } } LIMIT 1" \
+     -H 'Accept: text/csv' "$ENDPOINT" | tail -n +2 | tr -d '\r"')
+[ -n "$ONTOLOGY_GRAPH" ] || { echo "ERROR: no named graph at $ENDPOINT carries the companion ontology header"; exit 2; }
+echo "   graph: $ONTOLOGY_GRAPH"
+
+echo "── Snapshot the companion TBox terms from that graph: declared classes and properties in the companion's term blocks (RAK_00…, RAK_20…; the RAK_CT block holds per-sample control classes, not reusable terms) plus the ontology header, with their anonymous restriction nodes"
+TBOX_QUERY="PREFIX owl: <http://www.w3.org/2002/07/owl#>
+CONSTRUCT { ?s ?p ?o . ?o ?p2 ?o2 . ?o2 ?p3 ?o3 }
+WHERE { GRAPH <$ONTOLOGY_GRAPH> {
+  { ?s a owl:Class } UNION { ?s a owl:ObjectProperty } UNION { ?s a owl:DatatypeProperty }
+  UNION { ?s a owl:AnnotationProperty } UNION { ?s a owl:Ontology }
+  FILTER(STRSTARTS(STR(?s), '${COMPANION_ONTOLOGY}RAK_00') || STRSTARTS(STR(?s), '${COMPANION_ONTOLOGY}RAK_20') || ?s = <$COMPANION_ONTOLOGY>)
+  ?s ?p ?o .
+  FILTER(?p != <http://semanticscience.org/resource/SIO_000008>)   # per-sample abundance attributes on the punned taxon classes are data, not schema
+  OPTIONAL { FILTER(isBlank(?o)) ?o ?p2 ?o2 . OPTIONAL { FILTER(isBlank(?o2)) ?o2 ?p3 ?o3 } }
+} }"
+curl -sf -m 300 -G --data-urlencode "query=$TBOX_QUERY" \
      -H 'Accept: text/turtle' "$ENDPOINT" -o "$CACHE/companion_tbox_raw.ttl" || { echo "ERROR: endpoint download failed"; exit 2; }
+[ -s "$CACHE/companion_tbox_raw.ttl" ] || { echo "ERROR: empty companion TBox download"; exit 2; }
 [ -s "$CACHE/sio-release.owl" ] || curl -sfL -m 300 -o "$CACHE/sio-release.owl" "$SIO_URL" || { echo "ERROR: SIO download failed"; exit 2; }
 
 "$PY" - <<'EOF'

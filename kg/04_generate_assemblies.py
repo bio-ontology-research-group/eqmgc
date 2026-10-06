@@ -28,6 +28,9 @@ IRI scheme (sequential, sorted by stable key; see IRI_REGISTRY.md):
   QC BUSCO values:           RAK_4102001+  sorted by genome_id
   Taxonomy processes:        RAK_P506001+  sorted by genome_id (only if gtdb_taxonomy present)
   Taxonomy annotations:      RAK_4104001+  sorted by genome_id (only if gtdb_taxonomy present)
+  Organisms:                 RAK_6400001+  sorted by genome_id (one per catalogue genome; typed
+                                           obo:NCBITaxon_<id>; genome isDerivedFrom organism,
+                                           organism isDerivedFrom culture sample)
 
 Process chains:
   Isolate / thermophilic (ASSEMBLY_TYPE = clone or isolate):
@@ -193,6 +196,8 @@ def build_iri_maps():
     with open(CATALOGUE, newline="", encoding="utf-8") as fh:
         cat_rows = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["genome_id"].strip())
 
+    maps["organism"] = {}   # genome_id → organism_iri (RAK_6400001+)
+    org_c           = 400001
     qc_proc_c       = 505001
     qc_comp_c       = 100001
     qc_cont_c       = 101001
@@ -213,6 +218,8 @@ def build_iri_maps():
         maps["qc_cont_qual"][gid]  = RAK[f"RAK_5{qc_cont_qual_c:06d}"]
         maps["qc_busco_qual"][gid] = RAK[f"RAK_5{qc_busco_qual_c:06d}"]
         maps["cov"][gid]           = RAK[f"RAK_4{cov_c:06d}"]
+        maps["organism"][gid]      = RAK[f"RAK_6{org_c:06d}"]
+        org_c           += 1
         qc_proc_c       += 1
         qc_comp_c       += 1
         qc_cont_c       += 1
@@ -454,15 +461,22 @@ def load_ncbi_taxids():
     return iso_tax, mag_tax
 
 
-def add_ncbi_taxon(g, node, entry):
-    """genome/MAG rdf:type obo:NCBITaxon_<id> + hasNCBITaxonSource provenance."""
-    if not entry:
+def add_ncbi_taxon(g, genome, organism, culture, genome_id, entry):
+    """Organism individual typed obo:NCBITaxon_<id>, with the hasNCBITaxonSource provenance;
+    genome isDerivedFrom organism; organism isDerivedFrom culture sample.
+    The taxon types the organism, not the genome (sequence record)."""
+    if not entry or organism is None:
         return 0
     tax_id, source = entry
     if not tax_id.isdigit():
         return 0
-    g.add((node, RDF.type, OBO[f"NCBITaxon_{tax_id}"]))
-    g.add((node, RAK["RAK_2000211"], Literal(source, datatype=XSD.string)))
+    g.add((organism, RDF.type, OWL.NamedIndividual))
+    g.add((organism, RDF.type, OBO[f"NCBITaxon_{tax_id}"]))
+    g.add((organism, RDFS.label, Literal(f"Organism of {genome_id}")))
+    g.add((organism, RAK["RAK_2000211"], Literal(source, datatype=XSD.string)))
+    if culture is not None:
+        g.add((organism, SIO["SIO_000244"], culture))   # isDerivedFrom → culture sample
+    g.add((genome, SIO["SIO_000244"], organism))        # isDerivedFrom → organism
     return 1
 
 
@@ -484,7 +498,8 @@ def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
     cs = culture_map.get(sample_alias)
     if cs:
         g.add((gn, SIO["SIO_000244"], cs))       # isDerivedFrom
-    tax_counter[0] += add_ncbi_taxon(g, gn, iso_tax.get(sample_alias))
+    tax_counter[0] += add_ncbi_taxon(g, gn, maps["organism"].get(sample_alias), cs,
+                                     sample_alias, iso_tax.get(sample_alias))
 
     add_assembly_process(g, assemblyname, program,
                          sample_to_runs.get(sample_alias, []), gn, maps)
@@ -544,7 +559,8 @@ def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
         g.add((mn, SIO["SIO_000232"], bp))       # isOutputOf → binning process
         if cs:
             g.add((mn, SIO["SIO_000244"], cs))   # isDerivedFrom (shortcut)
-        tax_counter[0] += add_ncbi_taxon(g, mn, mag_tax.get(genome_id))
+        tax_counter[0] += add_ncbi_taxon(g, mn, maps["organism"].get(genome_id), cs,
+                                         genome_id, mag_tax.get(genome_id))
 
         if genome_id in qc_index:
             add_qc(g, genome_id, qc_index[genome_id], mn, maps)
@@ -577,7 +593,7 @@ def main():
     dna_extract_map  = load_dna_extract_map()
     maps, runs       = build_iri_maps()
     iso_tax, mag_tax = load_ncbi_taxids()
-    tax_counter      = [0]   # NCBITaxon type assertions emitted
+    tax_counter      = [0]   # organism individuals emitted (one NCBITaxon type assertion each)
 
     qc_index = {}
     with open(CATALOGUE, newline="", encoding="utf-8") as fh:
@@ -632,7 +648,7 @@ def main():
         f"  {isolate_count} isolate assemblies (direct QC)\n"
         f"  {metagenome_count} metagenome assemblies → binning → MAGs\n"
         f"  {len(maps['tax_proc'])} taxonomy assignments\n"
-        f"  {tax_counter[0]} NCBITaxon type assertions\n"
+        f"  {tax_counter[0]} organism individuals typed by NCBITaxon\n"
         f"  {len(undeposited)} undeposited assemblies skipped: {undeposited}\n"
         f"Written: {GENOME_MAP_OUT}  ({len(maps['genome'])} entries)"
     )

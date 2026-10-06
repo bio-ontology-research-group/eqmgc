@@ -1,18 +1,18 @@
 ════════════════════════════════════════════════════════════════════
 RAK-PR ShEx validation — Apache Jena 4.10
-Started: Thu Oct  1 02:38:01 PM +03 2026
+Started: Tue Oct  6 10:49:44 AM +03 2026
 Repo:    /ibex/project/c2014/alelopezv/eqmgc
 ════════════════════════════════════════════════════════════════════
 Module                 Result          Passed       Failed
 ──────     ────── ────── ──────
 sites_env_samples      CONFORM             36            0
-cultures               CONFORM            652            0
+cultures               CONFORM            685            0
 dna_extraction         CONFORM           1647            0
 sequencing             CONFORM            698            0
 study                  CONFORM              1            0
 drep_clusters          CONFORM            171            0
-assemblies             CONFORM           8615            0
+assemblies             CONFORM           9337            0
 ──────     ────── ────── ──────
-TOTAL                                   11820            0
+TOTAL                                   12575            0
 
-Finished: Thu Oct  1 02:40:58 PM +03 2026
+Finished: Tue Oct  6 10:51:26 AM +03 2026

@@ -58,7 +58,7 @@ and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 The KG is generated with Python + rdflib, uses the `rak:` namespace shared with the
 companion RAK data paper, and is built to load into the companion graph; it is not yet loaded on the
 public endpoint, and `kg/validation/merge_gate.sh` and `run_elk.sh` check the merge against the live
-companion TBox (v2.0.7).
+companion TBox (v3.0.1).
 All 5 sites are modeled in both KGs; the shared namespace means companion site IRIs
 are reused directly — no `owl:sameAs` needed (see Module 1).
 
@@ -92,10 +92,13 @@ Enrichment / bad-quality isolate (ASSEMBLY_TYPE = primary metagenome):
   MetagenomeAssembly ←─ BinningProcess ─→ MAG (RAK_0001004)
   MAG ←─ QCProcess ─→ QCValues
   MAG ←─ TaxonomyProcess ─→ TaxAnnotation (if GTDB taxonomy present)
+
+Organism (both tracks; the genome also keeps a direct isDerivedFrom → CultureSample):
+  CultureSample ←isDerivedFrom─ Organism ←isDerivedFrom─ Genome
 ```
 
 Taxonomy is assigned only to quality-passing genomes (catalogue.tsv entries).
-Culture samples are **not** annotated with taxonomy — it is inferred from the genomes.
+The NCBI taxon types an organism individual derived from the culture; GTDB-Tk annotates the genome.
 
 `RAK_0001003` (genome assembly) and `RAK_0001017` (metagenome assembly) are siblings under `sio:SIO_000989` (sequence assembly). `RAK_0001004` (MAG) is a subclass of `RAK_0001003`.
 Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metagenome assemblies (`RAK_0001017`) are intermediate nodes input to binning.
@@ -108,7 +111,7 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `sio:` | `http://semanticscience.org/resource/` |
 | `obo:` | `http://purl.obolibrary.org/obo/` |
 | `envo:` | `http://purl.obolibrary.org/obo/ENVO_` |
-| `micro:` | `http://purl.obolibrary.org/obo/MICRO_` |
+| `micro:` | `http://purl.obolibrary.org/obo/` (terms written `micro:MICRO_nnnnnnn`) |
 | `uo:` | `http://purl.obolibrary.org/obo/UO_` |
 | `dc:` | `http://purl.org/dc/elements/1.1/` |
 
@@ -173,7 +176,7 @@ site individuals) are defined in the companion TBox and reused here; computation
 | `RAK_2000203` | hasQualityTier | `RAK_0001003` | `xsd:string` | values: HQ, MQ, NC |
 | `RAK_2000206` | hasMeanDepthOfCoverage | `RAK_0001016` | `xsd:double` |  |
 | `RAK_2000210` | hasGTDBClassification | `RAK_0001022` | `xsd:string` |  |
-| `RAK_2000211` | hasNCBITaxonSource | `RAK_0001003` | `xsd:string` |  |
+| `RAK_2000211` | hasNCBITaxonSource | `obo:OBI_0100026` | `xsd:string` |  |
 <!-- END-AUTO-GEN:datatype-props -->
 
 ### Object properties
@@ -181,7 +184,7 @@ site individuals) are defined in the companion TBox and reused here; computation
 <!-- AUTO-GEN:object-props -->
 | IRI | Label | Domain | Range | Notes |
 |-----|-------|--------|-------|-------|
-| `RAK_2000204` | hasCultureMedium | `RAK_0001000` | `owl:Thing` | Links culture sample directly to the MicrO culture-medium class IRI (obo:MICRO_*); no intermediate node |
+| `RAK_2000204` | hasCultureMedium | `RAK_0001000` | `obo:MICRO_0000067` | Links culture sample to a culture-medium individual (RAK_6500001+, one per distinct medium composition) typed by its MicrO class; rdfs:label is the medium name as recorded in the metadata. Before 2026-10-06 the object was the MicrO class IRI itself. |
 | `RAK_2000205` | isRepresentativeOf | `RAK_0001003` | `RAK_0001010` | Links a dRep representative genome to its species cluster |
 | `RAK_2000207` | hasEnvBroadScale | `sio:SIO_001050` | `owl:Thing` | Sample-level broad-scale environment (e.g. desert biome ENVO:01000179); parsed from env_broad_scale column |
 | `RAK_2000208` | hasEnvLocalScale | `sio:SIO_001050` | `owl:Thing` | Sample-level local environment feature (e.g. campground ENVO:01000935); parsed from env_local_scale column |
@@ -241,9 +244,9 @@ One individual per tool version, linked from process nodes via `sio:SIO_000339` 
 |--------|-----------|--------|----------|
 | TBox | `01_generate_tbox.py` | `rakpr_tbox.ttl` | Classes, properties, software individuals |
 | Sites + Env Samples | `02_generate_sites_env_samples.py` | `rakpr_sites_env_samples.ttl` | 36 env samples and 36 sampling processes (5 companion sites referenced by IRI) |
-| Culture Samples | `03_generate_culture_samples.py` | `rakpr_cultures.ttl` | 326 cultures |
+| Culture Samples | `03_generate_culture_samples.py` | `rakpr_cultures.ttl` | 326 cultures + 33 culture media |
 | DNA Extraction | `06_generate_dna_extraction.py` | `rakpr_dna_extraction.ttl` | 342 extracts, 321 Qubit concentration measurements |
-| Assemblies + Runs | `04_generate_assemblies.py` | `rakpr_assemblies.ttl` | 722 genomes + 349 runs; also declares the study individual `RAK_E000012` and its `isPartOf` link to the umbrella |
+| Assemblies + Runs | `04_generate_assemblies.py` | `rakpr_assemblies.ttl` | 722 genomes + 722 organisms + 349 runs; also declares the study individual `RAK_E000012` and its `isPartOf` link to the umbrella |
 | dRep Clusters | `05_generate_drep_clusters.py` | `rakpr_drep_clusters.ttl` | 171 clusters |
 
 Data flow:
@@ -344,6 +347,7 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 |-------|-----|-------|---------|
 | isolation culture | `RAK_0001001` | 203 | Isolates + thermophilic isolates |
 | enrichment culture | `RAK_0001002` | 123 | Environmental enrichments (MAG source) |
+| culture medium | `micro:MICRO_*` (individuals `RAK_6500001+`) | 33 | One per distinct medium string, typed by its MicrO class |
 
 ## Process chain and properties
 
@@ -359,13 +363,18 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 | `rdfs:seeAlso` | CultureSample | `https://identifiers.org/biosample/{ERS}` |
 | `sio:SIO_000232` | CultureSample | isOutputOf → cultivation process |
 | `sio:SIO_000244` | CultureSample | isDerivedFrom → env sample (shortcut) |
-| `rak:RAK_2000204` | CultureSample | hasCultureMedium → MICRO node |
+| `rak:RAK_2000204` | CultureSample | hasCultureMedium → culture-medium individual (`RAK_6500001+`) |
 | `rak:RAK_2000207` | CultureSample | hasEnvBroadScale → ENVO IRI |
 | `rak:RAK_2000208` | CultureSample | hasEnvLocalScale → ENVO IRI |
 | `rak:RAK_2000209` | CultureSample | hasEnvMedium → ENVO IRI |
+| `rdf:type` | CultureMedium (`RAK_6500001+`) | `micro:MICRO_{id}` from `culture_medium_term` |
+| `rdfs:label` | CultureMedium | the `culture_medium` string (name, with supplements for enrichment media) |
 
 \begin{notebox}
-Culture samples carry no NCBITaxon type; taxonomy is asserted on genomes and MAGs only (Module 3).
+Culture samples carry no NCBITaxon type; the taxon types the organism individual derived from the culture (Module 3).
+Culture media are individuals, one per distinct medium string (33), typed by their MicrO class: a medium is a material
+participant of the cultivation, like the extraction kit of the extraction, whereas the ENVO terms classify the sample's
+context and are asserted as class IRIs.
 \end{notebox}
 
 ```turtle
@@ -380,7 +389,11 @@ rak:RAK_6200001
     rdfs:seeAlso  <https://identifiers.org/biosample/ERS29724775> ;
     sio:SIO_000232  rak:RAK_P500001 ;
     sio:SIO_000244  rak:RAK_6100009 ;             # isDerivedFrom (shortcut)
-    rak:RAK_2000204  obo:MICRO_0002437 .
+    rak:RAK_2000204  rak:RAK_6500021 .            # hasCultureMedium → medium individual
+
+rak:RAK_6500021
+    rdf:type  micro:MICRO_0002437 ;               # supplemented M9 medium
+    rdfs:label  "M9 minimal medium supplemented with 20 mM sucrose" .
 ```
 
 \newpage
@@ -476,11 +489,13 @@ Source: `assemblies.tsv` (ASSEMBLY_TYPE column determines path).
 | `sio:SIO_000229` | BinningProcess | hasOutput → MAG(s) (`RAK_0001004`) |
 | `sio:SIO_000339` | BinningProcess | isSpecifiedBy → `RAK_S000003` (MetaBat2) |
 | `sio:SIO_000232` | Genome / MAG | isOutputOf → assembly or binning process |
-| `sio:SIO_000244` | Genome / MAG | isDerivedFrom → culture sample (shortcut) |
+| `sio:SIO_000244` | Genome / MAG | isDerivedFrom → organism (`RAK_6400001+`) and → culture sample (shortcut) |
 | `rak:RAK_2000203` | Genome / MAG | hasQualityTier ("HQ"/"MQ"/"NC") |
 | `rdfs:seeAlso` | Genome / MAG | `https://www.ebi.ac.uk/ena/browser/view/{GCA (isolates) or ERZ (MAGs, metagenome assemblies)}` |
-| `rdf:type` | Genome / MAG | `obo:NCBITaxon_{id}` |
-| `rak:RAK_2000211` | Genome / MAG | hasNCBITaxonSource (provenance string) |
+| `rdf:type` | Organism (`RAK_6400001+`) | `obo:NCBITaxon_{id}` |
+| `rdfs:label` | Organism | "Organism of {genome_id}" |
+| `rak:RAK_2000211` | Organism | hasNCBITaxonSource (provenance string) |
+| `sio:SIO_000244` | Organism | isDerivedFrom → culture sample |
 
 ## QC process
 
@@ -500,7 +515,7 @@ Mean depth of coverage (`RAK_0001016`, `RAK_4103001+`) is a **direct attribute o
 
 ## Taxonomy assignment
 
-Two parallel tracks: **GTDB** (primary classifier, process chain with provenance) and **NCBI** (derived mapping, direct `rdf:type`).
+Two parallel tracks: **GTDB** (primary classifier, process chain with provenance, on the genome) and **NCBI** (derived mapping, the `rdf:type` of the organism individual).
 
 ### GTDB classification — process chain
 
@@ -519,16 +534,21 @@ Only created when `gtdb_taxonomy` column in `catalogue.tsv` is non-empty.
 
 **Why `RAK_0001022 ← sio:SIO_001183` (statement)?** A taxonomy annotation is an informational entity (a record describing the genome's classification), not a quality of the organism. The previous parent `sio:SIO_000475` (biological quality) was looser. SIO statement is the most accurate semantic — the annotation IS a statement: "this genome is classified as X". Re-parented 2026-05-10.
 
-### NCBI classification — direct rdf:type
+### NCBI classification — type of the organism individual
 
-NCBI taxids in this catalogue are **predicted by mapping GTDB classifications to closest-relative NCBI taxa** via majority vote on `bac120_metadata.tsv` r226 — not independently determined. All 722 genomes are typed; the 64 novel taxids registered 2026-07-07 come from `taxids_received.tsv`:
+A bacterium has a taxon; a genome assembly is a sequence record and does not. Each catalogue genome therefore derives from one organism individual (`RAK_6400001+`, sorted by genome_id), and the NCBI taxon is the `rdf:type` of that organism. The organism derives from the culture sample; the genome keeps its direct `isDerivedFrom` to the culture as a shortcut. `obo:OBI_0100026` (organism), the OBI class under which NCBITaxon organisms are placed, is the domain of `hasNCBITaxonSource`. No TBox existential axioms: the required links are checked by the ShEx shapes (OrganismShape; two `isDerivedFrom` objects on every genome).
+
+NCBI taxids in this catalogue are **predicted by mapping GTDB classifications to closest-relative NCBI taxa** via majority vote on `bac120_metadata.tsv` r226 — not independently determined. All 722 organisms are typed; the 64 novel taxids registered 2026-07-07 come from `taxids_received.tsv`:
 
 ```turtle
-rak:RAK_7200042  rdf:type             obo:NCBITaxon_334715 .
-rak:RAK_7200042  rak:RAK_2000211      "predicted via majority-vote mapping from GTDB classification using bac120_metadata.tsv r226" .
+rak:RAK_6400511  rdf:type             obo:NCBITaxon_334715 ;
+    rdfs:label                        "Organism of MR59-38" ;
+    rak:RAK_2000211                   "predicted via majority-vote mapping from GTDB classification using bac120_metadata.tsv r226" ;
+    sio:SIO_000244                    rak:RAK_6200156 .          # isDerivedFrom → culture sample
+rak:RAK_7200042  sio:SIO_000244       rak:RAK_6400511 .          # genome isDerivedFrom → organism
 ```
 
-No process chain — NCBITaxon typing is a direct class assertion, with provenance captured via the `hasNCBITaxonSource` data property on the genome.
+No process chain — the provenance of the mapping is the `hasNCBITaxonSource` data property on the organism. Until 2026-10-06 the genome itself carried the NCBITaxon type (PI review item O11a).
 
 Genome MR59-38 as it appears in the module:
 
@@ -543,11 +563,11 @@ rak:RAK_P503178  rdf:type rak:RAK_0001005 ;
     sio:SIO_000229 rak:RAK_7200042 ;
     sio:SIO_000339 rak:RAK_S000002 .              # hifiasm 0.25.0
 
-rak:RAK_7200042  rdf:type rak:RAK_0001003 , obo:NCBITaxon_334715 ;
+rak:RAK_7200042  rdf:type rak:RAK_0001003 ;
     dc:identifier "MR59-38" ;
     rak:RAK_2000203 "HQ" ;
     sio:SIO_000232 rak:RAK_P503178 ;
-    sio:SIO_000244 rak:RAK_6200156 ;
+    sio:SIO_000244 rak:RAK_6200156 , rak:RAK_6400511 ;   # culture sample (shortcut), organism
     sio:SIO_000008 rak:RAK_4103511 , rak:RAK_5100511 , rak:RAK_5101511 , rak:RAK_5102511 .
 
 rak:RAK_P505511  rdf:type rak:RAK_0001006 ;
@@ -690,13 +710,13 @@ The KG passes five checks, run in order by `kg/validation/run_all.sh` (bash or s
 
 ## Merge gate
 
-`merge_gate.sh` fetches the live companion TBox (v2.0.7) and SIO 1.61, checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
+`merge_gate.sh` fetches the live companion TBox (v3.0.1) and SIO 1.61, checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
 
 ## Structural conformance (ShEx)
 
 Shapes in `kg/shex/`: `sites_env_samples.shex`, `cultures.shex`, `dna_extraction.shex`, `sequencing.shex`, `assemblies.shex`, `drep_clusters.shex`, `study.shex` (7 shapes over the five ABox modules).
 
-Validated with Apache Jena 4.10 (`ShexValidate.java` + companion-provided shex jars). Per-module shape maps are regenerated from the current TTL by `build_shape_maps.py`. 11,820 of the 11,867 individuals are shape-mapped; the 47 without a shape (36 sampling processes, 7 software, 4 instrument individuals) carry only a type and a label and are checked by ELK.
+Validated with Apache Jena 4.10 (`ShexValidate.java` + companion-provided shex jars). Per-module shape maps are regenerated from the current TTL by `build_shape_maps.py`. 12,575 of the 12,622 individuals are shape-mapped (organisms and culture media have their own shapes). The shape maps cover every individual minted by the RAK-PR generators except the 36 sampling processes, 7 software and 4 instrument individuals, which are typed by reused classes and are checked by ELK alone.
 
 ## Logical consistency (ELK)
 
@@ -708,7 +728,7 @@ Six SPARQL queries in `kg/validation/competency_queries/*.rq` exercise the full 
 
 ## Profile scope
 
-The merged graph is in OWL 2 DL and outside OWL 2 EL: 3,209 `xsd:double` values plus SIO's inverse, symmetric, cardinality and union axioms (`reports/owl_profile_EL_merged.txt`). ELK ignores those axioms; `HERMIT=1 bash kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run, consistent on 2026-09-29.
+The merged graph is in OWL 2 DL and outside OWL 2 EL: 3,209 `xsd:double` values plus SIO's inverse, symmetric, cardinality and union axioms (`reports/owl_profile_EL_merged.txt`). ELK ignores those axioms; `HERMIT=1 bash kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run, consistent on 2026-10-06.
 
 ## Why several checks
 
@@ -726,9 +746,9 @@ ShEx catches *structural* regressions (missing predicates, cardinality violation
 | Provenance | Process chains + isDerivedFrom shortcut | Process chains + isDerivedFrom shortcut |
 | Sites | 70 | 5 (companion IRIs reused directly; shared namespace, no owl:sameAs) |
 | Sequencing | 16S amplicon (Illumina) | Long-read WGS (ONT + PacBio) |
-| Taxonomy | 16S NCBI abundance profiles | GTDB-Tk strings + NCBITaxon class membership |
+| Taxonomy | 16S NCBI abundance profiles | GTDB-Tk strings on the genome + NCBITaxon type of the organism individual |
 | Quality metrics | DNA concentration, fragment length | CheckM2, BUSCO, coverage, DNA concentration (Qubit) |
-| Culture medium | Not applicable | MICRO ontology |
+| Culture medium | Not applicable | medium individuals typed by MicrO classes |
 | Clustering | Not applicable | dRep 95% ANI |
 
 \newpage
@@ -743,8 +763,10 @@ PREFIX sio: <http://semanticscience.org/resource/>
 
 SELECT ?genome ?taxonomy ?site
 WHERE {
+  VALUES ?ct { rak:RAK_0001001 rak:RAK_0001002 }   # genomes also derive from their organism
   ?genome rak:RAK_2000203 "HQ" ;
           sio:SIO_000244 ?culture .
+  ?culture a ?ct .
   ?taxproc a rak:RAK_0001021 ;
            sio:SIO_000291 ?genome ;
            sio:SIO_000229 ?annotation .

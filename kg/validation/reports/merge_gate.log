@@ -1,6 +1,9 @@
-── Snapshot companion ontology graph (https://rubalkhali.science/ontology/)
-   companion TBox: 1135 triples, versionIRI ['https://rubalkhali.science/kb/v2.0.7/']
+── Locate the named graph carrying the companion ontology header (<https://rubalkhali.science/kb/> owl:versionIRI)
+   graph: https://rubalkhali.science/graph/asserted/3.0.1
+── Snapshot the companion TBox terms from that graph: declared classes and properties in the companion's term blocks (RAK_00…, RAK_20…; the RAK_CT block holds per-sample control classes, not reusable terms) plus the ontology header, with their anonymous restriction nodes
+   companion TBox: 7323 triples, versionIRI ['https://rubalkhali.science/kb/v3.0.1/']
    SIO snapshot: versionInfo ['1.61'] (the companion's v1.59 import IRI resolves to the current release file)
+   WARNING: live versionIRI ['https://rubalkhali.science/kb/v3.0.1/'] != schema.yml companion_tbox_version v2.0.7
    RAK-PR terms: 41; declared by companion: 0 []
    reused companion terms: 15; missing: []
    subjects with >1 rdfs:label: 0 []

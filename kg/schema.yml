@@ -8,7 +8,7 @@
 #   - Change a process chain topology → edit process_chains + update shex/ manually
 #   - IRI conventions → edit iri_conventions + update generator functions
 #
-# Shared namespace with the companion Rub' al-Khali KG (TBox v2.0.7, https://rubalkhali.science/sparql):
+# Shared namespace with the companion Rub' al-Khali KG (TBox v3.0.1, https://rubalkhali.science/sparql):
 #   RAK-PR classes:    RAK_0001000–RAK_0001099
 #   RAK-PR properties: RAK_2000200–RAK_2000299
 #   Companion classes occupy RAK_0000001–RAK_0000591 (with gaps) and RAK_0010001+; properties ≤ RAK_2000098.
@@ -19,15 +19,15 @@ meta:
   prefix: "rak"
   ontology_iri: "https://rubalkhali.science/kb/rakpr"
   version: "1.0.0"
-  modified: "2026-09-29"
+  modified: "2026-10-06"
   companion_tbox: "https://rubalkhali.science/kb/"
-  companion_tbox_version: "v2.0.7 (live versionIRI on 2026-09-29)"
+  companion_tbox_version: "v3.0.1 (live versionIRI on 2026-10-06; release 3.0.1 serves TBox, imports and ABox in one named graph)"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # COMPANION CLASSES REUSED IN RAK-PR
 # These are defined in rubalkhali.owl (companion TBox). RAK-PR generators
 # reference them directly by IRI — they are NOT redefined here.
-# All parent IDs verified against the live companion TBox (v2.0.7, merge_gate.sh 2026-09-29) and
+# All parent IDs verified against the live companion TBox (v3.0.1, merge_gate.sh 2026-10-06) and
 #   /ibex/scratch/projects/c2014/alelopezv/repos/empty-quarter-ecology-data/ontology/rubalkhali.owl
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -63,6 +63,13 @@ companion_reuse:
   sio_direct:
     - { id: "sio:SIO_001080", label: "study",
         use: "Class of the RAK-PR study individual RAK_E000012 (PRJEB111735). Companion uses same class for RAK_E000010 umbrella and RAK_E000011 amplicon study." }
+
+  # OBO classes used directly on RAK-PR ABox individuals (not declared in the RAK-PR TBox; gen 01 emits nothing).
+  obo_direct:
+    - { id: "obo:NCBITaxon_*", label: "NCBI taxon",
+        use: "Type of the organism individuals (RAK_6400001+), one per catalogue genome; every NCBITaxon class is a subclass of obo:OBI_0100026 organism, the domain of RAK_2000211." }
+    - { id: "obo:MICRO_*", label: "MicrO culture medium",
+        use: "Type of the culture-medium individuals (RAK_6500001+), one per distinct medium composition; obo:MICRO_0000067 microbiological culture medium is the range of RAK_2000204." }
 
   # Companion object properties reused (no domain/range defined in companion TBox)
   object_properties:
@@ -302,9 +309,9 @@ datatype_properties:
 
   - id: RAK_2000211
     label: hasNCBITaxonSource
-    domain: RAK_0001003
+    domain: "obo:OBI_0100026"
     range: "xsd:string"
-    note: Provenance string on a genome assembly / MAG describing how its NCBITaxon type was determined (e.g. "predicted via majority-vote mapping from GTDB classification using bac120_metadata.tsv r226"). Emitted alongside the rdf:type obo:NCBITaxon_<id> triple when NCBI taxonomy is asserted.
+    note: Provenance string on the organism individual describing how its NCBITaxon type was determined (e.g. "predicted via majority-vote mapping from GTDB classification using bac120_metadata.tsv r226"). Emitted alongside the rdf:type obo:NCBITaxon_<id> triple on the organism (2026-10-06; before, both sat on the genome).
 
 # ─────────────────────────────────────────────────────────────────────────────
 # OBJECT PROPERTIES
@@ -315,8 +322,8 @@ object_properties:
   - id: RAK_2000204
     label: hasCultureMedium
     domain: RAK_0001000
-    range: "owl:Thing"
-    note: Links culture sample directly to the MicrO culture-medium class IRI (obo:MICRO_*); no intermediate node
+    range: "obo:MICRO_0000067"
+    note: Links culture sample to a culture-medium individual (RAK_6500001+, one per distinct medium composition) typed by its MicrO class; rdfs:label is the medium name as recorded in the metadata. Before 2026-10-06 the object was the MicrO class IRI itself.
 
   - id: RAK_2000205
     label: isRepresentativeOf
@@ -405,14 +412,15 @@ iri_conventions:
   # Sort input by stable key before assigning; write mapping TSV for downstream generators.
   # See IRI_REGISTRY.md for full sub-range table.
   #
-  # ENVO annotations use direct property assertions — no named individual node.
-  # Culture medium nodes use stable content-based keys:
-  #   Culture medium:       object of RAK_2000204 is the MicrO class IRI (obo:MICRO_{ID}); no node minted
+  # ENVO annotations use direct property assertions — no named individual node (a classification of the sample's context).
+  # Organisms and culture media are material participants and are minted as individuals typed by their OBO class.
   #
   scheme: sequential
   env_sample:                  "RAK_6100001+"   # sorted by sample_id
   culture_sample:              "RAK_6200001+"   # sorted by sample_name (all tracks combined)
   dna_extract:                 "RAK_6300001+"   # sorted by extraction_id
+  organism:                    "RAK_6400001+"   # sorted by genome_id (one per catalogue genome; typed obo:NCBITaxon_<id>)
+  culture_medium:              "RAK_6500001+"   # sorted by culture_medium string (one per distinct medium; typed obo:MICRO_<id>)
   reads_dataset:               "RAK_7100001+"   # sorted by run_alias
   isolate_genome:              "RAK_7200001+"   # sorted by ASSEMBLYNAME (clone-or-isolate)
   metagenome_assembly:         "RAK_7300001+"   # sorted by ASSEMBLYNAME (primary metagenome)
@@ -554,7 +562,8 @@ process_chains:
 
   taxonomy:
     description: "Taxonomy assignment for all QC-passing genomes and MAGs (catalogue.tsv entries)"
-    note: Culture samples are NOT typed by taxonomy; assignment is inferred from genomes only.
+    note: Culture samples are NOT typed by taxonomy. GTDB-Tk classifies the genome (process below). The NCBI taxon types the organism individual (RAK_6400001+) that the genome isDerivedFrom and that isDerivedFrom the culture; the genome keeps its direct isDerivedFrom to the culture.
+    organism: "organism (obo:NCBITaxon_<id>) sio:SIO_000244 culture_sample; genome sio:SIO_000244 organism; RAK_2000211 on the organism"
     process: RAK_0001021
     isSpecifiedBy: GTDB-Tk 2.6.1 (RAK_S000006)
     hasTarget: genome_assembly (RAK_0001003) or mag (RAK_0001004)
@@ -593,21 +602,30 @@ data_sources:
     key: sample_name
     entity: isolation_culture (RAK_0001001)
     count: 131
-    note: NCBITaxon NOT typed here — taxonomy assigned at genome level only
+    columns:
+      culture_medium: "medium name as recorded; rdfs:label of the culture-medium individual (RAK_6500001+), one per distinct string"
+      culture_medium_term: "MICRO:nnnnnnn; rdf:type of the culture-medium individual"
+    note: NCBITaxon NOT typed here — the taxon types the organism individual derived from the culture (see process_chains.taxonomy)
 
   culture_samples_enrichment:
     file: data/metadata/metadata_enrichments.tsv
     key: sample_name
     entity: enrichment_culture (RAK_0001002)
     count: 123
-    note: NCBITaxon NOT typed here — taxonomy assigned at genome level only
+    columns:
+      culture_medium: "medium name with supplements as recorded; rdfs:label of the culture-medium individual"
+      culture_medium_term: "MICRO:nnnnnnn; rdf:type of the culture-medium individual"
+    note: NCBITaxon NOT typed here — the taxon types the organism individual derived from the culture (see process_chains.taxonomy)
 
   culture_samples_thermophilic:
     file: data/metadata/metadata_thermophilic.tsv
     key: sample_name
     entity: isolation_culture (RAK_0001001)   # thermophilic = isolation, NOT enrichment
     count: 72
-    note: NCBITaxon NOT typed here — taxonomy assigned at genome level only
+    columns:
+      culture_medium: "medium name as recorded; rdfs:label of the culture-medium individual"
+      culture_medium_term: "MICRO:nnnnnnn; rdf:type of the culture-medium individual"
+    note: NCBITaxon NOT typed here — the taxon types the organism individual derived from the culture (see process_chains.taxonomy)
 
   primary_assemblies:
     file: data/metadata/ena_submission/assemblies.tsv
@@ -640,7 +658,7 @@ data_sources:
     file: data/metadata/ena_submission/binned_biosamples.tsv
     key: sample_alias
     entity: mag (RAK_0001004) — provides NCBITaxon tax_id and future ENA biosample accessions
-    status: consumed by gen 04 since 2026-08-31 — NCBITaxon typing live; the 64 novel taxids
+    status: consumed by gen 04 since 2026-08-31 — NCBITaxon typing live on the organism individuals (on the genomes until 2026-10-06); the 64 novel taxids
       (registered 2026-07-07) come from taxids_received.tsv, which overrides cultures_ena.tsv
       for those aliases (cultures_ena.tsv still holds the pre-registration pool taxids)
     note: ENA checklist ERC000050 (binned metagenome); ERS accessions needed for rdfs:seeAlso on MAG nodes

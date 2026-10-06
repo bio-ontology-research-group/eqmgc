@@ -16,7 +16,7 @@ same SIO upper ontology, same `rak:` namespace — but as independent Turtle fil
 | `obo:` | `http://purl.obolibrary.org/obo/` (MicrO, PATO, UO, NCBITaxon terms) |
 
 RAK-PR classes occupy `RAK_0001000`–`RAK_0001099`, properties `RAK_2000200`–`RAK_2000299`.
-The companion KG (TBox v2.0.7) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
+The companion KG (TBox v3.0.1) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
 properties up to `RAK_2000098`; `kg/validation/merge_gate.sh` checks the two sides never overlap.
 
 ---
@@ -37,9 +37,9 @@ that document rather than a duplicated table here, which would drift.
 |---|---|
 | `output/rakpr_tbox.ttl` | OWL class and property definitions (29 RAK-PR classes) |
 | `output/rakpr_sites_env_samples.ttl` | 5 sampling sites + 36 environmental samples |
-| `output/rakpr_cultures.ttl` | 326 culture samples (isolate + enrichment + thermophilic) |
+| `output/rakpr_cultures.ttl` | 326 culture samples (isolate + enrichment + thermophilic) + 33 culture media |
 | `output/rakpr_dna_extraction.ttl` | 342 DNA extracts + concentration measurements |
-| `output/rakpr_assemblies.ttl` | 349 sequencing runs, 722 genome assemblies + QC + taxonomy |
+| `output/rakpr_assemblies.ttl` | 349 sequencing runs, 722 genome assemblies + QC + taxonomy + 722 organisms |
 | `output/rakpr_drep_clusters.ttl` | 171 dRep species clusters |
 
 ## ShEx Validation Schemas
@@ -49,10 +49,10 @@ Seven shape modules in `shex/`:
 | Schema | Validates |
 |---|---|
 | `shex/sites_env_samples.shex` | Sampling sites and environmental samples |
-| `shex/cultures.shex` | Culture samples (isolate + enrichment + thermophilic) |
+| `shex/cultures.shex` | Culture samples (isolate + enrichment + thermophilic) + 33 culture media (`CultureMediumShape`) |
 | `shex/dna_extraction.shex` | DNA extracts + concentration measurements |
 | `shex/sequencing.shex` | Sequencing runs + FASTQ datasets |
-| `shex/assemblies.shex` | Genome assemblies, MAGs + QC measurement values |
+| `shex/assemblies.shex` | Genome assemblies, MAGs + QC measurement values + 722 organisms (`OrganismShape`) |
 | `shex/drep_clusters.shex` | dRep species clusters |
 | `shex/study.shex` | Umbrella study individual |
 
@@ -104,7 +104,7 @@ bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1
 bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
 
-Expected: 82,283 triples, 11,867 individuals, 11,820 shape-mapped and conformant, ELK consistent
+Expected: 85,270 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
 (details in `kg/validation/README.md`).
 
 ### Merge for Zenodo deposit
@@ -134,7 +134,8 @@ cat kg/output/rakpr_tbox.ttl \
 - **ENVO**: env_broad_scale / env_local_scale / env_medium from ENA metadata.
   RAK-PR samples cover pond water, sediment, saline pan — different from companion
   paper's bulk desert soil.
-- **MicrO ontology**: `hasCultureMedium` points directly at the MicrO class IRI (e.g. `obo:MICRO_0000113`, TSB).
+- **MicrO ontology**: `hasCultureMedium` points at a culture-medium individual (one per distinct medium string, 33) typed by its MicrO class (e.g. `obo:MICRO_0000113`, TSB), with the medium string as label.
+- **Organisms**: the NCBI taxon types an organism individual (one per catalogue genome) that the genome derives from and that derives from the culture; GTDB-Tk annotations stay on the genome.
 - **Sites**: the 5 sampling sites are companion individuals referenced by IRI; RAK-PR emits no site or coordinate triples.
 - **ENA links**: `rdfs:seeAlso` to identifiers.org for BioSamples, runs and the BioProject; ERZ and GCA assembly
   accessions use the ENA browser URL because identifiers.org has no ERZ prefix.
@@ -160,10 +161,14 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?genome ?tier ?taxonomy ?cultureSample
 WHERE {
-  ?genome a rak:RAK_0001003 ;
-          rak:RAK_2000203 ?tier ;
-          dc:description ?taxonomy ;
+  VALUES ?ct { rak:RAK_0001001 rak:RAK_0001002 }   # genomes also derive from their organism individual
+  ?genome rak:RAK_2000203 ?tier ;
           sio:SIO_000244 ?cultureSample .
+  ?cultureSample a ?ct .
+  ?taxproc a rak:RAK_0001021 ;                     # GTDB-Tk taxonomy process
+           sio:SIO_000291 ?genome ;                # hasTarget
+           sio:SIO_000229 ?annotation .            # hasOutput
+  ?annotation rak:RAK_2000210 ?taxonomy .          # hasGTDBClassification
   FILTER(?tier = "HQ")
 }
 ORDER BY ?taxonomy
@@ -174,14 +179,16 @@ ORDER BY ?taxonomy
 ```sparql
 PREFIX rak: <https://rubalkhali.science/kb/>
 PREFIX sio: <http://semanticscience.org/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?culture ?medium ?envSample
 WHERE {
-  ?culture a rak:RAK_0001000 ;
+  VALUES ?ct { rak:RAK_0001001 rak:RAK_0001002 }   # isolation or enrichment culture
+  ?culture a ?ct ;
            rak:RAK_2000204 ?mediumNode ;
            sio:SIO_000244 ?envSample .
-  ?envSample sio:SIO_000244 rak:site_59 .
-  ?mediumNode rdfs:label ?medium .
+  ?envSample sio:SIO_000244 rak:RAK_1000059 .   # companion site individual, Site 59
+  ?mediumNode rdfs:label ?medium .              # medium individual, typed by its MicrO class
 }
 ```
 
@@ -193,7 +200,7 @@ PREFIX sio: <http://semanticscience.org/resource/>
 
 SELECT ?genome ?completeness ?contamination
 WHERE {
-  rak:cluster_1_1 sio:SIO_000059 ?genome .
+  rak:RAK_7500001 sio:SIO_000059 ?genome .      # species cluster SC_001
   ?qp sio:SIO_000291 ?genome .
   ?cv a rak:RAK_0001007 ; rak:RAK_2000200 ?completeness ; sio:SIO_000232 ?qp .
   ?contv a rak:RAK_0001008 ; rak:RAK_2000201 ?contamination ; sio:SIO_000232 ?qp .
