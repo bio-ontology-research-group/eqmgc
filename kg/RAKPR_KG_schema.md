@@ -109,9 +109,8 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 |--------|-----|
 | `rak:` | `https://rubalkhali.science/kb/` |
 | `sio:` | `http://semanticscience.org/resource/` |
-| `obo:` | `http://purl.obolibrary.org/obo/` |
+| `obo:` | `http://purl.obolibrary.org/obo/` (PATO, NCBITaxon, UO, ENVO and MicrO terms, e.g. `obo:MICRO_nnnnnnn`) |
 | `envo:` | `http://purl.obolibrary.org/obo/ENVO_` |
-| `micro:` | `http://purl.obolibrary.org/obo/` (terms written `micro:MICRO_nnnnnnn`) |
 | `uo:` | `http://purl.obolibrary.org/obo/UO_` |
 | `dc:` | `http://purl.org/dc/elements/1.1/` |
 
@@ -347,7 +346,7 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 |-------|-----|-------|---------|
 | isolation culture | `RAK_0001001` | 203 | Isolates + thermophilic isolates |
 | enrichment culture | `RAK_0001002` | 123 | Environmental enrichments (MAG source) |
-| culture medium | `micro:MICRO_*` (individuals `RAK_6500001+`) | 33 | One per distinct medium string, typed by its MicrO class |
+| culture medium | `obo:MICRO_*` (individuals `RAK_6500001+`) | 33 | One per distinct medium string, typed by its MicrO class |
 
 ## Process chain and properties
 
@@ -367,7 +366,7 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 | `rak:RAK_2000207` | CultureSample | hasEnvBroadScale → ENVO IRI |
 | `rak:RAK_2000208` | CultureSample | hasEnvLocalScale → ENVO IRI |
 | `rak:RAK_2000209` | CultureSample | hasEnvMedium → ENVO IRI |
-| `rdf:type` | CultureMedium (`RAK_6500001+`) | `micro:MICRO_{id}` from `culture_medium_term` |
+| `rdf:type` | CultureMedium (`RAK_6500001+`) | `obo:MICRO_{id}` from `culture_medium_term` |
 | `rdfs:label` | CultureMedium | the `culture_medium` string (name, with supplements for enrichment media) |
 
 \begin{notebox}
@@ -392,7 +391,7 @@ rak:RAK_6200001
     rak:RAK_2000204  rak:RAK_6500021 .            # hasCultureMedium → medium individual
 
 rak:RAK_6500021
-    rdf:type  micro:MICRO_0002437 ;               # supplemented M9 medium
+    rdf:type  obo:MICRO_0002437 ;                 # supplemented M9 medium
     rdfs:label  "M9 minimal medium supplemented with 20 mM sucrose" .
 ```
 
@@ -676,7 +675,7 @@ rak:RAK_P505001  sio:SIO_000291  rak:RAK_7400001 .        # process hasTarget ta
 
 # Numeric payload + unit on the VALUE only (2)
 rak:RAK_4100001  rak:RAK_2000200  "100.0"^^xsd:double .   # hasCompleteness
-rak:RAK_4100001  sio:SIO_000221   uo:UO_0000187 .         # hasUnit → percent
+rak:RAK_4100001  sio:SIO_000221   obo:UO_0000187 .        # hasUnit → percent
 
 # Process specifiers (software, asserted once per process for all 3 measurements)
 rak:RAK_P505001  sio:SIO_000339   rak:RAK_S000004 .       # isSpecifiedBy CheckM2

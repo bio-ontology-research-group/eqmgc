@@ -66,7 +66,8 @@ schema = yaml.safe_load((REPO / "kg/schema.yml").read_text())
 
 raw = Graph(); raw.parse(CACHE / "companion_tbox_raw.ttl", format="turtle")
 # Keep the companion's own terms only (rak: subjects + their anonymous restriction nodes); the live
-# ontology graph also carries imported-ontology fragments, which are reasoned from SIO 1.59 instead.
+# ontology graph also carries imported-ontology fragments, which are reasoned from the SIO release the
+# import IRI resolves to (1.61, recorded in the gate log) instead.
 comp = Graph()
 keep = [s for s in set(raw.subjects()) if isinstance(s, URIRef) and str(s).startswith(RAK)]
 while keep:

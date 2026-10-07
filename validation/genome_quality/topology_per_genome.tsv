@@ -1,723 +1,723 @@
-genome_id	assembler	n_contigs	n_circular_contigs	topology
-C-1.1	Flye 2.9.5	4	0	multiple_contigs
-C-1.3	Flye 2.9.5	1	1	circular_single_contig
-C-10.1	Flye 2.9.5	1	1	circular_single_contig
-C-10.2	Flye 2.9.5	2	0	multiple_contigs
-C-10.4	Flye 2.9.5	1	1	circular_single_contig
-C-10.5	Flye 2.9.5	163	0	multiple_contigs
-C-11.1	Flye 2.9.5	1	1	circular_single_contig
-C-11.2	Flye 2.9.5	1	1	circular_single_contig
-C-12.1	Flye 2.9.5	1	1	circular_single_contig
-C-12.2	Flye 2.9.5	57	0	multiple_contigs
-C-12.3	Flye 2.9.5	16	0	multiple_contigs
-C-12.4	Flye 2.9.5	3	0	multiple_contigs
-C-12.5	Flye 2.9.5	1	1	circular_single_contig
-C-13.1	Flye 2.9.5	2	2	multiple_contigs
-C-13.2	Flye 2.9.5	5	1	multiple_contigs
-C-14.1	Flye 2.9.5	1	0	linear_single_contig
-C-14.3	Flye 2.9.5	1	1	circular_single_contig
-C-14.4	Flye 2.9.5	2	2	multiple_contigs
-C-15.2	Flye 2.9.5	2	2	multiple_contigs
-C-15.5	Flye 2.9.5	5	0	multiple_contigs
-C-15.6	Flye 2.9.5	1	1	circular_single_contig
-C-15.7	Flye 2.9.5	1	1	circular_single_contig
-C-16.1	Flye 2.9.5	1	1	circular_single_contig
-C-16.10	Flye 2.9.5	27	0	multiple_contigs
-C-16.3	Flye 2.9.5	5	0	multiple_contigs
-C-16.6	Flye 2.9.5	1	1	circular_single_contig
-C-16.9	Flye 2.9.5	1	1	circular_single_contig
-C-17.1	Flye 2.9.5	1	1	circular_single_contig
-C-17.3	Flye 2.9.5	11	0	multiple_contigs
-C-18.1	Flye 2.9.5	1	1	circular_single_contig
-C-18.2	Flye 2.9.5	6	0	multiple_contigs
-C-18.3	Flye 2.9.5	8	0	multiple_contigs
-C-18.5	Flye 2.9.5	8	0	multiple_contigs
-C-19.1	Flye 2.9.5	1	0	linear_single_contig
-C-2.1	Flye 2.9.5	1	1	circular_single_contig
-C-2.2	Flye 2.9.5	1	1	circular_single_contig
-C-2.3	Flye 2.9.5	61	0	multiple_contigs
-C-2.4	Flye 2.9.5	1	1	circular_single_contig
-C-20.1	Flye 2.9.5	5	0	multiple_contigs
-C-20.3	Flye 2.9.5	42	1	multiple_contigs
-C-20.4	Flye 2.9.5	1	1	circular_single_contig
-C-20.6	Flye 2.9.5	1	1	circular_single_contig
-C-21.1	Flye 2.9.5	1	1	circular_single_contig
-C-21.3	Flye 2.9.5	15	0	multiple_contigs
-C-21.4	Flye 2.9.5	1	1	circular_single_contig
-C-22.3	Flye 2.9.5	4	0	multiple_contigs
-C-22.4	Flye 2.9.5	4	0	multiple_contigs
-C-23.1	Flye 2.9.5	9	0	multiple_contigs
-C-23.10	Flye 2.9.5	47	0	multiple_contigs
-C-23.2	Flye 2.9.5	7	1	multiple_contigs
-C-23.3	Flye 2.9.5	1	1	circular_single_contig
-C-23.4	Flye 2.9.5	38	0	multiple_contigs
-C-23.6	Flye 2.9.5	55	0	multiple_contigs
-C-23.8	Flye 2.9.5	2	0	multiple_contigs
-C-23.9	Flye 2.9.5	1	1	circular_single_contig
-C-24.1	Flye 2.9.5	2	2	multiple_contigs
-C-24.2	Flye 2.9.5	1	1	circular_single_contig
-C-25.2	Flye 2.9.5	26	0	multiple_contigs
-C-25.7	Flye 2.9.5	2	1	multiple_contigs
-C-25.8	Flye 2.9.5	14	0	multiple_contigs
-C-25.9	Flye 2.9.5	1	1	circular_single_contig
-C-26.2	Flye 2.9.5	75	0	multiple_contigs
-C-26.3	Flye 2.9.5	18	1	multiple_contigs
-C-27.1	Flye 2.9.5	1	1	circular_single_contig
-C-27.12	Flye 2.9.5	1	1	circular_single_contig
-C-27.13	Flye 2.9.5	1	1	circular_single_contig
-C-27.2	Flye 2.9.5	3	1	multiple_contigs
-C-27.4	Flye 2.9.5	1	1	circular_single_contig
-C-27.5	Flye 2.9.5	3	0	multiple_contigs
-C-27.7	Flye 2.9.5	48	0	multiple_contigs
-C-27.9	Flye 2.9.5	2	2	multiple_contigs
-C-28.10	Flye 2.9.5	2	0	multiple_contigs
-C-28.5	Flye 2.9.5	1	1	circular_single_contig
-C-28.6	Flye 2.9.5	1	0	linear_single_contig
-C-28.8	Flye 2.9.5	1	1	circular_single_contig
-C-28.9	Flye 2.9.5	1	1	circular_single_contig
-C-29.1	Flye 2.9.5	3	1	multiple_contigs
-C-29.3	Flye 2.9.5	4	0	multiple_contigs
-C-29.4	Flye 2.9.5	104	0	multiple_contigs
-C-29.5	Flye 2.9.5	28	1	multiple_contigs
-C-29.7	Flye 2.9.5	1	1	circular_single_contig
-C-29.8	Flye 2.9.5	71	0	multiple_contigs
-C-3.1	Flye 2.9.5	1	1	circular_single_contig
-C-3.2	Flye 2.9.5	219	0	multiple_contigs
-C-3.5	Flye 2.9.5	21	0	multiple_contigs
-C-30.1	Flye 2.9.5	3	1	multiple_contigs
-C-30.2	Flye 2.9.5	155	0	multiple_contigs
-C-30.3	Flye 2.9.5	49	0	multiple_contigs
-C-30.4	Flye 2.9.5	132	0	multiple_contigs
-C-30.5	Flye 2.9.5	14	0	multiple_contigs
-C-30.7	Flye 2.9.5	2	2	multiple_contigs
-C-30.8	Flye 2.9.5	1	1	circular_single_contig
-C-4.2	Flye 2.9.5	1	0	linear_single_contig
-C-4.4	Flye 2.9.5	1	0	linear_single_contig
-C-4.5	Flye 2.9.5	1	0	linear_single_contig
-C-5.7	Flye 2.9.5	1	0	linear_single_contig
-C-6.4	Flye 2.9.5	1	1	circular_single_contig
-C-6.5	Flye 2.9.5	1	1	circular_single_contig
-C-7.2	Flye 2.9.5	1	0	linear_single_contig
-C-7.3	Flye 2.9.5	1	1	circular_single_contig
-C-7.4	Flye 2.9.5	11	0	multiple_contigs
-C-8.1	Flye 2.9.5	1	1	circular_single_contig
-C-8.3	Flye 2.9.5	172	0	multiple_contigs
-C-9.2	Flye 2.9.5	1	1	circular_single_contig
-C-9.4	Flye 2.9.5	36	0	multiple_contigs
-CO-4.2	Flye 2.9.5	1	1	circular_single_contig
-CO-5.1	Flye 2.9.5	115	0	multiple_contigs
-CO-6.1	Flye 2.9.5	194	0	multiple_contigs
-CO-7	Flye 2.9.5	1	1	circular_single_contig
-D10_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D10_ont.2	Flye 2.9.1	9	0	multiple_contigs
-D11_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.12	Flye 2.9.1	16	1	multiple_contigs
-D11_ont.14	Flye 2.9.1	24	0	multiple_contigs
-D11_ont.15	Flye 2.9.1	35	0	multiple_contigs
-D11_ont.16	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.18	Flye 2.9.1	11	0	multiple_contigs
-D11_ont.19	Flye 2.9.1	1	0	linear_single_contig
-D11_ont.22	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.24	Flye 2.9.1	10	0	multiple_contigs
-D11_ont.25	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.26	Flye 2.9.1	2	2	multiple_contigs
-D11_ont.27	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.5	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.7	Flye 2.9.1	1	1	circular_single_contig
-D11_ont.9	Flye 2.9.1	45	0	multiple_contigs
-D11_pb.1	Flye 2.9.1	1	1	circular_single_contig
-D11_pb.10	Flye 2.9.1	2	0	multiple_contigs
-D11_pb.2	Flye 2.9.1	26	0	multiple_contigs
-D11_pb.3	Flye 2.9.1	2	2	multiple_contigs
-D11_pb.4	Flye 2.9.1	5	0	multiple_contigs
-D11_pb.7	Flye 2.9.1	1	1	circular_single_contig
-D11_pb.8	Flye 2.9.1	2	2	multiple_contigs
-D11_pb.9	Flye 2.9.1	1	1	circular_single_contig
-D13_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D13_ont.10	Flye 2.9.1	18	0	multiple_contigs
-D13_ont.13	Flye 2.9.1	7	0	multiple_contigs
-D13_ont.15	Flye 2.9.1	1	0	linear_single_contig
-D13_ont.16	Flye 2.9.1	17	1	multiple_contigs
-D13_ont.17	Flye 2.9.1	13	3	multiple_contigs
-D13_ont.19	Flye 2.9.1	2	0	multiple_contigs
-D13_ont.22	Flye 2.9.1	15	0	multiple_contigs
-D13_ont.23	Flye 2.9.1	3	3	multiple_contigs
-D13_ont.27	Flye 2.9.1	1	1	circular_single_contig
-D13_ont.29	Flye 2.9.1	1	0	linear_single_contig
-D13_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D13_ont.30	Flye 2.9.1	2	2	multiple_contigs
-D13_ont.31	Flye 2.9.1	2	0	multiple_contigs
-D13_ont.4	Flye 2.9.1	2	0	multiple_contigs
-D13_ont.5	Flye 2.9.1	1	1	circular_single_contig
-D13_ont.6	Flye 2.9.1	1	1	circular_single_contig
-D13_ont.7	Flye 2.9.1	1	0	linear_single_contig
-D13_pb.10	Flye 2.9.1	3	0	multiple_contigs
-D13_pb.11	Flye 2.9.1	1	1	circular_single_contig
-D13_pb.3	Flye 2.9.1	1	1	circular_single_contig
-D13_pb.4	Flye 2.9.1	1	1	circular_single_contig
-D13_pb.6	Flye 2.9.1	3	1	multiple_contigs
-D13_pb.9	Flye 2.9.1	24	0	multiple_contigs
-D14_ont.2	Flye 2.9.1	1	1	circular_single_contig
-D14_ont.5	Flye 2.9.1	1	1	circular_single_contig
-D14_ont.7	Flye 2.9.1	1	0	linear_single_contig
-D15_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D15_ont.6	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.14	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.17	Flye 2.9.1	26	2	multiple_contigs
-D16_ont.18	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.19	Flye 2.9.1	12	0	multiple_contigs
-D16_ont.2	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.22	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.23	Flye 2.9.1	15	0	multiple_contigs
-D16_ont.24	Flye 2.9.1	8	0	multiple_contigs
-D16_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.30	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.31	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.4	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.5	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.6	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.7	Flye 2.9.1	1	1	circular_single_contig
-D16_ont.8	Flye 2.9.1	3	2	multiple_contigs
-D16_pb.10	Flye 2.9.1	1	0	linear_single_contig
-D16_pb.11	Flye 2.9.1	4	0	multiple_contigs
-D16_pb.14	Flye 2.9.1	14	0	multiple_contigs
-D16_pb.15	Flye 2.9.1	1	1	circular_single_contig
-D16_pb.2	Flye 2.9.1	1	1	circular_single_contig
-D16_pb.20	Flye 2.9.1	1	1	circular_single_contig
-D16_pb.22	Flye 2.9.1	1	1	circular_single_contig
-D16_pb.3	Flye 2.9.1	1	1	circular_single_contig
-D16_pb.4	Flye 2.9.1	1	1	circular_single_contig
-D16_pb.5	Flye 2.9.1	8	0	multiple_contigs
-D1_2.1	hifiasm 0.25.0	1	1	circular_single_contig
-D1_2.5	hifiasm 0.25.0	1	0	linear_single_contig
-D1_3.2	hifiasm 0.25.0	1	1	circular_single_contig
-D1_6	hifiasm 0.25.0	19	1	multiple_contigs
-D1_7	hifiasm 0.25.0	10	1	multiple_contigs
-D1_8	hifiasm 0.25.0	124	1	multiple_contigs
-D1_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.10	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.12	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.13	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.17	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.2	Flye 2.9.1	5	2	multiple_contigs
-D21_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.6	Flye 2.9.1	1	1	circular_single_contig
-D21_ont.8	Flye 2.9.1	1	1	circular_single_contig
-D21_pb.1	Flye 2.9.1	1	1	circular_single_contig
-D21_pb.2	Flye 2.9.1	1	1	circular_single_contig
-D21_pb.3	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.1	Flye 2.9.1	1	0	linear_single_contig
-D23_ont.10	Flye 2.9.1	13	1	multiple_contigs
-D23_ont.19	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.2	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.21	Flye 2.9.1	16	0	multiple_contigs
-D23_ont.24	Flye 2.9.1	43	0	multiple_contigs
-D23_ont.25	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.29	Flye 2.9.1	33	0	multiple_contigs
-D23_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.31	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.33	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.37	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.39	Flye 2.9.1	1	1	circular_single_contig
-D23_ont.4	Flye 2.9.1	6	0	multiple_contigs
-D23_ont.40	Flye 2.9.1	2	2	multiple_contigs
-D23_ont.41	Flye 2.9.1	1	0	linear_single_contig
-D23_ont.42	Flye 2.9.1	2	0	multiple_contigs
-D23_ont.46	Flye 2.9.1	236	0	multiple_contigs
-D23_ont.7	Flye 2.9.1	3	2	multiple_contigs
-D23_pb.1	Flye 2.9.1	1	1	circular_single_contig
-D23_pb.2	Flye 2.9.1	1	1	circular_single_contig
-D23_pb.3	Flye 2.9.1	1	1	circular_single_contig
-D23_pb.4	Flye 2.9.1	1	1	circular_single_contig
-D23_pb.7	Flye 2.9.1	1	1	circular_single_contig
-D23_pb.8	Flye 2.9.1	1	1	circular_single_contig
-D23_pb.9	Flye 2.9.1	1	1	circular_single_contig
-D25_ont.11	Flye 2.9.1	1	1	circular_single_contig
-D25_ont.12	Flye 2.9.1	1	1	circular_single_contig
-D25_ont.9	Flye 2.9.1	7	0	multiple_contigs
-D26_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D26_ont.3	Flye 2.9.1	4	0	multiple_contigs
-D2_1	hifiasm 0.25.0	2	1	multiple_contigs
-D2_2	hifiasm 0.25.0	3	0	multiple_contigs
-D2_4	hifiasm 0.25.0	2	1	multiple_contigs
-D30_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D30_ont.10	Flye 2.9.1	1	1	circular_single_contig
-D30_ont.11	Flye 2.9.1	14	0	multiple_contigs
-D30_ont.15	Flye 2.9.1	87	0	multiple_contigs
-D30_ont.16	Flye 2.9.1	1	1	circular_single_contig
-D30_ont.17	Flye 2.9.1	189	0	multiple_contigs
-D30_ont.2	Flye 2.9.1	74	1	multiple_contigs
-D30_ont.20	Flye 2.9.1	2	0	multiple_contigs
-D30_ont.21	Flye 2.9.1	1	1	circular_single_contig
-D30_ont.22	Flye 2.9.1	39	0	multiple_contigs
-D30_ont.24	Flye 2.9.1	29	0	multiple_contigs
-D30_ont.26	Flye 2.9.1	1	0	linear_single_contig
-D30_ont.27	Flye 2.9.1	1	1	circular_single_contig
-D30_ont.28	Flye 2.9.1	2	2	multiple_contigs
-D30_ont.3	Flye 2.9.1	129	0	multiple_contigs
-D30_ont.4	Flye 2.9.1	12	0	multiple_contigs
-D30_ont.7	Flye 2.9.1	3	0	multiple_contigs
-D3_1	hifiasm 0.25.0	4	1	multiple_contigs
-D3_2	hifiasm 0.25.0	8	0	multiple_contigs
-D3_3	hifiasm 0.25.0	2	0	multiple_contigs
-D3_4	hifiasm 0.25.0	4	1	multiple_contigs
-D3_5.1	hifiasm 0.25.0	1	1	circular_single_contig
-D3_6	hifiasm 0.25.0	6	1	multiple_contigs
-D3_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D3_ont.11	Flye 2.9.1	1	1	circular_single_contig
-D3_ont.13	Flye 2.9.1	1	1	circular_single_contig
-D3_ont.15	Flye 2.9.1	3	0	multiple_contigs
-D3_ont.16	Flye 2.9.1	7	2	multiple_contigs
-D3_ont.17	Flye 2.9.1	12	1	multiple_contigs
-D3_ont.18	Flye 2.9.1	1	1	circular_single_contig
-D3_ont.2	Flye 2.9.1	1	0	linear_single_contig
-D3_ont.21	Flye 2.9.1	3	0	multiple_contigs
-D3_ont.22	Flye 2.9.1	1	1	circular_single_contig
-D3_ont.27	Flye 2.9.1	2	0	multiple_contigs
-D3_ont.3	Flye 2.9.1	1	1	circular_single_contig
-D3_ont.5	Flye 2.9.1	1	0	linear_single_contig
-D3_ont.9	Flye 2.9.1	1	1	circular_single_contig
-D3_pb.1	Flye 2.9.1	1	0	linear_single_contig
-D3_pb.2	Flye 2.9.1	1	1	circular_single_contig
-D3_pb.3	Flye 2.9.1	1	1	circular_single_contig
-D3_pb.4	Flye 2.9.1	1	0	linear_single_contig
-D3_pb.5	Flye 2.9.1	11	2	multiple_contigs
-D3_pb.6	Flye 2.9.1	10	0	multiple_contigs
-D3_pb.7	Flye 2.9.1	1	0	linear_single_contig
-D3_pb.8	Flye 2.9.1	1	0	linear_single_contig
-D4_1	hifiasm 0.25.0	41	0	multiple_contigs
-D4_2	hifiasm 0.25.0	2	1	multiple_contigs
-D8_pb.10	Flye 2.9.1	43	0	multiple_contigs
-D8_pb.2	Flye 2.9.1	1	1	circular_single_contig
-D8_pb.3	Flye 2.9.1	1	1	circular_single_contig
-D8_pb.4	Flye 2.9.1	1	1	circular_single_contig
-D8_pb.5	Flye 2.9.1	1	1	circular_single_contig
-D9_ont.1	Flye 2.9.1	1	1	circular_single_contig
-D9_pb.1	Flye 2.9.1	1	1	circular_single_contig
-D9_pb.2	Flye 2.9.1	26	0	multiple_contigs
-D9_pb.3	Flye 2.9.1	37	0	multiple_contigs
-D9_pb.4	Flye 2.9.1	36	0	multiple_contigs
-D9_pb.5	Flye 2.9.1	41	0	multiple_contigs
-D9_pb.7	Flye 2.9.1	1	1	circular_single_contig
-D9_pb.8	Flye 2.9.1	1	1	circular_single_contig
-Hp-1.3	Flye 2.9.5	3	0	multiple_contigs
-Hp-1.4	Flye 2.9.5	1	1	circular_single_contig
-Hp-10.1	Flye 2.9.5	1	1	circular_single_contig
-Hp-11.1	Flye 2.9.5	3	0	multiple_contigs
-Hp-12.1	Flye 2.9.5	1	0	linear_single_contig
-Hp-13.1	Flye 2.9.5	1	1	circular_single_contig
-Hp-14.1	Flye 2.9.5	1	1	circular_single_contig
-Hp-16.3	Flye 2.9.5	321	0	multiple_contigs
-Hp-17.1	Flye 2.9.5	2	0	multiple_contigs
-Hp-17.3	Flye 2.9.5	3	0	multiple_contigs
-Hp-18.1	Flye 2.9.5	1	1	circular_single_contig
-Hp-2.1	Flye 2.9.5	210	0	multiple_contigs
-Hp-2.6	Flye 2.9.5	1	0	linear_single_contig
-Hp-3.3	Flye 2.9.5	102	0	multiple_contigs
-Hp-3.4	Flye 2.9.5	1	1	circular_single_contig
-Hp-3.6	Flye 2.9.5	1	0	linear_single_contig
-Hp-3.7	Flye 2.9.5	190	1	multiple_contigs
-Hp-3.8	Flye 2.9.5	9	0	multiple_contigs
-Hp-4.15	Flye 2.9.5	1	0	linear_single_contig
-Hp-4.2	Flye 2.9.5	11	0	multiple_contigs
-Hp-4.7	Flye 2.9.5	15	0	multiple_contigs
-Hp-5.3	Flye 2.9.5	1	1	circular_single_contig
-Hp-6.1	Flye 2.9.5	4	0	multiple_contigs
-Hp-8.1	Flye 2.9.5	1	1	circular_single_contig
-Hp-9.1	Flye 2.9.5	1	1	circular_single_contig
-Hp-9.2	Flye 2.9.5	1	1	circular_single_contig
-Hp-9.3	Flye 2.9.5	4	0	multiple_contigs
-Hp-G.11	Flye 2.9.5	2	0	multiple_contigs
-Hp-G.12	Flye 2.9.5	2	1	multiple_contigs
-Hp-G.2	Flye 2.9.5	1	1	circular_single_contig
-Hp-G.4	Flye 2.9.5	1	1	circular_single_contig
-Hp-G.9	Flye 2.9.5	5	0	multiple_contigs
-Ht-1.1	Flye 2.9.5	2	2	multiple_contigs
-Ht-10.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-10.2	Flye 2.9.5	1	0	linear_single_contig
-Ht-11.1	Flye 2.9.5	2	0	multiple_contigs
-Ht-11.10	Flye 2.9.5	2	0	multiple_contigs
-Ht-11.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-11.5	Flye 2.9.5	17	0	multiple_contigs
-Ht-11.8	Flye 2.9.5	21	0	multiple_contigs
-Ht-11.9	Flye 2.9.5	3	0	multiple_contigs
-Ht-12.2	Flye 2.9.5	4	1	multiple_contigs
-Ht-13.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-13.3	Flye 2.9.5	1	0	linear_single_contig
-Ht-14.1	Flye 2.9.5	11	0	multiple_contigs
-Ht-14.2	Flye 2.9.5	1	0	linear_single_contig
-Ht-14.3	Flye 2.9.5	5	0	multiple_contigs
-Ht-15.1	Flye 2.9.5	3	0	multiple_contigs
-Ht-15.11	Flye 2.9.5	5	0	multiple_contigs
-Ht-15.5	Flye 2.9.5	2	0	multiple_contigs
-Ht-15.7	Flye 2.9.5	3	1	multiple_contigs
-Ht-16.10	Flye 2.9.5	1	0	linear_single_contig
-Ht-16.11	Flye 2.9.5	3	0	multiple_contigs
-Ht-16.12	Flye 2.9.5	7	0	multiple_contigs
-Ht-16.7	Flye 2.9.5	6	0	multiple_contigs
-Ht-17.1	Flye 2.9.5	1	0	linear_single_contig
-Ht-18.1	Flye 2.9.5	1	0	linear_single_contig
-Ht-19.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-19.2	Flye 2.9.5	1	0	linear_single_contig
-Ht-2.3	Flye 2.9.5	30	0	multiple_contigs
-Ht-2.4	Flye 2.9.5	2	2	multiple_contigs
-Ht-20.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-20.2	Flye 2.9.5	1	1	circular_single_contig
-Ht-20.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-21.2	Flye 2.9.5	10	0	multiple_contigs
-Ht-21.3	Flye 2.9.5	1	0	linear_single_contig
-Ht-22.1	Flye 2.9.5	20	0	multiple_contigs
-Ht-23.1	Flye 2.9.5	2	0	multiple_contigs
-Ht-23.5	Flye 2.9.5	7	0	multiple_contigs
-Ht-23.6	Flye 2.9.5	5	0	multiple_contigs
-Ht-24	Flye 2.9.5	1	1	circular_single_contig
-Ht-25.2	Flye 2.9.5	1	1	circular_single_contig
-Ht-25.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-26.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-26.2	Flye 2.9.5	3	0	multiple_contigs
-Ht-27.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-27.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-27.4	Flye 2.9.5	1	1	circular_single_contig
-Ht-27.5	Flye 2.9.5	1	1	circular_single_contig
-Ht-28.4	Flye 2.9.5	1	1	circular_single_contig
-Ht-28.7	Flye 2.9.5	1	1	circular_single_contig
-Ht-3.1	Flye 2.9.5	2	0	multiple_contigs
-Ht-3.3	Flye 2.9.5	5	0	multiple_contigs
-Ht-30.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-30.5	Flye 2.9.5	1	1	circular_single_contig
-Ht-31.1	Flye 2.9.5	1	0	linear_single_contig
-Ht-31.2	Flye 2.9.5	2	0	multiple_contigs
-Ht-32.1	Flye 2.9.5	89	0	multiple_contigs
-Ht-32.2	Flye 2.9.5	127	0	multiple_contigs
-Ht-32.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-33.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-34.2	Flye 2.9.5	199	0	multiple_contigs
-Ht-34.3	Flye 2.9.5	6	0	multiple_contigs
-Ht-34.5	Flye 2.9.5	10	0	multiple_contigs
-Ht-35	Flye 2.9.5	1	0	linear_single_contig
-Ht-36.2	Flye 2.9.5	1	1	circular_single_contig
-Ht-4.3	Flye 2.9.5	2	2	multiple_contigs
-Ht-5.3	Flye 2.9.5	3	0	multiple_contigs
-Ht-5.4	Flye 2.9.5	1	1	circular_single_contig
-Ht-6.1	Flye 2.9.5	1	1	circular_single_contig
-Ht-6.3	Flye 2.9.5	114	0	multiple_contigs
-Ht-7.2	Flye 2.9.5	201	0	multiple_contigs
-Ht-7.3	Flye 2.9.5	1	1	circular_single_contig
-Ht-7.4	Flye 2.9.5	1	1	circular_single_contig
-Ht-9.3	Flye 2.9.5	24	0	multiple_contigs
-MO-1.1	Flye 2.9.5	1	1	circular_single_contig
-MO-1.14	Flye 2.9.5	1	1	circular_single_contig
-MO-1.15	Flye 2.9.5	5	1	multiple_contigs
-MO-1.16	Flye 2.9.5	29	0	multiple_contigs
-MO-1.17	Flye 2.9.5	29	0	multiple_contigs
-MO-1.2	Flye 2.9.5	1	1	circular_single_contig
-MO-1.20	Flye 2.9.5	3	2	multiple_contigs
-MO-1.21	Flye 2.9.5	1	1	circular_single_contig
-MO-1.3	Flye 2.9.5	1	1	circular_single_contig
-MO-1.4	Flye 2.9.5	2	0	multiple_contigs
-MO-1.6	Flye 2.9.5	1	1	circular_single_contig
-MO-1.7	Flye 2.9.5	1	1	circular_single_contig
-MO-1.8	Flye 2.9.5	1	0	linear_single_contig
-MO-1.9	Flye 2.9.5	11	1	multiple_contigs
-MO-2.1	Flye 2.9.5	1	0	linear_single_contig
-MO-2.2	Flye 2.9.5	1	1	circular_single_contig
-MO-2.8	Flye 2.9.5	1	1	circular_single_contig
-MO-2.9	Flye 2.9.5	21	0	multiple_contigs
-MO-3.1	Flye 2.9.5	55	0	multiple_contigs
-MO-3.2	Flye 2.9.5	59	0	multiple_contigs
-MO-3.5	Flye 2.9.5	1	1	circular_single_contig
-MO-3.7	Flye 2.9.5	13	0	multiple_contigs
-MO-3.9	Flye 2.9.5	1	0	linear_single_contig
-MO-4.1	Flye 2.9.5	1	1	circular_single_contig
-MO-4.3	Flye 2.9.5	1	1	circular_single_contig
-MO-4.4	Flye 2.9.5	2	0	multiple_contigs
-MO-4.5	Flye 2.9.5	190	0	multiple_contigs
-MO-5.1	Flye 2.9.5	1	1	circular_single_contig
-MO-5.2	Flye 2.9.5	1	1	circular_single_contig
-MO-5.3	Flye 2.9.5	1	1	circular_single_contig
-MO-5.4	Flye 2.9.5	1	0	linear_single_contig
-MO-5.6	Flye 2.9.5	83	1	multiple_contigs
-MO-7.3	Flye 2.9.5	170	0	multiple_contigs
-MO-7.4	Flye 2.9.5	1	0	linear_single_contig
-MO-8.4	Flye 2.9.5	195	0	multiple_contigs
-MO-8.5	Flye 2.9.5	1	1	circular_single_contig
-MO-G.15	Flye 2.9.5	81	0	multiple_contigs
-MO-G.16	Flye 2.9.5	171	2	multiple_contigs
-MO-G.20	Flye 2.9.5	12	0	multiple_contigs
-MO-G.21	Flye 2.9.5	32	0	multiple_contigs
-MO-G.24	Flye 2.9.5	4	0	multiple_contigs
-MO-G.27	Flye 2.9.5	70	0	multiple_contigs
-MO-G.30	Flye 2.9.5	129	0	multiple_contigs
-MO-G.31	Flye 2.9.5	154	1	multiple_contigs
-MO-G.32	Flye 2.9.5	16	0	multiple_contigs
-MO-G.35	Flye 2.9.5	55	3	multiple_contigs
-MO-G.38	Flye 2.9.5	40	2	multiple_contigs
-MO-G.39	Flye 2.9.5	124	0	multiple_contigs
-MO-G.40	Flye 2.9.5	12	0	multiple_contigs
-MO-G.46	Flye 2.9.5	1	1	circular_single_contig
-MO-G.48	Flye 2.9.5	1	0	linear_single_contig
-MO-G.49	Flye 2.9.5	25	0	multiple_contigs
-MO-G.50	Flye 2.9.5	36	0	multiple_contigs
-MO-G.6	Flye 2.9.5	31	3	multiple_contigs
-MO-P-1.3	Flye 2.9.5	1	1	circular_single_contig
-MO-P-2.2	Flye 2.9.5	1	0	linear_single_contig
-MO-P-2.4	Flye 2.9.5	1	1	circular_single_contig
-MO-P-3.2	Flye 2.9.5	2	0	multiple_contigs
-MO-P-3.3	Flye 2.9.5	1	1	circular_single_contig
-MO-P-4.1	Flye 2.9.5	2	0	multiple_contigs
-MO-P-4.4	Flye 2.9.5	1	1	circular_single_contig
-MO-P-4.6	Flye 2.9.5	3	0	multiple_contigs
-MO-P-5.1	Flye 2.9.5	35	0	multiple_contigs
-MO-P-5.3	Flye 2.9.5	1	1	circular_single_contig
-MO-P-5.4	Flye 2.9.5	1	0	linear_single_contig
-MO-P-6.2	Flye 2.9.5	1	0	linear_single_contig
-MO-P-6.3	Flye 2.9.5	2	0	multiple_contigs
-MO-P-6.4	Flye 2.9.5	1	1	circular_single_contig
-MO-P-7.2	Flye 2.9.5	1	1	circular_single_contig
-MO-P-7.3	Flye 2.9.5	1	1	circular_single_contig
-MO-P-8.1	Flye 2.9.5	3	2	multiple_contigs
-MR59-1	hifiasm 0.25.0	528	2	multiple_contigs
-MR59-10.2	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-10.3	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-100	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-101	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-104.3	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-105	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-106	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-107	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-109.9	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-13	hifiasm 0.25.0	406	2	multiple_contigs
-MR59-14	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-15	hifiasm 0.25.0	3	2	multiple_contigs
-MR59-16	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-19	hifiasm 0.25.0	3	2	multiple_contigs
-MR59-2	hifiasm 0.25.0	55	1	multiple_contigs
-MR59-21	hifiasm 0.25.0	133	0	multiple_contigs
-MR59-22	hifiasm 0.25.0	3	1	multiple_contigs
-MR59-23	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-24	hifiasm 0.25.0	4	1	multiple_contigs
-MR59-25	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-26.16	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-27	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-28	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-29	hifiasm 0.25.0	6	0	multiple_contigs
-MR59-3	hifiasm 0.25.0	3	1	multiple_contigs
-MR59-31	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-32	hifiasm 0.25.0	65	1	multiple_contigs
-MR59-34	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-35	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-37	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-38	hifiasm 0.25.0	2	0	multiple_contigs
-MR59-39	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-4	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-40.1	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-43	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-45	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-46	hifiasm 0.25.0	2	2	multiple_contigs
-MR59-47	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-48	hifiasm 0.25.0	63	2	multiple_contigs
-MR59-49	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-5	hifiasm 0.25.0	7	0	multiple_contigs
-MR59-50	hifiasm 0.25.0	3	0	multiple_contigs
-MR59-51	hifiasm 0.25.0	55	1	multiple_contigs
-MR59-52.2	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-53	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-54	hifiasm 0.25.0	3	1	multiple_contigs
-MR59-55	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-56	hifiasm 0.25.0	73	0	multiple_contigs
-MR59-57	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-58	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-6	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-60	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-61.5	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-62	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-63-1	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-63-2	hifiasm 0.25.0	29	0	multiple_contigs
-MR59-64.4	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-65.1	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-66	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-67.2	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-67.3	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-68.1	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-69	hifiasm 0.25.0	321	1	multiple_contigs
-MR59-7	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-70.1	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-70.2	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-71	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-72	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-73	hifiasm 0.25.0	3	1	multiple_contigs
-MR59-74	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-75.1	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-76	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-77	hifiasm 0.25.0	3	0	multiple_contigs
-MR59-78	hifiasm 0.25.0	14	1	multiple_contigs
-MR59-79	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-80	hifiasm 0.25.0	5	0	multiple_contigs
-MR59-81	hifiasm 0.25.0	53	2	multiple_contigs
-MR59-82	hifiasm 0.25.0	4	1	multiple_contigs
-MR59-83	hifiasm 0.25.0	11	0	multiple_contigs
-MR59-84	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-85	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-87	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-88	hifiasm 0.25.0	14	1	multiple_contigs
-MR59-89	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-9	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-90	hifiasm 0.25.0	3	0	multiple_contigs
-MR59-91.1	hifiasm 0.25.0	1	0	linear_single_contig
-MR59-92	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-93	hifiasm 0.25.0	1	1	circular_single_contig
-MR59-95	hifiasm 0.25.0	3	1	multiple_contigs
-MR59-96	hifiasm 0.25.0	2	1	multiple_contigs
-MR59-97	hifiasm 0.25.0	4	1	multiple_contigs
-MR59-98	hifiasm 0.25.0	3	0	multiple_contigs
-MR59-99	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-1.1	hifiasm 0.25.0	1	0	linear_single_contig
-MR60-1.2	hifiasm 0.25.0	17	0	multiple_contigs
-MR60-10	hifiasm 0.25.0	3	2	multiple_contigs
-MR60-11.2	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-12	hifiasm 0.25.0	7	1	multiple_contigs
-MR60-13	hifiasm 0.25.0	60	1	multiple_contigs
-MR60-14	hifiasm 0.25.0	101	1	multiple_contigs
-MR60-15	hifiasm 0.25.0	111	1	multiple_contigs
-MR60-16	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-17	hifiasm 0.25.0	901	1	multiple_contigs
-MR60-18	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-19	hifiasm 0.25.0	1	0	linear_single_contig
-MR60-2	hifiasm 0.25.0	5	0	multiple_contigs
-MR60-20	hifiasm 0.25.0	3	0	multiple_contigs
-MR60-21	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-22	hifiasm 0.25.0	2	1	multiple_contigs
-MR60-24	hifiasm 0.25.0	2	0	multiple_contigs
-MR60-25	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-26	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-27	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-28	hifiasm 0.25.0	5	1	multiple_contigs
-MR60-29	hifiasm 0.25.0	2	1	multiple_contigs
-MR60-3	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-3-2	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-30	hifiasm 0.25.0	2	1	multiple_contigs
-MR60-4	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-5	hifiasm 0.25.0	12	0	multiple_contigs
-MR60-6	hifiasm 0.25.0	199	0	multiple_contigs
-MR60-7	hifiasm 0.25.0	1	1	circular_single_contig
-MR60-8	hifiasm 0.25.0	2	1	multiple_contigs
-MR60-9	hifiasm 0.25.0	243	4	multiple_contigs
-NaB-1.2	Flye 2.9.5	2	0	multiple_contigs
-NaB-1.3	Flye 2.9.5	1	0	linear_single_contig
-NaB-1.4	Flye 2.9.5	53	0	multiple_contigs
-NaB-2.1	Flye 2.9.5	85	0	multiple_contigs
-NaB-2.3	Flye 2.9.5	2	0	multiple_contigs
-NaB-3.1	Flye 2.9.5	1	0	linear_single_contig
-NaB-5	Flye 2.9.5	1	1	circular_single_contig
-NaB-6.4	Flye 2.9.5	3	0	multiple_contigs
-NaB-6.5	Flye 2.9.5	1	1	circular_single_contig
-NaB-6.6	Flye 2.9.5	3	0	multiple_contigs
-NaB-7.1	Flye 2.9.5	1	1	circular_single_contig
-NaB-7.2	Flye 2.9.5	1	1	circular_single_contig
-NaB-8.1	Flye 2.9.5	1	0	linear_single_contig
-NaB-G.1	Flye 2.9.5	1	1	circular_single_contig
-NaB-G.10	Flye 2.9.5	7	0	multiple_contigs
-NaB-G.13	Flye 2.9.5	14	0	multiple_contigs
-NaB-G.17	Flye 2.9.5	3	0	multiple_contigs
-NaB-G.18	Flye 2.9.5	18	0	multiple_contigs
-NaB-G.20	Flye 2.9.5	37	2	multiple_contigs
-NaB-G.22	Flye 2.9.5	144	1	multiple_contigs
-NaB-G.25	Flye 2.9.5	1	1	circular_single_contig
-NaB-G.30	Flye 2.9.5	142	0	multiple_contigs
-NaB-G.34	Flye 2.9.5	53	2	multiple_contigs
-NaB-G.35	Flye 2.9.5	12	0	multiple_contigs
-NaB-G.37	Flye 2.9.5	16	0	multiple_contigs
-NaB-G.42	Flye 2.9.5	7	0	multiple_contigs
-NaB-G.46	Flye 2.9.5	7	0	multiple_contigs
-NaB-G.49	Flye 2.9.5	49	0	multiple_contigs
-NaB-G.50	Flye 2.9.5	151	0	multiple_contigs
-NaB-G.55	Flye 2.9.5	1	0	linear_single_contig
-NaB-G.57	Flye 2.9.5	30	0	multiple_contigs
-NaB-G.58	Flye 2.9.5	32	0	multiple_contigs
-NaB-P-1.3	Flye 2.9.5	2	0	multiple_contigs
-NaB-P-1.4	Flye 2.9.5	1	0	linear_single_contig
-NaB-P-1.5	Flye 2.9.5	1	1	circular_single_contig
-NaB-P-2	Flye 2.9.5	1	1	circular_single_contig
-NaB-P-3.2	Flye 2.9.5	20	0	multiple_contigs
-NaB-P-3.3	Flye 2.9.5	2	0	multiple_contigs
-NaB-P-4.1	Flye 2.9.5	2	0	multiple_contigs
-NaB-P-4.2	Flye 2.9.5	1	0	linear_single_contig
-NaB-P-5.3	Flye 2.9.5	24	0	multiple_contigs
-NaB-P-6.1	Flye 2.9.5	2	0	multiple_contigs
-NaB-P-7.2	Flye 2.9.5	54	0	multiple_contigs
-NaB-P-7.3	Flye 2.9.5	2	0	multiple_contigs
-NaB-P-8.1	Flye 2.9.5	2	0	multiple_contigs
-P-G.12	Flye 2.9.5	17	0	multiple_contigs
-P-G.13	Flye 2.9.5	131	0	multiple_contigs
-P-G.15	Flye 2.9.5	1	1	circular_single_contig
-P-G.19	Flye 2.9.5	56	0	multiple_contigs
-P-G.2	Flye 2.9.5	80	0	multiple_contigs
-P-G.22	Flye 2.9.5	2	0	multiple_contigs
-P-G.25	Flye 2.9.5	1	1	circular_single_contig
-P-G.26	Flye 2.9.5	15	0	multiple_contigs
-P-G.4	Flye 2.9.5	10	0	multiple_contigs
-P-G.5	Flye 2.9.5	172	0	multiple_contigs
-P-G.6	Flye 2.9.5	30	0	multiple_contigs
-P-G.8	Flye 2.9.5	47	0	multiple_contigs
-P-G.9	Flye 2.9.5	21	0	multiple_contigs
-R1_1	hifiasm 0.25.0	1	0	linear_single_contig
-R1_2	hifiasm 0.25.0	1	0	linear_single_contig
-R1_3	hifiasm 0.25.0	4	1	multiple_contigs
-R1_4	hifiasm 0.25.0	2	1	multiple_contigs
-R1_5	hifiasm 0.25.0	1	1	circular_single_contig
-R1_6	hifiasm 0.25.0	2	2	multiple_contigs
-R1_7.1	hifiasm 0.25.0	1	0	linear_single_contig
-R1_7.2	hifiasm 0.25.0	1	1	circular_single_contig
-R1_8	hifiasm 0.25.0	2	1	multiple_contigs
-R2_1	hifiasm 0.25.0	1	1	circular_single_contig
-R2_10	hifiasm 0.25.0	7	1	multiple_contigs
-R2_11	hifiasm 0.25.0	1	0	linear_single_contig
-R2_12	hifiasm 0.25.0	1	1	circular_single_contig
-R2_13	hifiasm 0.25.0	2	1	multiple_contigs
-R2_2	hifiasm 0.25.0	2	1	multiple_contigs
-R2_3	hifiasm 0.25.0	1	1	circular_single_contig
-R2_4	hifiasm 0.25.0	2	1	multiple_contigs
-R2_5	hifiasm 0.25.0	1	0	linear_single_contig
-R2_6	hifiasm 0.25.0	3	1	multiple_contigs
-R2_7	hifiasm 0.25.0	3	1	multiple_contigs
-R2_8	hifiasm 0.25.0	2	1	multiple_contigs
-R2_9	hifiasm 0.25.0	18	1	multiple_contigs
-R4_1	hifiasm 0.25.0	123	1	multiple_contigs
-R4_2	hifiasm 0.25.0	2	0	multiple_contigs
-R4_3	hifiasm 0.25.0	3	1	multiple_contigs
-R4_4	hifiasm 0.25.0	1	1	circular_single_contig
-R4_5	hifiasm 0.25.0	2	0	multiple_contigs
-R4_7	hifiasm 0.25.0	2	1	multiple_contigs
-R4_8	hifiasm 0.25.0	1	1	circular_single_contig
-R4_9	hifiasm 0.25.0	1	0	linear_single_contig
-S1_1	hifiasm 0.25.0	2	0	multiple_contigs
-S1_10	hifiasm 0.25.0	2	1	multiple_contigs
-S1_2	hifiasm 0.25.0	1	1	circular_single_contig
-S1_4	hifiasm 0.25.0	5	1	multiple_contigs
-S1_5	hifiasm 0.25.0	5	1	multiple_contigs
-S1_6	hifiasm 0.25.0	3	1	multiple_contigs
-S1_7	hifiasm 0.25.0	13	1	multiple_contigs
-S1_8	hifiasm 0.25.0	20	1	multiple_contigs
-S1_9	hifiasm 0.25.0	5	1	multiple_contigs
-S2_1	hifiasm 0.25.0	1	0	linear_single_contig
-S2_2	hifiasm 0.25.0	1	1	circular_single_contig
-S2_3	hifiasm 0.25.0	13	1	multiple_contigs
-S2_4	hifiasm 0.25.0	46	1	multiple_contigs
-S2_5	hifiasm 0.25.0	1	1	circular_single_contig
-S2_6	hifiasm 0.25.0	44	0	multiple_contigs
-S3_2	hifiasm 0.25.0	87	2	multiple_contigs
-S3_3	hifiasm 0.25.0	4	1	multiple_contigs
-S3_4	hifiasm 0.25.0	1	1	circular_single_contig
-S3_5	hifiasm 0.25.0	1	1	circular_single_contig
-S3_6	hifiasm 0.25.0	16	1	multiple_contigs
-S3_7	hifiasm 0.25.0	2	1	multiple_contigs
-S3_8	hifiasm 0.25.0	3	1	multiple_contigs
-S4_1	hifiasm 0.25.0	2	0	multiple_contigs
-S4_2	hifiasm 0.25.0	1	1	circular_single_contig
-sample11	hifiasm 0.25.0	2	1	multiple_contigs
-sample12	hifiasm 0.25.0	57	1	multiple_contigs
-sample14.1	hifiasm 0.25.0	1	0	linear_single_contig
-sample14.2	hifiasm 0.25.0	2	2	multiple_contigs
-sample31	hifiasm 0.25.0	5	1	multiple_contigs
+genome_id	assembler	n_contigs	n_circular_contigs	total_bp	largest_contig_bp	largest_contig_circular	circular_fraction	topology
+C-1.1	Flye 2.9.5	4	0	4258788	2388367	false	0.0000	no_circular_contig
+C-1.3	Flye 2.9.5	1	1	3339677	3339677	true	1.0000	circular_single_contig
+C-10.1	Flye 2.9.5	1	1	3777247	3777247	true	1.0000	circular_single_contig
+C-10.2	Flye 2.9.5	2	0	4766084	4344282	false	0.0000	no_circular_contig
+C-10.4	Flye 2.9.5	1	1	5978390	5978390	true	1.0000	circular_single_contig
+C-10.5	Flye 2.9.5	163	0	3682342	98877	false	0.0000	no_circular_contig
+C-11.1	Flye 2.9.5	1	1	5498173	5498173	true	1.0000	circular_single_contig
+C-11.2	Flye 2.9.5	1	1	3777246	3777246	true	1.0000	circular_single_contig
+C-12.1	Flye 2.9.5	1	1	4823077	4823077	true	1.0000	circular_single_contig
+C-12.2	Flye 2.9.5	57	0	5139822	359568	false	0.0000	no_circular_contig
+C-12.3	Flye 2.9.5	16	0	3999705	1229739	false	0.0000	no_circular_contig
+C-12.4	Flye 2.9.5	3	0	5172762	4225400	false	0.0000	no_circular_contig
+C-12.5	Flye 2.9.5	1	1	5978368	5978368	true	1.0000	circular_single_contig
+C-13.1	Flye 2.9.5	2	2	4469901	4301173	true	1.0000	circular_largest_contig
+C-13.2	Flye 2.9.5	5	1	3722131	1789403	false	0.0520	circular_minor_contigs
+C-14.1	Flye 2.9.5	1	0	4992418	4992418	false	0.0000	linear_single_contig
+C-14.3	Flye 2.9.5	1	1	4823070	4823070	true	1.0000	circular_single_contig
+C-14.4	Flye 2.9.5	2	2	4681096	3982465	true	1.0000	circular_largest_contig
+C-15.2	Flye 2.9.5	2	2	4748514	4360285	true	1.0000	circular_largest_contig
+C-15.5	Flye 2.9.5	5	0	3324919	1633324	false	0.0000	no_circular_contig
+C-15.6	Flye 2.9.5	1	1	4660202	4660202	true	1.0000	circular_single_contig
+C-15.7	Flye 2.9.5	1	1	3777242	3777242	true	1.0000	circular_single_contig
+C-16.1	Flye 2.9.5	1	1	5344834	5344834	true	1.0000	circular_single_contig
+C-16.10	Flye 2.9.5	27	0	5035702	559118	false	0.0000	no_circular_contig
+C-16.3	Flye 2.9.5	5	0	3061301	901640	false	0.0000	no_circular_contig
+C-16.6	Flye 2.9.5	1	1	2942680	2942680	true	1.0000	circular_single_contig
+C-16.9	Flye 2.9.5	1	1	4823075	4823075	true	1.0000	circular_single_contig
+C-17.1	Flye 2.9.5	1	1	3777281	3777281	true	1.0000	circular_single_contig
+C-17.3	Flye 2.9.5	11	0	4493098	1384924	false	0.0000	no_circular_contig
+C-18.1	Flye 2.9.5	1	1	4814118	4814118	true	1.0000	circular_single_contig
+C-18.2	Flye 2.9.5	6	0	2418147	1314501	false	0.0000	no_circular_contig
+C-18.3	Flye 2.9.5	8	0	4723541	1061295	false	0.0000	no_circular_contig
+C-18.5	Flye 2.9.5	8	0	4151096	1551788	false	0.0000	no_circular_contig
+C-19.1	Flye 2.9.5	1	0	4222260	4222260	false	0.0000	linear_single_contig
+C-2.1	Flye 2.9.5	1	1	3339670	3339670	true	1.0000	circular_single_contig
+C-2.2	Flye 2.9.5	1	1	4801454	4801454	true	1.0000	circular_single_contig
+C-2.3	Flye 2.9.5	61	0	3216792	167659	false	0.0000	no_circular_contig
+C-2.4	Flye 2.9.5	1	1	5458359	5458359	true	1.0000	circular_single_contig
+C-20.1	Flye 2.9.5	5	0	4306226	2796764	false	0.0000	no_circular_contig
+C-20.3	Flye 2.9.5	42	1	4058423	535418	false	0.0146	circular_minor_contigs
+C-20.4	Flye 2.9.5	1	1	3339674	3339674	true	1.0000	circular_single_contig
+C-20.6	Flye 2.9.5	1	1	5458351	5458351	true	1.0000	circular_single_contig
+C-21.1	Flye 2.9.5	1	1	4115790	4115790	true	1.0000	circular_single_contig
+C-21.3	Flye 2.9.5	15	0	4708535	1877736	false	0.0000	no_circular_contig
+C-21.4	Flye 2.9.5	1	1	5458346	5458346	true	1.0000	circular_single_contig
+C-22.3	Flye 2.9.5	4	0	3155066	1931100	false	0.0000	no_circular_contig
+C-22.4	Flye 2.9.5	4	0	2942114	2063299	false	0.0000	no_circular_contig
+C-23.1	Flye 2.9.5	9	0	5912307	2856694	false	0.0000	no_circular_contig
+C-23.10	Flye 2.9.5	47	0	3241222	288915	false	0.0000	no_circular_contig
+C-23.2	Flye 2.9.5	7	1	4418522	1351430	false	0.0344	circular_minor_contigs
+C-23.3	Flye 2.9.5	1	1	3339757	3339757	true	1.0000	circular_single_contig
+C-23.4	Flye 2.9.5	38	0	2744379	738232	false	0.0000	no_circular_contig
+C-23.6	Flye 2.9.5	55	0	5295413	329937	false	0.0000	no_circular_contig
+C-23.8	Flye 2.9.5	2	0	3725042	3531525	false	0.0000	no_circular_contig
+C-23.9	Flye 2.9.5	1	1	4801454	4801454	true	1.0000	circular_single_contig
+C-24.1	Flye 2.9.5	2	2	4201530	2647910	true	1.0000	circular_largest_contig
+C-24.2	Flye 2.9.5	1	1	5192552	5192552	true	1.0000	circular_single_contig
+C-25.2	Flye 2.9.5	26	0	4275364	445779	false	0.0000	no_circular_contig
+C-25.7	Flye 2.9.5	2	1	4544199	4333529	false	0.0464	circular_minor_contigs
+C-25.8	Flye 2.9.5	14	0	1950925	277981	false	0.0000	no_circular_contig
+C-25.9	Flye 2.9.5	1	1	3339742	3339742	true	1.0000	circular_single_contig
+C-26.2	Flye 2.9.5	75	0	3528644	272723	false	0.0000	no_circular_contig
+C-26.3	Flye 2.9.5	18	1	4069032	1060438	false	0.0393	circular_minor_contigs
+C-27.1	Flye 2.9.5	1	1	3339735	3339735	true	1.0000	circular_single_contig
+C-27.12	Flye 2.9.5	1	1	3539324	3539324	true	1.0000	circular_single_contig
+C-27.13	Flye 2.9.5	1	1	4801454	4801454	true	1.0000	circular_single_contig
+C-27.2	Flye 2.9.5	3	1	5984543	3642694	true	0.6087	circular_largest_contig
+C-27.4	Flye 2.9.5	1	1	2940565	2940565	true	1.0000	circular_single_contig
+C-27.5	Flye 2.9.5	3	0	3416713	2702336	false	0.0000	no_circular_contig
+C-27.7	Flye 2.9.5	48	0	4309754	407771	false	0.0000	no_circular_contig
+C-27.9	Flye 2.9.5	2	2	3724060	3530659	true	1.0000	circular_largest_contig
+C-28.10	Flye 2.9.5	2	0	2925412	2036215	false	0.0000	no_circular_contig
+C-28.5	Flye 2.9.5	1	1	3539469	3539469	true	1.0000	circular_single_contig
+C-28.6	Flye 2.9.5	1	0	3340885	3340885	false	0.0000	linear_single_contig
+C-28.8	Flye 2.9.5	1	1	3234564	3234564	true	1.0000	circular_single_contig
+C-28.9	Flye 2.9.5	1	1	4801459	4801459	true	1.0000	circular_single_contig
+C-29.1	Flye 2.9.5	3	1	5949800	3642684	true	0.6122	circular_largest_contig
+C-29.3	Flye 2.9.5	4	0	4299744	3018116	false	0.0000	no_circular_contig
+C-29.4	Flye 2.9.5	104	0	2172030	156689	false	0.0000	no_circular_contig
+C-29.5	Flye 2.9.5	28	1	4342855	536612	false	0.0349	circular_minor_contigs
+C-29.7	Flye 2.9.5	1	1	3339683	3339683	true	1.0000	circular_single_contig
+C-29.8	Flye 2.9.5	71	0	3567722	188314	false	0.0000	no_circular_contig
+C-3.1	Flye 2.9.5	1	1	4301782	4301782	true	1.0000	circular_single_contig
+C-3.2	Flye 2.9.5	219	0	4217477	104252	false	0.0000	no_circular_contig
+C-3.5	Flye 2.9.5	21	0	3796273	467679	false	0.0000	no_circular_contig
+C-30.1	Flye 2.9.5	3	1	4197842	2647904	true	0.6308	circular_largest_contig
+C-30.2	Flye 2.9.5	155	0	3737380	161842	false	0.0000	no_circular_contig
+C-30.3	Flye 2.9.5	49	0	3263774	302395	false	0.0000	no_circular_contig
+C-30.4	Flye 2.9.5	132	0	2008310	47587	false	0.0000	no_circular_contig
+C-30.5	Flye 2.9.5	14	0	4446850	881493	false	0.0000	no_circular_contig
+C-30.7	Flye 2.9.5	2	2	3582754	2972472	true	1.0000	circular_largest_contig
+C-30.8	Flye 2.9.5	1	1	4431868	4431868	true	1.0000	circular_single_contig
+C-4.2	Flye 2.9.5	1	0	5483295	5483295	false	0.0000	linear_single_contig
+C-4.4	Flye 2.9.5	1	0	1959362	1959362	false	0.0000	linear_single_contig
+C-4.5	Flye 2.9.5	1	0	5158934	5158934	false	0.0000	linear_single_contig
+C-5.7	Flye 2.9.5	1	0	5429782	5429782	false	0.0000	linear_single_contig
+C-6.4	Flye 2.9.5	1	1	3777247	3777247	true	1.0000	circular_single_contig
+C-6.5	Flye 2.9.5	1	1	4823067	4823067	true	1.0000	circular_single_contig
+C-7.2	Flye 2.9.5	1	0	5922619	5922619	false	0.0000	linear_single_contig
+C-7.3	Flye 2.9.5	1	1	5458350	5458350	true	1.0000	circular_single_contig
+C-7.4	Flye 2.9.5	11	0	3338973	1117514	false	0.0000	no_circular_contig
+C-8.1	Flye 2.9.5	1	1	5458352	5458352	true	1.0000	circular_single_contig
+C-8.3	Flye 2.9.5	172	0	4742061	178291	false	0.0000	no_circular_contig
+C-9.2	Flye 2.9.5	1	1	3777257	3777257	true	1.0000	circular_single_contig
+C-9.4	Flye 2.9.5	36	0	4078562	421473	false	0.0000	no_circular_contig
+CO-4.2	Flye 2.9.5	1	1	5978363	5978363	true	1.0000	circular_single_contig
+CO-5.1	Flye 2.9.5	115	0	5668553	540683	false	0.0000	no_circular_contig
+CO-6.1	Flye 2.9.5	194	0	5062470	134767	false	0.0000	no_circular_contig
+CO-7	Flye 2.9.5	1	1	5978301	5978301	true	1.0000	circular_single_contig
+D10_ont.1	Flye 2.9.1	1	1	4397039	4397039	true	1.0000	circular_single_contig
+D10_ont.2	Flye 2.9.1	9	0	3221437	1443307	false	0.0000	no_circular_contig
+D11_ont.1	Flye 2.9.1	1	1	3234420	3234420	true	1.0000	circular_single_contig
+D11_ont.12	Flye 2.9.1	16	1	4648633	1086451	false	0.0168	circular_minor_contigs
+D11_ont.14	Flye 2.9.1	24	0	4539155	591265	false	0.0000	no_circular_contig
+D11_ont.15	Flye 2.9.1	35	0	4233867	319171	false	0.0000	no_circular_contig
+D11_ont.16	Flye 2.9.1	1	1	5926612	5926612	true	1.0000	circular_single_contig
+D11_ont.18	Flye 2.9.1	11	0	4147198	616413	false	0.0000	no_circular_contig
+D11_ont.19	Flye 2.9.1	1	0	3780631	3780631	false	0.0000	linear_single_contig
+D11_ont.22	Flye 2.9.1	1	1	4572153	4572153	true	1.0000	circular_single_contig
+D11_ont.24	Flye 2.9.1	10	0	4772901	3112611	false	0.0000	no_circular_contig
+D11_ont.25	Flye 2.9.1	1	1	2942576	2942576	true	1.0000	circular_single_contig
+D11_ont.26	Flye 2.9.1	2	2	4681103	3982472	true	1.0000	circular_largest_contig
+D11_ont.27	Flye 2.9.1	1	1	3602467	3602467	true	1.0000	circular_single_contig
+D11_ont.3	Flye 2.9.1	1	1	5458331	5458331	true	1.0000	circular_single_contig
+D11_ont.5	Flye 2.9.1	1	1	4549000	4549000	true	1.0000	circular_single_contig
+D11_ont.7	Flye 2.9.1	1	1	4823061	4823061	true	1.0000	circular_single_contig
+D11_ont.9	Flye 2.9.1	45	0	3160322	249410	false	0.0000	no_circular_contig
+D11_pb.1	Flye 2.9.1	1	1	5458343	5458343	true	1.0000	circular_single_contig
+D11_pb.10	Flye 2.9.1	2	0	4856305	4398399	false	0.0000	no_circular_contig
+D11_pb.2	Flye 2.9.1	26	0	4491297	642491	false	0.0000	no_circular_contig
+D11_pb.3	Flye 2.9.1	2	2	4748764	3234617	true	1.0000	circular_largest_contig
+D11_pb.4	Flye 2.9.1	5	0	4574801	2218558	false	0.0000	no_circular_contig
+D11_pb.7	Flye 2.9.1	1	1	4537350	4537350	true	1.0000	circular_single_contig
+D11_pb.8	Flye 2.9.1	2	2	4681079	3982448	true	1.0000	circular_largest_contig
+D11_pb.9	Flye 2.9.1	1	1	2942682	2942682	true	1.0000	circular_single_contig
+D13_ont.1	Flye 2.9.1	1	1	3602465	3602465	true	1.0000	circular_single_contig
+D13_ont.10	Flye 2.9.1	18	0	4409654	928618	false	0.0000	no_circular_contig
+D13_ont.13	Flye 2.9.1	7	0	3417393	1819279	false	0.0000	no_circular_contig
+D13_ont.15	Flye 2.9.1	1	0	3784407	3784407	false	0.0000	linear_single_contig
+D13_ont.16	Flye 2.9.1	17	1	4804218	773978	false	0.0288	circular_minor_contigs
+D13_ont.17	Flye 2.9.1	13	3	6573311	1900932	false	0.2026	circular_minor_contigs
+D13_ont.19	Flye 2.9.1	2	0	3535296	1807882	false	0.0000	no_circular_contig
+D13_ont.22	Flye 2.9.1	15	0	2280506	441536	false	0.0000	no_circular_contig
+D13_ont.23	Flye 2.9.1	3	3	4430947	3485413	true	1.0000	circular_largest_contig
+D13_ont.27	Flye 2.9.1	1	1	5458332	5458332	true	1.0000	circular_single_contig
+D13_ont.29	Flye 2.9.1	1	0	3804210	3804210	false	0.0000	linear_single_contig
+D13_ont.3	Flye 2.9.1	1	1	4823064	4823064	true	1.0000	circular_single_contig
+D13_ont.30	Flye 2.9.1	2	2	3724057	3530656	true	1.0000	circular_largest_contig
+D13_ont.31	Flye 2.9.1	2	0	4531415	3386136	false	0.0000	no_circular_contig
+D13_ont.4	Flye 2.9.1	2	0	4291380	2896302	false	0.0000	no_circular_contig
+D13_ont.5	Flye 2.9.1	1	1	5925421	5925421	true	1.0000	circular_single_contig
+D13_ont.6	Flye 2.9.1	1	1	4115564	4115564	true	1.0000	circular_single_contig
+D13_ont.7	Flye 2.9.1	1	0	3082177	3082177	false	0.0000	linear_single_contig
+D13_pb.10	Flye 2.9.1	3	0	4604063	3424067	false	0.0000	no_circular_contig
+D13_pb.11	Flye 2.9.1	1	1	5458343	5458343	true	1.0000	circular_single_contig
+D13_pb.3	Flye 2.9.1	1	1	4115559	4115559	true	1.0000	circular_single_contig
+D13_pb.4	Flye 2.9.1	1	1	5925474	5925474	true	1.0000	circular_single_contig
+D13_pb.6	Flye 2.9.1	3	1	4409509	3474935	false	0.0908	circular_minor_contigs
+D13_pb.9	Flye 2.9.1	24	0	3370909	778744	false	0.0000	no_circular_contig
+D14_ont.2	Flye 2.9.1	1	1	2942680	2942680	true	1.0000	circular_single_contig
+D14_ont.5	Flye 2.9.1	1	1	4300340	4300340	true	1.0000	circular_single_contig
+D14_ont.7	Flye 2.9.1	1	0	4197658	4197658	false	0.0000	linear_single_contig
+D15_ont.3	Flye 2.9.1	1	1	4448855	4448855	true	1.0000	circular_single_contig
+D15_ont.6	Flye 2.9.1	1	1	3539341	3539341	true	1.0000	circular_single_contig
+D16_ont.1	Flye 2.9.1	1	1	2793887	2793887	true	1.0000	circular_single_contig
+D16_ont.14	Flye 2.9.1	1	1	3339688	3339688	true	1.0000	circular_single_contig
+D16_ont.17	Flye 2.9.1	26	2	4894826	843809	false	0.0109	circular_minor_contigs
+D16_ont.18	Flye 2.9.1	1	1	4801451	4801451	true	1.0000	circular_single_contig
+D16_ont.19	Flye 2.9.1	12	0	4523579	1042813	false	0.0000	no_circular_contig
+D16_ont.2	Flye 2.9.1	1	1	4373310	4373310	true	1.0000	circular_single_contig
+D16_ont.22	Flye 2.9.1	1	1	3782068	3782068	true	1.0000	circular_single_contig
+D16_ont.23	Flye 2.9.1	15	0	4788814	1184585	false	0.0000	no_circular_contig
+D16_ont.24	Flye 2.9.1	8	0	3477117	969339	false	0.0000	no_circular_contig
+D16_ont.3	Flye 2.9.1	1	1	4115641	4115641	true	1.0000	circular_single_contig
+D16_ont.30	Flye 2.9.1	1	1	4814087	4814087	true	1.0000	circular_single_contig
+D16_ont.31	Flye 2.9.1	1	1	5925842	5925842	true	1.0000	circular_single_contig
+D16_ont.4	Flye 2.9.1	1	1	3602426	3602426	true	1.0000	circular_single_contig
+D16_ont.5	Flye 2.9.1	1	1	3234556	3234556	true	1.0000	circular_single_contig
+D16_ont.6	Flye 2.9.1	1	1	4413005	4413005	true	1.0000	circular_single_contig
+D16_ont.7	Flye 2.9.1	1	1	5458301	5458301	true	1.0000	circular_single_contig
+D16_ont.8	Flye 2.9.1	3	2	5646550	5371847	true	0.9867	circular_largest_contig
+D16_pb.10	Flye 2.9.1	1	0	4266660	4266660	false	0.0000	linear_single_contig
+D16_pb.11	Flye 2.9.1	4	0	4376780	4266260	false	0.0000	no_circular_contig
+D16_pb.14	Flye 2.9.1	14	0	2803177	437579	false	0.0000	no_circular_contig
+D16_pb.15	Flye 2.9.1	1	1	4115625	4115625	true	1.0000	circular_single_contig
+D16_pb.2	Flye 2.9.1	1	1	4801454	4801454	true	1.0000	circular_single_contig
+D16_pb.20	Flye 2.9.1	1	1	2794797	2794797	true	1.0000	circular_single_contig
+D16_pb.22	Flye 2.9.1	1	1	3339668	3339668	true	1.0000	circular_single_contig
+D16_pb.3	Flye 2.9.1	1	1	3234562	3234562	true	1.0000	circular_single_contig
+D16_pb.4	Flye 2.9.1	1	1	4397055	4397055	true	1.0000	circular_single_contig
+D16_pb.5	Flye 2.9.1	8	0	5333702	2404551	false	0.0000	no_circular_contig
+D1_2.1	hifiasm 0.25.0	1	1	4017978	4017978	true	1.0000	circular_single_contig
+D1_2.5	hifiasm 0.25.0	1	0	4569757	4569757	false	0.0000	linear_single_contig
+D1_3.2	hifiasm 0.25.0	1	1	3891751	3891751	true	1.0000	circular_single_contig
+D1_6	hifiasm 0.25.0	19	1	4391069	4318142	true	0.9834	circular_largest_contig
+D1_7	hifiasm 0.25.0	10	1	4442447	4373521	true	0.9845	circular_largest_contig
+D1_8	hifiasm 0.25.0	124	1	6033456	4472534	true	0.7413	circular_largest_contig
+D1_ont.3	Flye 2.9.1	1	1	4532044	4532044	true	1.0000	circular_single_contig
+D21_ont.10	Flye 2.9.1	1	1	3602567	3602567	true	1.0000	circular_single_contig
+D21_ont.12	Flye 2.9.1	1	1	4697222	4697222	true	1.0000	circular_single_contig
+D21_ont.13	Flye 2.9.1	1	1	4823069	4823069	true	1.0000	circular_single_contig
+D21_ont.17	Flye 2.9.1	1	1	5458339	5458339	true	1.0000	circular_single_contig
+D21_ont.2	Flye 2.9.1	5	2	4741372	2563237	false	0.3547	circular_minor_contigs
+D21_ont.3	Flye 2.9.1	1	1	5926677	5926677	true	1.0000	circular_single_contig
+D21_ont.6	Flye 2.9.1	1	1	4875328	4875328	true	1.0000	circular_single_contig
+D21_ont.8	Flye 2.9.1	1	1	3780906	3780906	true	1.0000	circular_single_contig
+D21_pb.1	Flye 2.9.1	1	1	4875344	4875344	true	1.0000	circular_single_contig
+D21_pb.2	Flye 2.9.1	1	1	4697238	4697238	true	1.0000	circular_single_contig
+D21_pb.3	Flye 2.9.1	1	1	3780907	3780907	true	1.0000	circular_single_contig
+D23_ont.1	Flye 2.9.1	1	0	5922749	5922749	false	0.0000	linear_single_contig
+D23_ont.10	Flye 2.9.1	13	1	4673584	698669	true	0.1495	circular_largest_contig
+D23_ont.19	Flye 2.9.1	1	1	3234581	3234581	true	1.0000	circular_single_contig
+D23_ont.2	Flye 2.9.1	1	1	5459803	5459803	true	1.0000	circular_single_contig
+D23_ont.21	Flye 2.9.1	16	0	3521501	648542	false	0.0000	no_circular_contig
+D23_ont.24	Flye 2.9.1	43	0	3692000	1087663	false	0.0000	no_circular_contig
+D23_ont.25	Flye 2.9.1	1	1	3602423	3602423	true	1.0000	circular_single_contig
+D23_ont.29	Flye 2.9.1	33	0	2968827	533451	false	0.0000	no_circular_contig
+D23_ont.3	Flye 2.9.1	1	1	5245500	5245500	true	1.0000	circular_single_contig
+D23_ont.31	Flye 2.9.1	1	1	5498162	5498162	true	1.0000	circular_single_contig
+D23_ont.33	Flye 2.9.1	1	1	3781594	3781594	true	1.0000	circular_single_contig
+D23_ont.37	Flye 2.9.1	1	1	5978361	5978361	true	1.0000	circular_single_contig
+D23_ont.39	Flye 2.9.1	1	1	2942641	2942641	true	1.0000	circular_single_contig
+D23_ont.4	Flye 2.9.1	6	0	4565857	3263495	false	0.0000	no_circular_contig
+D23_ont.40	Flye 2.9.1	2	2	5098873	4998070	true	1.0000	circular_largest_contig
+D23_ont.41	Flye 2.9.1	1	0	4869599	4869599	false	0.0000	linear_single_contig
+D23_ont.42	Flye 2.9.1	2	0	3427714	2990240	false	0.0000	no_circular_contig
+D23_ont.46	Flye 2.9.1	236	0	3279982	76375	false	0.0000	no_circular_contig
+D23_ont.7	Flye 2.9.1	3	2	4953135	4823078	true	0.9875	circular_largest_contig
+D23_pb.1	Flye 2.9.1	1	1	2942682	2942682	true	1.0000	circular_single_contig
+D23_pb.2	Flye 2.9.1	1	1	5925614	5925614	true	1.0000	circular_single_contig
+D23_pb.3	Flye 2.9.1	1	1	4998025	4998025	true	1.0000	circular_single_contig
+D23_pb.4	Flye 2.9.1	1	1	5458322	5458322	true	1.0000	circular_single_contig
+D23_pb.7	Flye 2.9.1	1	1	5498174	5498174	true	1.0000	circular_single_contig
+D23_pb.8	Flye 2.9.1	1	1	5978365	5978365	true	1.0000	circular_single_contig
+D23_pb.9	Flye 2.9.1	1	1	5245498	5245498	true	1.0000	circular_single_contig
+D25_ont.11	Flye 2.9.1	1	1	3339682	3339682	true	1.0000	circular_single_contig
+D25_ont.12	Flye 2.9.1	1	1	4448989	4448989	true	1.0000	circular_single_contig
+D25_ont.9	Flye 2.9.1	7	0	5596347	3518195	false	0.0000	no_circular_contig
+D26_ont.1	Flye 2.9.1	1	1	5225659	5225659	true	1.0000	circular_single_contig
+D26_ont.3	Flye 2.9.1	4	0	2821894	1645154	false	0.0000	no_circular_contig
+D2_1	hifiasm 0.25.0	2	1	4335305	4314735	true	0.9953	circular_largest_contig
+D2_2	hifiasm 0.25.0	3	0	4127945	4121090	false	0.0000	no_circular_contig
+D2_4	hifiasm 0.25.0	2	1	4110147	4107946	true	0.9995	circular_largest_contig
+D30_ont.1	Flye 2.9.1	1	1	4859243	4859243	true	1.0000	circular_single_contig
+D30_ont.10	Flye 2.9.1	1	1	5073155	5073155	true	1.0000	circular_single_contig
+D30_ont.11	Flye 2.9.1	14	0	2999227	541326	false	0.0000	no_circular_contig
+D30_ont.15	Flye 2.9.1	87	0	2040362	99040	false	0.0000	no_circular_contig
+D30_ont.16	Flye 2.9.1	1	1	3527592	3527592	true	1.0000	circular_single_contig
+D30_ont.17	Flye 2.9.1	189	0	3484850	138801	false	0.0000	no_circular_contig
+D30_ont.2	Flye 2.9.1	74	1	3111938	230789	false	0.0082	circular_minor_contigs
+D30_ont.20	Flye 2.9.1	2	0	5085321	4546272	false	0.0000	no_circular_contig
+D30_ont.21	Flye 2.9.1	1	1	5458344	5458344	true	1.0000	circular_single_contig
+D30_ont.22	Flye 2.9.1	39	0	2729532	250138	false	0.0000	no_circular_contig
+D30_ont.24	Flye 2.9.1	29	0	3414457	581321	false	0.0000	no_circular_contig
+D30_ont.26	Flye 2.9.1	1	0	4257287	4257287	false	0.0000	linear_single_contig
+D30_ont.27	Flye 2.9.1	1	1	3236484	3236484	true	1.0000	circular_single_contig
+D30_ont.28	Flye 2.9.1	2	2	4681280	3982651	true	1.0000	circular_largest_contig
+D30_ont.3	Flye 2.9.1	129	0	4475231	209692	false	0.0000	no_circular_contig
+D30_ont.4	Flye 2.9.1	12	0	4892897	1083411	false	0.0000	no_circular_contig
+D30_ont.7	Flye 2.9.1	3	0	3477750	2831739	false	0.0000	no_circular_contig
+D3_1	hifiasm 0.25.0	4	1	4602603	4392205	true	0.9543	circular_largest_contig
+D3_2	hifiasm 0.25.0	8	0	4547068	4462478	false	0.0000	no_circular_contig
+D3_3	hifiasm 0.25.0	2	0	4464152	4461075	false	0.0000	no_circular_contig
+D3_4	hifiasm 0.25.0	4	1	4120336	4089588	true	0.9925	circular_largest_contig
+D3_5.1	hifiasm 0.25.0	1	1	4058272	4058272	true	1.0000	circular_single_contig
+D3_6	hifiasm 0.25.0	6	1	4191029	4156165	true	0.9917	circular_largest_contig
+D3_ont.1	Flye 2.9.1	1	1	4348645	4348645	true	1.0000	circular_single_contig
+D3_ont.11	Flye 2.9.1	1	1	4823062	4823062	true	1.0000	circular_single_contig
+D3_ont.13	Flye 2.9.1	1	1	4382400	4382400	true	1.0000	circular_single_contig
+D3_ont.15	Flye 2.9.1	3	0	3894061	3144598	false	0.0000	no_circular_contig
+D3_ont.16	Flye 2.9.1	7	2	5155853	4875866	true	0.9470	circular_largest_contig
+D3_ont.17	Flye 2.9.1	12	1	4863641	1578927	false	0.0086	circular_minor_contigs
+D3_ont.18	Flye 2.9.1	1	1	5458338	5458338	true	1.0000	circular_single_contig
+D3_ont.2	Flye 2.9.1	1	0	3273435	3273435	false	0.0000	linear_single_contig
+D3_ont.21	Flye 2.9.1	3	0	3832188	3170085	false	0.0000	no_circular_contig
+D3_ont.22	Flye 2.9.1	1	1	3602413	3602413	true	1.0000	circular_single_contig
+D3_ont.27	Flye 2.9.1	2	0	4600636	3342215	false	0.0000	no_circular_contig
+D3_ont.3	Flye 2.9.1	1	1	4063916	4063916	true	1.0000	circular_single_contig
+D3_ont.5	Flye 2.9.1	1	0	5921104	5921104	false	0.0000	linear_single_contig
+D3_ont.9	Flye 2.9.1	1	1	2743215	2743215	true	1.0000	circular_single_contig
+D3_pb.1	Flye 2.9.1	1	0	5080150	5080150	false	0.0000	linear_single_contig
+D3_pb.2	Flye 2.9.1	1	1	3602412	3602412	true	1.0000	circular_single_contig
+D3_pb.3	Flye 2.9.1	1	1	4348658	4348658	true	1.0000	circular_single_contig
+D3_pb.4	Flye 2.9.1	1	0	4064816	4064816	false	0.0000	linear_single_contig
+D3_pb.5	Flye 2.9.1	11	2	5592404	4872402	false	0.0054	circular_minor_contigs
+D3_pb.6	Flye 2.9.1	10	0	4349365	1177320	false	0.0000	no_circular_contig
+D3_pb.7	Flye 2.9.1	1	0	4949684	4949684	false	0.0000	linear_single_contig
+D3_pb.8	Flye 2.9.1	1	0	2557775	2557775	false	0.0000	linear_single_contig
+D4_1	hifiasm 0.25.0	41	0	5012514	4441454	false	0.0000	no_circular_contig
+D4_2	hifiasm 0.25.0	2	1	4533484	4527826	true	0.9988	circular_largest_contig
+D8_pb.10	Flye 2.9.1	43	0	4522696	457696	false	0.0000	no_circular_contig
+D8_pb.2	Flye 2.9.1	1	1	4644011	4644011	true	1.0000	circular_single_contig
+D8_pb.3	Flye 2.9.1	1	1	5458343	5458343	true	1.0000	circular_single_contig
+D8_pb.4	Flye 2.9.1	1	1	3597664	3597664	true	1.0000	circular_single_contig
+D8_pb.5	Flye 2.9.1	1	1	5317044	5317044	true	1.0000	circular_single_contig
+D9_ont.1	Flye 2.9.1	1	1	8925520	8925520	true	1.0000	circular_single_contig
+D9_pb.1	Flye 2.9.1	1	1	5925614	5925614	true	1.0000	circular_single_contig
+D9_pb.2	Flye 2.9.1	26	0	2428207	207778	false	0.0000	no_circular_contig
+D9_pb.3	Flye 2.9.1	37	0	3549246	276817	false	0.0000	no_circular_contig
+D9_pb.4	Flye 2.9.1	36	0	3720832	352819	false	0.0000	no_circular_contig
+D9_pb.5	Flye 2.9.1	41	0	4451762	338967	false	0.0000	no_circular_contig
+D9_pb.7	Flye 2.9.1	1	1	3597666	3597666	true	1.0000	circular_single_contig
+D9_pb.8	Flye 2.9.1	1	1	5088380	5088380	true	1.0000	circular_single_contig
+Hp-1.3	Flye 2.9.5	3	0	3650467	2142140	false	0.0000	no_circular_contig
+Hp-1.4	Flye 2.9.5	1	1	4454290	4454290	true	1.0000	circular_single_contig
+Hp-10.1	Flye 2.9.5	1	1	4532047	4532047	true	1.0000	circular_single_contig
+Hp-11.1	Flye 2.9.5	3	0	4263106	2215780	false	0.0000	no_circular_contig
+Hp-12.1	Flye 2.9.5	1	0	4427807	4427807	false	0.0000	linear_single_contig
+Hp-13.1	Flye 2.9.5	1	1	4683099	4683099	true	1.0000	circular_single_contig
+Hp-14.1	Flye 2.9.5	1	1	4467921	4467921	true	1.0000	circular_single_contig
+Hp-16.3	Flye 2.9.5	321	0	3683079	64163	false	0.0000	no_circular_contig
+Hp-17.1	Flye 2.9.5	2	0	4677494	3443069	false	0.0000	no_circular_contig
+Hp-17.3	Flye 2.9.5	3	0	4265907	3282703	false	0.0000	no_circular_contig
+Hp-18.1	Flye 2.9.5	1	1	4400104	4400104	true	1.0000	circular_single_contig
+Hp-2.1	Flye 2.9.5	210	0	3551441	72691	false	0.0000	no_circular_contig
+Hp-2.6	Flye 2.9.5	1	0	4105260	4105260	false	0.0000	linear_single_contig
+Hp-3.3	Flye 2.9.5	102	0	3538047	163711	false	0.0000	no_circular_contig
+Hp-3.4	Flye 2.9.5	1	1	2483909	2483909	true	1.0000	circular_single_contig
+Hp-3.6	Flye 2.9.5	1	0	4657203	4657203	false	0.0000	linear_single_contig
+Hp-3.7	Flye 2.9.5	190	1	3622564	75514	false	0.0117	circular_minor_contigs
+Hp-3.8	Flye 2.9.5	9	0	3978038	2231815	false	0.0000	no_circular_contig
+Hp-4.15	Flye 2.9.5	1	0	3965795	3965795	false	0.0000	linear_single_contig
+Hp-4.2	Flye 2.9.5	11	0	2961473	771591	false	0.0000	no_circular_contig
+Hp-4.7	Flye 2.9.5	15	0	2905564	591137	false	0.0000	no_circular_contig
+Hp-5.3	Flye 2.9.5	1	1	4361293	4361293	true	1.0000	circular_single_contig
+Hp-6.1	Flye 2.9.5	4	0	4413983	2509287	false	0.0000	no_circular_contig
+Hp-8.1	Flye 2.9.5	1	1	3602445	3602445	true	1.0000	circular_single_contig
+Hp-9.1	Flye 2.9.5	1	1	4109924	4109924	true	1.0000	circular_single_contig
+Hp-9.2	Flye 2.9.5	1	1	4528452	4528452	true	1.0000	circular_single_contig
+Hp-9.3	Flye 2.9.5	4	0	3944938	2986793	false	0.0000	no_circular_contig
+Hp-G.11	Flye 2.9.5	2	0	2330791	1877207	false	0.0000	no_circular_contig
+Hp-G.12	Flye 2.9.5	2	1	5220400	5206274	true	0.9973	circular_largest_contig
+Hp-G.2	Flye 2.9.5	1	1	4625227	4625227	true	1.0000	circular_single_contig
+Hp-G.4	Flye 2.9.5	1	1	3951718	3951718	true	1.0000	circular_single_contig
+Hp-G.9	Flye 2.9.5	5	0	4377647	4210157	false	0.0000	no_circular_contig
+Ht-1.1	Flye 2.9.5	2	2	5189192	4337866	true	1.0000	circular_largest_contig
+Ht-10.1	Flye 2.9.5	1	1	4397045	4397045	true	1.0000	circular_single_contig
+Ht-10.2	Flye 2.9.5	1	0	4044654	4044654	false	0.0000	linear_single_contig
+Ht-11.1	Flye 2.9.5	2	0	3861746	2124011	false	0.0000	no_circular_contig
+Ht-11.10	Flye 2.9.5	2	0	4769942	4701861	false	0.0000	no_circular_contig
+Ht-11.3	Flye 2.9.5	1	1	3727838	3727838	true	1.0000	circular_single_contig
+Ht-11.5	Flye 2.9.5	17	0	3111475	993275	false	0.0000	no_circular_contig
+Ht-11.8	Flye 2.9.5	21	0	4299703	629459	false	0.0000	no_circular_contig
+Ht-11.9	Flye 2.9.5	3	0	4770707	4663299	false	0.0000	no_circular_contig
+Ht-12.2	Flye 2.9.5	4	1	5184242	3713465	false	0.1636	circular_minor_contigs
+Ht-13.1	Flye 2.9.5	1	1	4692735	4692735	true	1.0000	circular_single_contig
+Ht-13.3	Flye 2.9.5	1	0	4958572	4958572	false	0.0000	linear_single_contig
+Ht-14.1	Flye 2.9.5	11	0	4708321	2076439	false	0.0000	no_circular_contig
+Ht-14.2	Flye 2.9.5	1	0	5158539	5158539	false	0.0000	linear_single_contig
+Ht-14.3	Flye 2.9.5	5	0	4457421	1935859	false	0.0000	no_circular_contig
+Ht-15.1	Flye 2.9.5	3	0	5384013	3872233	false	0.0000	no_circular_contig
+Ht-15.11	Flye 2.9.5	5	0	2865138	1381157	false	0.0000	no_circular_contig
+Ht-15.5	Flye 2.9.5	2	0	4345500	4323803	false	0.0000	no_circular_contig
+Ht-15.7	Flye 2.9.5	3	1	5270297	5225715	true	0.9915	circular_largest_contig
+Ht-16.10	Flye 2.9.5	1	0	4117740	4117740	false	0.0000	linear_single_contig
+Ht-16.11	Flye 2.9.5	3	0	2379067	1332320	false	0.0000	no_circular_contig
+Ht-16.12	Flye 2.9.5	7	0	2868142	1391777	false	0.0000	no_circular_contig
+Ht-16.7	Flye 2.9.5	6	0	4300798	2082146	false	0.0000	no_circular_contig
+Ht-17.1	Flye 2.9.5	1	0	4692831	4692831	false	0.0000	linear_single_contig
+Ht-18.1	Flye 2.9.5	1	0	4392371	4392371	false	0.0000	linear_single_contig
+Ht-19.1	Flye 2.9.5	1	1	4692735	4692735	true	1.0000	circular_single_contig
+Ht-19.2	Flye 2.9.5	1	0	4701945	4701945	false	0.0000	linear_single_contig
+Ht-2.3	Flye 2.9.5	30	0	4354137	1288946	false	0.0000	no_circular_contig
+Ht-2.4	Flye 2.9.5	2	2	5188979	4337645	true	1.0000	circular_largest_contig
+Ht-20.1	Flye 2.9.5	1	1	4118485	4118485	true	1.0000	circular_single_contig
+Ht-20.2	Flye 2.9.5	1	1	4697231	4697231	true	1.0000	circular_single_contig
+Ht-20.3	Flye 2.9.5	1	1	5183340	5183340	true	1.0000	circular_single_contig
+Ht-21.2	Flye 2.9.5	10	0	4208704	1185381	false	0.0000	no_circular_contig
+Ht-21.3	Flye 2.9.5	1	0	4117478	4117478	false	0.0000	linear_single_contig
+Ht-22.1	Flye 2.9.5	20	0	2473512	272210	false	0.0000	no_circular_contig
+Ht-23.1	Flye 2.9.5	2	0	3815991	2370635	false	0.0000	no_circular_contig
+Ht-23.5	Flye 2.9.5	7	0	3662277	1277547	false	0.0000	no_circular_contig
+Ht-23.6	Flye 2.9.5	5	0	4779825	3867683	false	0.0000	no_circular_contig
+Ht-24	Flye 2.9.5	1	1	4532046	4532046	true	1.0000	circular_single_contig
+Ht-25.2	Flye 2.9.5	1	1	4697230	4697230	true	1.0000	circular_single_contig
+Ht-25.3	Flye 2.9.5	1	1	4489195	4489195	true	1.0000	circular_single_contig
+Ht-26.1	Flye 2.9.5	1	1	5189983	5189983	true	1.0000	circular_single_contig
+Ht-26.2	Flye 2.9.5	3	0	4420716	2098928	false	0.0000	no_circular_contig
+Ht-27.1	Flye 2.9.5	1	1	2518142	2518142	true	1.0000	circular_single_contig
+Ht-27.3	Flye 2.9.5	1	1	5230926	5230926	true	1.0000	circular_single_contig
+Ht-27.4	Flye 2.9.5	1	1	5383458	5383458	true	1.0000	circular_single_contig
+Ht-27.5	Flye 2.9.5	1	1	3872605	3872605	true	1.0000	circular_single_contig
+Ht-28.4	Flye 2.9.5	1	1	4118484	4118484	true	1.0000	circular_single_contig
+Ht-28.7	Flye 2.9.5	1	1	2421835	2421835	true	1.0000	circular_single_contig
+Ht-3.1	Flye 2.9.5	2	0	4385371	3372289	false	0.0000	no_circular_contig
+Ht-3.3	Flye 2.9.5	5	0	5174290	2028580	false	0.0000	no_circular_contig
+Ht-30.3	Flye 2.9.5	1	1	4532047	4532047	true	1.0000	circular_single_contig
+Ht-30.5	Flye 2.9.5	1	1	2710384	2710384	true	1.0000	circular_single_contig
+Ht-31.1	Flye 2.9.5	1	0	4704605	4704605	false	0.0000	linear_single_contig
+Ht-31.2	Flye 2.9.5	2	0	4713774	4669105	false	0.0000	no_circular_contig
+Ht-32.1	Flye 2.9.5	89	0	3741826	196710	false	0.0000	no_circular_contig
+Ht-32.2	Flye 2.9.5	127	0	2773386	152421	false	0.0000	no_circular_contig
+Ht-32.3	Flye 2.9.5	1	1	4118486	4118486	true	1.0000	circular_single_contig
+Ht-33.1	Flye 2.9.5	1	1	4118483	4118483	true	1.0000	circular_single_contig
+Ht-34.2	Flye 2.9.5	199	0	3751266	112650	false	0.0000	no_circular_contig
+Ht-34.3	Flye 2.9.5	6	0	2828237	2060419	false	0.0000	no_circular_contig
+Ht-34.5	Flye 2.9.5	10	0	3940396	2028867	false	0.0000	no_circular_contig
+Ht-35	Flye 2.9.5	1	0	3600304	3600304	false	0.0000	linear_single_contig
+Ht-36.2	Flye 2.9.5	1	1	4532048	4532048	true	1.0000	circular_single_contig
+Ht-4.3	Flye 2.9.5	2	2	5186275	4338436	true	1.0000	circular_largest_contig
+Ht-5.3	Flye 2.9.5	3	0	4912037	4622314	false	0.0000	no_circular_contig
+Ht-5.4	Flye 2.9.5	1	1	4691043	4691043	true	1.0000	circular_single_contig
+Ht-6.1	Flye 2.9.5	1	1	2534779	2534779	true	1.0000	circular_single_contig
+Ht-6.3	Flye 2.9.5	114	0	3402133	134353	false	0.0000	no_circular_contig
+Ht-7.2	Flye 2.9.5	201	0	3865042	79984	false	0.0000	no_circular_contig
+Ht-7.3	Flye 2.9.5	1	1	4467908	4467908	true	1.0000	circular_single_contig
+Ht-7.4	Flye 2.9.5	1	1	4697160	4697160	true	1.0000	circular_single_contig
+Ht-9.3	Flye 2.9.5	24	0	2632312	528535	false	0.0000	no_circular_contig
+MO-1.1	Flye 2.9.5	1	1	5925610	5925610	true	1.0000	circular_single_contig
+MO-1.14	Flye 2.9.5	1	1	5088329	5088329	true	1.0000	circular_single_contig
+MO-1.15	Flye 2.9.5	5	1	4397582	1763435	false	0.0681	circular_minor_contigs
+MO-1.16	Flye 2.9.5	29	0	4632896	865346	false	0.0000	no_circular_contig
+MO-1.17	Flye 2.9.5	29	0	5297830	1072967	false	0.0000	no_circular_contig
+MO-1.2	Flye 2.9.5	1	1	3598179	3598179	true	1.0000	circular_single_contig
+MO-1.20	Flye 2.9.5	3	2	5220916	5113843	true	0.9988	circular_largest_contig
+MO-1.21	Flye 2.9.5	1	1	5245533	5245533	true	1.0000	circular_single_contig
+MO-1.3	Flye 2.9.5	1	1	5451775	5451775	true	1.0000	circular_single_contig
+MO-1.4	Flye 2.9.5	2	0	4682081	3214168	false	0.0000	no_circular_contig
+MO-1.6	Flye 2.9.5	1	1	3724321	3724321	true	1.0000	circular_single_contig
+MO-1.7	Flye 2.9.5	1	1	5458352	5458352	true	1.0000	circular_single_contig
+MO-1.8	Flye 2.9.5	1	0	3009786	3009786	false	0.0000	linear_single_contig
+MO-1.9	Flye 2.9.5	11	1	4393607	681143	false	0.0363	circular_minor_contigs
+MO-2.1	Flye 2.9.5	1	0	5279518	5279518	false	0.0000	linear_single_contig
+MO-2.2	Flye 2.9.5	1	1	4955343	4955343	true	1.0000	circular_single_contig
+MO-2.8	Flye 2.9.5	1	1	5925613	5925613	true	1.0000	circular_single_contig
+MO-2.9	Flye 2.9.5	21	0	4968120	1072127	false	0.0000	no_circular_contig
+MO-3.1	Flye 2.9.5	55	0	4388727	453473	false	0.0000	no_circular_contig
+MO-3.2	Flye 2.9.5	59	0	5170979	517646	false	0.0000	no_circular_contig
+MO-3.5	Flye 2.9.5	1	1	4956451	4956451	true	1.0000	circular_single_contig
+MO-3.7	Flye 2.9.5	13	0	5461164	1958430	false	0.0000	no_circular_contig
+MO-3.9	Flye 2.9.5	1	0	5922756	5922756	false	0.0000	linear_single_contig
+MO-4.1	Flye 2.9.5	1	1	5230927	5230927	true	1.0000	circular_single_contig
+MO-4.3	Flye 2.9.5	1	1	5552190	5552190	true	1.0000	circular_single_contig
+MO-4.4	Flye 2.9.5	2	0	4363755	4196147	false	0.0000	no_circular_contig
+MO-4.5	Flye 2.9.5	190	0	3723603	83921	false	0.0000	no_circular_contig
+MO-5.1	Flye 2.9.5	1	1	5978379	5978379	true	1.0000	circular_single_contig
+MO-5.2	Flye 2.9.5	1	1	5498172	5498172	true	1.0000	circular_single_contig
+MO-5.3	Flye 2.9.5	1	1	5245521	5245521	true	1.0000	circular_single_contig
+MO-5.4	Flye 2.9.5	1	0	4991935	4991935	false	0.0000	linear_single_contig
+MO-5.6	Flye 2.9.5	83	1	4515366	272691	false	0.0223	circular_minor_contigs
+MO-7.3	Flye 2.9.5	170	0	4833017	146280	false	0.0000	no_circular_contig
+MO-7.4	Flye 2.9.5	1	0	5478525	5478525	false	0.0000	linear_single_contig
+MO-8.4	Flye 2.9.5	195	0	3189712	60392	false	0.0000	no_circular_contig
+MO-8.5	Flye 2.9.5	1	1	5978369	5978369	true	1.0000	circular_single_contig
+MO-G.15	Flye 2.9.5	81	0	2501092	112378	false	0.0000	no_circular_contig
+MO-G.16	Flye 2.9.5	171	2	3074285	169564	false	0.0019	circular_minor_contigs
+MO-G.20	Flye 2.9.5	12	0	4829694	1416629	false	0.0000	no_circular_contig
+MO-G.21	Flye 2.9.5	32	0	3830918	655073	false	0.0000	no_circular_contig
+MO-G.24	Flye 2.9.5	4	0	3877673	1827338	false	0.0000	no_circular_contig
+MO-G.27	Flye 2.9.5	70	0	3032831	156191	false	0.0000	no_circular_contig
+MO-G.30	Flye 2.9.5	129	0	3004759	161061	false	0.0000	no_circular_contig
+MO-G.31	Flye 2.9.5	154	1	3128923	243538	false	0.0202	circular_minor_contigs
+MO-G.32	Flye 2.9.5	16	0	3185043	894075	false	0.0000	no_circular_contig
+MO-G.35	Flye 2.9.5	55	3	3809997	363434	false	0.0058	circular_minor_contigs
+MO-G.38	Flye 2.9.5	40	2	3295001	585188	false	0.0036	circular_minor_contigs
+MO-G.39	Flye 2.9.5	124	0	2453288	81848	false	0.0000	no_circular_contig
+MO-G.40	Flye 2.9.5	12	0	3346220	883269	false	0.0000	no_circular_contig
+MO-G.46	Flye 2.9.5	1	1	2774220	2774220	true	1.0000	circular_single_contig
+MO-G.48	Flye 2.9.5	1	0	2859852	2859852	false	0.0000	linear_single_contig
+MO-G.49	Flye 2.9.5	25	0	3737143	416548	false	0.0000	no_circular_contig
+MO-G.50	Flye 2.9.5	36	0	2325170	239896	false	0.0000	no_circular_contig
+MO-G.6	Flye 2.9.5	31	3	3844043	760654	false	0.0288	circular_minor_contigs
+MO-P-1.3	Flye 2.9.5	1	1	5317035	5317035	true	1.0000	circular_single_contig
+MO-P-2.2	Flye 2.9.5	1	0	5315431	5315431	false	0.0000	linear_single_contig
+MO-P-2.4	Flye 2.9.5	1	1	4955257	4955257	true	1.0000	circular_single_contig
+MO-P-3.2	Flye 2.9.5	2	0	5285230	4666908	false	0.0000	no_circular_contig
+MO-P-3.3	Flye 2.9.5	1	1	4956446	4956446	true	1.0000	circular_single_contig
+MO-P-4.1	Flye 2.9.5	2	0	4662373	3201579	false	0.0000	no_circular_contig
+MO-P-4.4	Flye 2.9.5	1	1	5230925	5230925	true	1.0000	circular_single_contig
+MO-P-4.6	Flye 2.9.5	3	0	5118810	4197725	false	0.0000	no_circular_contig
+MO-P-5.1	Flye 2.9.5	35	0	5256649	661234	false	0.0000	no_circular_contig
+MO-P-5.3	Flye 2.9.5	1	1	5498172	5498172	true	1.0000	circular_single_contig
+MO-P-5.4	Flye 2.9.5	1	0	5155813	5155813	false	0.0000	linear_single_contig
+MO-P-6.2	Flye 2.9.5	1	0	5613397	5613397	false	0.0000	linear_single_contig
+MO-P-6.3	Flye 2.9.5	2	0	4649455	3195243	false	0.0000	no_circular_contig
+MO-P-6.4	Flye 2.9.5	1	1	5225214	5225214	true	1.0000	circular_single_contig
+MO-P-7.2	Flye 2.9.5	1	1	4644000	4644000	true	1.0000	circular_single_contig
+MO-P-7.3	Flye 2.9.5	1	1	4397082	4397082	true	1.0000	circular_single_contig
+MO-P-8.1	Flye 2.9.5	3	2	5413539	5317033	true	0.9915	circular_largest_contig
+MR59-1	hifiasm 0.25.0	528	2	8099345	2562579	false	0.0038	circular_minor_contigs
+MR59-10.2	hifiasm 0.25.0	1	0	4162520	4162520	false	0.0000	linear_single_contig
+MR59-10.3	hifiasm 0.25.0	1	1	3878098	3878098	true	1.0000	circular_single_contig
+MR59-100	hifiasm 0.25.0	1	1	4127407	4127407	true	1.0000	circular_single_contig
+MR59-101	hifiasm 0.25.0	1	0	3596344	3596344	false	0.0000	linear_single_contig
+MR59-104.3	hifiasm 0.25.0	1	1	3520551	3520551	true	1.0000	circular_single_contig
+MR59-105	hifiasm 0.25.0	1	1	3520551	3520551	true	1.0000	circular_single_contig
+MR59-106	hifiasm 0.25.0	2	1	3580351	3558992	true	0.9940	circular_largest_contig
+MR59-107	hifiasm 0.25.0	1	0	3581698	3581698	false	0.0000	linear_single_contig
+MR59-109.9	hifiasm 0.25.0	1	1	4332509	4332509	true	1.0000	circular_single_contig
+MR59-13	hifiasm 0.25.0	406	2	9607850	3354829	true	0.4208	circular_largest_contig
+MR59-14	hifiasm 0.25.0	1	1	5223793	5223793	true	1.0000	circular_single_contig
+MR59-15	hifiasm 0.25.0	3	2	3858347	3691337	true	0.9883	circular_largest_contig
+MR59-16	hifiasm 0.25.0	2	1	5452326	5378677	false	0.0135	circular_minor_contigs
+MR59-19	hifiasm 0.25.0	3	2	4828059	4704787	true	0.9754	circular_largest_contig
+MR59-2	hifiasm 0.25.0	55	1	7140083	6214457	true	0.8704	circular_largest_contig
+MR59-21	hifiasm 0.25.0	133	0	6105093	5558922	false	0.0000	no_circular_contig
+MR59-22	hifiasm 0.25.0	3	1	5609981	5422905	true	0.9667	circular_largest_contig
+MR59-23	hifiasm 0.25.0	1	1	4704787	4704787	true	1.0000	circular_single_contig
+MR59-24	hifiasm 0.25.0	4	1	4826046	4718051	true	0.9776	circular_largest_contig
+MR59-25	hifiasm 0.25.0	1	1	3935518	3935518	true	1.0000	circular_single_contig
+MR59-26.16	hifiasm 0.25.0	1	1	2890109	2890109	true	1.0000	circular_single_contig
+MR59-27	hifiasm 0.25.0	1	1	3935517	3935517	true	1.0000	circular_single_contig
+MR59-28	hifiasm 0.25.0	1	1	5070231	5070231	true	1.0000	circular_single_contig
+MR59-29	hifiasm 0.25.0	6	0	3443765	3376475	false	0.0000	no_circular_contig
+MR59-3	hifiasm 0.25.0	3	1	4291065	4202214	true	0.9793	circular_largest_contig
+MR59-31	hifiasm 0.25.0	1	1	4258070	4258070	true	1.0000	circular_single_contig
+MR59-32	hifiasm 0.25.0	65	1	5378212	4704787	true	0.8748	circular_largest_contig
+MR59-34	hifiasm 0.25.0	1	0	4306226	4306226	false	0.0000	linear_single_contig
+MR59-35	hifiasm 0.25.0	1	1	5525595	5525595	true	1.0000	circular_single_contig
+MR59-37	hifiasm 0.25.0	1	0	3682058	3682058	false	0.0000	linear_single_contig
+MR59-38	hifiasm 0.25.0	2	0	3728392	2926650	false	0.0000	no_circular_contig
+MR59-39	hifiasm 0.25.0	1	1	4999694	4999694	true	1.0000	circular_single_contig
+MR59-4	hifiasm 0.25.0	1	1	2743215	2743215	true	1.0000	circular_single_contig
+MR59-40.1	hifiasm 0.25.0	1	0	3871522	3871522	false	0.0000	linear_single_contig
+MR59-43	hifiasm 0.25.0	1	0	4186200	4186200	false	0.0000	linear_single_contig
+MR59-45	hifiasm 0.25.0	1	1	5182090	5182090	true	1.0000	circular_single_contig
+MR59-46	hifiasm 0.25.0	2	2	5055047	5034385	true	1.0000	circular_largest_contig
+MR59-47	hifiasm 0.25.0	1	1	4010778	4010778	true	1.0000	circular_single_contig
+MR59-48	hifiasm 0.25.0	63	2	6186342	5532402	true	0.8968	circular_largest_contig
+MR59-49	hifiasm 0.25.0	1	0	5074019	5074019	false	0.0000	linear_single_contig
+MR59-5	hifiasm 0.25.0	7	0	3774733	2965106	false	0.0000	no_circular_contig
+MR59-50	hifiasm 0.25.0	3	0	2905439	2802333	false	0.0000	no_circular_contig
+MR59-51	hifiasm 0.25.0	55	1	5550625	4244137	true	0.7646	circular_largest_contig
+MR59-52.2	hifiasm 0.25.0	1	0	3672531	3672531	false	0.0000	linear_single_contig
+MR59-53	hifiasm 0.25.0	1	0	2849276	2849276	false	0.0000	linear_single_contig
+MR59-54	hifiasm 0.25.0	3	1	3656728	2858125	true	0.7816	circular_largest_contig
+MR59-55	hifiasm 0.25.0	2	1	3611690	2897951	true	0.8024	circular_largest_contig
+MR59-56	hifiasm 0.25.0	73	0	5738537	2926057	false	0.0000	no_circular_contig
+MR59-57	hifiasm 0.25.0	2	1	4359402	4335162	true	0.9944	circular_largest_contig
+MR59-58	hifiasm 0.25.0	1	0	3607684	3607684	false	0.0000	linear_single_contig
+MR59-6	hifiasm 0.25.0	1	1	5158909	5158909	true	1.0000	circular_single_contig
+MR59-60	hifiasm 0.25.0	2	1	4291136	4275991	true	0.9965	circular_largest_contig
+MR59-61.5	hifiasm 0.25.0	1	1	3866378	3866378	true	1.0000	circular_single_contig
+MR59-62	hifiasm 0.25.0	1	1	4701868	4701868	true	1.0000	circular_single_contig
+MR59-63-1	hifiasm 0.25.0	1	1	5023914	5023914	true	1.0000	circular_single_contig
+MR59-63-2	hifiasm 0.25.0	29	0	5050790	1565498	false	0.0000	no_circular_contig
+MR59-64.4	hifiasm 0.25.0	1	0	4487822	4487822	false	0.0000	linear_single_contig
+MR59-65.1	hifiasm 0.25.0	1	1	4043334	4043334	true	1.0000	circular_single_contig
+MR59-66	hifiasm 0.25.0	1	0	5587689	5587689	false	0.0000	linear_single_contig
+MR59-67.2	hifiasm 0.25.0	1	0	3936894	3936894	false	0.0000	linear_single_contig
+MR59-67.3	hifiasm 0.25.0	1	0	5545967	5545967	false	0.0000	linear_single_contig
+MR59-68.1	hifiasm 0.25.0	1	0	4955827	4955827	false	0.0000	linear_single_contig
+MR59-69	hifiasm 0.25.0	321	1	9284865	4715303	true	0.5078	circular_largest_contig
+MR59-7	hifiasm 0.25.0	1	1	4875664	4875664	true	1.0000	circular_single_contig
+MR59-70.1	hifiasm 0.25.0	1	1	4695772	4695772	true	1.0000	circular_single_contig
+MR59-70.2	hifiasm 0.25.0	1	0	2759415	2759415	false	0.0000	linear_single_contig
+MR59-71	hifiasm 0.25.0	1	0	4002664	4002664	false	0.0000	linear_single_contig
+MR59-72	hifiasm 0.25.0	1	1	4848990	4848990	true	1.0000	circular_single_contig
+MR59-73	hifiasm 0.25.0	3	1	5371232	5290885	true	0.9850	circular_largest_contig
+MR59-74	hifiasm 0.25.0	1	1	2777535	2777535	true	1.0000	circular_single_contig
+MR59-75.1	hifiasm 0.25.0	1	1	2777535	2777535	true	1.0000	circular_single_contig
+MR59-76	hifiasm 0.25.0	1	1	2913778	2913778	true	1.0000	circular_single_contig
+MR59-77	hifiasm 0.25.0	3	0	3197357	2870045	false	0.0000	no_circular_contig
+MR59-78	hifiasm 0.25.0	14	1	3734875	2886228	false	0.0062	circular_minor_contigs
+MR59-79	hifiasm 0.25.0	1	1	2743215	2743215	true	1.0000	circular_single_contig
+MR59-80	hifiasm 0.25.0	5	0	3714699	2876769	false	0.0000	no_circular_contig
+MR59-81	hifiasm 0.25.0	53	2	6321481	2846693	true	0.5559	circular_largest_contig
+MR59-82	hifiasm 0.25.0	4	1	3662635	2875984	true	0.7852	circular_largest_contig
+MR59-83	hifiasm 0.25.0	11	0	4053218	2950980	false	0.0000	no_circular_contig
+MR59-84	hifiasm 0.25.0	1	1	4071855	4071855	true	1.0000	circular_single_contig
+MR59-85	hifiasm 0.25.0	1	0	4019022	4019022	false	0.0000	linear_single_contig
+MR59-87	hifiasm 0.25.0	1	1	3520503	3520503	true	1.0000	circular_single_contig
+MR59-88	hifiasm 0.25.0	14	1	3816828	2908737	false	0.0060	circular_minor_contigs
+MR59-89	hifiasm 0.25.0	1	0	4142303	4142303	false	0.0000	linear_single_contig
+MR59-9	hifiasm 0.25.0	2	1	4453007	4451570	true	0.9997	circular_largest_contig
+MR59-90	hifiasm 0.25.0	3	0	2880748	2777776	false	0.0000	no_circular_contig
+MR59-91.1	hifiasm 0.25.0	1	0	4818455	4818455	false	0.0000	linear_single_contig
+MR59-92	hifiasm 0.25.0	1	1	4615814	4615814	true	1.0000	circular_single_contig
+MR59-93	hifiasm 0.25.0	1	1	2777535	2777535	true	1.0000	circular_single_contig
+MR59-95	hifiasm 0.25.0	3	1	3712507	2943871	true	0.7930	circular_largest_contig
+MR59-96	hifiasm 0.25.0	2	1	4237500	4204991	true	0.9923	circular_largest_contig
+MR59-97	hifiasm 0.25.0	4	1	4089746	4082245	true	0.9982	circular_largest_contig
+MR59-98	hifiasm 0.25.0	3	0	2866303	2806006	false	0.0000	no_circular_contig
+MR59-99	hifiasm 0.25.0	1	1	3520551	3520551	true	1.0000	circular_single_contig
+MR60-1.1	hifiasm 0.25.0	1	0	6056418	6056418	false	0.0000	linear_single_contig
+MR60-1.2	hifiasm 0.25.0	17	0	3285203	448845	false	0.0000	no_circular_contig
+MR60-10	hifiasm 0.25.0	3	2	3272844	3079456	true	0.9688	circular_largest_contig
+MR60-11.2	hifiasm 0.25.0	1	1	4695797	4695797	true	1.0000	circular_single_contig
+MR60-12	hifiasm 0.25.0	7	1	4131170	4118484	true	0.9969	circular_largest_contig
+MR60-13	hifiasm 0.25.0	60	1	5149157	4390696	true	0.8527	circular_largest_contig
+MR60-14	hifiasm 0.25.0	101	1	6396455	5857629	true	0.9158	circular_largest_contig
+MR60-15	hifiasm 0.25.0	111	1	7636269	5255483	true	0.6882	circular_largest_contig
+MR60-16	hifiasm 0.25.0	1	1	4111506	4111506	true	1.0000	circular_single_contig
+MR60-17	hifiasm 0.25.0	901	1	12703252	3980829	true	0.3134	circular_largest_contig
+MR60-18	hifiasm 0.25.0	1	1	3557558	3557558	true	1.0000	circular_single_contig
+MR60-19	hifiasm 0.25.0	1	0	4241094	4241094	false	0.0000	linear_single_contig
+MR60-2	hifiasm 0.25.0	5	0	5061286	3549608	false	0.0000	no_circular_contig
+MR60-20	hifiasm 0.25.0	3	0	6920684	6856341	false	0.0000	no_circular_contig
+MR60-21	hifiasm 0.25.0	1	1	4480548	4480548	true	1.0000	circular_single_contig
+MR60-22	hifiasm 0.25.0	2	1	4550808	4547254	true	0.9992	circular_largest_contig
+MR60-24	hifiasm 0.25.0	2	0	3919633	3894767	false	0.0000	no_circular_contig
+MR60-25	hifiasm 0.25.0	1	1	5432433	5432433	true	1.0000	circular_single_contig
+MR60-26	hifiasm 0.25.0	1	1	6152569	6152569	true	1.0000	circular_single_contig
+MR60-27	hifiasm 0.25.0	1	1	4235599	4235599	true	1.0000	circular_single_contig
+MR60-28	hifiasm 0.25.0	5	1	5214708	3489450	true	0.6692	circular_largest_contig
+MR60-29	hifiasm 0.25.0	2	1	5083325	4603644	true	0.9056	circular_largest_contig
+MR60-3	hifiasm 0.25.0	1	1	3735801	3735801	true	1.0000	circular_single_contig
+MR60-3-2	hifiasm 0.25.0	1	1	3735801	3735801	true	1.0000	circular_single_contig
+MR60-30	hifiasm 0.25.0	2	1	5023285	4956427	true	0.9867	circular_largest_contig
+MR60-4	hifiasm 0.25.0	1	1	4401012	4401012	true	1.0000	circular_single_contig
+MR60-5	hifiasm 0.25.0	12	0	4206290	4172108	false	0.0000	no_circular_contig
+MR60-6	hifiasm 0.25.0	199	0	6154359	3877882	false	0.0000	no_circular_contig
+MR60-7	hifiasm 0.25.0	1	1	4479650	4479650	true	1.0000	circular_single_contig
+MR60-8	hifiasm 0.25.0	2	1	4398364	4397044	true	0.9997	circular_largest_contig
+MR60-9	hifiasm 0.25.0	243	4	8386285	6001014	true	0.7514	circular_largest_contig
+NaB-1.2	Flye 2.9.5	2	0	4663630	3210137	false	0.0000	no_circular_contig
+NaB-1.3	Flye 2.9.5	1	0	4177250	4177250	false	0.0000	linear_single_contig
+NaB-1.4	Flye 2.9.5	53	0	4048468	440361	false	0.0000	no_circular_contig
+NaB-2.1	Flye 2.9.5	85	0	2829492	131952	false	0.0000	no_circular_contig
+NaB-2.3	Flye 2.9.5	2	0	4643811	3197351	false	0.0000	no_circular_contig
+NaB-3.1	Flye 2.9.5	1	0	4961212	4961212	false	0.0000	linear_single_contig
+NaB-5	Flye 2.9.5	1	1	4875335	4875335	true	1.0000	circular_single_contig
+NaB-6.4	Flye 2.9.5	3	0	4635241	2753884	false	0.0000	no_circular_contig
+NaB-6.5	Flye 2.9.5	1	1	5189957	5189957	true	1.0000	circular_single_contig
+NaB-6.6	Flye 2.9.5	3	0	3456295	2159207	false	0.0000	no_circular_contig
+NaB-7.1	Flye 2.9.5	1	1	4801812	4801812	true	1.0000	circular_single_contig
+NaB-7.2	Flye 2.9.5	1	1	4644000	4644000	true	1.0000	circular_single_contig
+NaB-8.1	Flye 2.9.5	1	0	4392484	4392484	false	0.0000	linear_single_contig
+NaB-G.1	Flye 2.9.5	1	1	3934833	3934833	true	1.0000	circular_single_contig
+NaB-G.10	Flye 2.9.5	7	0	2621302	1355765	false	0.0000	no_circular_contig
+NaB-G.13	Flye 2.9.5	14	0	2242175	607796	false	0.0000	no_circular_contig
+NaB-G.17	Flye 2.9.5	3	0	1675509	959203	false	0.0000	no_circular_contig
+NaB-G.18	Flye 2.9.5	18	0	2828473	464378	false	0.0000	no_circular_contig
+NaB-G.20	Flye 2.9.5	37	2	3083146	453128	false	0.0078	circular_minor_contigs
+NaB-G.22	Flye 2.9.5	144	1	3556709	118163	false	0.0115	circular_minor_contigs
+NaB-G.25	Flye 2.9.5	1	1	2596938	2596938	true	1.0000	circular_single_contig
+NaB-G.30	Flye 2.9.5	142	0	2124745	65523	false	0.0000	no_circular_contig
+NaB-G.34	Flye 2.9.5	53	2	4648052	1500249	false	0.0056	circular_minor_contigs
+NaB-G.35	Flye 2.9.5	12	0	3087068	968962	false	0.0000	no_circular_contig
+NaB-G.37	Flye 2.9.5	16	0	3428297	1125271	false	0.0000	no_circular_contig
+NaB-G.42	Flye 2.9.5	7	0	4030194	1536215	false	0.0000	no_circular_contig
+NaB-G.46	Flye 2.9.5	7	0	2751275	780403	false	0.0000	no_circular_contig
+NaB-G.49	Flye 2.9.5	49	0	3220308	260347	false	0.0000	no_circular_contig
+NaB-G.50	Flye 2.9.5	151	0	2645230	104861	false	0.0000	no_circular_contig
+NaB-G.55	Flye 2.9.5	1	0	2736300	2736300	false	0.0000	linear_single_contig
+NaB-G.57	Flye 2.9.5	30	0	4026013	958015	false	0.0000	no_circular_contig
+NaB-G.58	Flye 2.9.5	32	0	3670615	331699	false	0.0000	no_circular_contig
+NaB-P-1.3	Flye 2.9.5	2	0	4637992	3220493	false	0.0000	no_circular_contig
+NaB-P-1.4	Flye 2.9.5	1	0	4258365	4258365	false	0.0000	linear_single_contig
+NaB-P-1.5	Flye 2.9.5	1	1	5978366	5978366	true	1.0000	circular_single_contig
+NaB-P-2	Flye 2.9.5	1	1	5978358	5978358	true	1.0000	circular_single_contig
+NaB-P-3.2	Flye 2.9.5	20	0	4579430	1073732	false	0.0000	no_circular_contig
+NaB-P-3.3	Flye 2.9.5	2	0	4507948	4331808	false	0.0000	no_circular_contig
+NaB-P-4.1	Flye 2.9.5	2	0	4649058	3194188	false	0.0000	no_circular_contig
+NaB-P-4.2	Flye 2.9.5	1	0	5574190	5574190	false	0.0000	linear_single_contig
+NaB-P-5.3	Flye 2.9.5	24	0	5660674	1202377	false	0.0000	no_circular_contig
+NaB-P-6.1	Flye 2.9.5	2	0	4677508	3214871	false	0.0000	no_circular_contig
+NaB-P-7.2	Flye 2.9.5	54	0	5670328	304407	false	0.0000	no_circular_contig
+NaB-P-7.3	Flye 2.9.5	2	0	4667192	3211024	false	0.0000	no_circular_contig
+NaB-P-8.1	Flye 2.9.5	2	0	4665064	3205740	false	0.0000	no_circular_contig
+P-G.12	Flye 2.9.5	17	0	3695764	589829	false	0.0000	no_circular_contig
+P-G.13	Flye 2.9.5	131	0	2933659	93599	false	0.0000	no_circular_contig
+P-G.15	Flye 2.9.5	1	1	3508526	3508526	true	1.0000	circular_single_contig
+P-G.19	Flye 2.9.5	56	0	2069330	123854	false	0.0000	no_circular_contig
+P-G.2	Flye 2.9.5	80	0	3916779	219510	false	0.0000	no_circular_contig
+P-G.22	Flye 2.9.5	2	0	3107034	1916934	false	0.0000	no_circular_contig
+P-G.25	Flye 2.9.5	1	1	2806448	2806448	true	1.0000	circular_single_contig
+P-G.26	Flye 2.9.5	15	0	2134598	358870	false	0.0000	no_circular_contig
+P-G.4	Flye 2.9.5	10	0	3012638	843725	false	0.0000	no_circular_contig
+P-G.5	Flye 2.9.5	172	0	2797903	75343	false	0.0000	no_circular_contig
+P-G.6	Flye 2.9.5	30	0	3097597	709650	false	0.0000	no_circular_contig
+P-G.8	Flye 2.9.5	47	0	3474885	343751	false	0.0000	no_circular_contig
+P-G.9	Flye 2.9.5	21	0	4526527	663786	false	0.0000	no_circular_contig
+R1_1	hifiasm 0.25.0	1	0	4245943	4245943	false	0.0000	linear_single_contig
+R1_2	hifiasm 0.25.0	1	0	4138225	4138225	false	0.0000	linear_single_contig
+R1_3	hifiasm 0.25.0	4	1	4367417	4349378	true	0.9959	circular_largest_contig
+R1_4	hifiasm 0.25.0	2	1	4031529	4027225	true	0.9989	circular_largest_contig
+R1_5	hifiasm 0.25.0	1	1	4309543	4309543	true	1.0000	circular_single_contig
+R1_6	hifiasm 0.25.0	2	2	4740049	4736183	true	1.0000	circular_largest_contig
+R1_7.1	hifiasm 0.25.0	1	0	4396728	4396728	false	0.0000	linear_single_contig
+R1_7.2	hifiasm 0.25.0	1	1	3997377	3997377	true	1.0000	circular_single_contig
+R1_8	hifiasm 0.25.0	2	1	4536086	4503825	true	0.9929	circular_largest_contig
+R2_1	hifiasm 0.25.0	1	1	4417472	4417472	true	1.0000	circular_single_contig
+R2_10	hifiasm 0.25.0	7	1	4611911	4586686	true	0.9945	circular_largest_contig
+R2_11	hifiasm 0.25.0	1	0	4482461	4482461	false	0.0000	linear_single_contig
+R2_12	hifiasm 0.25.0	1	1	4417386	4417386	true	1.0000	circular_single_contig
+R2_13	hifiasm 0.25.0	2	1	4115972	4039419	true	0.9814	circular_largest_contig
+R2_2	hifiasm 0.25.0	2	1	4422110	4417459	true	0.9989	circular_largest_contig
+R2_3	hifiasm 0.25.0	1	1	4039380	4039380	true	1.0000	circular_single_contig
+R2_4	hifiasm 0.25.0	2	1	5246946	5008253	true	0.9545	circular_largest_contig
+R2_5	hifiasm 0.25.0	1	0	4169716	4169716	false	0.0000	linear_single_contig
+R2_6	hifiasm 0.25.0	3	1	4566355	4277756	true	0.9368	circular_largest_contig
+R2_7	hifiasm 0.25.0	3	1	4199113	4119321	false	0.0181	circular_minor_contigs
+R2_8	hifiasm 0.25.0	2	1	4023400	4020576	true	0.9993	circular_largest_contig
+R2_9	hifiasm 0.25.0	18	1	4492039	4396904	true	0.9788	circular_largest_contig
+R4_1	hifiasm 0.25.0	123	1	5782781	4092596	true	0.7077	circular_largest_contig
+R4_2	hifiasm 0.25.0	2	0	4476778	4472844	false	0.0000	no_circular_contig
+R4_3	hifiasm 0.25.0	3	1	4484198	4475433	true	0.9980	circular_largest_contig
+R4_4	hifiasm 0.25.0	1	1	4392205	4392205	true	1.0000	circular_single_contig
+R4_5	hifiasm 0.25.0	2	0	4681590	4564561	false	0.0000	no_circular_contig
+R4_7	hifiasm 0.25.0	2	1	4564509	4371054	true	0.9576	circular_largest_contig
+R4_8	hifiasm 0.25.0	1	1	4392205	4392205	true	1.0000	circular_single_contig
+R4_9	hifiasm 0.25.0	1	0	4444968	4444968	false	0.0000	linear_single_contig
+S1_1	hifiasm 0.25.0	2	0	4165170	4160560	false	0.0000	no_circular_contig
+S1_10	hifiasm 0.25.0	2	1	4559504	4554883	true	0.9990	circular_largest_contig
+S1_2	hifiasm 0.25.0	1	1	4555070	4555070	true	1.0000	circular_single_contig
+S1_4	hifiasm 0.25.0	5	1	4137320	4115331	true	0.9947	circular_largest_contig
+S1_5	hifiasm 0.25.0	5	1	4087317	3993157	true	0.9770	circular_largest_contig
+S1_6	hifiasm 0.25.0	3	1	4085918	4080394	true	0.9986	circular_largest_contig
+S1_7	hifiasm 0.25.0	13	1	4174487	4115330	true	0.9858	circular_largest_contig
+S1_8	hifiasm 0.25.0	20	1	4709189	4402198	true	0.9348	circular_largest_contig
+S1_9	hifiasm 0.25.0	5	1	4496054	4482406	true	0.9970	circular_largest_contig
+S2_1	hifiasm 0.25.0	1	0	4526624	4526624	false	0.0000	linear_single_contig
+S2_2	hifiasm 0.25.0	1	1	4429537	4429537	true	1.0000	circular_single_contig
+S2_3	hifiasm 0.25.0	13	1	4483211	4166225	true	0.9293	circular_largest_contig
+S2_4	hifiasm 0.25.0	46	1	4694772	4005589	true	0.8532	circular_largest_contig
+S2_5	hifiasm 0.25.0	1	1	3837474	3837474	true	1.0000	circular_single_contig
+S2_6	hifiasm 0.25.0	44	0	4932997	4098135	false	0.0000	no_circular_contig
+S3_2	hifiasm 0.25.0	87	2	5299533	4002968	true	0.7585	circular_largest_contig
+S3_3	hifiasm 0.25.0	4	1	4545614	4533984	true	0.9974	circular_largest_contig
+S3_4	hifiasm 0.25.0	1	1	4392205	4392205	true	1.0000	circular_single_contig
+S3_5	hifiasm 0.25.0	1	1	4064636	4064636	true	1.0000	circular_single_contig
+S3_6	hifiasm 0.25.0	16	1	4127074	4064649	true	0.9849	circular_largest_contig
+S3_7	hifiasm 0.25.0	2	1	4228017	4223696	true	0.9990	circular_largest_contig
+S3_8	hifiasm 0.25.0	3	1	4031559	4024428	true	0.9982	circular_largest_contig
+S4_1	hifiasm 0.25.0	2	0	4683485	4406380	false	0.0000	no_circular_contig
+S4_2	hifiasm 0.25.0	1	1	4010917	4010917	true	1.0000	circular_single_contig
+sample11	hifiasm 0.25.0	2	1	2755203	2750624	true	0.9983	circular_largest_contig
+sample12	hifiasm 0.25.0	57	1	5435443	4261755	true	0.7841	circular_largest_contig
+sample14.1	hifiasm 0.25.0	1	0	4068660	4068660	false	0.0000	linear_single_contig
+sample14.2	hifiasm 0.25.0	2	2	3579183	2859797	true	1.0000	circular_largest_contig
+sample31	hifiasm 0.25.0	5	1	4301259	4267117	false	0.0039	circular_minor_contigs

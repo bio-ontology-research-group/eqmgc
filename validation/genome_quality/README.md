@@ -11,6 +11,16 @@ protein in a protein reference and count the fraction whose length is at least 9
 (hifiasm contig-name suffix `c`; Flye `circ.` column of `assembly_info.txt`); bins inherit the flags of
 their contigs. The ENA chromosome lists of the single-contig single-organism assemblies must agree.
 
+**Topology classes and per-contig table (PI email item 9, 2026-10-06).** `05_topology.py` now also reads contig
+lengths and writes `topology_per_contig.tsv` (13,704 contigs: genome, contig, length, circular flag) and, per
+genome, `total_bp`, `largest_contig_bp`, `largest_contig_circular`, `circular_fraction` and a five-level
+`topology`: circular_single_contig (52 single-organism + 218 bins = the 270 closed genomes), linear_single_contig
+(20 + 64), circular_largest_contig (75 + 28: a closed chromosome plus further contigs; single-organism median
+circular fraction 0.983, their 3,059 other contigs median 9.3 kb with 3,017 below 100 kb; bins median fraction
+1.000, their 53 other contigs median 207 kb, 5 above 1 Mb), circular_minor_contigs (6 + 28) and
+no_circular_contig (26 + 205). The ENA chromosome-list check is unchanged (72/72 agree). The 52 vs 218 gap is
+the one-contig definition, not the assemblers' reporting. Both tables ship in the deposit.
+
 **Chimerism.** GUNC 1.0.6 (Orakov et al. 2021) calls genes with Prodigal, maps them to the proGenomes 2.1
 clades and scores how far the contigs of a genome separate into distinct lineages (clade separation
 score); a genome fails at CSS > 0.45 at any taxonomic level. GUNC needs the contig of
@@ -67,7 +77,7 @@ marker-based measure does not see. Per-genome scores: `gunc_per_genome.tsv`; the
 carries `gunc_clade_separation_score` and `gunc_pass`. Reference representation (median 0.89, four
 genomes below 0.5) is adequate for the test across the catalogue.
 
-## Results (2026-10-01, 722 genomes, Bakta proteomes vs Bakta 6.0 PSC / UniRef90, DIAMOND 2.1.16 sensitive)
+## Results (2026-10-01, 722 genomes, Bakta 1.12.0 proteomes vs Bakta DB 6.0 PSC / UniRef90, DIAMOND 2.1.16 sensitive)
 
 | group | n | median full-length fraction | min | max |
 |---|---|---|---|---|

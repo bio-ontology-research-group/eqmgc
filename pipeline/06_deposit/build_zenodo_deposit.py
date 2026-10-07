@@ -72,7 +72,7 @@ EXPECTED_GRAPHS = 61
 
 # Files and directories this script owns inside deposit/
 OWNED_FILES = ("genomes.tsv", "sites_environments.tsv", "cultures.tsv",
-               "drep_clusters.tsv", "metagenome_libraries.tsv", "DATA_DICTIONARY.tsv", "LICENSE",
+               "drep_clusters.tsv", "metagenome_libraries.tsv", "contig_topology.tsv", "DATA_DICTIONARY.tsv", "LICENSE",
                "MANIFEST.tsv", "README.md", "UPLOAD_MANIFEST.txt")
 OWNED_DIRS = ("knowledge_graph", "pangenome_graphs", "kraken2_reference")
 
@@ -246,7 +246,7 @@ GENOME_COLS = [
     "checkm2_completeness", "checkm2_contamination",
     "busco_complete", "busco_duplicated",
     "has_16S", "has_23S", "has_5S", "n_trnas", "n_trna_aa",
-    "n_contigs", "n_circular_contigs",
+    "n_contigs", "n_circular_contigs", "topology", "circular_fraction",
     "fulllength_protein_fraction",
     "gunc_clade_separation_score", "gunc_pass",
     "gtdb_taxonomy", "drep_species_cluster", "is_representative",
@@ -305,6 +305,8 @@ def build_genomes_tsv() -> list[dict]:
             "fulllength_protein_fraction": full_length.get(gid, ""),
             "n_contigs": topology[gid]["n_contigs"],
             "n_circular_contigs": topology[gid]["n_circular_contigs"],
+            "topology": topology[gid]["topology"],
+            "circular_fraction": topology[gid]["circular_fraction"],
             "gunc_clade_separation_score": gunc[gid]["clade_separation_score"],
             "gunc_pass": "true" if gunc[gid]["pass.GUNC"] == "True" else "false",
             "ena_biosample_accession": accessions.get("ena_biosample_accession", ""),
@@ -472,6 +474,25 @@ def build_metagenome_libraries_tsv() -> list[dict]:
         raise ValueError(f"wgs_libraries.tsv columns {list(rows[0].keys())} != {LIBRARY_COLS}")
     rows.sort(key=lambda r: r["library_id"])
     write_tsv(DEPOSIT_DIR / "metagenome_libraries.tsv", rows, LIBRARY_COLS)
+    return rows
+
+
+CONTIG_COLS = ["genome_id", "contig", "length_bp", "circular"]
+
+
+def build_contig_topology_tsv(genome_ids: set[str]) -> list[dict]:
+    """Length and assembler circularity flag of every contig of the 722 genomes;
+    source validation/genome_quality/topology_per_contig.tsv (05_topology.py)."""
+    src = REPO_ROOT / "validation" / "genome_quality" / "topology_per_contig.tsv"
+    if not src.exists():
+        raise FileNotFoundError(f"missing {src}; run validation/genome_quality/05_topology.py")
+    rows = read_tsv(src)
+    if list(rows[0].keys()) != CONTIG_COLS:
+        raise ValueError(f"{src.name} columns {list(rows[0].keys())} != {CONTIG_COLS}")
+    missing = {r["genome_id"] for r in rows} ^ genome_ids
+    if missing:
+        raise ValueError(f"contig table and genomes.tsv disagree on {len(missing)} genome ids: {sorted(missing)[:5]}")
+    write_tsv(DEPOSIT_DIR / "contig_topology.tsv", rows, CONTIG_COLS)
     return rows
 
 
@@ -728,7 +749,9 @@ DICTIONARY = [
     ("genomes.tsv", "n_trna_aa", "integer", "Standard amino acids (of 20) with at least one predicted tRNA; fMet counts as Met and Ile2 as Ile; the MIMAG tRNA criterion is n_trna_aa >= 18"),
     ("genomes.tsv", "n_contigs", "integer", "Number of contigs in the deposited genome"),
     ("genomes.tsv", "n_circular_contigs", "integer", "Contigs the assembler reported as circular (hifiasm contig-name suffix c; Flye assembly_info circ. = Y); a closed circular genome has n_contigs = 1 and n_circular_contigs = 1"),
-    ("genomes.tsv", "fulllength_protein_fraction", "float", "Consensus-error check: fraction of Bakta-predicted proteins whose length is at least 90 % of their best DIAMOND hit in the UniRef90-based protein clusters of Bakta 6.0 (Watson and Warr 2019 criterion); low values indicate frameshift errors in the consensus"),
+    ("genomes.tsv", "topology", "string", "circular_single_contig (closed genome), linear_single_contig, circular_largest_contig (the largest contig is circular, further contigs present), circular_minor_contigs (circular contigs only among the smaller ones), no_circular_contig"),
+    ("genomes.tsv", "circular_fraction", "float", "Share of the genome length in contigs the assembler reported as circular"),
+    ("genomes.tsv", "fulllength_protein_fraction", "float", "Consensus-error check: fraction of Bakta-predicted proteins whose length is at least 90 % of their best DIAMOND hit in the UniRef90-based protein clusters of the Bakta database v6.0 (Bakta v1.12.0 predictions, DIAMOND v2.1.16; Watson and Warr 2019 criterion); low values indicate frameshift errors in the consensus"),
     ("genomes.tsv", "gunc_clade_separation_score", "float", "Chimerism check: GUNC v1.0.6 maximum clade separation score against proGenomes 2.1 (0 = all contigs assigned to one lineage)"),
     ("genomes.tsv", "gunc_pass", "true/false", "GUNC verdict: false when the clade separation score exceeds 0.45 at any taxonomic level"),
     ("genomes.tsv", "gtdb_taxonomy", "string", "GTDB-Tk v2.6.1 lineage against GTDB release 226 (d__;p__;c__;o__;f__;g__;s__)"),
@@ -781,9 +804,13 @@ DICTIONARY = [
     ("metagenome_libraries.tsv", "n_runs", "integer", "Number of sequencing runs deposited for the library"),
     ("metagenome_libraries.tsv", "instrument_model", "string", "Illumina instrument model(s) as registered at ENA"),
     ("metagenome_libraries.tsv", "library_kit", "string", "Library preparation kit(s) as registered at ENA"),
-    ("metagenome_libraries.tsv", "sampling_trip", "string", "Sampling campaign of the soil sample (trip1, trip2, trip3)"),
+    ("metagenome_libraries.tsv", "sampling_trip", "string", "Sampling campaign of the soil sample (trip1 to trip5)"),
     ("metagenome_libraries.tsv", "classification_test_set", "integer", "1 if the library is in the 550-library test set of the read-classification benchmark, 0 otherwise"),
     ("metagenome_libraries.tsv", "note", "string", "Reason for exclusion from the test set (empty for the 550 test libraries)"),
+    ("contig_topology.tsv", "genome_id", "string", "Catalogue genome identifier (genomes.tsv)"),
+    ("contig_topology.tsv", "contig", "string", "Contig name as in the deposited assembly FASTA"),
+    ("contig_topology.tsv", "length_bp", "integer", "Contig length in base pairs"),
+    ("contig_topology.tsv", "circular", "true/false", "Circular according to the assembler (hifiasm contig-name suffix c; Flye assembly_info circ. = Y)"),
     ("pangenome_graphs/cluster_index.tsv", "cluster_id", "string", "Species cluster with a pangenome graph (three or more members)"),
     ("pangenome_graphs/cluster_index.tsv", "secondary_cluster", "string", "dRep secondary cluster identifier"),
     ("pangenome_graphs/cluster_index.tsv", "n_members", "integer", "Number of genomes in the graph"),
@@ -948,6 +975,13 @@ PRJEB125153: BioSample, experiment and run accessions, instrument and library
 kit, sampling campaign, and the test-set flag ({c['test_libraries']} libraries in
 the benchmark; the excluded library carries the reason in `note`).
 
+### `contig_topology.tsv` — {c['contigs']} rows
+
+One row per contig of the {c['genomes']} genomes: length and the assembler's
+circularity flag (hifiasm contig-name suffix `c`; Flye `assembly_info.txt`
+`circ.` = Y). `genomes.tsv` summarises it per genome in `n_contigs`,
+`n_circular_contigs`, `circular_fraction` and `topology`.
+
 ---
 
 ## `knowledge_graph/` — RAK-PR knowledge graph
@@ -1050,6 +1084,7 @@ def main() -> int:
     cultures, dna = build_cultures_tsv()
     clusters = build_drep_clusters_tsv()
     libraries = build_metagenome_libraries_tsv()
+    contigs = build_contig_topology_tsv({g["genome_id"] for g in genomes})
 
     kg = stage_knowledge_graph()
     pg = stage_pangenome_graphs()
@@ -1061,6 +1096,7 @@ def main() -> int:
         "cultures.tsv": CULTURE_COLS,
         "drep_clusters.tsv": CLUSTER_COLS,
         "metagenome_libraries.tsv": LIBRARY_COLS,
+        "contig_topology.tsv": CONTIG_COLS,
         "pangenome_graphs/cluster_index.tsv":
             list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "cluster_index.tsv", strip_cr=False)[0].keys()),
         "pangenome_graphs/graph_stats.tsv":
@@ -1076,6 +1112,7 @@ def main() -> int:
         "cultures": len(cultures),
         "clusters": len(clusters),
         "libraries": len(libraries),
+        "contigs": len(contigs),
         "test_libraries": sum(r["classification_test_set"] == "1" for r in libraries),
         "tracks": Counter(g["cultivation_track"] for g in genomes),
         "tiers": Counter(g["quality_tier"] for g in genomes),
