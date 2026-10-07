@@ -2,12 +2,18 @@
 
 Three reported tests of the 61 released within-species pangenome graphs (`deposit/pangenome_graphs/`:
 GFA, bubble VCF, decomposed VCF, params, stats): round-trip, read recovery and mapping uniqueness.
-The variant-calling test and the variant-content summary below are **exploratory and not reported
-in the paper** (PI decision 2026-09-16: the descriptor validates reference utility, not downstream
-calling); their scripts and records stay as an audit trail.
+The three tests are reported in Technical Validation ("Pangenome graphs", restored 2026-10-07). The
+variant-content summary is reported in Data Records and ships in the deposit as
+`pangenome_graphs/variant_stats.tsv` (2026-10-07, PI email item 16). The variant-calling test is
+**exploratory and not reported in the paper** (PI decision 2026-09-16: the descriptor validates
+reference utility, not downstream calling); its scripts and records stay as an audit trail. Planned
+(after the representative rerun re-calls the VCFs): concordance of the released decomposed-VCF SNVs
+with assembly-to-assembly calls per member (minimap2 asm10 + paftools call, bcftools norm) on a subset.
 Other inputs: `results/pangenome/inputs/` (the PanSN member bundles the graphs were built from)
 and `results/drep/data_tables/Ndb.csv` (pairwise ANI).
-Outputs go to `results/validation/pangenome/`; heavy intermediates to `$WORK_DIR/<test>_work/`.
+Outputs go to `results/validation/pangenome/`; heavy intermediates to `$WORK_DIR/<test>_work/`. Tracked
+copies of the summary tables the paper cites (2026-10-07): `gfa_roundtrip_summary.md`,
+`read_recovery_results.tsv`, `mapping_uniqueness_results.tsv`.
 Run every command from the repo root.
 
 ## Round-trip check

@@ -1,0 +1,652 @@
+genome_id	reason	cluster
+C-10.1	held_out	SC_004
+C-10.2	held_out	SC_034
+C-10.5	held_out	SC_008
+C-12.2	held_out	SC_125
+C-2.2	held_out	SC_013
+C-20.3	held_out	SC_053
+C-21.3	held_out	SC_026
+C-23.10	held_out	SC_010
+C-24.2	held_out	SC_029
+C-26.2	held_out	SC_032
+C-28.6	held_out	SC_001
+C-29.8	held_out	SC_007
+C-30.2	held_out	SC_123
+C-9.4	held_out	SC_024
+D10_ont.2	held_out	SC_065
+D11_ont.9	held_out	SC_025
+D13_ont.22	held_out	SC_020
+D13_ont.23	held_out	SC_134
+D13_ont.6	held_out	SC_005
+D16_ont.17	held_out	SC_115
+D1_3.2	held_out	SC_166
+D1_6	held_out	SC_129
+D1_8	held_out	SC_054
+D21_ont.10	held_out	SC_106
+D21_ont.2	held_out	SC_046
+D23_ont.21	held_out	SC_049
+D3_ont.9	held_out	SC_104
+D8_pb.10	held_out	SC_051
+Hp-1.3	held_out	SC_019
+Hp-3.8	held_out	SC_139
+Hp-G.2	held_out	SC_088
+Ht-12.2	held_out	SC_058
+Ht-22.1	held_out	SC_023
+Ht-28.4	held_out	SC_155
+Ht-34.2	held_out	SC_031
+Ht-34.5	held_out	SC_136
+MO-1.16	held_out	SC_082
+MO-3.1	held_out	SC_059
+MO-4.4	held_out	SC_002
+MO-4.5	held_out	SC_050
+MO-5.6	held_out	SC_066
+MR59-25	held_out	SC_048
+MR59-28	held_out	SC_047
+MR59-3	held_out	SC_105
+MR59-50	held_out	SC_122
+MR59-92	held_out	SC_118
+NaB-1.4	held_out	SC_067
+S1_6	held_out	SC_094
+sample14.2	held_out	SC_103
+C-10	same_culture_other_cluster_kept_(holdout_C-10.1)	
+C-10	same_culture_other_cluster_kept_(holdout_C-10.5)	
+C-10	same_culture_other_cluster_kept_(holdout_C-10.2)	
+C-10.4	same_culture_other_cluster_kept_(holdout_C-10.1)	SC_123
+C-10.4	same_culture_other_cluster_kept_(holdout_C-10.5)	SC_123
+C-10.4	same_culture_other_cluster_kept_(holdout_C-10.2)	SC_123
+C-12	same_culture_other_cluster_kept_(holdout_C-12.2)	
+C-12.1	same_culture_other_cluster_kept_(holdout_C-12.2)	SC_034
+C-12.3	same_culture_other_cluster_kept_(holdout_C-12.2)	SC_008
+C-12.4	same_culture_other_cluster_kept_(holdout_C-12.2)	SC_002
+C-12.5	same_culture_other_cluster_kept_(holdout_C-12.2)	SC_123
+C-14	same_culture_other_cluster_kept_(holdout_D11_ont.9)	
+C-14.1	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_002
+C-14.3	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_034
+C-14.4	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_019
+C-2	same_culture_other_cluster_kept_(holdout_C-2.2)	
+C-2.1	same_culture_other_cluster_kept_(holdout_C-2.2)	SC_001
+C-2.3	same_culture_other_cluster_kept_(holdout_C-2.2)	SC_035
+C-2.4	same_culture_other_cluster_kept_(holdout_C-2.2)	SC_032
+C-20	same_culture_other_cluster_kept_(holdout_C-20.3)	
+C-20.1	same_culture_other_cluster_kept_(holdout_C-20.3)	SC_026
+C-20.4	same_culture_other_cluster_kept_(holdout_C-20.3)	SC_001
+C-20.6	same_culture_other_cluster_kept_(holdout_C-20.3)	SC_032
+C-21	same_culture_other_cluster_kept_(holdout_C-21.3)	
+C-21.1	same_culture_other_cluster_kept_(holdout_C-21.3)	SC_005
+C-21.4	same_culture_other_cluster_kept_(holdout_C-21.3)	SC_032
+C-23	same_culture_other_cluster_kept_(holdout_C-23.10)	
+C-23.1	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_011
+C-23.2	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_026
+C-23.3	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_001
+C-23.4	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_012
+C-23.6	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_006
+C-23.8	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_007
+C-23.9	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_013
+C-24	same_culture_other_cluster_kept_(holdout_C-24.2)	
+C-24.1	same_culture_other_cluster_kept_(holdout_C-24.2)	SC_008
+C-26	same_culture_other_cluster_kept_(holdout_C-26.2)	
+C-26.3	same_culture_other_cluster_kept_(holdout_C-26.2)	SC_026
+C-28	same_culture_other_cluster_kept_(holdout_C-28.6)	
+C-28	same_culture_other_cluster_kept_(holdout_D16_ont.17)	
+C-28.10	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_026
+C-28.10	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_026
+C-28.5	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_010
+C-28.5	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_010
+C-28.8	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_046
+C-28.8	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_046
+C-28.9	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_013
+C-28.9	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_013
+C-29	same_culture_other_cluster_kept_(holdout_C-29.8)	
+C-29.1	same_culture_other_cluster_kept_(holdout_C-29.8)	SC_011
+C-29.3	same_culture_other_cluster_kept_(holdout_C-29.8)	SC_025
+C-29.4	same_culture_other_cluster_kept_(holdout_C-29.8)	SC_012
+C-29.5	same_culture_other_cluster_kept_(holdout_C-29.8)	SC_026
+C-29.7	same_culture_other_cluster_kept_(holdout_C-29.8)	SC_001
+C-30	same_culture_other_cluster_kept_(holdout_C-30.2)	
+C-30.1	same_culture_other_cluster_kept_(holdout_C-30.2)	SC_008
+C-30.3	same_culture_other_cluster_kept_(holdout_C-30.2)	SC_001
+C-30.4	same_culture_other_cluster_kept_(holdout_C-30.2)	SC_009
+C-30.5	same_culture_other_cluster_kept_(holdout_C-30.2)	SC_026
+C-30.7	same_culture_other_cluster_kept_(holdout_C-30.2)	SC_014
+C-30.8	same_culture_other_cluster_kept_(holdout_C-30.2)	SC_015
+C-7	same_culture_other_cluster_kept_(holdout_D10_ont.2)	
+C-7.2	same_culture_other_cluster_kept_(holdout_D10_ont.2)	SC_051
+C-7.3	same_culture_other_cluster_kept_(holdout_D10_ont.2)	SC_032
+C-7.4	same_culture_other_cluster_kept_(holdout_D10_ont.2)	SC_001
+C-9	same_culture_other_cluster_kept_(holdout_D13_ont.6)	
+C-9	same_culture_other_cluster_kept_(holdout_D13_ont.22)	
+C-9	same_culture_other_cluster_kept_(holdout_C-9.4)	
+C-9	same_culture_other_cluster_kept_(holdout_D13_ont.23)	
+C-9.2	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_004
+C-9.2	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_004
+C-9.2	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_004
+C-9.2	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_004
+CO-5	same_culture_other_cluster_kept_(holdout_D23_ont.21)	
+CO-5.1	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_123
+D10	same_culture_other_cluster_kept_(holdout_D10_ont.2)	
+D10_ont.1	same_culture_other_cluster_kept_(holdout_D10_ont.2)	SC_054
+D11	same_culture_other_cluster_kept_(holdout_D11_ont.9)	
+D11_ont.1	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_046
+D11_ont.12	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_115
+D11_ont.14	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_002
+D11_ont.15	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_016
+D11_ont.16	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_051
+D11_ont.18	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_054
+D11_ont.19	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_023
+D11_ont.22	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_017
+D11_ont.24	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_031
+D11_ont.25	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_020
+D11_ont.26	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_019
+D11_ont.27	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_106
+D11_ont.3	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_032
+D11_ont.5	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_018
+D11_ont.7	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_034
+D11_pb	same_culture_other_cluster_kept_(holdout_D11_ont.9)	
+D11_pb.1	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_032
+D11_pb.10	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_034
+D11_pb.2	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_002
+D11_pb.3	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_046
+D11_pb.4	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_017
+D11_pb.7	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_018
+D11_pb.8	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_019
+D11_pb.9	same_culture_other_cluster_kept_(holdout_D11_ont.9)	SC_020
+D13	same_culture_other_cluster_kept_(holdout_D13_ont.6)	
+D13	same_culture_other_cluster_kept_(holdout_D13_ont.22)	
+D13	same_culture_other_cluster_kept_(holdout_C-9.4)	
+D13	same_culture_other_cluster_kept_(holdout_D13_ont.23)	
+D13_ont.1	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_106
+D13_ont.1	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_106
+D13_ont.1	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_106
+D13_ont.1	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_106
+D13_ont.10	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_054
+D13_ont.10	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_054
+D13_ont.10	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_054
+D13_ont.10	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_054
+D13_ont.13	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_031
+D13_ont.13	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_031
+D13_ont.13	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_031
+D13_ont.13	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_031
+D13_ont.15	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_021
+D13_ont.15	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_021
+D13_ont.15	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_021
+D13_ont.15	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_021
+D13_ont.16	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_115
+D13_ont.16	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_115
+D13_ont.16	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_115
+D13_ont.16	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_115
+D13_ont.17	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_022
+D13_ont.17	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_022
+D13_ont.17	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_022
+D13_ont.17	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_022
+D13_ont.19	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_010
+D13_ont.19	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_010
+D13_ont.19	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_010
+D13_ont.19	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_010
+D13_ont.27	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_032
+D13_ont.27	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_032
+D13_ont.27	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_032
+D13_ont.27	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_032
+D13_ont.29	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_023
+D13_ont.29	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_023
+D13_ont.29	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_023
+D13_ont.29	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_023
+D13_ont.3	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_034
+D13_ont.3	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_034
+D13_ont.3	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_034
+D13_ont.3	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_034
+D13_ont.30	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_007
+D13_ont.30	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_007
+D13_ont.30	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_007
+D13_ont.30	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_007
+D13_ont.31	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_024
+D13_ont.31	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_024
+D13_ont.31	duplicate_of_holdout_C-9.4	SC_024
+D13_ont.31	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_024
+D13_ont.4	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_026
+D13_ont.4	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_026
+D13_ont.4	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_026
+D13_ont.4	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_026
+D13_ont.5	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_051
+D13_ont.5	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_051
+D13_ont.5	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_051
+D13_ont.5	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_051
+D13_ont.7	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_046
+D13_ont.7	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_046
+D13_ont.7	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_046
+D13_ont.7	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_046
+D13_pb	same_culture_other_cluster_kept_(holdout_D13_ont.6)	
+D13_pb	same_culture_other_cluster_kept_(holdout_D13_ont.22)	
+D13_pb	same_culture_other_cluster_kept_(holdout_C-9.4)	
+D13_pb	same_culture_other_cluster_kept_(holdout_D13_ont.23)	
+D13_pb.10	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_024
+D13_pb.10	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_024
+D13_pb.10	duplicate_of_holdout_C-9.4	SC_024
+D13_pb.10	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_024
+D13_pb.11	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_032
+D13_pb.11	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_032
+D13_pb.11	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_032
+D13_pb.11	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_032
+D13_pb.3	duplicate_of_holdout_D13_ont.6	SC_005
+D13_pb.3	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_005
+D13_pb.3	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_005
+D13_pb.3	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_005
+D13_pb.4	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_051
+D13_pb.4	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_051
+D13_pb.4	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_051
+D13_pb.4	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_051
+D13_pb.6	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_134
+D13_pb.6	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_134
+D13_pb.6	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_134
+D13_pb.6	duplicate_of_holdout_D13_ont.23	SC_134
+D13_pb.9	same_culture_other_cluster_kept_(holdout_D13_ont.6)	SC_007
+D13_pb.9	same_culture_other_cluster_kept_(holdout_D13_ont.22)	SC_007
+D13_pb.9	same_culture_other_cluster_kept_(holdout_C-9.4)	SC_007
+D13_pb.9	same_culture_other_cluster_kept_(holdout_D13_ont.23)	SC_007
+D14	same_culture_other_cluster_kept_(holdout_C-23.10)	
+D14_ont.2	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_020
+D14_ont.5	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_025
+D14_ont.7	same_culture_other_cluster_kept_(holdout_C-23.10)	SC_050
+D15	same_culture_other_cluster_kept_(holdout_C-10.1)	
+D15	same_culture_other_cluster_kept_(holdout_C-10.5)	
+D15	same_culture_other_cluster_kept_(holdout_C-10.2)	
+D15_ont.3	same_culture_other_cluster_kept_(holdout_C-10.1)	SC_054
+D15_ont.3	same_culture_other_cluster_kept_(holdout_C-10.5)	SC_054
+D15_ont.3	same_culture_other_cluster_kept_(holdout_C-10.2)	SC_054
+D15_ont.6	same_culture_other_cluster_kept_(holdout_C-10.1)	SC_010
+D15_ont.6	same_culture_other_cluster_kept_(holdout_C-10.5)	SC_010
+D15_ont.6	same_culture_other_cluster_kept_(holdout_C-10.2)	SC_010
+D16	same_culture_other_cluster_kept_(holdout_C-28.6)	
+D16	same_culture_other_cluster_kept_(holdout_D16_ont.17)	
+D16_ont.1	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_030
+D16_ont.1	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_030
+D16_ont.14	duplicate_of_holdout_C-28.6	SC_001
+D16_ont.14	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_001
+D16_ont.18	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_013
+D16_ont.18	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_013
+D16_ont.19	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_031
+D16_ont.19	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_031
+D16_ont.2	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_026
+D16_ont.2	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_026
+D16_ont.22	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_023
+D16_ont.22	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_023
+D16_ont.23	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_027
+D16_ont.23	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_027
+D16_ont.24	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_028
+D16_ont.24	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_028
+D16_ont.3	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_005
+D16_ont.3	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_005
+D16_ont.30	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_034
+D16_ont.30	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_034
+D16_ont.31	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_051
+D16_ont.31	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_051
+D16_ont.4	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_106
+D16_ont.4	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_106
+D16_ont.5	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_046
+D16_ont.5	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_046
+D16_ont.6	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_054
+D16_ont.6	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_054
+D16_ont.7	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_032
+D16_ont.7	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_032
+D16_ont.8	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_029
+D16_ont.8	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_029
+D16_pb	same_culture_other_cluster_kept_(holdout_C-28.6)	
+D16_pb	same_culture_other_cluster_kept_(holdout_D16_ont.17)	
+D16_pb.10	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_026
+D16_pb.10	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_026
+D16_pb.11	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_026
+D16_pb.11	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_026
+D16_pb.14	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_027
+D16_pb.14	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_027
+D16_pb.15	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_005
+D16_pb.15	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_005
+D16_pb.2	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_013
+D16_pb.2	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_013
+D16_pb.20	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_030
+D16_pb.20	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_030
+D16_pb.22	duplicate_of_holdout_C-28.6	SC_001
+D16_pb.22	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_001
+D16_pb.3	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_046
+D16_pb.3	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_046
+D16_pb.4	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_054
+D16_pb.4	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_054
+D16_pb.5	same_culture_other_cluster_kept_(holdout_C-28.6)	SC_029
+D16_pb.5	same_culture_other_cluster_kept_(holdout_D16_ont.17)	SC_029
+D1_3	same_culture_other_cluster_kept_(holdout_D1_3.2)	
+D21	same_culture_other_cluster_kept_(holdout_D21_ont.2)	
+D21	same_culture_other_cluster_kept_(holdout_D21_ont.10)	
+D21_ont.12	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_115
+D21_ont.12	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_115
+D21_ont.13	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_034
+D21_ont.13	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_034
+D21_ont.17	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_032
+D21_ont.17	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_032
+D21_ont.3	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_051
+D21_ont.3	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_051
+D21_ont.6	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_031
+D21_ont.6	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_031
+D21_ont.8	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_023
+D21_ont.8	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_023
+D21_pb	same_culture_other_cluster_kept_(holdout_D21_ont.2)	
+D21_pb	same_culture_other_cluster_kept_(holdout_D21_ont.10)	
+D21_pb.1	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_031
+D21_pb.1	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_031
+D21_pb.2	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_115
+D21_pb.2	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_115
+D21_pb.3	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_023
+D21_pb.3	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_023
+D23	same_culture_other_cluster_kept_(holdout_D23_ont.21)	
+D23_ont.1	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_051
+D23_ont.10	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_019
+D23_ont.19	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_046
+D23_ont.2	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_032
+D23_ont.24	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_059
+D23_ont.25	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_106
+D23_ont.29	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_033
+D23_ont.3	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_067
+D23_ont.31	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_125
+D23_ont.33	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_023
+D23_ont.37	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_123
+D23_ont.39	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_020
+D23_ont.4	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_115
+D23_ont.40	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_066
+D23_ont.41	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_031
+D23_ont.42	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_054
+D23_ont.46	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_025
+D23_ont.7	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_034
+D23_pb	same_culture_other_cluster_kept_(holdout_D23_ont.21)	
+D23_pb.1	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_020
+D23_pb.2	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_051
+D23_pb.3	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_066
+D23_pb.4	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_032
+D23_pb.7	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_125
+D23_pb.8	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_123
+D23_pb.9	same_culture_other_cluster_kept_(holdout_D23_ont.21)	SC_067
+D25	same_culture_other_cluster_kept_(holdout_C-2.2)	
+D25_ont.11	same_culture_other_cluster_kept_(holdout_C-2.2)	SC_001
+D25_ont.12	same_culture_other_cluster_kept_(holdout_C-2.2)	SC_054
+D25_ont.9	same_culture_other_cluster_kept_(holdout_C-2.2)	SC_035
+D3	same_culture_other_cluster_kept_(holdout_D3_ont.9)	
+D30	same_culture_other_cluster_kept_(holdout_NaB-1.4)	
+D30_ont.1	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_036
+D30_ont.10	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_037
+D30_ont.11	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_038
+D30_ont.15	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_039
+D30_ont.16	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_040
+D30_ont.17	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_031
+D30_ont.2	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_025
+D30_ont.20	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_053
+D30_ont.21	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_032
+D30_ont.22	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_041
+D30_ont.24	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_065
+D30_ont.26	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_155
+D30_ont.27	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_042
+D30_ont.28	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_019
+D30_ont.3	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_059
+D30_ont.4	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_043
+D30_ont.7	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_044
+D3_ont.1	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_054
+D3_ont.11	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_034
+D3_ont.13	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_045
+D3_ont.15	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_049
+D3_ont.16	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_031
+D3_ont.17	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_115
+D3_ont.18	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_032
+D3_ont.2	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_046
+D3_ont.21	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_023
+D3_ont.22	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_106
+D3_ont.27	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_047
+D3_ont.3	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_048
+D3_ont.5	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_051
+D3_pb	same_culture_other_cluster_kept_(holdout_D3_ont.9)	
+D3_pb.1	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_047
+D3_pb.2	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_106
+D3_pb.3	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_054
+D3_pb.4	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_048
+D3_pb.5	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_031
+D3_pb.6	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_045
+D3_pb.7	same_culture_other_cluster_kept_(holdout_D3_ont.9)	SC_049
+D3_pb.8	duplicate_of_holdout_D3_ont.9	SC_104
+D8	same_culture_other_cluster_kept_(holdout_D8_pb.10)	
+D8	same_culture_other_cluster_kept_(holdout_MO-1.16)	
+D8_pb	same_culture_other_cluster_kept_(holdout_D8_pb.10)	
+D8_pb	same_culture_other_cluster_kept_(holdout_MO-1.16)	
+D8_pb.2	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_050
+D8_pb.2	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_050
+D8_pb.3	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_032
+D8_pb.3	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_032
+D8_pb.4	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_065
+D8_pb.4	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_065
+D8_pb.5	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_059
+D8_pb.5	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_059
+Hp-1	same_culture_other_cluster_kept_(holdout_Hp-1.3)	
+Hp-1.4	same_culture_other_cluster_kept_(holdout_Hp-1.3)	SC_054
+Hp-3	same_culture_other_cluster_kept_(holdout_Hp-3.8)	
+Hp-3.3	same_culture_other_cluster_kept_(holdout_Hp-3.8)	SC_136
+Hp-3.4	same_culture_other_cluster_kept_(holdout_Hp-3.8)	SC_063
+Hp-3.6	same_culture_other_cluster_kept_(holdout_Hp-3.8)	SC_054
+Hp-3.7	same_culture_other_cluster_kept_(holdout_Hp-3.8)	SC_059
+Hp-G	same_culture_other_cluster_kept_(holdout_Hp-G.2)	
+Hp-G.11	same_culture_other_cluster_kept_(holdout_Hp-G.2)	SC_054
+Hp-G.12	same_culture_other_cluster_kept_(holdout_Hp-G.2)	SC_059
+Hp-G.4	same_culture_other_cluster_kept_(holdout_Hp-G.2)	SC_056
+Hp-G.9	same_culture_other_cluster_kept_(holdout_Hp-G.2)	SC_057
+Ht-12	same_culture_other_cluster_kept_(holdout_Ht-12.2)	
+Ht-22	same_culture_other_cluster_kept_(holdout_Ht-22.1)	
+Ht-28	same_culture_other_cluster_kept_(holdout_Ht-28.4)	
+Ht-28.7	same_culture_other_cluster_kept_(holdout_Ht-28.4)	SC_061
+Ht-29	same_culture_other_cluster_kept_(holdout_D3_ont.9)	
+Ht-31	same_culture_other_cluster_kept_(holdout_D21_ont.2)	
+Ht-31	same_culture_other_cluster_kept_(holdout_D21_ont.10)	
+Ht-31.1	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_031
+Ht-31.1	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_031
+Ht-31.2	same_culture_other_cluster_kept_(holdout_D21_ont.2)	SC_115
+Ht-31.2	same_culture_other_cluster_kept_(holdout_D21_ont.10)	SC_115
+Ht-34	same_culture_other_cluster_kept_(holdout_Ht-34.2)	
+Ht-34	same_culture_other_cluster_kept_(holdout_Ht-34.5)	
+Ht-34.3	same_culture_other_cluster_kept_(holdout_Ht-34.2)	SC_166
+Ht-34.3	same_culture_other_cluster_kept_(holdout_Ht-34.5)	SC_166
+MO-1	same_culture_other_cluster_kept_(holdout_D8_pb.10)	
+MO-1	same_culture_other_cluster_kept_(holdout_MO-1.16)	
+MO-1.1	duplicate_of_holdout_D8_pb.10	SC_051
+MO-1.1	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_051
+MO-1.14	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_053
+MO-1.14	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_053
+MO-1.15	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_064
+MO-1.15	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_064
+MO-1.17	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_059
+MO-1.17	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_059
+MO-1.2	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_065
+MO-1.2	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_065
+MO-1.20	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_066
+MO-1.20	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_066
+MO-1.21	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_067
+MO-1.21	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_067
+MO-1.3	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_068
+MO-1.3	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_068
+MO-1.4	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_050
+MO-1.4	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_050
+MO-1.6	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_069
+MO-1.6	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_069
+MO-1.7	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_032
+MO-1.7	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_032
+MO-1.8	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_070
+MO-1.8	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_070
+MO-1.9	same_culture_other_cluster_kept_(holdout_D8_pb.10)	SC_026
+MO-1.9	same_culture_other_cluster_kept_(holdout_MO-1.16)	SC_026
+MO-3	same_culture_other_cluster_kept_(holdout_MO-3.1)	
+MO-3.2	same_culture_other_cluster_kept_(holdout_MO-3.1)	SC_067
+MO-3.5	same_culture_other_cluster_kept_(holdout_MO-3.1)	SC_082
+MO-3.7	same_culture_other_cluster_kept_(holdout_MO-3.1)	SC_139
+MO-3.9	same_culture_other_cluster_kept_(holdout_MO-3.1)	SC_051
+MO-4	same_culture_other_cluster_kept_(holdout_MO-4.4)	
+MO-4	same_culture_other_cluster_kept_(holdout_MO-4.5)	
+MO-4.1	same_culture_other_cluster_kept_(holdout_MO-4.4)	SC_059
+MO-4.1	same_culture_other_cluster_kept_(holdout_MO-4.5)	SC_059
+MO-4.3	same_culture_other_cluster_kept_(holdout_MO-4.4)	SC_125
+MO-4.3	same_culture_other_cluster_kept_(holdout_MO-4.5)	SC_125
+MO-5	same_culture_other_cluster_kept_(holdout_MO-5.6)	
+MO-5.1	same_culture_other_cluster_kept_(holdout_MO-5.6)	SC_123
+MO-5.2	same_culture_other_cluster_kept_(holdout_MO-5.6)	SC_125
+MO-5.3	same_culture_other_cluster_kept_(holdout_MO-5.6)	SC_067
+MO-5.4	same_culture_other_cluster_kept_(holdout_MO-5.6)	SC_059
+NaB-1	same_culture_other_cluster_kept_(holdout_NaB-1.4)	
+NaB-1.2	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_050
+NaB-1.3	same_culture_other_cluster_kept_(holdout_NaB-1.4)	SC_155
+sample14	same_culture_other_cluster_kept_(holdout_sample14.2)	
+sample14.1	same_culture_other_cluster_kept_(holdout_sample14.2)	SC_166
+C-1.3	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-10.4	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+C-11.1	identical_strain_of_holdout_C-12.2_ANI99.98	SC_125
+C-11.2	identical_strain_of_holdout_C-10.1_ANI100.00	SC_004
+C-12.1	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+C-12.4	identical_strain_of_holdout_MO-4.4_ANI100.00	SC_002
+C-12.5	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+C-13.2	identical_strain_of_holdout_C-29.8_ANI99.93	SC_007
+C-14.3	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+C-15.7	identical_strain_of_holdout_C-10.1_ANI100.00	SC_004
+C-16.6	identical_strain_of_holdout_D13_ont.22_ANI99.94	SC_020
+C-16.9	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+C-17.1	identical_strain_of_holdout_C-10.1_ANI100.00	SC_004
+C-18.1	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+C-18.2	identical_strain_of_holdout_D13_ont.22_ANI99.91	SC_020
+C-2.1	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-20.4	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-21.1	identical_strain_of_holdout_D13_ont.6_ANI100.00	SC_005
+C-22.3	identical_strain_of_holdout_MO-3.1_ANI99.95	SC_059
+C-23.3	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-23.8	identical_strain_of_holdout_C-29.8_ANI99.93	SC_007
+C-23.9	identical_strain_of_holdout_C-2.2_ANI100.00	SC_013
+C-24.1	identical_strain_of_holdout_C-10.5_ANI99.90	SC_008
+C-25.9	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-27.1	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-27.12	identical_strain_of_holdout_C-23.10_ANI99.93	SC_010
+C-27.13	identical_strain_of_holdout_C-2.2_ANI100.00	SC_013
+C-27.9	identical_strain_of_holdout_C-29.8_ANI99.92	SC_007
+C-28.5	identical_strain_of_holdout_C-23.10_ANI99.92	SC_010
+C-28.8	identical_strain_of_holdout_D21_ont.2_ANI99.97	SC_046
+C-28.9	identical_strain_of_holdout_C-2.2_ANI100.00	SC_013
+C-29.7	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+C-30.1	identical_strain_of_holdout_C-10.5_ANI99.90	SC_008
+C-4.2	identical_strain_of_holdout_C-12.2_ANI99.98	SC_125
+C-6.4	identical_strain_of_holdout_C-10.1_ANI100.00	SC_004
+C-6.5	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+C-7.2	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+C-7.4	identical_strain_of_holdout_C-28.6_ANI99.91	SC_001
+C-9.2	identical_strain_of_holdout_C-10.1_ANI100.00	SC_004
+CO-4.2	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+CO-7	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+D11_ont.1	identical_strain_of_holdout_D21_ont.2_ANI99.97	SC_046
+D11_ont.16	identical_strain_of_holdout_D8_pb.10_ANI99.91	SC_051
+D11_ont.25	identical_strain_of_holdout_D13_ont.22_ANI99.94	SC_020
+D11_ont.27	identical_strain_of_holdout_D21_ont.10_ANI99.99	SC_106
+D11_ont.7	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D11_pb.10	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D11_pb.3	identical_strain_of_holdout_D21_ont.2_ANI99.98	SC_046
+D11_pb.9	identical_strain_of_holdout_D13_ont.22_ANI99.94	SC_020
+D13_ont.1	identical_strain_of_holdout_D21_ont.10_ANI100.00	SC_106
+D13_ont.19	identical_strain_of_holdout_C-23.10_ANI99.92	SC_010
+D13_ont.3	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D13_ont.30	identical_strain_of_holdout_C-29.8_ANI99.93	SC_007
+D13_ont.5	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+D13_ont.7	identical_strain_of_holdout_D21_ont.2_ANI99.91	SC_046
+D13_pb.4	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+D14_ont.2	identical_strain_of_holdout_D13_ont.22_ANI99.94	SC_020
+D15_ont.6	identical_strain_of_holdout_C-23.10_ANI99.92	SC_010
+D16_ont.18	identical_strain_of_holdout_C-2.2_ANI100.00	SC_013
+D16_ont.3	identical_strain_of_holdout_D13_ont.6_ANI100.00	SC_005
+D16_ont.30	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D16_ont.31	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+D16_ont.4	identical_strain_of_holdout_D21_ont.10_ANI100.00	SC_106
+D16_ont.5	identical_strain_of_holdout_D21_ont.2_ANI99.92	SC_046
+D16_pb.15	identical_strain_of_holdout_D13_ont.6_ANI100.00	SC_005
+D16_pb.2	identical_strain_of_holdout_C-2.2_ANI100.00	SC_013
+D16_pb.3	identical_strain_of_holdout_D21_ont.2_ANI99.97	SC_046
+D21_ont.13	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D21_ont.3	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+D23_ont.1	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+D23_ont.19	identical_strain_of_holdout_D21_ont.2_ANI99.92	SC_046
+D23_ont.25	identical_strain_of_holdout_D21_ont.10_ANI100.00	SC_106
+D23_ont.3	identical_strain_of_holdout_NaB-1.4_ANI99.96	SC_067
+D23_ont.31	identical_strain_of_holdout_C-12.2_ANI99.98	SC_125
+D23_ont.37	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+D23_ont.39	identical_strain_of_holdout_D13_ont.22_ANI99.94	SC_020
+D23_ont.7	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D23_pb.1	identical_strain_of_holdout_D13_ont.22_ANI99.94	SC_020
+D23_pb.2	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+D23_pb.7	identical_strain_of_holdout_C-12.2_ANI99.98	SC_125
+D23_pb.8	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+D23_pb.9	identical_strain_of_holdout_NaB-1.4_ANI99.96	SC_067
+D25_ont.11	identical_strain_of_holdout_C-28.6_ANI99.92	SC_001
+D3_ont.11	identical_strain_of_holdout_C-10.2_ANI100.00	SC_034
+D3_ont.2	identical_strain_of_holdout_D21_ont.2_ANI99.95	SC_046
+D3_ont.22	identical_strain_of_holdout_D21_ont.10_ANI100.00	SC_106
+D3_ont.5	identical_strain_of_holdout_D8_pb.10_ANI99.91	SC_051
+D3_pb.2	identical_strain_of_holdout_D21_ont.10_ANI100.00	SC_106
+D8_pb.2	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+D8_pb.5	identical_strain_of_holdout_MO-3.1_ANI99.95	SC_059
+D9_pb.1	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+Hp-4.15	identical_strain_of_holdout_Ht-34.5_ANI99.99	SC_136
+Hp-8.1	identical_strain_of_holdout_D21_ont.10_ANI99.99	SC_106
+Ht-10.2	identical_strain_of_holdout_Ht-34.5_ANI99.98	SC_136
+Ht-16.10	identical_strain_of_holdout_Ht-28.4_ANI100.00	SC_155
+Ht-20.1	identical_strain_of_holdout_Ht-28.4_ANI100.00	SC_155
+Ht-21.3	identical_strain_of_holdout_Ht-28.4_ANI100.00	SC_155
+Ht-32.3	identical_strain_of_holdout_Ht-28.4_ANI100.00	SC_155
+Ht-33.1	identical_strain_of_holdout_Ht-28.4_ANI100.00	SC_155
+Ht-35	identical_strain_of_holdout_D21_ont.10_ANI99.99	SC_106
+Ht-4.3	identical_strain_of_holdout_Ht-12.2_ANI99.98	SC_058
+MO-1.17	identical_strain_of_holdout_MO-3.1_ANI99.91	SC_059
+MO-1.21	identical_strain_of_holdout_NaB-1.4_ANI99.96	SC_067
+MO-1.4	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+MO-2.2	identical_strain_of_holdout_MO-1.16_ANI99.93	SC_082
+MO-2.8	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+MO-2.9	identical_strain_of_holdout_NaB-1.4_ANI99.93	SC_067
+MO-3.5	identical_strain_of_holdout_MO-1.16_ANI99.93	SC_082
+MO-3.9	identical_strain_of_holdout_D8_pb.10_ANI99.92	SC_051
+MO-5.1	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+MO-5.2	identical_strain_of_holdout_C-12.2_ANI99.98	SC_125
+MO-5.3	identical_strain_of_holdout_NaB-1.4_ANI99.96	SC_067
+MO-8.5	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+MO-P-1.3	identical_strain_of_holdout_MO-3.1_ANI99.95	SC_059
+MO-P-2.4	identical_strain_of_holdout_MO-1.16_ANI99.92	SC_082
+MO-P-3.3	identical_strain_of_holdout_MO-1.16_ANI99.93	SC_082
+MO-P-4.1	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+MO-P-4.6	identical_strain_of_holdout_MO-4.4_ANI100.00	SC_002
+MO-P-5.1	identical_strain_of_holdout_NaB-1.4_ANI99.93	SC_067
+MO-P-5.3	identical_strain_of_holdout_C-12.2_ANI99.98	SC_125
+MO-P-6.3	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+MO-P-7.2	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+MO-P-8.1	identical_strain_of_holdout_MO-3.1_ANI99.95	SC_059
+MR59-109.9	identical_strain_of_holdout_MR59-3_ANI99.97	SC_105
+MR59-27	identical_strain_of_holdout_MR59-25_ANI100.00	SC_048
+MR59-4	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+MR59-53	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+MR59-57	identical_strain_of_holdout_MR59-3_ANI99.99	SC_105
+MR59-60	identical_strain_of_holdout_MR59-3_ANI99.99	SC_105
+MR59-70.2	identical_strain_of_holdout_MR59-50_ANI100.00	SC_122
+MR59-74	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+MR59-75.1	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+MR59-79	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+MR59-90	identical_strain_of_holdout_MR59-50_ANI100.00	SC_122
+MR59-93	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+MR59-96	identical_strain_of_holdout_MR59-3_ANI99.98	SC_105
+MR59-98	identical_strain_of_holdout_MR59-50_ANI100.00	SC_122
+MR60-1.1	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+MR60-12	identical_strain_of_holdout_Ht-28.4_ANI100.00	SC_155
+MR60-2	identical_strain_of_holdout_D13_ont.23_ANI99.99	SC_134
+MR60-28	identical_strain_of_holdout_D13_ont.23_ANI99.99	SC_134
+MR60-30	identical_strain_of_holdout_MO-1.16_ANI99.93	SC_082
+NaB-1.2	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-2.3	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-6.4	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-6.6	identical_strain_of_holdout_NaB-1.4_ANI99.93	SC_067
+NaB-7.2	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-P-1.3	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-P-1.5	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+NaB-P-2	identical_strain_of_holdout_C-30.2_ANI99.93	SC_123
+NaB-P-4.1	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-P-5.3	identical_strain_of_holdout_C-30.2_ANI99.91	SC_123
+NaB-P-6.1	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+NaB-P-7.3	identical_strain_of_holdout_MO-4.5_ANI99.90	SC_050
+sample11	identical_strain_of_holdout_D3_ont.9_ANI100.00	SC_104
+sample12	identical_strain_of_holdout_MR59-3_ANI99.99	SC_105

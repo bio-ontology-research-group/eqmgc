@@ -7,7 +7,7 @@ Data Records section and is self-contained: every file Zenodo needs is present
 at a real path inside ``deposit/``.
 
 Steps performed:
-  1. Build the four tabular records by joining the raw repository tables:
+  1. Build the tabular records (genomes, sites and environmental samples, cultures, clusters, libraries, contigs) by joining the raw repository tables:
        genomes.tsv, sites_environments.tsv, cultures.tsv, drep_clusters.tsv
   2. Copy the knowledge-graph artefacts into ``deposit/knowledge_graph/``
        (TBox + 5 ABox Turtle modules + ShEx shapes + IRI registry + schema PDF)
@@ -249,9 +249,37 @@ GENOME_COLS = [
     "n_contigs", "n_circular_contigs", "topology", "circular_fraction",
     "fulllength_protein_fraction",
     "gunc_clade_separation_score", "gunc_pass",
-    "gtdb_taxonomy", "drep_species_cluster", "is_representative",
+    "gtdb_taxonomy", "drep_species_cluster", "is_representative", "same_culture_redundant_with",
     "ena_biosample_accession", "ena_run_accession", "ena_assembly_accession",
 ]
+
+
+PILOT_GENOME_RE = re.compile(r"^D\d+_(ont|pb)\.")
+
+
+def flag_same_culture_redundancy(rows: list[dict]) -> int:
+    """Genomes of the same culture that fall in the same dRep species cluster are independent assemblies of
+    one organism (the pilot enrichment cultures were assembled from two or three sequencing runs). All are
+    kept; every additional genome names the retained genome of its group in `same_culture_redundant_with`.
+    Retained genome: the cluster representative, else a main-stage assembly over a pilot one, else higher
+    CheckM2 completeness, then lower contamination, then genome_id. Returns the number of flagged genomes."""
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for r in rows:
+        r["same_culture_redundant_with"] = ""
+        groups.setdefault((r["drep_species_cluster"], r["source_culture"]), []).append(r)
+    n = 0
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        members.sort(key=lambda r: (r["is_representative"] != "true",
+                                    bool(PILOT_GENOME_RE.match(r["genome_id"])),
+                                    -float(r["checkm2_completeness"]),
+                                    float(r["checkm2_contamination"]),
+                                    r["genome_id"]))
+        for r in members[1:]:
+            r["same_culture_redundant_with"] = members[0]["genome_id"]
+            n += 1
+    return n
 
 
 def build_genomes_tsv() -> list[dict]:
@@ -315,6 +343,8 @@ def build_genomes_tsv() -> list[dict]:
         })
         out.append(row)
 
+    n_redundant = flag_same_culture_redundancy(out)
+    print(f"        same-culture redundancy: {n_redundant} genomes flagged")
     write_tsv(DEPOSIT_DIR / "genomes.tsv", out, GENOME_COLS)
     print(f"        parent_environmental_sample resolved for {n_env_resolved}/{len(out)} genomes")
     return out
@@ -637,6 +667,10 @@ def stage_pangenome_graphs() -> dict:
 
     for name in ("cluster_index.tsv", "graph_stats.tsv"):
         shutil.copy2(src_root / name, dst_root / name)
+    variant_stats = REPO_ROOT / "results" / "validation" / "pangenome" / "variant_content_cluster_stats.tsv"
+    if not variant_stats.exists():
+        raise FileNotFoundError(f"missing {variant_stats}; run validation/pangenome/01_variant_stats.py")
+    shutil.copy2(variant_stats, dst_root / "variant_stats.tsv")
     index = read_tsv(dst_root / "cluster_index.tsv", strip_cr=False)
     stats = read_tsv(dst_root / "graph_stats.tsv", strip_cr=False)
     clusters = [r["cluster_id"] for r in index]
@@ -757,6 +791,7 @@ DICTIONARY = [
     ("genomes.tsv", "gtdb_taxonomy", "string", "GTDB-Tk v2.6.1 lineage against GTDB release 226 (d__;p__;c__;o__;f__;g__;s__)"),
     ("genomes.tsv", "drep_species_cluster", "string", "dRep v3.6.2 95% ANI species cluster (SC_001 to SC_171; join key into drep_clusters.tsv cluster_id)"),
     ("genomes.tsv", "is_representative", "true/false", "Genome is the dRep representative of its species cluster"),
+    ("genomes.tsv", "same_culture_redundant_with", "string", "Empty for most genomes; for a genome whose culture contributed another genome to the same species cluster (pilot enrichment cultures assembled from two or three sequencing runs), the genome_id of the retained genome of that group (cluster representative, else main-stage assembly, else higher CheckM2 completeness, then lower contamination); all such genomes are kept in the catalogue"),
     ("genomes.tsv", "ena_biosample_accession", "string", "ENA BioSample of the sequenced culture (ERS)"),
     ("genomes.tsv", "ena_run_accession", "string", "ENA sequencing run (ERR)"),
     ("genomes.tsv", "ena_assembly_accession", "string", "ENA accession of the deposited sequence: GCA genome accession for single-organism assemblies, ERZ analysis accession for bins"),
@@ -825,6 +860,19 @@ DICTIONARY = [
     ("pangenome_graphs/graph_stats.tsv", "n_paths", "integer", "GFA paths (one per input contig)"),
     ("pangenome_graphs/graph_stats.tsv", "total_sequence_bp", "integer", "Total segment sequence length (bp)"),
     ("pangenome_graphs/graph_stats.tsv", "max_segment_bp", "integer", "Longest segment (bp)"),
+    ("pangenome_graphs/variant_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
+    ("pangenome_graphs/variant_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
+    ("pangenome_graphs/variant_stats.tsv", "rep_length_bp", "integer", "Length of the cluster representative genome (bp), the VCF reference"),
+    ("pangenome_graphs/variant_stats.tsv", "graph_seq_bp", "integer", "Total segment sequence length of the graph (bp)"),
+    ("pangenome_graphs/variant_stats.tsv", "accessory_frac", "float", "Graph sequence content beyond the representative length, as a fraction of graph content"),
+    ("pangenome_graphs/variant_stats.tsv", "snps", "integer", "SNPs in the decomposed VCF"),
+    ("pangenome_graphs/variant_stats.tsv", "indels", "integer", "Non-SNP variants shorter than 50 bp in the decomposed VCF"),
+    ("pangenome_graphs/variant_stats.tsv", "svs", "integer", "Alleles of at least 50 bp in the bubble VCF, nested bubbles included"),
+    ("pangenome_graphs/variant_stats.tsv", "sv_bp_total", "integer", "Summed length of those alleles (bp)"),
+    ("pangenome_graphs/variant_stats.tsv", "sv_max_bp", "integer", "Longest such allele (bp)"),
+    ("pangenome_graphs/variant_stats.tsv", "svs_top", "integer", "Top-level (INFO/LV = 0) alleles of at least 50 bp in the bubble VCF"),
+    ("pangenome_graphs/variant_stats.tsv", "svs_top_le1mb", "integer", "Top-level alleles between 50 bp and 1 Mb"),
+    ("pangenome_graphs/variant_stats.tsv", "svs_top_gt1mb", "integer", "Top-level alleles longer than 1 Mb"),
     ("kraken2_reference/genome_taxid_map.tsv", "genome", "string", "dRep representative genome (genomes.tsv genome_id)"),
     ("kraken2_reference/genome_taxid_map.tsv", "taxid", "integer", "Taxonomy identifier assigned in the augmented GTDB taxonomy dump"),
     ("kraken2_reference/genome_taxid_map.tsv", "species_name", "string", "GTDB species name, or the placeholder species name minted for a novel species"),
@@ -927,8 +975,12 @@ cultivation track, source culture, parent environmental sample, MIMAG tier,
 CheckM2 v1.0.2 completeness and contamination, BUSCO v5.8.3 completeness and
 duplication, rRNA genes (barrnap v0.9), tRNA gene count and the number of
 standard amino acids with a tRNA (tRNAscan-SE v2.0.12), GTDB-Tk v2.6.1 lineage
-(GTDB release 226), dRep v3.6.2 species cluster and representative flag, and the
-ENA BioSample, run and assembly accessions.
+(GTDB release 226), dRep v3.6.2 species cluster and representative flag, the
+same-culture redundancy flag (genomes of one culture in one cluster are
+independent assemblies of the same organism; the additional ones name the
+retained genome), contig and circularity summary, the consensus-error check
+(full-length protein fraction) and the GUNC chimerism check, and the ENA
+BioSample, run and assembly accessions.
 
 MIMAG tier rule (completeness under both CheckM2 and BUSCO, contamination under
 CheckM2): HQ = completeness ≥ 90 %, contamination ≤ 5 %, all three rRNA genes
@@ -1023,6 +1075,7 @@ records the invocation shared by every graph.
 |---|---|
 | `cluster_index.tsv` | One row per graph: cluster, dRep identifier, member count, representative, member list |
 | `graph_stats.tsv` | Per-graph segments, links, paths, total sequence and longest segment |
+| `variant_stats.tsv` | Per-graph variant content: SNPs and short variants of the decomposed VCF, structural alleles of the bubble VCF, accessory fraction |
 | `graphs.tar` | `SC_NNN.gfa.gz`: final smoothed pangenome graph, gzipped GFA 1.0 |
 | `vcf.tar` | `SC_NNN.vcf.gz` (bubble-level VCF against the dRep representative) and `SC_NNN.decomposed.vcf.gz` (atomic-variant decomposition), bgzip-compressed |
 | `viz.tar.gz` | `SC_NNN.draw.png`: linear layout image rendered by odgi |
@@ -1059,7 +1112,7 @@ re-use the analysis code, also cite the code repository's Zenodo DOI.
 ## Provenance
 
 Assembled by `pipeline/06_deposit/build_zenodo_deposit.py` in the code
-repository. The four tabular records are joins over the metadata sheets, QC
+repository. The six tabular records are joins over the metadata sheets, QC
 outputs, ENA submission manifests and dRep tables tracked there; every count in
 this README was computed from the files in this deposit at build time.
 """
@@ -1101,6 +1154,8 @@ def main() -> int:
             list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "cluster_index.tsv", strip_cr=False)[0].keys()),
         "pangenome_graphs/graph_stats.tsv":
             list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "graph_stats.tsv", strip_cr=False)[0].keys()),
+        "pangenome_graphs/variant_stats.tsv":
+            list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "variant_stats.tsv", strip_cr=False)[0].keys()),
         "kraken2_reference/genome_taxid_map.tsv":
             list(read_tsv(DEPOSIT_DIR / "kraken2_reference" / "genome_taxid_map.tsv", strip_cr=False)[0].keys()),
     })

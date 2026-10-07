@@ -1,6 +1,6 @@
 # Zenodo data deposit
 
-Assembles the upload-ready deposit under `deposit/`: four joined tables, the
+Assembles the upload-ready deposit under `deposit/`: six joined tables, the
 knowledge-graph modules and shapes, the released pangenome graphs, the Kraken2 reference
 extension, a data dictionary, the CC BY 4.0 license, a SHA-256 manifest and the deposit README
 with every count computed at build time. Idempotent; the files and directories it owns are
@@ -29,7 +29,7 @@ python3 pipeline/06_deposit/build_zenodo_deposit.py
 
 | path | content |
 |---|---|
-| `deposit/genomes.tsv`, `sites_environments.tsv`, `cultures.tsv`, `drep_clusters.tsv` | joined tables |
+| `deposit/genomes.tsv`, `sites_environments.tsv`, `cultures.tsv`, `drep_clusters.tsv`, `metagenome_libraries.tsv`, `contig_topology.tsv` | joined tables |
 | `deposit/DATA_DICTIONARY.tsv` | one row per column of every table in the deposit; the build fails if a table and its dictionary entry disagree |
 | `deposit/knowledge_graph/` | TBox + ABox Turtle modules, ShEx shapes, IRI registry, schema PDF |
 | `deposit/pangenome_graphs/` | `cluster_index.tsv`, `graph_stats.tsv`, `graphs.tar` (gzipped GFAs), `vcf.tar` (bgzip-compressed VCFs, cached in `results/pangenome/release/vcf_bgzip/`), `viz.tar.gz` (PNGs), one `pggb_params.yml` (the 61 per-cluster files are asserted identical apart from paths and the two per-cluster values) |

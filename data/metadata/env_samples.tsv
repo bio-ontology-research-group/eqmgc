@@ -31,7 +31,7 @@ EQ-C2-R	50	Rhizosphere soil	2025-10-14	Saudi Arabia: Rub' al Khali, Site 50	20.7
 EQ-C2-S	50	Surface soil	2025-10-14	Saudi Arabia: Rub' al Khali, Site 50	20.713850 N 53.412300 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723925
 EQ-C3-D	50	Deep soil	2025-10-14	Saudi Arabia: Rub' al Khali, Site 50	20.713850 N 53.412300 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723926
 EQ-C3-S	50	Surface soil	2025-10-14	Saudi Arabia: Rub' al Khali, Site 50	20.713850 N 53.412300 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723927
-EQ-C4-D	52	Deep soil	2025-10-15	Saudi Arabia: Rub' al Khali, Site 52	20.839677 N 53.668117 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723928
-EQ-C4-R	52	Rhizosphere soil	2025-10-15	Saudi Arabia: Rub' al Khali, Site 52	20.839677 N 53.668117 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723929
-EQ-C4-S	52	Surface soil	2025-10-15	Saudi Arabia: Rub' al Khali, Site 52	20.839677 N 53.668117 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723930
+EQ-C4-D	52	Deep soil	2025-10-15	Saudi Arabia: Rub' al Khali, Site 52	20.827840 N 53.578350 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723928
+EQ-C4-R	52	Rhizosphere soil	2025-10-15	Saudi Arabia: Rub' al Khali, Site 52	20.827840 N 53.578350 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723929
+EQ-C4-S	52	Surface soil	2025-10-15	Saudi Arabia: Rub' al Khali, Site 52	20.827840 N 53.578350 E	desert biome [ENVO:01000179]	campground [ENVO:01000935]	soil [ENVO:00001998]	ERS29723930
 60-G	60	Composite (water, mud, biofilm)	2023-03-20	Saudi Arabia: Rub' al Khali, Site 60	20.706374 N 54.732106 E	desert biome [ENVO:01000179]	desert oasis [ENVO:00000156]		ERS29723931

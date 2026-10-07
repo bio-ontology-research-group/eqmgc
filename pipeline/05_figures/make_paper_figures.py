@@ -136,13 +136,15 @@ def build_fig2(cat):
     for y in (5, 10):
         ax.axhline(y, color=GUIDE_GREY, ls="--", lw=0.7, zorder=1)
 
-    # Scatter, one layer per tier (legend order = quality order). Small markers
-    # + transparency keep the dense right-edge pile readable.
-    for tier in TIER_ORDER:
+    # Scatter, one layer per tier, drawn MQ -> NC -> HQ so the HQ points sit on
+    # top of the dense right-edge pile (PI review 2026-10-05, item 20); the legend
+    # keeps quality order. Small markers + transparency keep the pile readable.
+    handles = {}
+    for z, tier in enumerate(reversed(TIER_ORDER), start=3):
         m = (cat["quality_tier"] == tier).values
-        ax.scatter(comp[m], cont[m], s=11, c=TIER_COLORS[tier],
-                   edgecolors="none", alpha=0.6, zorder=3,
-                   label=f"{TIER_LABELS[tier]} ({int(m.sum())})")
+        handles[tier] = ax.scatter(comp[m], cont[m], s=11, c=TIER_COLORS[tier],
+                                   edgecolors="none", alpha=0.6, zorder=z,
+                                   label=f"{TIER_LABELS[tier]} ({int(m.sum())})")
 
     ax.set_xlabel("CheckM2 completeness (%)")
     ax.set_ylabel("CheckM2 contamination (%)")
@@ -162,7 +164,8 @@ def build_fig2(cat):
                     color=GUIDE_GREY, fontsize=6.5, ha="left", va="center")
 
     # Legend tucked just inside the corner formed by the 50% and 10% guides.
-    ax.legend(loc="upper left", bbox_to_anchor=(50, 10),
+    ax.legend(handles=[handles[t] for t in TIER_ORDER],
+              loc="upper left", bbox_to_anchor=(50, 10),
               bbox_transform=ax.transData, frameon=False, handletextpad=0.3,
               borderpad=0.6, labelspacing=0.4, markerscale=1.6)
 
@@ -180,12 +183,12 @@ def build_fig2(cat):
 # ============================================================================
 
 def build_fig3(merge):
-    """Diagonal scatter, merged vs GTDB species-level classification rate.
+    """Per-sample gain (merged minus GTDB alone, pp) against the GTDB-only rate.
 
-    Every sample lies above y=x: the catalogue improves species-level
-    classification universally. The gain is small in magnitude but consistent,
-    so the figure leads on universality (all points above the line) rather than
-    on the absolute pp shift.
+    Every sample lies on or above zero: the catalogue improves species-level
+    classification universally. The gain is small in magnitude but consistent;
+    plotting it directly makes it visible, which a merged-vs-GTDB diagonal did
+    not (points sat on y = x).
     """
     fig, ax = plt.subplots(figsize=(5.0, 5.0))
     fig.subplots_adjust(left=0.125, right=0.965, bottom=0.115, top=0.965)
@@ -193,24 +196,23 @@ def build_fig3(merge):
     m = merge["merged_species_pct"].values
     above = int((m >= g).sum())
 
-    lo = np.floor(min(g.min(), m.min())) - 2
-    hi = np.ceil(max(g.max(), m.max())) + 2
+    gain = m - g                      # percentage points, merged minus GTDB alone
 
-    # y = x reference (no change). The lower-right triangle below it is empty,
-    # because no sample is classified worse after adding the catalogue.
-    ax.plot([lo, hi], [lo, hi], ls="--", lw=1.0, color=GUIDE_GREY, zorder=1,
-            label="no change ($y = x$)")
-    ax.scatter(g, m, s=15, c=MAGENTA, edgecolors="none", alpha=0.55, zorder=3)
+    # Gain against the GTDB-only rate (PI review 2026-10-05, item 20): on a
+    # merged-vs-GTDB diagonal the gain is invisible; here the zero line is the
+    # no-change reference and every sample sits on or above it.
+    lo = np.floor(g.min()) - 2
+    hi = np.ceil(g.max()) + 2
+    ax.axhline(0, ls="--", lw=1.0, color=GUIDE_GREY, zorder=1, label="no change")
+    ax.scatter(g, gain, s=15, c=MAGENTA, edgecolors="none", alpha=0.55, zorder=3)
 
     ax.set_xlim(lo, hi)
-    ax.set_ylim(lo, hi)
-    ax.set_aspect("equal")
+    ax.set_ylim(min(-0.1, gain.min() - 0.1), gain.max() * 1.08)
     ax.set_xlabel("Species-level reads classified, GTDB alone (%)")
-    ax.set_ylabel("Species-level reads classified, GTDB + RAK-PR (%)")
+    ax.set_ylabel("Gain with GTDB + RAK-PR (percentage points)")
     _despine(ax)
 
-    # Reference-line label in the legend (upper-left, clear of the point cloud).
-    ax.legend(loc="upper left", frameon=False, handletextpad=0.5)
+    ax.legend(loc="upper right", frameon=False, handletextpad=0.5)
 
     # Stats (universality + mean/median gain + Wilcoxon p) live in the caption,
     # not in an in-figure inset, to keep the canonical numbers in one place.
