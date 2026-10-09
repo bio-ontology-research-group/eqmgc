@@ -17,15 +17,17 @@ Reads
 
 Writes
 ------
-  paper/figures/fig1_phylogeny.pdf      vector figure
-  results/figures/fig1_phylogeny.png    raster preview (200 dpi)
+  results/figures/fig1_phylogeny_symbols.{pdf,png}   archive of the earlier tip-symbol design
+  (the paper's Fig. 1 is made by make_fig1_phylogeny_rings.py, which imports this module)
 
 Layout follows the iTOL export the figure replaces (paper/figures/itol_tree.svg): the tree is
 rooted on the edge between Terrabacteria (Bacillota, Actinomycetota) and the other phyla,
 branch lengths to scale (substitutions per site), leaves clockwise over ~350
-degrees, tip symbols at the branch ends and the strips just outside the deepest symbol.
-Where neighbouring symbols would overlap, both are shrunk (never below MIN_MARKER).
-Branch support is not drawn.
+degrees, tip symbols on a ring just outside the deepest tip and the strips just outside it.
+Tip symbols have one size per shape and sit on a common ring just outside the deepest tip, evenly
+spaced, with faint dotted leaders from shorter branches.
+Internal nodes with ultrafast bootstrap >= SUPPORT_MIN carry a dot; a scale bar gives
+substitutions per site. The class ring leaves the "other phyla" category blank.
 
 Run from the repo root, in the `drep` conda env (numpy, matplotlib, Biopython):
   source ~/miniconda3/etc/profile.d/conda.sh; conda activate drep
@@ -55,14 +57,21 @@ PHYLUM_TRACK = f"{TRACK_DIR}/01_itol_phylum.txt"
 CLASS_TRACK = f"{TRACK_DIR}/02_itol_class_refined.txt"
 SYMBOL_TRACK = f"{TRACK_DIR}/03_itol_cultivation_novelty_symbols.txt"
 PANGENOME_TRACK = f"{TRACK_DIR}/04_itol_pangenome_status.txt"
-OUT_DIR = "paper/figures"          # vector figure, as Figs. 2 and 3
-PREVIEW_DIR = "results/figures"    # raster preview
+OUT_DIR = "results/figures"        # archive of the tip-symbol design; the paper's Fig. 1 is
+PREVIEW_DIR = "results/figures"    # written by make_fig1_phylogeny_rings.py
 N_TIPS = 171
 
 TEXT_GREY = "#555555"
 BRANCH_COLOR = "#333333"
-LIGHT_FILL = "#E6E6E6"   # drawn in place of the near-white track colours below
-NEAR_WHITE = {"#F5F5F5", "#EEEEEE"}  # "other phyla" (class track), "Singleton" (pangenome track)
+LIGHT_FILL = "#E6E6E6"   # drawn in place of the "Singleton" colour of the pangenome track
+NEAR_WHITE = {"#EEEEEE"}  # "Singleton" (pangenome track): data, drawn light grey
+NOT_APPLICABLE = {"#F5F5F5"}  # "other phyla" (class track): left blank, so it never reads as a category
+BLANK = "#FFFFFF"
+LEGEND_EDGE = "#BBBBBB"   # outline of the blank legend patch
+SUPPORT_MIN = 95.0        # ultrafast bootstrap threshold for the node dots
+SUPPORT_DOT = 1.3         # points
+SCALE_BAR = 0.5           # substitutions per site
+LEADER_COLOR = "#BBBBBB"  # dotted line from a branch end to its symbol on the ring
 
 ARC_SPAN = 352.0         # degrees used by the leaves (iTOL: 2.0588 deg per leaf, ~8 deg open)
 GAP_CENTRE = 155.0       # open sector at upper left (degrees, counter-clockwise from east)
@@ -70,8 +79,7 @@ R_TREE = 1.0             # radius of the deepest tip
 RING_CLEAR = 0.006       # radial clearance between the deepest symbol and the first strip
 RING_UNIT = 0.0012       # radius per iTOL STRIP_WIDTH unit (phylum 25 -> 0.030, others 18 -> 0.022)
 RING_GAP = 0.008         # gap between consecutive strips
-MARKER_SIZE = {"s": 2.0, "o": 2.2, "*": 3.8}  # points (star drawn larger: its area is smaller)
-MIN_MARKER = 0.8        # points; floor when shrinking colliding symbols
+MARKER_SIZE = {"s": 2.6, "o": 2.8, "*": 5.0}  # points (star drawn larger: its area is smaller)
 LEGEND_MARKER = 4.0      # points, symbol handles in the legend
 ITOL_SHAPE = {"1": "s", "2": "o", "3": "*"}   # iTOL symbol codes: rectangle, circle, star
 
@@ -99,8 +107,12 @@ matplotlib.rcParams.update({
 
 
 def fill(colour):
-    """Track colour as drawn: near-white fills become LIGHT_FILL so they do not read as holes."""
-    return LIGHT_FILL if colour.upper() in NEAR_WHITE else colour
+    """Track colour as drawn: the singleton near-white becomes LIGHT_FILL so it does not read as a
+    hole; the class track's "other phyla" stays blank (not applicable)."""
+    c = colour.upper()
+    if c in NOT_APPLICABLE:
+        return BLANK
+    return LIGHT_FILL if c in NEAR_WHITE else colour
 
 
 # ============================================================================
@@ -199,22 +211,25 @@ def draw_tree(ax, tree, pos):
 
 
 def draw_strip(ax, track, tips, pos, step, r_in, width):
-    """Draw one colour strip: a LIGHT_FILL base ring, then merged runs of the other colours."""
+    """Draw one colour strip: a base ring (LIGHT_FILL, or blank where the track has a
+    not-applicable category), then merged runs of the other colours."""
     colours = [fill(track["data"][t.name][0]) for t in tips]
+    base = BLANK if BLANK in colours else LIGHT_FILL
 
     def span(a, b):
         ta, tb = pos[a][0], pos[b][0]
         return min(ta, tb) - step / 2, max(ta, tb) + step / 2
 
     th_lo, th_hi = span(tips[0], tips[-1])
-    ax.add_patch(Wedge((0, 0), r_in + width, th_lo, th_hi, width=width,
-                       facecolor=LIGHT_FILL, edgecolor="none", zorder=1))
+    if base != BLANK:
+        ax.add_patch(Wedge((0, 0), r_in + width, th_lo, th_hi, width=width,
+                           facecolor=base, edgecolor="none", zorder=1))
     i = 0
     while i < len(tips):
         j = i
         while j + 1 < len(tips) and colours[j + 1] == colours[i]:
             j += 1
-        if colours[i] != LIGHT_FILL:
+        if colours[i] != base:
             th1, th2 = span(tips[i], tips[j])
             ax.add_patch(Wedge((0, 0), r_in + width, th1, th2, width=width,
                                facecolor=colours[i], edgecolor=colours[i], linewidth=0.15,
@@ -222,50 +237,57 @@ def draw_strip(ax, track, tips, pos, step, r_in, width):
         i = j + 1
 
 
-def touching_pairs(xy, rad):
-    """Index pairs whose symbols overlap: centre distance < sum of circumscribed radii (pt)."""
-    d = np.hypot(*(xy[:, None, :] - xy[None, :, :]).transpose(2, 0, 1))
-    i, j = np.where(np.triu(d < rad[:, None] + rad[None, :], k=1))
-    return list(zip(i, j)), d
+def symbol_radius_pt():
+    """Largest circumscribed symbol radius in points (circle and star: size/2; square: size/sqrt 2)."""
+    return max(MARKER_SIZE[m] * (2 ** -0.5 if m == "s" else 0.5) for m in MARKER_SIZE)
 
 
-def symbol_sizes(track, tips, pos, pt_per_unit):
-    """Marker size (pt) per tip at its branch end; colliding neighbours are shrunk together.
-
-    Collisions are tested in display units (points): a symbol is a disc of its circumscribed
-    radius (circle and star: size/2; square: size/sqrt 2). Returns sizes and the pairs that
-    still touch once every colliding symbol has reached MIN_MARKER."""
-    markers = [ITOL_SHAPE[track["data"][t.name][0]] for t in tips]
-    size = np.array([MARKER_SIZE[m] for m in markers])
-    circ = np.array([2 ** -0.5 if m == "s" else 0.5 for m in markers])
-    xy = np.array([polar(*pos[t]) for t in tips]) * pt_per_unit
-    for _ in range(20):
-        pairs, d = touching_pairs(xy, size * circ)
-        if not pairs:
-            break
-        for i, j in pairs:
-            f = 0.95 * d[i, j] / (size[i] * circ[i] + size[j] * circ[j])
-            size[i] = max(MIN_MARKER, size[i] * f)
-            size[j] = max(MIN_MARKER, size[j] * f)
-    pairs, _ = touching_pairs(xy, size * circ)
-    r_outer = ((np.hypot(xy[:, 0], xy[:, 1]) + size * circ) / pt_per_unit).max()
-    return size, pairs, r_outer
-
-
-def draw_symbols(ax, track, tips, pos, sizes):
-    """Tip symbols at the branch ends, no edge."""
-    for tip, ms in zip(tips, sizes):
+def draw_symbols(ax, track, tips, pos, r_sym, r_gap):
+    """Tip symbols of one size per shape on a common ring at radius r_sym (even angular spacing,
+    so they never overlap); a faint dotted leader joins each shorter branch end to its symbol.
+    Stars (thermophilic) are drawn on top."""
+    leaders = []
+    for tip in tips:
         shape_code, _size, colour = track["data"][tip.name][:3]
-        x, y = polar(*pos[tip])
-        ax.plot(x, y, marker=ITOL_SHAPE[shape_code], markersize=ms, color=colour,
-                markeredgewidth=0, linestyle="none", zorder=3)
+        th, r_tip = pos[tip]
+        if r_sym - r_gap - r_tip > 1e-3:
+            leaders.append([polar(th, r_tip), polar(th, r_sym - r_gap)])
+        x, y = polar(th, r_sym)
+        ax.plot(x, y, marker=ITOL_SHAPE[shape_code], markersize=MARKER_SIZE[ITOL_SHAPE[shape_code]],
+                color=colour, markeredgewidth=0, linestyle="none",
+                zorder=4 if ITOL_SHAPE[shape_code] == "*" else 3)
+    ax.add_collection(LineCollection(leaders, colors=LEADER_COLOR, linewidths=0.3,
+                                     linestyles=(0, (1, 1.5)), zorder=1.8))
+    return len(leaders)
+
+
+def draw_support(ax, tree, pos):
+    """A dot on every internal node whose ultrafast bootstrap support is >= SUPPORT_MIN.
+    Returns (dotted, internal nodes with a support value)."""
+    nodes = [c for c in tree.get_nonterminals() if c is not tree.root and c.confidence is not None]
+    strong = [c for c in nodes if c.confidence >= SUPPORT_MIN]
+    xy = np.array([polar(*pos[c]) for c in strong])
+    ax.plot(xy[:, 0], xy[:, 1], marker="o", markersize=SUPPORT_DOT, color=BRANCH_COLOR,
+            markeredgewidth=0, linestyle="none", zorder=2.5)
+    return len(strong), len(nodes)
+
+
+def draw_scale_bar(ax, scale, lim):
+    """SCALE_BAR substitutions per site, drawn in the empty lower-right corner of the tree axes."""
+    length = SCALE_BAR * scale
+    x0, y0 = lim * 0.97 - length, -lim * 0.97
+    ax.plot([x0, x0 + length], [y0, y0], color=BRANCH_COLOR, linewidth=0.8,
+            solid_capstyle="butt", zorder=2)
+    ax.text(x0 + length / 2, y0 + 0.02, f"{SCALE_BAR:g} substitutions per site",
+            ha="center", va="bottom", fontsize=6.5)
 
 
 def legend_handles(track):
     h = track["header"]
     shapes, colours, labels = (h[k] for k in ("LEGEND_SHAPES", "LEGEND_COLORS", "LEGEND_LABELS"))
     if track["type"] == "DATASET_COLORSTRIP":
-        return [Patch(facecolor=fill(c), edgecolor="none", label=l)
+        return [Patch(facecolor=fill(c), label=l, linewidth=0.5,
+                      edgecolor=LEGEND_EDGE if fill(c) == BLANK else "none")
                 for c, l in zip(colours, labels)]
     return [Line2D([], [], marker=ITOL_SHAPE[s], color=c, linestyle="none", markeredgewidth=0,
                    markersize=LEGEND_MARKER * (1.4 if ITOL_SHAPE[s] == "*" else 1.0), label=l)
@@ -322,25 +344,27 @@ def main():
     w_pan = float(pangenome["header"]["STRIP_WIDTH"]) * RING_UNIT
     rings_width = w_phylum + w_class + w_pan + 2 * RING_GAP
 
-    # symbol sizes (pt) depend on the data->pt scale, which depends on where the first strip
-    # sits, which depends on the symbol sizes: iterate to the fixed point
+    # the symbol ring sits just outside the deepest tip; its width in data units depends on the
+    # data->pt scale, which depends on where the strips end: iterate to the fixed point
     box = ax.get_position()
     side_in = min(box.width * fig_w, box.height * fig_h)
     r_ring0 = R_TREE + RING_CLEAR
     for _ in range(5):
         lim = r_ring0 + rings_width + 0.02
         pt_per_unit = side_in * 72 / (2 * lim)
-        sizes, touching, r_outer = symbol_sizes(symbols, tips, pos, pt_per_unit)
-        r_ring0 = r_outer + RING_CLEAR
-    shrunk = int(np.sum(sizes < np.array([MARKER_SIZE[ITOL_SHAPE[symbols["data"][t.name][0]]]
-                                          for t in tips]) - 1e-9))
-    print(f"tip symbols: {shrunk}/{len(tips)} shrunk to avoid overlap "
-          f"(smallest {sizes.min():.2f} pt); pairs still touching: {len(touching)}")
-    for i, j in touching:
-        print(f"  touching: {tips[i].name} / {tips[j].name}")
+        sym_r = symbol_radius_pt() / pt_per_unit
+        r_sym = R_TREE + RING_CLEAR + sym_r
+        r_ring0 = r_sym + sym_r + RING_CLEAR
+    spacing_pt = np.deg2rad(step) * r_sym * pt_per_unit
+    print(f"tip symbols: one size per shape on a ring; spacing {spacing_pt:.2f} pt, "
+          f"largest symbol {2 * symbol_radius_pt():.2f} pt")
 
     draw_tree(ax, tree, pos)
-    draw_symbols(ax, symbols, tips, pos, sizes)
+    n_strong, n_nodes = draw_support(ax, tree, pos)
+    print(f"support dots: {n_strong}/{n_nodes} internal nodes with UFBoot >= {SUPPORT_MIN:g}")
+    n_lead = draw_symbols(ax, symbols, tips, pos, r_sym, sym_r)
+    print(f"dotted leaders: {n_lead}/{len(tips)} tips")
+    draw_scale_bar(ax, scale, lim)
     r = r_ring0
     draw_strip(ax, phylum, tips, pos, step, r, w_phylum)
     r += w_phylum + RING_GAP
@@ -368,7 +392,7 @@ def main():
 
     for out_dir, ext, kw in ((OUT_DIR, "pdf", {}), (PREVIEW_DIR, "png", {"dpi": 200})):
         os.makedirs(out_dir, exist_ok=True)
-        out = f"{out_dir}/fig1_phylogeny.{ext}"
+        out = f"{out_dir}/fig1_phylogeny_symbols.{ext}"
         fig.savefig(out, bbox_inches="tight", pad_inches=0.05, **kw)
         print(f"wrote {out}")
     plt.close(fig)

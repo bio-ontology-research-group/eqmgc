@@ -234,10 +234,10 @@ def write_symbols(data):
     with open(p, "w") as f:
         f.write("DATASET_SYMBOL\nSEPARATOR TAB\nDATASET_LABEL\tCultivation + novelty\nCOLOR\t#aaaaaa\n")
         f.write("MAXIMUM_SIZE\t11\n")
-        f.write("LEGEND_TITLE\tCultivation (shape) + novelty (fill colour)\n")
+        f.write("LEGEND_TITLE\tCultivation (shape) + GTDB species (color)\n")
         f.write(f"LEGEND_SHAPES\t{TRACK_SHAPE['enrichment']}\t{TRACK_SHAPE['isolate']}\t{TRACK_SHAPE['thermophilic']}\t2\t2\n")
         f.write(f"LEGEND_COLORS\t#555555\t#555555\t#555555\t{NOVELTY_FILL['novel']}\t{NOVELTY_FILL['known']}\n")
-        f.write("LEGEND_LABELS\tenrichment (circle)\tisolate (rectangle)\tthermophilic (star)\tnovel species (magenta)\tknown species (grey)\n")
+        f.write("LEGEND_LABELS\tenrichment (circle)\tisolate (rectangle)\tthermophilic (star)\tno GTDB species (magenta)\tGTDB species (grey)\n")
         f.write("DATA\n")
         # iTOL DATASET_SYMBOL row: ID  SYMBOL  SIZE  COLOR  FILL  POSITION
         for leaf, d in data.items():

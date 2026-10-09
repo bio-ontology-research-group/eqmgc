@@ -14,7 +14,8 @@ per-sample Kraken2 classification gain (Fig. 3) from tracked tables only. Run fr
 
 ```bash
 python3 pipeline/05_figures/make_paper_figures.py
-python3 -s pipeline/05_figures/make_fig1_phylogeny.py   # drep env (Biopython); tree + the four iTOL tracks of pipeline/03_phylogeny/
+python3 -s pipeline/05_figures/make_fig1_phylogeny_rings.py   # Fig. 1; drep env (Biopython); tree + the four iTOL tracks of pipeline/03_phylogeny/
+python3 -s pipeline/05_figures/make_fig1_phylogeny.py         # archive of the earlier tip-symbol design (results/figures/fig1_phylogeny_symbols.*)
 ```
 
 Python 3 with pandas, numpy and matplotlib (any current version; the script prints one
@@ -26,4 +27,5 @@ summary statistic per figure to check against the paper).
 |---|---|
 | `paper/figures/fig2_qc_quality.pdf` | completeness against contamination, coloured by tier |
 | `paper/figures/fig3_kraken_classification.pdf` | species-level gain per sample, n = 550 |
-| `paper/figures/fig1_phylogeny.pdf` (PNG preview in `results/figures/`) | circular tree of the 171 representatives, rooted between Terrabacteria and the other phyla, with phylum, class, cultivation/novelty and pangenome-status rings |
+| `paper/figures/fig1_phylogeny.pdf` (PNG preview in `results/figures/`) | circular tree of the 171 representatives, rooted between Terrabacteria and the other phyla; magenta terminal branches and innermost ring = no GTDB species; rings for cultivation track, taxon (class within Pseudomonadota and Bacillota) and pangenome status; open circles on nodes with UFBoot < 95; scale bar |
+| `results/figures/fig1_phylogeny_symbols.{pdf,png}` | earlier tip-symbol design, kept for comparison |
