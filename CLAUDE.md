@@ -87,7 +87,7 @@ Database and reads locations are set in `config.sh`.
 
 ## Validation benchmark (`validation/kraken2/`)
 
-Read-classification comparison: GTDB Kraken2 db vs. GTDB+EQ db. Classification ran on 554 libraries (`libraries_554.txt`, read paths built from `READS_DIR`); step 07 restricts the summary to the 551 canonical soil metagenomes (`cohort_551.txt`) and the 550-sample test set (`test_550.txt`) reported in the paper; steps 08–11 split the refinement gain by newly minted vs pre-existing taxids. Steps 01/02 run in parallel, 03 depends on both, 04 is a dynamic-size array based on the intersection of completed samples from 01 and 03. Sample submission pattern is documented in the README — preserve the dependency chain when editing.
+Read-classification comparison: GTDB Kraken2 db vs. GTDB+EQ db. Classification runs on the 551 canonical soil metagenomes (`cohort_551.txt`, read paths built from `READS_DIR`; per-read output kept gzipped as flag, read id and taxid); step 07 writes the cohort tables and the 550-sample test set (`test_550.txt`) reported in the paper; steps 08–11 split the refinement gain by newly minted vs pre-existing taxids. Steps 01/02 run in parallel, 03 depends on both, 04 is a dynamic-size array based on the intersection of completed samples from 01 and 03. Sample submission pattern is documented in the README — preserve the dependency chain when editing.
 
 ## What's *not* in this repo
 

@@ -1,47 +1,46 @@
 set	stat	value	note
 cohort_551	n_samples	551	
-cohort_551	mean_gtdb_classified_pct	79.0491	classified, GTDB alone (%)
+cohort_551	mean_gtdb_classified_pct	79.0506	classified, GTDB alone (%)
 cohort_551	median_gtdb_classified_pct	80.7500	classified, GTDB alone (%)
-cohort_551	mean_merged_classified_pct	79.1268	classified, GTDB + RAK-PR (%)
+cohort_551	mean_merged_classified_pct	79.1226	classified, GTDB + RAK-PR (%)
 cohort_551	median_merged_classified_pct	80.7700	classified, GTDB + RAK-PR (%)
-cohort_551	mean_gtdb_species_pct	52.3366	species-level, GTDB alone (%)
+cohort_551	mean_gtdb_species_pct	52.3350	species-level, GTDB alone (%)
 cohort_551	median_gtdb_species_pct	52.6800	species-level, GTDB alone (%)
-cohort_551	mean_merged_species_pct	53.2681	species-level, GTDB + RAK-PR (%)
-cohort_551	median_merged_species_pct	53.6700	species-level, GTDB + RAK-PR (%)
-cohort_551	mean_species_gain_pp	0.9315	species-level gain (pp)
+cohort_551	mean_merged_species_pct	53.2759	species-level, GTDB + RAK-PR (%)
+cohort_551	median_merged_species_pct	53.6800	species-level, GTDB + RAK-PR (%)
+cohort_551	mean_species_gain_pp	0.9409	species-level gain (pp)
 cohort_551	median_species_gain_pp	0.8100	species-level gain (pp)
-cohort_551	mean_classified_gain_pp	0.0777	overall classification gain (pp)
+cohort_551	mean_classified_gain_pp	0.0720	overall classification gain (pp)
 cohort_551	median_classified_gain_pp	0.0100	overall classification gain (pp)
-cohort_551	mean_rescued_pct	0.0776	rescued read pairs (%)
-cohort_551	median_rescued_pct	0.0114	rescued read pairs (%)
-cohort_551	mean_refined_pct	0.9650	refined read pairs (%)
-cohort_551	median_refined_pct	0.8861	refined read pairs (%)
+cohort_551	mean_rescued_pct	0.0720	rescued read pairs (%)
+cohort_551	median_rescued_pct	0.0113	rescued read pairs (%)
+cohort_551	mean_refined_pct	0.9778	refined read pairs (%)
+cohort_551	median_refined_pct	0.8946	refined read pairs (%)
 cohort_551	n_species_gain_gt0	551	samples with species-level gain > 0
 cohort_551	n_species_gain_ge0	551	samples with species-level gain >= 0
 cohort_551	wilcoxon_W	152076.0	one-sided paired signed-rank, gain > 0
-cohort_551	wilcoxon_p	2.961e-92	
+cohort_551	wilcoxon_p	2.962e-92	
 test_550	n_samples	550	
-test_550	mean_gtdb_classified_pct	79.0405	classified, GTDB alone (%)
+test_550	mean_gtdb_classified_pct	79.0421	classified, GTDB alone (%)
 test_550	median_gtdb_classified_pct	80.7450	classified, GTDB alone (%)
-test_550	mean_merged_classified_pct	79.1181	classified, GTDB + RAK-PR (%)
+test_550	mean_merged_classified_pct	79.1139	classified, GTDB + RAK-PR (%)
 test_550	median_merged_classified_pct	80.7650	classified, GTDB + RAK-PR (%)
-test_550	mean_gtdb_species_pct	52.3308	species-level, GTDB alone (%)
+test_550	mean_gtdb_species_pct	52.3292	species-level, GTDB alone (%)
 test_550	median_gtdb_species_pct	52.6750	species-level, GTDB alone (%)
-test_550	mean_merged_species_pct	53.2635	species-level, GTDB + RAK-PR (%)
-test_550	median_merged_species_pct	53.6700	species-level, GTDB + RAK-PR (%)
-test_550	mean_species_gain_pp	0.9327	species-level gain (pp)
+test_550	mean_merged_species_pct	53.2712	species-level, GTDB + RAK-PR (%)
+test_550	median_merged_species_pct	53.6750	species-level, GTDB + RAK-PR (%)
+test_550	mean_species_gain_pp	0.9420	species-level gain (pp)
 test_550	median_species_gain_pp	0.8100	species-level gain (pp)
-test_550	mean_classified_gain_pp	0.0776	overall classification gain (pp)
+test_550	mean_classified_gain_pp	0.0718	overall classification gain (pp)
 test_550	median_classified_gain_pp	0.0100	overall classification gain (pp)
-test_550	mean_rescued_pct	0.0775	rescued read pairs (%)
-test_550	median_rescued_pct	0.0114	rescued read pairs (%)
-test_550	mean_refined_pct	0.9664	refined read pairs (%)
-test_550	median_refined_pct	0.8865	refined read pairs (%)
+test_550	mean_rescued_pct	0.0718	rescued read pairs (%)
+test_550	median_rescued_pct	0.0113	rescued read pairs (%)
+test_550	mean_refined_pct	0.9793	refined read pairs (%)
+test_550	median_refined_pct	0.8954	refined read pairs (%)
 test_550	n_species_gain_gt0	550	samples with species-level gain > 0
 test_550	n_species_gain_ge0	550	samples with species-level gain >= 0
 test_550	wilcoxon_W	151525.0	one-sided paired signed-rank, gain > 0
-test_550	wilcoxon_p	4.313e-92	
+test_550	wilcoxon_p	4.314e-92	
 test_550	min_read_pairs_rule	10000	libraries below this are excluded
 test_550	excluded_sample	F5Dr1	616 read pairs
-cohort_551	classified_libraries	554	libraries classified in steps 01-05 (r1_list.txt)
-cohort_551	dropped_non_canonical	48PRR1,T8DDr2,T8DDr3	non-canonical library IDs not in cohort_551.txt
+cohort_551	classified_libraries	551	libraries classified in steps 01-05 (cohort_551.txt)

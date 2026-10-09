@@ -21,6 +21,7 @@ Usage:
   sbatch --array=1-N validation/kraken2/09_sbatch_split.sh
   python3 validation/kraken2/08_split_refinement.py <sample_name>
 """
+import gzip
 import os
 import sys
 from collections import defaultdict
@@ -38,8 +39,8 @@ CUSTOM_DB_DIR = f"{REPO}/results/validation/kraken2/custom_db"
 OUT_DIR = f"{REPO}/results/validation/kraken2/per_sample"
 os.makedirs(OUT_DIR, exist_ok=True)
 
-gtdb_file = f"{GTDB_OUT_DIR}/{SAMPLE}.kraken2.output"
-eq_file = f"{EQ_OUT_DIR}/{SAMPLE}.kraken2.output"
+gtdb_file = f"{GTDB_OUT_DIR}/{SAMPLE}.kraken2.output.gz"
+eq_file = f"{EQ_OUT_DIR}/{SAMPLE}.kraken2.output.gz"
 for path in [gtdb_file, eq_file]:
     if not os.path.exists(path):
         print(f"ERROR: Missing file: {path}")
@@ -117,7 +118,7 @@ n_filter_blocked = 0
 n_unchanged = 0
 n_both_unclass = 0
 
-with open(gtdb_file) as gf, open(eq_file) as ef:
+with gzip.open(gtdb_file, "rt") as gf, gzip.open(eq_file, "rt") as ef:
     for g_line, e_line in zip(gf, ef):
         g = g_line.split("\t")
         e = e_line.split("\t")

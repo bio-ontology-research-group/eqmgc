@@ -45,7 +45,7 @@ Intermediates in `$WORK_DIR/genome_quality_work/` (proteins, hits, GUNC database
 | path | content |
 |---|---|
 | `fulllength_per_genome.tsv` (here, tracked; also in results) | genome, tier, track, assembler, proteins, with hit, full-length, fractions |
-| `gtdb_controls.tsv`, `gtdb_controls_fulllength.tsv` | the 111 control genomes and their fractions |
+| `gtdb_controls.tsv`, `gtdb_controls_fulllength.tsv` | the 112 control genomes and their fractions |
 | `topology_per_genome.tsv` | genome, assembler, n_contigs, n_circular_contigs, topology |
 | `gunc_per_genome.tsv` | genome, tier, deposit type, GUNC clade separation score, contamination portion, pass |
 | `results/validation/genome_quality/summary.md` | medians and ranges per group (consensus error) |
@@ -96,11 +96,11 @@ comparison. The fraction depends on read depth: median 0.863 below 20x (n = 209)
 The ten lowest values (0.55 to 0.62) are all MQ enrichment bins with 52 to 84 % completeness and a
 median depth of 4.3x. All stratified figures are recomputed by `03_score.py` into `summary.md`. Reading: the unpolished consensus of well-covered genomes carries no detectable
 frameshift burden; residual errors concentrate in low-depth MQ bins, which the tier already flags.
-Lineage novelty does not drive it: HQ genomes in GTDB-matched clusters 0.943 (n = 426) vs unmatched
-0.947 (n = 95); MQ 0.851 vs 0.855. Per-genome values: `fulllength_per_genome.tsv`.
+Lineage novelty does not drive it: HQ genomes in GTDB-matched clusters 0.943 (n = 439) vs unmatched
+0.946 (n = 82); MQ 0.851 vs 0.859. Per-genome values: `fulllength_per_genome.tsv`.
 
-Control (step 4, 2026-10-01): the GTDB r226 representative genome of each of the 111 species shared
-with the catalogue, Prodigal 2.6.3 proteins, same search: median 0.951, range 0.682 to 0.988, 88 % at
+Control (step 4): the GTDB r226 representative genome of the species of each of the 112 catalogue
+representatives with an exact GTDB species match, Prodigal 2.6.3 proteins, same search: median 0.951, range 0.682 to 0.988, 88 % at
 or above 0.90 (`gtdb_controls_fulllength.tsv`, tracked here). The RAK-PR HQ median (0.943, 94 % at or
 above 0.90) is therefore within the range of public reference assemblies of the same species; the
 measure itself varies between references (an *Escherichia coli* representative scores 0.78), which is

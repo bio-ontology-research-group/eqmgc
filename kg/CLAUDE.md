@@ -152,7 +152,7 @@ in `IRI_REGISTRY.md`. Key ranges:
 | RAK_7  | 200001+ | Isolate genomes |
 | RAK_7  | 300001+ | Metagenome assemblies |
 | RAK_7  | 400001+ | MAGs |
-| RAK_7  | 500001+ | Species clusters (sorted by representative genome filename) |
+| RAK_7  | 500001+ | Species clusters (number = SC id of `results/pangenome/cluster_index.tsv`) |
 | RAK_4  | 100001+ | QC completeness values |
 | RAK_4  | 101001+ | QC contamination values |
 | RAK_4  | 102001+ | BUSCO values |
@@ -270,7 +270,9 @@ universal orthologs) measure different things, can disagree, hence different qua
 
 ### dRep species clusters — pure grouping, no process node
 Cluster individuals (`RAK_0001010`, `RAK_7500001+`) are pure grouping entities:
-- Sort key: representative genome filename (from `Wdb.csv`) — stable across re-runs
+- Numbering: `cluster_id` of `results/pangenome/cluster_index.tsv` (written by
+  `pipeline/04_pangenome/01_select_clusters.py`, which sorts by representative genome filename and can
+  keep the ids of an earlier index when representatives change); the IRI number follows the SC number
 - `dc:identifier`: `SC_001` … `SC_171`
 - `rdfs:label`: "species cluster SC_NNN"
 - `dc:source`: "dRep secondary_cluster {primary}_{sub}" (provenance to Cdb.csv)

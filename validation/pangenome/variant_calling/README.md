@@ -3,6 +3,9 @@
 **Exploratory, not reported in the paper** (PI decision 2026-09-16; see `../README.md`). Kept as an audit
 trail: every arm, filter and known discrepancy is documented below and nothing here supports a claim.
 
+**Stale:** run with the earlier dRep representatives and their hold-outs; not repeated for the current
+ones. The numbers below and in `COLLECT.md` describe that run only; its results were removed.
+
 Question: for a strain absent from the graph, does calling variants against the N−1 PGGB
 graph of its species cluster recover the strain's true variants better than calling against
 the single dRep representative?

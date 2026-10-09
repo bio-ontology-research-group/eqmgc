@@ -594,7 +594,7 @@ rak:RAK_4100511  rdf:type rak:RAK_0001007 ;     # CheckM2 completeness value
 
 171 clusters at 95% ANI produced by dRep 3.6.2 from the **722 QC-passing catalogue genomes** (isolate assemblies `RAK_0001003` + MAGs `RAK_0001004`). Metagenome assemblies (`RAK_0001017`) are not clustered.
 
-**IRI:** `rak:RAK_7500001+` aligned with the public ID. **Sort key:** representative genome filename (stable across runs given fixed input). **dc:identifier:** `SC_001` … `SC_171`. The dRep `secondary_cluster` value (e.g. `1_1`, `3_0`) is preserved as `dc:source` for traceability back to `Cdb.csv` / `Wdb.csv`.
+**IRI:** `rak:RAK_7500001+` aligned with the public ID. **Numbering:** the SC id of `results/pangenome/cluster_index.tsv` (`pipeline/04_pangenome/01_select_clusters.py`; clusters are first numbered by representative genome filename, and the ids are kept when representatives change). **dc:identifier:** `SC_001` … `SC_171`. The dRep `secondary_cluster` value (e.g. `1_1`, `3_0`) is preserved as `dc:source` for traceability back to `Cdb.csv` / `Wdb.csv`.
 
 Clusters are represented as **pure grouping entities** — no clustering process individual is created. dRep version and parameters are documented in the paper methods, not instantiated in the ABox; this avoids an artificial singleton process that would not fit the per-entity process pattern used elsewhere in the KG.
 

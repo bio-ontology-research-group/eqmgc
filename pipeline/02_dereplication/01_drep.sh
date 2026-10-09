@@ -7,7 +7,8 @@
 #SBATCH --time=24:00:00
 #SBATCH --partition=batch
 
-# Dereplicate all passing genomes in catalogue.tsv at 95% ANI.
+# Dereplicate all passing genomes in catalogue.tsv at 95% ANI. Representatives are chosen with dRep's
+# default score (CheckM2 completeness and contamination from catalogue.tsv, N50, centrality).
 # Run manually after each new batch completes — always on the full catalogue
 # so new genomes can cluster with existing representatives.
 #
@@ -64,7 +65,6 @@ dRep dereplicate \
     -g "${GENOME_PATHS[@]}" \
     -p ${THREADS} \
     --genomeInfo "${GENOME_INFO}" \
-    --ignoreGenomeQuality \
     -sa 0.95 \
     -comp 50 \
     -con 10 \

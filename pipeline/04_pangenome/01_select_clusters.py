@@ -11,15 +11,20 @@ Writes:
   results/pangenome/qualifying_clusters.tsv — only clusters with >=3 members (61 expected)
                                               one row per cluster, drives the SLURM array job
 
-Cluster id convention: SC_001 .. SC_171, sorted by representative genome filename
-(stable across dRep re-runs — matches the convention in kg/05_generate_drep_clusters.py
-and the KG's RAK_7500001+ IRI range).
+Cluster id convention: SC_001 .. SC_171 are stable labels (kg/05_generate_drep_clusters.py
+and the KG's RAK_7500001+ IRI range follow this index). A first run numbers the clusters by
+representative genome filename. To keep the ids of an earlier index when the representatives
+change, set PRIOR_CLUSTER_INDEX=<earlier cluster_index.tsv> (the released one ships in the
+deposit as pangenome_graphs/cluster_index.tsv): ids are reused by dRep secondary_cluster label,
+which is valid only when the clustering itself is unchanged; member counts are checked and any
+mismatch aborts. The released ids were assigned this way.
 
 Run from the repo root:
   python pipeline/04_pangenome/01_select_clusters.py
 """
 
 import csv
+import os
 import re
 import sys
 from collections import defaultdict
@@ -58,8 +63,23 @@ def main() -> int:
         print(f"ERROR: clusters in Cdb without a Wdb rep: {missing}", file=sys.stderr)
         return 1
 
-    # ── sort by representative filename (stable across dRep re-runs) ──
-    sorted_clusters = sorted(cluster_members, key=lambda c: rep_by_cluster[c])
+    # ── cluster ids: from a prior index when PRIOR_CLUSTER_INDEX is set, else by representative filename ──
+    cluster_id_of: dict[str, str] = {}
+    prior = os.environ.get("PRIOR_CLUSTER_INDEX")
+    if prior:
+        with open(prior, newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                if int(row["n_members"]) != len(cluster_members.get(row["secondary_cluster"], [])):
+                    print(f"ERROR: cluster {row['secondary_cluster']} differs in membership from {prior}",
+                          file=sys.stderr)
+                    return 1
+                cluster_id_of[row["secondary_cluster"]] = row["cluster_id"]
+        if set(cluster_id_of) != set(cluster_members):
+            print(f"ERROR: cluster set differs from {prior}", file=sys.stderr)
+            return 1
+        sorted_clusters = sorted(cluster_members, key=lambda c: cluster_id_of[c])
+    else:
+        sorted_clusters = sorted(cluster_members, key=lambda c: rep_by_cluster[c])
 
     OUT_ALL.parent.mkdir(parents=True, exist_ok=True)
     qualifying = []
@@ -68,7 +88,7 @@ def main() -> int:
         w.writerow(["cluster_id", "secondary_cluster", "n_members",
                     "representative_filename", "representative_genome_id", "qualifies"])
         for i, sc in enumerate(sorted_clusters, start=1):
-            cid = f"SC_{i:03d}"
+            cid = cluster_id_of.get(sc, f"SC_{i:03d}")
             members = cluster_members[sc]
             rep_filename = rep_by_cluster[sc]
             rep_id = canonical_genome_id(rep_filename)

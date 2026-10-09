@@ -2,13 +2,14 @@
 #SBATCH --job-name=gq_control
 #SBATCH --output=logs/genome_quality/control_%A_%a.out
 #SBATCH --error=logs/genome_quality/control_%A_%a.err
-#SBATCH --array=1-111
+#SBATCH --array=1-112
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
 #
 # Consensus-error check, control: the same full-length protein measure on the GTDB r226 representative
-# genome of each of the 111 species shared with the catalogue (public reference assemblies, mostly
+# genome of the species of each catalogue representative with an exact GTDB species match (112 rows,
+# gtdb_controls.tsv; public reference assemblies, mostly
 # short-read or polished). Proteins are predicted with Prodigal 2.6.3 (single-genome mode, the
 # predictor Bakta uses internally) and searched exactly as in step 2.
 #

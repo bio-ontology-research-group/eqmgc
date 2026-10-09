@@ -16,8 +16,7 @@
 #
 # Requires:
 #   - Dereplicated genomes in GENOME_DIR
-#   - GTDB-Tk taxonomy in TAXONOMY_TSV (tab-separated: genome_name<TAB>gtdb_taxonomy_string)
-#     This can be the combined_quality_report.tsv (columns: name, ..., gtdb_taxonomy)
+#   - GTDB-Tk taxonomy in TAXONOMY_TSV (catalogue.tsv: genome_id column 1, gtdb_taxonomy column located by header)
 #
 # Downstream: 03_kraken2_eq.sh
 #
@@ -32,7 +31,8 @@ THREADS="${SLURM_CPUS_PER_TASK:-32}"
 GENOME_DIR="${BASE_DIR}/results/drep/dereplicated_genomes"
 GTDB_REF_DB="${KRAKEN2_DB}"
 DB_DIR="${BASE_DIR}/results/validation/kraken2/custom_db"
-TAXONOMY_TSV="${BASE_DIR}/data/all_qc_results.tsv"
+TAXONOMY_TSV="${BASE_DIR}/catalogue.tsv"
+TAX_COL=$(head -1 "${TAXONOMY_TSV}" | tr '\t' '\n' | grep -n -x gtdb_taxonomy | cut -d: -f1)
 
 mkdir -p ${DB_DIR}/taxonomy ${DB_DIR}/library ${BASE_DIR}/logs/kraken2
 
@@ -75,8 +75,8 @@ echo -e "genome\ttaxid\tspecies_name\tmatch_type" > ${TAXID_MAP}
 for GENOME in ${GENOMES}; do
     GNAME=$(basename ${GENOME} | sed 's/\.\(fa\|fasta\|fna\)$//' | sed 's/_assembly$//')
 
-    # Look up GTDB taxonomy from all_qc_results.tsv (column 1=genome_id, column 11=taxonomy)
-    GTDB_TAX=$(awk -F'\t' -v name="${GNAME}" '$1 == name {print $11}' ${TAXONOMY_TSV})
+    # Look up GTDB taxonomy in catalogue.tsv (column 1 = genome_id; the gtdb_taxonomy column is found by header)
+    GTDB_TAX=$(awk -F'\t' -v name="${GNAME}" -v col="${TAX_COL}" '$1 == name {print $col}' ${TAXONOMY_TSV})
 
     if [ -z "${GTDB_TAX}" ] || [ "${GTDB_TAX}" = "Unclassified" ] || [ "${GTDB_TAX}" = "Unclassified Bacteria" ]; then
         echo "SKIP: ${GNAME} — no GTDB taxonomy, skipping"

@@ -24,6 +24,7 @@ Outputs (per sample, in results/validation/kraken2/03_merged/):
   {sample}.stats.tsv        – single-row stats (collected by 05_collect_summary.py)
 """
 
+import gzip
 import os
 import sys
 import glob
@@ -44,8 +45,8 @@ OUT_DIR       = f"{REPO}/results/validation/kraken2/03_merged"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
-gtdb_file = f"{GTDB_OUT_DIR}/{SAMPLE}.kraken2.output"
-eq_file   = f"{EQ_OUT_DIR}/{SAMPLE}.kraken2.output"
+gtdb_file = f"{GTDB_OUT_DIR}/{SAMPLE}.kraken2.output.gz"
+eq_file   = f"{EQ_OUT_DIR}/{SAMPLE}.kraken2.output.gz"
 
 for path in [gtdb_file, eq_file]:
     if not os.path.exists(path):
@@ -119,7 +120,7 @@ n_unchanged      = 0
 n_both_unclass   = 0
 total_reads      = 0
 
-with open(gtdb_file) as gf, open(eq_file) as ef:
+with gzip.open(gtdb_file, "rt") as gf, gzip.open(eq_file, "rt") as ef:
     for g_line, e_line in zip(gf, ef):
         g = g_line.split("\t")
         e = e_line.split("\t")

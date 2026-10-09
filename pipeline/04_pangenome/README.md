@@ -24,6 +24,7 @@ holds genomes at ≥95% ANI, which is within PGGB's intended regime
 | 3 | `03_sbatch_pggb.sh` | `results/pangenome/graphs/<SC_NNN>/*.smooth.final.gfa` |
 | 4 | `04_collect_stats.py` | `results/pangenome/graph_stats.tsv` |
 | 5 | `05_stage_for_deposit.py` | `results/pangenome/release/` (Zenodo-ready layout, canonical `SC_NNN.*` filenames) |
+| 6 | `06_recall_vcf.sh` | VCFs against the current representative on an existing graph (`vg deconstruct`, vcfbub, vcfwave, as PGGB's `-V` block); only when a dRep rerun changed representatives and the graphs are kept |
 
 ## How to run
 
@@ -44,6 +45,11 @@ python pipeline/04_pangenome/04_collect_stats.py
 
 # 5. Stage canonical-named copies for the Zenodo deposit
 python pipeline/04_pangenome/05_stage_for_deposit.py
+
+# 6. Only after a dRep rerun that changed representatives, graphs kept: VCFs against the new
+#    representative (the cluster index keeps its ids with PRIOR_CLUSTER_INDEX=<earlier cluster_index.tsv>
+#    in step 1); then steps 4 and 5 again
+sbatch pipeline/04_pangenome/06_recall_vcf.sh
 ```
 
 ## PanSN naming convention
@@ -61,8 +67,10 @@ Every contig in the per-cluster bundle is renamed to:
 PGGB expects this format for path-aware operations and consumes it directly
 when given `-i bundle.fa.gz` (no extra `--pansn` flag needed).
 
-The representative genome (from dRep `Wdb.csv`) is placed first in each bundle
-so PGGB uses it as the linearization reference.
+The representative genome (from dRep `Wdb.csv`) is placed first in each bundle. PGGB is
+reference-free (all-versus-all alignment of the members), so input order only sets node numbering
+and the layout; the VCFs are called against the representative path by name (`-V <rep>:50`, or
+`06_recall_vcf.sh` when the representative changes after the graphs were built).
 
 ## PGGB parameters (in step 03)
 
@@ -73,7 +81,7 @@ so PGGB uses it as the linearization reference.
 | `-s` | 5000 | wfmash minimum segment length (default) |
 | `-k` | 23 | seqwish minimum k-mer filter (default) |
 | `-t` | 16 | threads per task (matches SBATCH cpus-per-task) |
-| `-V` | (flag) | emit VCF against the linearization reference |
+| `-V` | `<rep>:50` | emit the bubble VCF and the decomposed VCF (alleles ≤ 50 bp) against the representative path |
 
 ## SLURM allocation
 

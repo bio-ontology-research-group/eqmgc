@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Variant-content summary of the released pangenome graphs (within-species variants and SVs).
 
-Reads the deposited per-cluster VCFs and graph statistics; no graph tools needed.
+Reads the staged per-cluster VCFs and graph statistics (results/pangenome/release/, the source of the
+deposit's vcf.tar); no graph tools needed.
 Run from the repo root. Pure stdlib; streams VCFs line by line.
 
-Inputs  (all under deposit/pangenome_graphs/)
+Inputs  (all under results/pangenome/release/)
   vcf/SC_NNN.vcf              bubble VCF against the dRep representative
   vcf/SC_NNN.decomposed.vcf   atomic-variant decomposition
   graph_stats.tsv             per-cluster segments/links/paths/sequence content
@@ -33,7 +34,7 @@ import re
 import sys
 from pathlib import Path
 
-DEP = Path("deposit/pangenome_graphs")
+DEP = Path("results/pangenome/release")   # staged release (05_stage_for_deposit.py); the deposit packs its VCFs into vcf.tar
 OUT_DIR = Path("results/validation/pangenome")
 SV_MIN = 50
 

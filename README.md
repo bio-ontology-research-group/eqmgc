@@ -63,7 +63,7 @@ eqmgc/
 │   └── utils/                   ← taxonomy and metadata helpers (see README "Utilities")
 │
 ├── validation/                  ← one folder per test of the catalogue; outputs mirror it under results/validation/
-│   ├── kraken2/                 ← read-classification benchmark, scripts 01-11 (+ COLLECT.md run log); heldout_accuracy/
+│   ├── kraken2/                 ← read-classification benchmark, scripts 01-11; heldout_accuracy/
 │   ├── pangenome/               ← graph correctness and reuse tests, one folder per test (variant_calling/ is exploratory)
 │   ├── reference_utility/       ← external-reference placement test (Technical Validation §5.3)
 │   └── genome_quality/          ← consensus-error check of the assemblies

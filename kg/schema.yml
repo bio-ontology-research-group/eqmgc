@@ -425,7 +425,7 @@ iri_conventions:
   isolate_genome:              "RAK_7200001+"   # sorted by ASSEMBLYNAME (clone-or-isolate)
   metagenome_assembly:         "RAK_7300001+"   # sorted by ASSEMBLYNAME (primary metagenome)
   mag:                         "RAK_7400001+"   # sorted by genome_id
-  drep_cluster:                "RAK_7500001+"   # sorted by representative genome filename; dc:identifier = SC_001..SC_171
+  drep_cluster:                "RAK_7500001+"   # number = SC id of results/pangenome/cluster_index.tsv; dc:identifier = SC_001..SC_171
   qc_completeness_value:       "RAK_4100001+"   # sorted by genome_id (catalogue)
   qc_contamination_value:      "RAK_4101001+"   # sorted by genome_id
   qc_busco_value:              "RAK_4102001+"   # sorted by genome_id

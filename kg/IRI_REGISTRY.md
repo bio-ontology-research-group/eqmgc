@@ -46,7 +46,7 @@ Sort key: sample_id (env samples), sample_name across all tracks (cultures), ext
 | RAK_7400001–400999  | RAK_0001004 | MAG                         | 543        |
 | RAK_7500001–500999  | RAK_0001010 | dRep species cluster        | 171        |
 
-Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), representative genome filename (clusters; dc:identifier = SC_001..SC_171).
+Sort key: run_alias (reads), ASSEMBLYNAME (assemblies), genome_id (MAGs), SC id of `results/pangenome/cluster_index.tsv` (clusters; dc:identifier = SC_001..SC_171).
 
 ## Measurement value individuals (RAK_4)
 

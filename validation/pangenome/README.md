@@ -6,14 +6,14 @@ The three tests are reported in Technical Validation ("Pangenome graphs", restor
 variant-content summary is reported in Data Records and ships in the deposit as
 `pangenome_graphs/variant_stats.tsv` (2026-10-07, PI email item 16). The variant-calling test is
 **exploratory and not reported in the paper** (PI decision 2026-09-16: the descriptor validates
-reference utility, not downstream calling); its scripts and records stay as an audit trail. Planned
-(after the representative rerun re-calls the VCFs): concordance of the released decomposed-VCF SNVs
-with assembly-to-assembly calls per member (minimap2 asm10 + paftools call, bcftools norm) on a subset.
+reference utility, not downstream calling) and is stale (see its section). The SNV concordance check
+below, reported in Technical Validation, compares the released decomposed VCFs with assembly-to-assembly
+calls per member.
 Other inputs: `results/pangenome/inputs/` (the PanSN member bundles the graphs were built from)
 and `results/drep/data_tables/Ndb.csv` (pairwise ANI).
 Outputs go to `results/validation/pangenome/`; heavy intermediates to `$WORK_DIR/<test>_work/`. Tracked
-copies of the summary tables the paper cites (2026-10-07): `gfa_roundtrip_summary.md`,
-`read_recovery_results.tsv`, `mapping_uniqueness_results.tsv`.
+copies of the summary tables the paper cites: `gfa_roundtrip_summary.md`,
+`read_recovery_results.tsv`, `mapping_uniqueness_results.tsv`, `vcf_concordance_results.tsv`.
 Run every command from the repo root.
 
 ## Round-trip check
@@ -41,12 +41,12 @@ mutations, seed 42). Identity gate: a read counts only if its alignment reaches 
 the aligned block, computed from BAM NM/CIGAR for minimap2 and from vg's per-alignment identity for
 giraffe, so all three arms are measured the same way.
 
-On the 49 clusters the single representative recovers a median 96.47 % of reads (range
-65.02–100.00 %); on the 13 clusters whose hold-out is below 0.990 ANI the median falls to 89.45 %.
-The graph minus the linear multi-FASTA is a median −0.02 pp (range −1.24 to +0.07 pp; 0 of 49
+On the 49 clusters the single representative recovers a median 97.16 % of reads (range
+56.79–100.00 %); on the 12 clusters whose hold-out is below 0.990 ANI the median falls to 88.23 %.
+The graph minus the linear multi-FASTA is a median −0.01 pp (range −1.08 to +0.07 pp; 0 of 49
 clusters better by ≥1 pp). Exemplars, single / multi-FASTA / graph: SC_059 (hold-out ANI 0.9505)
-77.12 % / 99.91 % / 99.92 %; SC_054 (the most divergent hold-out, ANI 0.9475) 66.89 % / 94.74 % /
-93.51 %. A single representative is therefore insufficient for divergent conspecific strains, and
+77.12 % / 99.91 % / 99.92 %; SC_054 (the most divergent hold-out, ANI 0.9475) 73.12 % / 99.46 % /
+99.44 %. A single representative is therefore insufficient for divergent conspecific strains, and
 the graph matches the multi-FASTA of the same members to within 0.1 pp — construction is lossless
 with respect to read recovery, but read recovery does not by itself support a graph-structure claim.
 
@@ -67,31 +67,54 @@ variants ≥ 50 bp by `05_sv_rescore.py` under a tolerant match (same contig and
 ±20 bp, size within 10 %). Truth variants are stratified into *shared* (the identical allele is
 carried by at least one other member, so it exists in the N−1 panel) and *private*.
 
-48 of the 49 clusters completed (SC_054, 84 members, exceeded both the 12 h and a 36 h wall time). Small variants: SNV recall
-median 0.9052 for L against 0.9060 for G, precision 0.9943 against 0.9332 — a tie on recall, with
-the graph worse on precision, since the graph as built cannot carry the strain's own private
-alleles. Structural variants ≥ 50 bp that are shared with another member: the graph as built (G0)
-recovers 884 of 3,412 (median 60 % per cluster, precision 0.69), the graph updated with reads (G)
-885 of 3,412, against 87 of 3,412 for the linear representative; private SVs are 0 for every arm. The linear
-structural-variant genotyper control (Delly v2.6.0, `variant_calling/sv_control/sv_control_summary.md`) recovers 875 of 3,412
-when given the site list derived from the same members (median 0.67 per cluster) and 480 of 3,412 by discovery without a site list.
+**Stale:** this test was run with the earlier dRep representatives and their hold-outs and has not been
+repeated for the current ones; its results were removed. The scripts are kept as an audit trail only.
 
 ## Variant content of the released graphs
 
-`01_variant_stats.py` reads the deposited VCFs and `graph_stats.tsv` and writes one row per
+`01_variant_stats.py` reads the staged VCFs (`results/pangenome/release/`, the source of the deposit's
+`vcf.tar`) and `graph_stats.tsv` and writes one row per
 cluster: SNP and indel counts from the decomposed VCF, SV count and size spectrum from the bubble
 VCF (≥ 50 bp), accessory fraction (graph sequence content minus representative length, over graph
 content) and a Heaps-style fit of graph content against member count across the 61 clusters.
-Totals: 2,248,310 SNPs and 400,822 short non-SNV variants (< 50 bp, decomposed track); 22,369 top-level
-(INFO/LV = 0) SV alleles ≥ 50 bp in the bubble track, of which 22,334 are 50 bp–1 Mb (median 972 bp) and
-35 exceed 1 Mb (28,443 alleles when nested bubbles are included); accessory fraction median 7.5 %,
-maximum 54.0 %; exponent γ = 0.155.
+Totals: 2,234,846 SNPs and 402,762 short non-SNV variants (< 50 bp, decomposed track); 22,079 top-level
+(INFO/LV = 0) SV alleles ≥ 50 bp in the bubble track, of which 22,044 are 50 bp–1 Mb (median 990 bp) and
+35 exceed 1 Mb (28,107 alleles when nested bubbles are included); accessory fraction median 6.5 %,
+maximum 56.5 %; exponent γ = 0.155.
+
+## SNV concordance of the released VCFs
+
+`02_vcf_concordance.sh` asks whether the per-member SNVs of the released decomposed VCFs agree with
+calls made directly from the member assemblies. For every non-representative member of each of the
+61 clusters, the member's assembly is aligned to the representative (minimap2 `-cx asm10 --cs`,
+paftools.js `call -l 1000 -L 1000`, the truth recipe of the variant-calling test) and the evaluable
+region is the set of representative bases covered by exactly one member contig (paftools' R lines).
+The member's genotype column of the released decomposed VCF and the assembly calls pass through one
+`bcftools norm -f rep.fa -m -any -a -c w`; a match is an exact CHROM/POS/REF/ALT of a SNV inside the
+evaluable region. Recall = matched / assembly SNVs, precision = matched / VCF SNVs.
+
+524 members in 61 clusters, 14.6 M assembly SNVs: pooled recall 96.41 %, precision 99.03 %; per member
+median 96.09 % recall and 99.23 % precision; over the 296 members with at least 1,000 assembly SNVs
+the medians are 96.3 % recall and 99.3 % precision. Eleven members fall far below these values. One is a
+corrupted input contig: D9_ont.1 (SC_051, an MQ bin), whose 8.9 Mb contig diverges by about 50 % from the
+representative over 6.6 Mb and is only half merged into the graph. The other ten are local misregistration
+in the graph: contigs in reverse orientation to the representative are aligned one repeat unit out of
+register at short tandem repeats or an inversion, and `vg deconstruct` reports the identical sequence as
+clustered SNVs shared by those members (84 sites in SC_123, 57 in SC_059, 44 in SC_001, an 8.3 kb inversion
+in SC_105). Together they account for under 0.5 % of the pooled false calls; without them pooled recall is
+96.41 % and precision 99.04 %. Table:
+`vcf_concordance_results.tsv` (tracked here); summary: `results/validation/pangenome/vcf_concordance/summary.md`.
 
 ## How to run
 
 ```bash
 # variant content of the released graphs
 python3 validation/pangenome/01_variant_stats.py
+
+# SNV concordance of the released VCFs (one task per qualifying cluster; then merge)
+mkdir -p logs/vcf_concordance
+sbatch validation/pangenome/02_vcf_concordance.sh
+bash validation/pangenome/02_vcf_concordance.sh collect
 
 # round-trip check (checkpointed; escalates oversized clusters to sbatch by itself)
 conda activate pggb                     # odgi
@@ -121,13 +144,11 @@ cluster ids) as an environment prefix. The variant-calling driver takes `ONLY` (
 | path | content |
 |---|---|
 | `results/validation/pangenome/variant_content_cluster_stats.tsv` | one row per cluster: SNP/indel/SV counts, accessory fraction |
+| `vcf_concordance_results.tsv` (here, tracked; also in results), `results/validation/pangenome/vcf_concordance/` | one row per member: evaluable bp, assembly and VCF SNVs, matched, recall, precision; per-cluster tables and `summary.md` |
 | `results/validation/pangenome/gfa_roundtrip/gfa_roundtrip.tsv`, `summary.md` | round-trip check, one row per cluster |
 | `results/validation/pangenome/read_recovery_holdouts.tsv` | the 49 held-out members and their ANI to the representative |
 | `results/validation/pangenome/read_recovery_results.tsv` | one row per cluster: mapped fraction and gated recovery for the three arms |
 | `results/validation/pangenome/read_recovery/<CLUSTER>/` | per-cluster `metrics.tsv`, flagstats, vg/minimap2/pggb logs |
-| `results/validation/pangenome/variant_calling/variant_calling_results.tsv`, `summary.md` | SNV and indel recall/precision/F1 per arm |
-| `results/validation/pangenome/variant_calling/sv_results.tsv`, `sv_summary.md` | structural variants ≥ 50 bp per arm |
-| `results/validation/pangenome/variant_calling/<CLUSTER>/` | normalised truth and per-arm VCFs, evaluable region, panel alleles, `eval.json` |
 
 ## Mapping-uniqueness test
 
@@ -165,6 +186,4 @@ python3 validation/pangenome/mapping_uniqueness/03_collect.py
 SC_054 (84 members, 481 MB GFA) and SC_059 (29 members, 175 MB GFA) are split into their
 own array because they need 96 G and 12 h; the other 59 fit the 8 CPU / 32 G / 4 h default.
 `00_make_tasklist.py` refuses to overwrite a task list, so no array can have its list
-changed underneath it. One caveat on the result: on SC_112, and only there, giraffe
-collected no fragment-length samples and fell back on single-end mapping, so the graph MAPQ
-columns of that row are without mate rescue and not comparable with the rest.
+changed underneath it.

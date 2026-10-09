@@ -12,8 +12,9 @@ For each qualifying cluster (>=3 members) from qualifying_clusters.tsv:
      Bacteria are haploid; we use haplotype id 1 for every genome.
   3. Concatenate all members into one gzipped bundle:
        results/pangenome/inputs/<SC_NNN>/<SC_NNN>.fa.gz
-     Representative genome first (PGGB uses the first sequence as the linearization reference);
-     other members appended in stable alphabetical order of genome_id.
+     Representative genome first, other members appended in stable alphabetical order of
+     genome_id. PGGB is reference-free (all-versus-all alignment); input order only sets node
+     numbering and the layout; VCFs are called against the representative path by name (-V).
   4. Write members.tsv next to the bundle: genome_id, source_path, n_contigs, total_length.
 
 Run from the repo root:

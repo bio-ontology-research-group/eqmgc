@@ -125,7 +125,7 @@ def main():
                  f"median depth {statistics.median(cov[r['genome_id']] for r in low):.1f}x")
     lines.append("")
 
-    # control: GTDB r226 representatives of the 111 shared species (04_gtdb_control.sh), same measure
+    # control: GTDB r226 representatives of the shared species (04_gtdb_control.sh), same measure
     ctrl_list = OUT / "gtdb_controls.tsv"
     ctrl_hits = WORK / "controls" / "hits"
     if ctrl_list.exists() and ctrl_hits.is_dir():

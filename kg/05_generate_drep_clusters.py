@@ -10,8 +10,9 @@ Reads:
 Output: kg/output/rakpr_drep_clusters.ttl
 
 Identifier scheme:
-  - Public ID (dc:identifier): SC_001 ... SC_NNN, assigned by sorting clusters on
-    representative genome filename (stable across runs given the same input).
+  - Public ID (dc:identifier): SC_001 ... SC_NNN, taken from results/pangenome/cluster_index.tsv
+    (pipeline/04_pangenome/01_select_clusters.py); without that file, clusters are numbered by
+    sorting on representative genome filename, as that script does by default.
   - dRep secondary_cluster (e.g. "1_1") preserved as dc:source for provenance.
   - IRI: RAK_7500001+, aligned with the SC numbering.
 
@@ -31,6 +32,7 @@ SIO = Namespace("http://semanticscience.org/resource/")
 REPO       = Path(__file__).parent.parent
 CDB        = REPO / "results/drep/data_tables/Cdb.csv"
 WDB        = REPO / "results/drep/data_tables/Wdb.csv"
+CLUSTER_INDEX = REPO / "results/pangenome/cluster_index.tsv"
 GENOME_MAP = Path(__file__).parent / "output" / "maps" / "genome_map.tsv"
 OUT        = Path(__file__).parent / "output" / "rakpr_drep_clusters.ttl"
 
@@ -67,20 +69,23 @@ def main():
         for row in csv.DictReader(fh):
             cluster_members[row["secondary_cluster"].strip()].append(row["genome"].strip())
 
-    cluster_counter = 500001   # RAK_7500001+
     missing = 0
 
-    # Sort clusters by representative genome filename (stable, reproducible)
-    sorted_cluster_ids = sorted(
-        cluster_members.keys(),
-        key=lambda cid: representatives.get(cid, "")
-    )
+    # SC ids from the pipeline's cluster index; otherwise sort by representative genome filename
+    sc_of = {}
+    if CLUSTER_INDEX.exists():
+        with open(CLUSTER_INDEX, newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                sc_of[row["secondary_cluster"].strip()] = row["cluster_id"].strip()
+        sorted_cluster_ids = sorted(cluster_members.keys(), key=lambda cid: sc_of[cid])
+    else:
+        print(f"NOTE: {CLUSTER_INDEX} not found; numbering clusters by representative filename")
+        sorted_cluster_ids = sorted(cluster_members.keys(), key=lambda cid: representatives.get(cid, ""))
 
     for n, cluster_id in enumerate(sorted_cluster_ids, start=1):
         members = cluster_members[cluster_id]
-        cl     = RAK[f"RAK_7{cluster_counter:06d}"]
-        sc_id  = f"SC_{n:03d}"
-        cluster_counter += 1
+        sc_id  = sc_of.get(cluster_id, f"SC_{n:03d}")
+        cl     = RAK[f"RAK_7{500000 + int(sc_id[3:]):06d}"]   # RAK_7500001+ aligned with SC numbering
 
         g.add((cl, RDF.type, OWL.NamedIndividual))
         g.add((cl, RDF.type, RAK["RAK_0001010"]))

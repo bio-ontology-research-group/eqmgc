@@ -26,5 +26,5 @@ export GTDBTK_DB="/ibex/reference/KSL/gtdb-tk/release226"
 export KRAKEN2_DB="/ibex/reference/KSL/kraken2/kraken2_dbs/gtdb"
 
 # Soil metagenome reads for validation/kraken2: <ID>_R1.fastq.gz and <ID>_R2.fastq.gz,
-# IDs in validation/kraken2/libraries_554.txt (ENA deposit pending)
+# IDs in validation/kraken2/cohort_551.txt (ENA deposit pending)
 export READS_DIR="/ibex/scratch/projects/c2014/EmptyQuarter_Data/soil/wgs_assemblies/processed_reads"

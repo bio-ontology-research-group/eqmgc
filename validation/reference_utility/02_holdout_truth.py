@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Truth table for the held-out genomes: species and genus taxids in the taxonomy the Kraken2
 databases share (results/validation/kraken2/custom_db/taxonomy/, the GTDB r226 dump augmented with
-the 60 species and 8 genus nodes minted for the representatives).
+the species and genus nodes minted for the representatives).
 
 The species of a held-out member is the species of its cluster representative (dRep 95 % ANI); the
 representative's taxid comes from genome_taxid_map.tsv (species_exact = an existing GTDB species,

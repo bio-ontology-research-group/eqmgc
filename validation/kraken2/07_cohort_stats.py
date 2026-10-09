@@ -2,10 +2,9 @@
 """
 Restate the Kraken2 benchmark on the 551 canonical soil metagenomes.
 
-Classification (steps 01-05) ran on all 554 libraries in libraries_554.txt. The paper
-reports the 551 canonical libraries (cohort_551.txt, the MAGs paper's sample set;
-drops 48PRR1, T8DDr2, T8DDr3, three libraries with non-canonical IDs) and tests
-the 550 of them with >= MIN_PAIRS read pairs (drops F5Dr1, 616 pairs).
+Classification (steps 01-05) runs on the 551 cohort libraries in cohort_551.txt (the
+MAGs paper's sample set). The paper reports them and tests the 550 with >= MIN_PAIRS
+read pairs (drops F5Dr1, 616 pairs).
 
 Run from the repo root after 05_collect_summary.py:
     python3 validation/kraken2/07_cohort_stats.py
@@ -77,10 +76,7 @@ def main():
     for s, r in excluded.itertuples(index=False):
         rows.append(("test_550", "excluded_sample", s, f"{r} read pairs"))
     rows.append(("cohort_551", "classified_libraries", n_all,
-                 "libraries classified in steps 01-05 (libraries_554.txt)"))
-    rows.append(("cohort_551", "dropped_non_canonical",
-                 ",".join(sorted(set(pd.read_csv(MERGE_TSV, sep='\t')['sample']) - set(cohort))),
-                 "non-canonical library IDs not in cohort_551.txt"))
+                 "libraries classified in steps 01-05 (cohort_551.txt)"))
 
     pd.DataFrame(rows, columns=["set", "stat", "value", "note"]).to_csv(
         OUT_STATS, sep="\t", index=False)

@@ -11,7 +11,7 @@ reports/
 # Only outputs and binaries are excluded.
 # NB: a bare "validation/" would also match kg/validation/ at any depth.
 validation/pangenome/tools/
-# Superseded by the tracked libraries_554.txt plus READS_DIR in config.sh
+# Superseded by the tracked cohort_551.txt plus READS_DIR in config.sh
 validation/kraken2/r1_list.txt
 validation/kraken2/r2_list.txt
 kg/validation/robot.jar
