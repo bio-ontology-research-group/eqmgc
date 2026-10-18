@@ -991,7 +991,7 @@ MQ = completeness ≥ 50 % and contamination ≤ 10 %. {c['n_trna_pass']} of the
 
 ### `sites_environments.tsv` — {c['env_samples']} rows
 
-Environmental source samples from the five Rub' al-Khali sampling sites
+Environmental source samples from the six Rub' al-Khali sampling sites
 (41, 50, 52, 59, 60): material, collection date, coordinates, MIxS/ENVO
 descriptors and the ENA BioSample accession. `sample_id` is the join key from
 `genomes.tsv` (`parent_environmental_sample`) and `cultures.tsv`
@@ -1048,7 +1048,7 @@ graph without IRI collisions.
 | File | Contents | Triples |
 |---|---|---|
 | `rakpr_tbox.ttl` | TBox extension: {kg['classes']} classes, {kg['object_properties']} object and {kg['datatype_properties']} datatype properties, software individuals | {fmt(kg['per_module']['rakpr_tbox.ttl'])} |
-| `rakpr_sites_env_samples.ttl` | 5 sampling sites (reused) and {c['env_samples']} environmental samples | {fmt(kg['per_module']['rakpr_sites_env_samples.ttl'])} |
+| `rakpr_sites_env_samples.ttl` | 6 sampling sites (reused) and {c['env_samples']} environmental samples | {fmt(kg['per_module']['rakpr_sites_env_samples.ttl'])} |
 | `rakpr_cultures.ttl` | {c['cultures']} cultures and their cultivation processes, and the 33 culture media (individuals typed by their MicrO class) | {fmt(kg['per_module']['rakpr_cultures.ttl'])} |
 | `rakpr_dna_extraction.ttl` | {dna['n_extractions']} DNA extracts, {dna['n_with_concentration']} Qubit concentration measurements | {fmt(kg['per_module']['rakpr_dna_extraction.ttl'])} |
 | `rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC and GTDB-Tk annotations, and one organism individual per genome typed by its NCBI taxon | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |

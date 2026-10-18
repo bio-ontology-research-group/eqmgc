@@ -348,7 +348,7 @@ object_properties:
     label: hasEnvLocalScale
     domain: "sio:SIO_001050"
     range: "owl:Thing"          # ENVO feature class
-    note: Sample-level local environment feature (e.g. campground ENVO:01000935); parsed from env_local_scale column
+    note: Sample-level local environment feature (e.g. saline pan ENVO:00000279); parsed from env_local_scale column
 
   - id: RAK_2000209
     label: hasEnvMedium
