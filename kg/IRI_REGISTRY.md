@@ -18,7 +18,7 @@ Each prefix encodes individual type; the 6-digit suffix is assigned sequentially
 | RAK_P504001–504999  | RAK_0001018 | Binning process             | ≤349       |
 | RAK_P505001–505999  | RAK_0001006 | QC assessment process       | 722        |
 | RAK_P506001–506999  | RAK_0001021 | Taxonomy assignment process | ≤722       |
-| RAK_P507001–507999  | RAK_0001026 | DNA extraction process      | 342        |
+| RAK_P507001–507999  | RAK_0000309 | DNA extraction process (companion class) | 342 |
 | RAK_P508001–508999  | RAK_0000041 | DNA concentration measurement process | 342 |
 | RAK_P509001–509999  | RAK_0000024 | Sampling process            | 36         |
 
@@ -130,6 +130,8 @@ processes link to the Qubit via `sio:SIO_000132`.
 |--------------------------|-------------------------------|
 | RAK_0001000–RAK_0001099  | RAK-PR-specific classes        |
 | RAK_2000200–RAK_2000299  | RAK-PR-specific properties     |
+
+Retired: `RAK_0001026` (DNA extraction process), replaced on 2026-10-18 by the companion class `RAK_0000309`; not to be reassigned.
 
 Companion KG (TBox v3.0.1, live 2026-10-06): classes RAK_0000001–RAK_0000591 (with gaps; QC ladder at
 RAK_0000200–0000224, XRF at 0000100–0000191 and 0000500–0000591, controls staged at 0000300–0000323),

@@ -25,7 +25,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
 
 # 1. DNA extraction process
 <#ExtractionProcessShape> IRI EXTRA rdf:type {
-    rdf:type [rak:RAK_0001026] ;
+    rdf:type [rak:RAK_0000309] ;                      # DNA extraction process (companion class)
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     sio:SIO_000230 IRI ;                              # hasInput → culture sample

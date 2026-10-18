@@ -19,7 +19,7 @@ meta:
   prefix: "rak"
   ontology_iri: "https://rubalkhali.science/kb/rakpr"
   version: "1.0.0"
-  modified: "2026-10-06"
+  modified: "2026-10-18"
   companion_tbox: "https://rubalkhali.science/kb/"
   companion_tbox_version: "v3.0.1 (live versionIRI on 2026-10-06; release 3.0.1 serves TBox, imports and ABox in one named graph)"
 
@@ -48,6 +48,8 @@ companion_reuse:
     - { id: RAK_0000052, label: "PowerSoil Pro DNA Extraction Kit",      parent: "RAK_0000050"    }
     - { id: RAK_0000063, label: "FASTQ Dataset",                         parent: "sio:SIO_000089" }
     - { id: RAK_0000066, label: "sequencing process",                    parent: "sio:SIO_000006" }
+    - { id: RAK_0000309, label: "DNA extraction process",                parent: ["sio:SIO_000006", "sio:SIO_000994"],
+        use: "Class of the 342 DNA extraction process individuals (RAK_P507001+)" }
 
   # Companion site IRIs (site number = IRI suffix in the companion; referenced by IRI only,
   # never re-described — see kg/CLAUDE.md "Companion site reuse")
@@ -172,7 +174,7 @@ classes:
   # cannot parent a process under SIO's object/process disjointness.
   # Wet-lab processes (cultivation) use SIO_000006 (process) directly.
   # Sequencing runs reuse companion RAK_0000066 (Sequencing Process ← SIO_000994).
-  # DNA extraction: RAK_0001026 ← SIO_000994, sibling of RAK_0000066 (same companion pattern).
+  # DNA extraction reuses companion RAK_0000309 (DNA extraction process ← SIO_000006 + SIO_000994).
 
   - id: RAK_0001005
     label: genome assembly process
@@ -209,11 +211,6 @@ classes:
     label: taxonomy annotation
     parent: "sio:SIO_001183"        # statement (a proposition asserting the genome's classification)
     note: Output of RAK_0001021. A statement about the genome's GTDB classification (NOT a quality of the genome). The full GTDB string is carried on rak:RAK_2000210 (hasGTDBClassification, xsd:string); rdfs:label is a human-readable name. Re-parented from sio:SIO_000475 (biological quality) on 2026-05-10 — annotation is fundamentally an informational entity, not a property of the organism.
-
-  - id: RAK_0001026
-    label: DNA extraction process
-    parent: ["sio:SIO_000006", "sio:SIO_000994"]   # process + experiment (same pair as the companion's extraction process)
-    note: RAK-PR-specific named class for DNA extraction
 
   # ── Datasets and measurements ────────────────────────────────────────────────
 
@@ -503,7 +500,7 @@ process_chains:
       d_pb_shared: 8                # 8 D_PacBio runs share the Monarch HMW extract with their D_ONT
       total_extracts: 342           # (326 − 15) single + 15 orig + 16 D-series = 342; Ht-29 D3_ont/D3_pb are separate (different kits)
     extraction_process:
-      type: RAK_0001026              # DNA extraction process (← SIO_000994; RAK-PR-specific class)
+      type: RAK_0000309              # DNA extraction process (companion class, reused)
       input: culture_sample (RAK_0001000)
       output: dna_extract (RAK_0000040)    # companion class, reused
       agent: RAK_2000014 usesDNAExtractionKit → kit_individual

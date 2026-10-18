@@ -1,5 +1,5 @@
 # CQ5: Mean DNA concentration grouped by extraction kit. Exercises the DNA
-# extraction process pattern (RAK_0001026 → DNA extract → concentration
+# extraction process pattern (RAK_0000309 → DNA extract → concentration
 # quality → concentration value → kit reference via RAK_2000014).
 # expected_rows: 3 (kits with at least one Qubit value; the fourth kit in DNA_extraction.tsv
 #   has no measured extract)
@@ -16,7 +16,7 @@ SELECT ?kit (COUNT(?conc) AS ?nMeasurements)
        (AVG(?conc) AS ?meanNgUl)
        (MAX(?conc) AS ?maxNgUl)
 WHERE {
-    ?proc a rak:RAK_0001026 ;                # DNA extraction process
+    ?proc a rak:RAK_0000309 ;                # DNA extraction process (companion class)
           sio:SIO_000229 ?extract ;          # hasOutput → DNA extract
           rak:RAK_2000014 ?kit .             # usesDNAExtractionKit
     ?extract sio:SIO_000008 ?qual .          # hasAttribute → concentration quality

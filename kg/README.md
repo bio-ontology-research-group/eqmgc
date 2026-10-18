@@ -23,8 +23,9 @@ properties up to `RAK_2000098`; `kg/validation/merge_gate.sh` checks the two sid
 
 ## TBox
 
-RAK-PR adds 29 classes (`RAK_0001000`–`RAK_0001099`) and new properties
-(`RAK_2000200`+) to the Rub' al-Khali TBox. The authoritative class/property
+RAK-PR adds 28 classes (`RAK_0001000`–`RAK_0001099`) and new properties
+(`RAK_2000200`+) to the Rub' al-Khali TBox; DNA extraction processes use the companion class
+`RAK_0000309`. The authoritative class/property
 reference is auto-generated from `schema.yml` into
 [`RAKPR_KG_schema.md`](RAKPR_KG_schema.md) by `sync_schema_doc.py` — consult
 that document rather than a duplicated table here, which would drift.
@@ -35,7 +36,7 @@ that document rather than a duplicated table here, which would drift.
 
 | File | Contents |
 |---|---|
-| `output/rakpr_tbox.ttl` | OWL class and property definitions (29 RAK-PR classes) |
+| `output/rakpr_tbox.ttl` | OWL class and property definitions (28 RAK-PR classes) |
 | `output/rakpr_sites_env_samples.ttl` | 6 sampling sites + 36 environmental samples |
 | `output/rakpr_cultures.ttl` | 326 culture samples (isolate + enrichment + thermophilic) + 33 culture media |
 | `output/rakpr_dna_extraction.ttl` | 342 DNA extracts + concentration measurements |
@@ -104,7 +105,7 @@ bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1
 bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
 
-Expected: 85,276 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
+Expected: 85,271 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
 (details in `kg/validation/README.md`).
 
 ### Merge for Zenodo deposit

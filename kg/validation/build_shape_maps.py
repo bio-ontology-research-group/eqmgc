@@ -43,7 +43,7 @@ PLAN = [
         ("CultureMediumShape",      [IRI_PREFIX + RAK + "RAK_65"]),
     ]),
     ("rakpr_dna_extraction.ttl", "dna_extraction.shex", [
-        ("ExtractionProcessShape",         [RAK + "RAK_0001026"]),
+        ("ExtractionProcessShape",         [RAK + "RAK_0000309"]),
         ("DNAExtractShape",                [RAK + "RAK_0000040"]),
         ("ConcentrationMeasProcessShape",  [RAK + "RAK_0000041"]),
         ("ConcentrationQualityShape",      [RAK + "RAK_0000043"]),

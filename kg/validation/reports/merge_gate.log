@@ -3,8 +3,8 @@
 ── Snapshot the companion TBox terms from that graph: declared classes and properties in the companion's term blocks (RAK_00…, RAK_20…; the RAK_CT block holds per-sample control classes, not reusable terms) plus the ontology header, with their anonymous restriction nodes
    companion TBox: 7323 triples, versionIRI ['https://rubalkhali.science/kb/v3.0.1/']
    SIO snapshot: versionInfo ['1.61'] (the companion's v1.59 import IRI resolves to the current release file)
-   RAK-PR terms: 41; declared by companion: 0 []
-   reused companion terms: 15; missing: []
+   RAK-PR terms: 40; declared by companion: 0 []
+   reused companion terms: 16; missing: []
    subjects with >1 rdfs:label: 0 []
    non-RAK_ local names in rak: namespace: 0 []
 MERGE GATE: PASS

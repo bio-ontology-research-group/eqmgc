@@ -37,7 +37,7 @@ kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run over the same merge (abou
 
 ## Expected result
 
-85,276 triples and 12,622 individuals across the six modules; 12,575 individuals shape-mapped
+85,271 triples and 12,622 individuals across the six modules; 12,575 individuals shape-mapped
 and conformant; ELK consistent; six competency queries at their expected values (722 · 171 ·
 156 with 543 MAGs · 179 · 3 with 321 measurements · 6 with 722 genomes). Step 3 finishes in
 about 15 s with a 12 GB heap; `run_all.sh` in about 6 min.

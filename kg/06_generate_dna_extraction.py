@@ -108,7 +108,7 @@ def main():
         ep_counter += 1
 
         g.add((ep_iri, RDF.type, OWL.NamedIndividual))
-        g.add((ep_iri, RDF.type, RAK["RAK_0001026"]))
+        g.add((ep_iri, RDF.type, RAK["RAK_0000309"]))      # DNA extraction process (companion class)
         g.add((ep_iri, RDFS.label,
                Literal(f"DNA extraction process for {eid}")))
         g.add((ep_iri, SIO["SIO_000229"], extract_iri))     # hasOutput

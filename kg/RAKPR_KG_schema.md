@@ -143,7 +143,6 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `RAK_0001018` | binning process | `sio:SIO_000667` | Takes metagenome assembly as input; outputs one or more MAGs; isSpecifiedBy MetaBat2 |
 | `RAK_0001021` | taxonomy assignment process | `sio:SIO_000667` | Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasTarget genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0001022) |
 | `RAK_0001022` | taxonomy annotation | `sio:SIO_001183` | Output of RAK_0001021. A statement about the genome's GTDB classification (NOT a quality of the genome). The full GTDB string is carried on rak:RAK_2000210 (hasGTDBClassification, xsd:string); rdfs:label is a human-readable name. Re-parented from sio:SIO_000475 (biological quality) on 2026-05-10 — annotation is fundamentally an informational entity, not a property of the organism. |
-| `RAK_0001026` | DNA extraction process | `sio:SIO_000006`, `sio:SIO_000994` | RAK-PR-specific named class for DNA extraction |
 | `RAK_0001025` | genome completeness measurement value | `sio:SIO_000070` |  |
 | `RAK_0001007` | CheckM2 completeness measurement value | `RAK_0001025` |  |
 | `RAK_0001008` | genome contamination measurement value | `sio:SIO_000070` |  |
@@ -156,8 +155,8 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `RAK_0001030` | genome contamination quality | `obo:PATO_0015031` | Quality of a genome representing the presence of foreign sequences. Currently measured only by CheckM2; flat class (no tool-specific subclass) until other contamination tools are added. Tool attribution captured via QC process isSpecifiedBy → CheckM2. |
 <!-- END-AUTO-GEN:classes -->
 
-`RAK_0000066` (sequencing process) and `RAK_0000002` (sampling site, the class of the referenced
-site individuals) are defined in the companion TBox and reused here; computational processes
+`RAK_0000066` (sequencing process), `RAK_0000309` (DNA extraction process) and `RAK_0000002` (sampling site,
+the class of the referenced site individuals) are defined in the companion TBox and reused here; computational processes
 (assembly, QC, binning, taxonomy) are subclasses of `sio:SIO_000667` (software execution). `RAK_0001003` (genome assembly) and `RAK_0001017` (metagenome assembly) are siblings under `sio:SIO_000989`; `RAK_0001004` (MAG) is a subclass of `RAK_0001003`. Only `RAK_0001003` direct instances and `RAK_0001004` are QC targets — `RAK_0001017` is an intermediate node.
 
 ## Properties
@@ -410,7 +409,7 @@ Writes `output/maps/dna_extract_map.tsv` (run_alias → extract IRI), read by ge
 ## Process chain
 
 ```
-CultureSample ←─ ExtractionProcess (RAK_0001026) ─→ DNAExtract (RAK_0000040)
+CultureSample ←─ ExtractionProcess (RAK_0000309) ─→ DNAExtract (RAK_0000040)
 DNAExtract ←─ ConcentrationMeasProcess (RAK_0000041) ─→ ConcentrationValue (RAK_0000044)
 DNAExtract ─hasAttribute→ ConcentrationQuality (RAK_0000043) ─hasMeasurementValue→ ConcentrationValue
 ```
@@ -744,7 +743,7 @@ ShEx catches *structural* regressions (missing predicates, cardinality violation
 | Upper ontology | SIO | SIO (same) |
 | Generator | Groovy + OWL API 5 | Python + rdflib |
 | Provenance | Process chains + isDerivedFrom shortcut | Process chains + isDerivedFrom shortcut |
-| Sites | 70 | 5 (companion IRIs reused directly; shared namespace, no owl:sameAs) |
+| Sites | 70 | 6 (companion IRIs reused directly; shared namespace, no owl:sameAs) |
 | Sequencing | 16S amplicon (Illumina) | Long-read WGS (ONT + PacBio) |
 | Taxonomy | 16S NCBI abundance profiles | GTDB-Tk strings on the genome + NCBITaxon type of the organism individual |
 | Quality metrics | DNA concentration, fragment length | CheckM2, BUSCO, coverage, DNA concentration (Qubit) |
