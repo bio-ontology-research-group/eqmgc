@@ -129,7 +129,7 @@ One row per thermophilic isolate cultured at 50°C on Nutrient Agar from desert 
 | 56 | C3 | 2025-10-15 | soil biocrust | Deep, Surface |
 | 56 | C4 | 2025-10-15 | dune | Deep, Rhizosphere, Surface |
 
-Sample-level fields that repeat environmental-sample information (date, location, coordinates, ENVO contexts, isolation source) are propagated from `env_samples.tsv` by `sync_env_sample_fields.py`; edit `env_samples.tsv` and run the script.
+Sample-level fields that repeat environmental-sample information (date, location, coordinates, ENVO contexts, isolation source) are propagated from `env_samples.tsv` by `sync_env_sample_fields.py` into the three culture tables and the ENA sheets (`env_samples_ena.tsv`, `cultures_ena.tsv`, `binned_biosamples.tsv`); edit `env_samples.tsv` and run the script.
 
 Note: C3 has no Rhizosphere samples (11 env samples total, not 12).
 

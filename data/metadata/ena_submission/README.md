@@ -22,6 +22,7 @@ variable; `webin-cli.jar` (from ENA) sits at the repository root.
 | `07_modify_biosamples.py`, `08_modify_project_name.py` | BioSample updates (taxids; project name) |
 | `09_modify_assembly_program.py` | analysis update 2026-09-30: PROGRAM "Flye 2.9.5" → "Flye 2.9.1" on the 23 pilot-stage assemblies and their 177 bins (verified in every flye.log; tables corrected first) |
 | `10_modify_sample_description.py` | BioSample update 2026-10-05: DESCRIPTION "Simulated Medium A (SIM-A)" → "Simulated Medium (SIM)" on the two Site 59 algae isolates sample11 and sample12 (ERS29724587, ERS29724588); the isolation protocol has one simulated medium, tables relabelled first |
+| `11_modify_sample_location.py` | BioSample update 2026-10-18: the four thermophile collection points moved from Sites 50/52 to Sites 54, 55 and 56 (Trip 5 field sheet): title, date, coordinates and local context on the 11 environmental samples; isolation source, lat_lon, date and region on their 72 cultures; location fields on the 6 bins derived from those cultures. Local tables first (`../sync_env_sample_fields.py`), then dryrun / submit / verify |
 
 ## Tables (the record)
 

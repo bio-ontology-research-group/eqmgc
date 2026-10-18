@@ -186,7 +186,7 @@ site individuals) are defined in the companion TBox and reused here; computation
 | `RAK_2000204` | hasCultureMedium | `RAK_0001000` | `obo:MICRO_0000067` | Links culture sample to a culture-medium individual (RAK_6500001+, one per distinct medium composition) typed by its MicrO class; rdfs:label is the medium name as recorded in the metadata. Before 2026-10-06 the object was the MicrO class IRI itself. |
 | `RAK_2000205` | isRepresentativeOf | `RAK_0001003` | `RAK_0001010` | Links a dRep representative genome to its species cluster |
 | `RAK_2000207` | hasEnvBroadScale | `sio:SIO_001050` | `owl:Thing` | Sample-level broad-scale environment (e.g. desert biome ENVO:01000179); parsed from env_broad_scale column |
-| `RAK_2000208` | hasEnvLocalScale | `sio:SIO_001050` | `owl:Thing` | Sample-level local environment feature (e.g. campground ENVO:01000935); parsed from env_local_scale column |
+| `RAK_2000208` | hasEnvLocalScale | `sio:SIO_001050` | `owl:Thing` | Sample-level local environment feature (e.g. saline pan ENVO:00000279); parsed from env_local_scale column |
 | `RAK_2000209` | hasEnvMedium | `sio:SIO_001050` | `owl:Thing` | Environmental medium of sample (e.g. soil ENVO:00001998, pond water ENVO:00002228); parsed from env_medium column |
 <!-- END-AUTO-GEN:object-props -->
 

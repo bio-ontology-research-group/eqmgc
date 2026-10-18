@@ -37,6 +37,7 @@ ENV = HERE / "env_samples.tsv"
 CULTURE_TABLES = [HERE / f for f in ("metadata_isolates.tsv", "metadata_enrichments.tsv", "metadata_thermophilic.tsv")]
 ENV_ENA = HERE / "ena_submission" / "env_samples_ena.tsv"
 CULTURES_ENA = HERE / "ena_submission" / "cultures_ena.tsv"
+BINNED_ENA = HERE / "ena_submission" / "binned_biosamples.tsv"   # bins inherit the location of their culture's environmental sample
 
 SOURCE_RE = re.compile(r"^(?P<material>.+), (?P<label>[^,]+), Rub' al Khali$")
 TITLE_RE = re.compile(r"^(?P<material>.+) sample from (?P<label>.+)$")
@@ -80,11 +81,20 @@ def same_coordinates(a: str, b: str) -> bool:
         abs(float(ma["lat"]) - float(mb["lat"])) < 1e-6 and abs(float(ma["lon"]) - float(mb["lon"])) < 1e-6
 
 
+def same_number(a: str, b: str) -> bool:
+    try:
+        return abs(float(a) - float(b)) < 1e-6
+    except ValueError:
+        return False
+
+
 def set_cell(row, idx, value, changes, where):
     if row[idx] == value:
         return
     if where.endswith(" lat_lon") and same_coordinates(row[idx], value):
         return   # same point, different number formatting: keep the submitted text
+    if where.endswith((" latitude", " longitude")) and same_number(row[idx], value):
+        return
     changes.append(f"{where}: {row[idx]!r} -> {value!r}")
     row[idx] = value
 
@@ -168,6 +178,40 @@ def main(check_only: bool, only: list[str]) -> int:
         else:
             print(f"  [skip] {where}: isolation_source does not follow the pattern: {r[c['isolation_source']]!r}")
     report(CULTURES_ENA, changes, check_only, pre, h, rows)
+    total += len(changes)
+
+    # ENA binned-metagenome samples: joined through the culture's ENA accession (culture -> environmental sample)
+    env_of_culture_ers = {}
+    for path in CULTURE_TABLES:
+        _, h, rows = read_rows(path)
+        c = {k: i for i, k in enumerate(h)}
+        for r in rows:
+            if r[c["ena_accession"]] and r[c["env_sample_name"]] in env:
+                env_of_culture_ers[r[c["ena_accession"]]] = env[r[c["env_sample_name"]]]
+    pre, h, rows = read_rows(BINNED_ENA, header_line=1)
+    c = {k: i for i, k in enumerate(h)}
+    changes = []
+    for r in rows:
+        src = env_of_culture_ers.get(r[c["sample derived from"]])
+        if src is None:
+            continue
+        where = f"{BINNED_ENA.name} {r[c['sample_alias']]}"
+        ll = LATLON_RE.match(src[e["lat_lon"]])
+        if not ll:
+            sys.exit(f"{where}: cannot parse lat_lon {src[e['lat_lon']]!r}")
+        set_cell(r, c["collection date"], src[e["collection_date"]], changes, f"{where} collection date")
+        set_cell(r, c["geographic location (latitude)"], ("-" if ll["ns"] == "S" else "") + ll["lat"], changes, f"{where} latitude")
+        set_cell(r, c["geographic location (longitude)"], ("-" if ll["ew"] == "W" else "") + ll["lon"], changes, f"{where} longitude")
+        set_cell(r, c["broad-scale environmental context"], src[e["env_broad_scale"]], changes, f"{where} broad")
+        set_cell(r, c["local environmental context"], src[e["env_local_scale"]], changes, f"{where} local")
+        set_cell(r, c["environmental medium"], src[e["env_medium"]], changes, f"{where} medium")
+        m = SOURCE_RE.match(r[c["isolation_source"]])
+        if m:
+            set_cell(r, c["isolation_source"], f"{m['material']}, {label_of(src[e['env_local_scale']])}, Rub' al Khali",
+                     changes, f"{where} isolation_source")
+        else:
+            print(f"  [skip] {where}: isolation_source does not follow the pattern: {r[c['isolation_source']]!r}")
+    report(BINNED_ENA, changes, check_only, pre, h, rows)
     total += len(changes)
 
     print(f"{'would change' if check_only else 'changed'} {total} cells")

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""MODIFY the location fields of the thermophile BioSamples: 11 environmental samples and their 72 cultures.
+"""MODIFY the location fields of the thermophile BioSamples: 11 environmental samples, their 72 cultures and the
+6 binned-metagenome samples derived from those cultures.
 
 The four thermophile collection points were registered against Sites 50 and 52; the Trip 5 field
 sheet places them at Sites 54, 55 and 56 (metadata corrected 2026-10-18, `data/metadata/README.md`).
@@ -15,6 +16,9 @@ Fields changed
                           "geographic location (longitude)", "local environmental context"
   culture samples       : attributes "isolation_source", "lat_lon", "collection date",
                           "geographic location (region and locality)"
+  binned samples        : attributes "isolation_source", "collection date", "geographic location (latitude)",
+                          "geographic location (longitude)", "local environmental context"
+                          (`binned_biosamples.tsv`; accession = SAMPLE column of `mags.tsv`)
 
 Usage
 -----
@@ -55,6 +59,17 @@ CULTURE_FIELDS = {   # ENA attribute tag -> cultures_ena.tsv column
     "lat_lon": "lat_lon",
     "collection date": "collection date",
     "geographic location (region and locality)": "geographic location (region and locality)",
+}
+BINNED_ENA = HERE / "binned_biosamples.tsv"
+MAGS = HERE / "mags.tsv"                     # SAMPLE column = the bin's BioSample accession
+BINNED_FIELDS = {   # ENA attribute tag -> binned_biosamples.tsv column (ERC000050 binned metagenome)
+    "isolation_source": "isolation_source",
+    "collection date": "collection date",
+    "geographic location (latitude)": "geographic location (latitude)",
+    "geographic location (longitude)": "geographic location (longitude)",
+    "broad-scale environmental context": "broad-scale environmental context",
+    "local environmental context": "local environmental context",
+    "environmental medium": "environmental medium",
 }
 
 WEBIN_USER = "Webin-65194"
@@ -101,6 +116,17 @@ def load_targets() -> list[dict]:
             # culture accessions live in the metadata table, not in cultures_ena.tsv
             t["acc"] = culture_accession(t["alias"])
         assert t["acc"].startswith("ERS"), f"{t['alias']}: no ERS accession"
+    # binned-metagenome BioSamples derived from those cultures (their location is the culture's)
+    culture_ers = {t["acc"] for t in targets if t["kind"] == "culture"}
+    with open(MAGS, newline="") as fh:
+        bin_acc = {r["genome_id"]: r["SAMPLE"] for r in csv.DictReader(fh, delimiter="\t")}
+    for r in read_ena_table(BINNED_ENA):
+        if r["sample derived from"] in culture_ers:
+            acc = bin_acc.get(r["sample_alias"], "")
+            assert acc.startswith("ERS"), f"{r['sample_alias']}: no bin BioSample accession in mags.tsv"
+            targets.append({"alias": r["sample_alias"], "acc": acc, "kind": "binned", "title": None,
+                            "attrs": {tag: r[col] for tag, col in BINNED_FIELDS.items()},
+                            "derived_from": r["sample derived from"]})
     return targets
 
 
@@ -198,7 +224,7 @@ def main() -> None:
         keep = set(args.only.split(","))
         targets = [t for t in targets if t["alias"] in keep]
     print(f"{len(targets)} BioSamples ({sum(t['kind'] == 'env' for t in targets)} environmental, "
-          f"{sum(t['kind'] == 'culture' for t in targets)} cultures)")
+          f"{sum(t['kind'] == 'culture' for t in targets)} cultures, {sum(t['kind'] == 'binned' for t in targets)} bins)")
     if args.mode == "verify":
         run_verify(targets, args.password); return
     XML_DIR.mkdir(exist_ok=True)

@@ -97,7 +97,7 @@ companion individuals (`RAK_1000041`, `RAK_1000054`, `RAK_1000055`, `RAK_1000056
 ENVO annotations use three dedicated object properties:
 ```turtle
 sample  rak:RAK_2000207  envo:01000179 .   # hasEnvBroadScale
-        rak:RAK_2000208  envo:01000935 .   # hasEnvLocalScale
+        rak:RAK_2000208  envo:00000279 .   # hasEnvLocalScale
         rak:RAK_2000209  envo:00001998 .   # hasEnvMedium
 ```
 No intermediate named individual node. No `sio:SIO_000008`. No label.

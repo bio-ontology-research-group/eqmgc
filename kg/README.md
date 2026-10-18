@@ -36,7 +36,7 @@ that document rather than a duplicated table here, which would drift.
 | File | Contents |
 |---|---|
 | `output/rakpr_tbox.ttl` | OWL class and property definitions (29 RAK-PR classes) |
-| `output/rakpr_sites_env_samples.ttl` | 5 sampling sites + 36 environmental samples |
+| `output/rakpr_sites_env_samples.ttl` | 6 sampling sites + 36 environmental samples |
 | `output/rakpr_cultures.ttl` | 326 culture samples (isolate + enrichment + thermophilic) + 33 culture media |
 | `output/rakpr_dna_extraction.ttl` | 342 DNA extracts + concentration measurements |
 | `output/rakpr_assemblies.ttl` | 349 sequencing runs, 722 genome assemblies + QC + taxonomy + 722 organisms |
@@ -136,7 +136,7 @@ cat kg/output/rakpr_tbox.ttl \
   paper's bulk desert soil.
 - **MicrO ontology**: `hasCultureMedium` points at a culture-medium individual (one per distinct medium string, 33) typed by its MicrO class (e.g. `obo:MICRO_0000113`, TSB), with the medium string as label.
 - **Organisms**: the NCBI taxon types an organism individual (one per catalogue genome) that the genome derives from and that derives from the culture; GTDB-Tk annotations stay on the genome.
-- **Sites**: the 5 sampling sites are companion individuals referenced by IRI; RAK-PR emits no site or coordinate triples.
+- **Sites**: the 6 sampling sites are companion individuals referenced by IRI; RAK-PR emits no site or coordinate triples.
 - **ENA links**: `rdfs:seeAlso` to identifiers.org for BioSamples, runs and the BioProject; ERZ and GCA assembly
   accessions use the ENA browser URL because identifiers.org has no ERZ prefix.
 - **Quality pattern**: CheckM2 completeness/contamination and BUSCO completeness
