@@ -89,8 +89,8 @@ Validation steps and their expected counts: `kg/validation/README.md`.
 ## Key design decisions (non-obvious; refer before changing)
 
 ### Shared namespace — no owl:sameAs for sites
-Companion KG and RAK-PR share `https://rubalkhali.science/kb/`. The 5 sampling sites are
-companion individuals (`RAK_1000041`, `RAK_1000050`, `RAK_1000052`, `RAK_1000059`,
+Companion KG and RAK-PR share `https://rubalkhali.science/kb/`. The 6 sampling sites are
+companion individuals (`RAK_1000041`, `RAK_1000054`, `RAK_1000055`, `RAK_1000056`, `RAK_1000059`,
 `RAK_1000060`) reused directly. No `owl:sameAs` needed.
 
 ### ENVO annotation pattern — direct property assertions
@@ -179,7 +179,7 @@ in `IRI_REGISTRY.md`. Key ranges:
 counters. Cross-generator maps in `output/maps/` must match between generators.
 
 ### Companion site reuse
-The 5 sampling sites are companion individuals (`RAK_1000041` …, typed and located by the
+The 6 sampling sites are companion individuals (`RAK_1000041` …, typed and located by the
 companion). RAK-PR references them only as objects (`hasTarget`, `isDerivedFrom`) and emits no
 site, label or coordinate triples of its own.
 
@@ -371,6 +371,6 @@ not loaded on the public endpoint yet; `rakpr_tbox.ttl` imports the companion TB
 - Edit `schema.yml` first; run `python sync_schema_doc.py` to refresh AUTO-GEN blocks in `RAKPR_KG_schema.md`. Do not edit AUTO-GEN blocks by hand.
 - Do not redefine reused classes in the RAK-PR TBox. The reuse list is in `schema.yml` under `companion_reuse`.
 - Do not reuse `RAK_0000071`–`RAK_0000073` (conflicting axioms in the deployed graph).
-- Do not add `owl:sameAs` for the 5 sampling sites — the shared namespace makes the IRIs identical already.
+- Do not add `owl:sameAs` for the 6 sampling sites — the shared namespace makes the IRIs identical already.
 - Do not annotate culture samples or genomes with NCBITaxon. The taxon types the organism individual derived from the culture; GTDB-Tk annotations stay on the genome / MAG.
 - Do not create intermediate ENVO named individuals; use direct property assertions (see "ENVO annotation pattern" above).

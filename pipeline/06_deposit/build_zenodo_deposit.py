@@ -358,7 +358,7 @@ ENV_COLS = [
 
 
 def build_sites_environments_tsv() -> list[dict]:
-    """Pass-through of env_samples.tsv (36 environmental samples, 5 sites)."""
+    """Pass-through of env_samples.tsv (36 environmental samples, 6 sites)."""
     rows = read_tsv(REPO_ROOT / "data" / "metadata" / "env_samples.tsv")
     write_tsv(DEPOSIT_DIR / "sites_environments.tsv", rows, ENV_COLS)
     return rows

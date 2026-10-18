@@ -67,9 +67,11 @@ CLASS_COLORS = {
 CLASS_NEUTRAL_GRAY = "#F5F5F5"  # near-white; recedes
 
 HABITAT_COLORS = {  # retained for future use; not written to outputs in the paper figure
-    "saline pan":   "#D4C5A8",
-    "desert oasis": "#B49B7A",
-    "campground":   "#7A5A4A",
+    "saline pan":    "#D4C5A8",
+    "desert oasis":  "#B49B7A",
+    "aeolian lake":  "#8FB3C9",
+    "soil biocrust": "#7A5A4A",
+    "dune":          "#D9B77A",
 }
 
 # Pangenome readiness — sequential gray → muted teal that matches the phylum tonal envelope,

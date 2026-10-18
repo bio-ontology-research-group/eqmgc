@@ -45,7 +45,7 @@ and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 
 | Dataset | Count |
 |---------|-------|
-| Sampling sites | 5 (Sites 41, 50, 52, 59, 60) |
+| Sampling sites | 6 (Sites 41, 54, 55, 56, 59, 60) |
 | Environmental metagenome samples | 36 |
 | Isolate cultures (isolates + thermophilic) | 203 |
 | Enrichment cultures | 123 |
@@ -59,7 +59,7 @@ The KG is generated with Python + rdflib, uses the `rak:` namespace shared with 
 companion RAK data paper, and is built to load into the companion graph; it is not yet loaded on the
 public endpoint, and `kg/validation/merge_gate.sh` and `run_elk.sh` check the merge against the live
 companion TBox (v3.0.1).
-All 5 sites are modeled in both KGs; the shared namespace means companion site IRIs
+All 6 sites are modeled in both KGs; the shared namespace means companion site IRIs
 are reused directly — no `owl:sameAs` needed (see Module 1).
 
 \newpage
@@ -280,8 +280,9 @@ so companion site IRIs are used directly — no `owl:sameAs` needed.
 | 41 | `rak:RAK_1000041` | Saline pan | March 2023 |
 | 59 | `rak:RAK_1000059` | Desert oasis | March 2023 |
 | 60 | `rak:RAK_1000060` | Desert oasis with pond and biofilm | March 2023 |
-| 50 | `rak:RAK_1000050` | Campground (thermophilic isolates) | October 2025 |
-| 52 | `rak:RAK_1000052` | Campground (thermophilic isolates) | October 2025 |
+| 54 | `rak:RAK_1000054` | Aeolian lake (thermophilic isolates, point C1) | October 2025 |
+| 55 | `rak:RAK_1000055` | Saline pan (thermophilic isolates, point C2) | October 2025 |
+| 56 | `rak:RAK_1000056` | Two separate collection points, a soil biocrust (C3) and a dune (C4) (thermophilic isolates) | October 2025 |
 
 Site individuals are referenced only as objects; their type, label and coordinates are asserted by
 the companion KG and are not repeated in RAK-PR modules.

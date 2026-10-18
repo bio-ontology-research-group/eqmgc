@@ -35,8 +35,9 @@ MAP_OUT = Path(__file__).parent / "output" / "maps" / "env_sample_map.tsv"
 # Companion site IRIs — same namespace, reused directly
 SITE_IRI = {
     "41": RAK["RAK_1000041"],
-    "50": RAK["RAK_1000050"],
-    "52": RAK["RAK_1000052"],
+    "54": RAK["RAK_1000054"],
+    "55": RAK["RAK_1000055"],
+    "56": RAK["RAK_1000056"],
     "59": RAK["RAK_1000059"],
     "60": RAK["RAK_1000060"],
 }

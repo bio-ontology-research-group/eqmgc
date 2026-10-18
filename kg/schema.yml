@@ -53,8 +53,9 @@ companion_reuse:
   # never re-described — see kg/CLAUDE.md "Companion site reuse")
   site_iris:
     41: RAK_1000041
-    50: RAK_1000050
-    52: RAK_1000052
+    54: RAK_1000054
+    55: RAK_1000055
+    56: RAK_1000056
     59: RAK_1000059
     60: RAK_1000060
 

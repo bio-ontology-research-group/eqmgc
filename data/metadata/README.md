@@ -3,7 +3,7 @@
 Metadata files for cultured isolates, enrichment samples, and thermophilic isolates collected from the Rub' al Khali, Saudi Arabia.
 
 - **Sites 41, 59, 60** — desert oasis and saline pan sites (March 2023)
-- **Sites 50, 52** — campground sites for thermophilic soil isolates (October 2025)
+- **Sites 54, 55, 56** — aeolian lake (54), saline pan (55) and, at Site 56, two separate collection points, a soil biocrust and a dune; sites of the fifth expedition, source of the thermophilic soil isolates (October 2025; the four collection points were first recorded against Sites 50 and 52 and corrected to the Trip 5 field sheet on 2026-10-18)
 
 Four reference TSV files, the soil metagenome library table `wgs_libraries.tsv`, and an `ena_submission/` subfolder for the ENA submission spreadsheets and scripts.
 
@@ -50,15 +50,17 @@ One row per unique environmental sample. All culture-derived samples link back v
 | Biome | All samples | desert biome | ENVO:01000179 |
 | Feature | Oasis sites (59, 60) | desert oasis | ENVO:00000156 |
 | Feature | Saline pan (41) | saline pan | ENVO:00000279 |
-| Feature | Campground sites (50, 52) | campground | ENVO:01000935 |
+| Feature | Thermophile collection point C1 (Site 54) | aeolian lake | ENVO:01001105 |
+| Feature | Thermophile collection point C2 (Site 55) | saline pan | ENVO:00000279 |
+| Feature | Thermophile collection point C3 (Site 56, crust) | soil biocrust | ENVO:01000910 |
+| Feature | Thermophile collection point C4 (Site 56, dune) | dune | ENVO:00000170 |
 | Medium | Pond water (60-A, 60-MR-WR, 59-MR-WR1/WR2, algae samples) | pond water | ENVO:00002228 |
 | Medium | Soil / Saline soil | soil | ENVO:00001998 |
 | Medium | Sediment | sediment | ENVO:00002007 |
 | Medium | Biofilm (60-MR-BF1, 60-R, 60-RG, 60-Gs, 60-Gm) | biofilm material | ENVO:01000156 |
-| Medium | Mud | mud | ENVO:01000001 |
-| Medium | Composite (60-G, mixed) | (empty — heterogeneous) | — |
+| Medium | Composite (60-G, water + mud + biofilm) | environmental material | ENVO:00010483 |
 
-**Site 60 samples:** 60-A is a pond water sample, 60-M is a mud sample, and 60-G is a composite sample pooling water, mud and biofilm material. The four biofilm phase samples (60-R, 60-RG, 60-Gs, 60-Gm) are visually distinct phases of a single biofilm collection (red, red/green interface, green static, green mixed). Note: 60-RG was originally "60-R/G" but slash removed for ENA alias compatibility.
+**Site 60 samples:** 60-A is a pond water sample, 60-M is a sediment sample collected at depth inside the pond, and 60-G is a composite sample pooling water, mud and biofilm material. The four biofilm phase samples (60-R, 60-RG, 60-Gs, 60-Gm) are visually distinct phases of a single biofilm collection (red, red/green interface, green static, green mixed). Note: 60-RG was originally "60-R/G" but slash removed for ENA alias compatibility.
 
 ---
 
@@ -105,7 +107,7 @@ One row per unique enrichment BioSample. Same column structure as isolates. Key 
 | Source sample | organism |
 |---|---|
 | 60-A (pond water) | `freshwater metagenome` |
-| 60-M (mud) | `mud metagenome` |
+| 60-M (sediment) | `sediment metagenome` |
 | 60-R, 60-RG, 60-Gs, 60-Gm (phases of Site 60 biofilm) | `biofilm metagenome` |
 | 41-SSe (saline sediment) | `sediment metagenome` |
 | 41-SSo (saline soil) | `soil metagenome` |
@@ -118,12 +120,16 @@ One row per unique enrichment BioSample. Same column structure as isolates. Key 
 
 ### `metadata_thermophilic.tsv` — NCBI BioSample metadata for thermophilic soil isolates (72 rows)
 
-One row per thermophilic isolate cultured at 50°C on Nutrient Agar from desert soil. Same column structure as isolates. Samples come from 4 collection points (C1-C4) around two campground sites.
+One row per thermophilic isolate cultured at 50°C on Nutrient Agar from desert soil. Same column structure as isolates. Samples come from 4 collection points (C1-C4) at three Trip 5 sites, assigned from the field sheet (`c1 same samples as sampling site 54`, `c2 identical to site 55`, `camp 4 ... near dune` at Site 56, `c3 ... at the crust site`).
 
-| Site | Collection points | Collection date | Soil types |
-|---|---|---|---|
-| 50 | C1, C2, C3 | 2025-10-14 | Deep, Rhizosphere, Surface |
-| 52 | C4 | 2025-10-15 | Deep, Rhizosphere, Surface |
+| Site | Collection points | Collection date | Local context | Soil types |
+|---|---|---|---|---|
+| 54 | C1 | 2025-10-15 | aeolian lake | Deep, Rhizosphere, Surface |
+| 55 | C2 | 2025-10-15 | saline pan | Deep, Rhizosphere, Surface |
+| 56 | C3 | 2025-10-15 | soil biocrust | Deep, Surface |
+| 56 | C4 | 2025-10-15 | dune | Deep, Rhizosphere, Surface |
+
+Sample-level fields that repeat environmental-sample information (date, location, coordinates, ENVO contexts, isolation source) are propagated from `env_samples.tsv` by `sync_env_sample_fields.py`; edit `env_samples.tsv` and run the script.
 
 Note: C3 has no Rhizosphere samples (11 env samples total, not 12).
 

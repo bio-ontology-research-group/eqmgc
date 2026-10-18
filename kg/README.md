@@ -104,7 +104,7 @@ bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1
 bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
 
-Expected: 85,270 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
+Expected: 85,276 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
 (details in `kg/validation/README.md`).
 
 ### Merge for Zenodo deposit

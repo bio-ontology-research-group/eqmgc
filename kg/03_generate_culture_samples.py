@@ -54,6 +54,14 @@ def envo_uri(term_str):
     return ENVO[m.group(1)] if m else None
 
 
+# Preparation details the MicrO class does not carry (PI review O8a, 2026-10-06): the thermophile
+# nutrient agar was prepared with 25 g/L agar, while MicrO's only nutrient agar class (MICRO:0000553)
+# is "nutrient agar 1.5%"; the class is kept and the concentration stated on the individual.
+MEDIUM_NOTES = {
+    "Nutrient Agar (NA)": "Prepared with 25 g/L agar (2.5 %); the MicrO class specifies 1.5 % agar.",
+}
+
+
 def micro_uri(term_str):
     m = re.search(r"MICRO:(\d+)", term_str)
     if m:
@@ -124,6 +132,8 @@ def main():
         g.add((m, RDF.type, OWL.NamedIndividual))
         g.add((m, RDF.type, mu))
         g.add((m, RDFS.label, Literal(name)))
+        if name in MEDIUM_NOTES:
+            g.add((m, RDFS.comment, Literal(MEDIUM_NOTES[name])))
 
     for row in all_cultures:
         sample_name = row["sample_name"].strip()
