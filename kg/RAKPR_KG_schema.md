@@ -282,7 +282,7 @@ so companion site IRIs are used directly — no `owl:sameAs` needed.
 | 60 | `rak:RAK_1000060` | Desert oasis with pond and biofilm | March 2023 |
 | 54 | `rak:RAK_1000054` | Aeolian lake (thermophilic isolates, point C1) | October 2025 |
 | 55 | `rak:RAK_1000055` | Saline pan (thermophilic isolates, point C2) | October 2025 |
-| 56 | `rak:RAK_1000056` | Two separate collection points, a soil biocrust (C3) and a dune (C4) (thermophilic isolates) | October 2025 |
+| 56 | `rak:RAK_1000056` | Saline pan; two separate collection points, a soil biocrust (C3) and a dune (C4) (thermophilic isolates) | October 2025 |
 
 Site individuals are referenced only as objects; their type, label and coordinates are asserted by
 the companion KG and are not repeated in RAK-PR modules.

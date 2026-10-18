@@ -3,7 +3,7 @@
 Metadata files for cultured isolates, enrichment samples, and thermophilic isolates collected from the Rub' al Khali, Saudi Arabia.
 
 - **Sites 41, 59, 60** — desert oasis and saline pan sites (March 2023)
-- **Sites 54, 55, 56** — aeolian lake (54), saline pan (55) and, at Site 56, two separate collection points, a soil biocrust and a dune; sites of the fifth expedition, source of the thermophilic soil isolates (October 2025; the four collection points were first recorded against Sites 50 and 52 and corrected to the Trip 5 field sheet on 2026-10-18)
+- **Sites 54, 55, 56** — aeolian lake (54) and two saline pans (55, 56; Site 56 with two separate collection points, a soil biocrust and a dune); sites of the fifth expedition, source of the thermophilic soil isolates (October 2025; the four collection points were first recorded against Sites 50 and 52 and corrected to the Trip 5 field sheet on 2026-10-18)
 
 Four reference TSV files, the soil metagenome library table `wgs_libraries.tsv`, and an `ena_submission/` subfolder for the ENA submission spreadsheets and scripts.
 
