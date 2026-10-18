@@ -195,6 +195,7 @@ def load_ena_and_culture_map() -> tuple[dict[str, dict], dict[str, str]]:
             "ena_run_accession": r.get("RUN_REF", ""),
             "ena_assembly_accession": r.get("ena_assembly_accession", ""),
             "ena_biosample_accession": r.get("SAMPLE", ""),
+            "mean_depth": r.get("COVERAGE", "").strip(),   # the manifest's length-weighted mean read depth
         }
         culture[gid] = gid  # single-organism assembly: genome_id == culture alias
 
@@ -205,6 +206,7 @@ def load_ena_and_culture_map() -> tuple[dict[str, dict], dict[str, str]]:
             "ena_run_accession": r.get("RUN_REF", ""),
             "ena_assembly_accession": r.get("ena_assembly_accession", ""),
             "ena_biosample_accession": r.get("SAMPLE", ""),
+            "mean_depth": r.get("COVERAGE", "").strip(),
         }
         culture[gid] = r.get("sample_alias", "")  # MAG's parent culture
     return ena, culture
@@ -247,6 +249,7 @@ GENOME_COLS = [
     "busco_complete", "busco_duplicated",
     "has_16S", "has_23S", "has_5S", "n_trnas", "n_trna_aa",
     "n_contigs", "n_circular_contigs", "topology", "circular_fraction",
+    "mean_depth",
     "fulllength_protein_fraction",
     "gunc_clade_separation_score", "gunc_pass",
     "gtdb_taxonomy", "drep_species_cluster", "is_representative", "same_culture_redundant_with",
@@ -335,6 +338,7 @@ def build_genomes_tsv() -> list[dict]:
             "n_circular_contigs": topology[gid]["n_circular_contigs"],
             "topology": topology[gid]["topology"],
             "circular_fraction": topology[gid]["circular_fraction"],
+            "mean_depth": accessions.get("mean_depth", ""),
             "gunc_clade_separation_score": gunc[gid]["clade_separation_score"],
             "gunc_pass": "true" if gunc[gid]["pass.GUNC"] == "True" else "false",
             "ena_biosample_accession": accessions.get("ena_biosample_accession", ""),
@@ -785,6 +789,7 @@ DICTIONARY = [
     ("genomes.tsv", "n_circular_contigs", "integer", "Contigs the assembler reported as circular (hifiasm contig-name suffix c; Flye assembly_info circ. = Y); a closed circular genome has n_contigs = 1 and n_circular_contigs = 1"),
     ("genomes.tsv", "topology", "string", "circular_single_contig (closed genome), linear_single_contig, circular_largest_contig (the largest contig is circular, further contigs present), circular_minor_contigs (circular contigs only among the smaller ones), no_circular_contig"),
     ("genomes.tsv", "circular_fraction", "float", "Share of the genome length in contigs the assembler reported as circular"),
+    ("genomes.tsv", "mean_depth", "float", "Length-weighted mean read depth (fold) of the genome from the sample's own reads mapped to its assembly, as submitted to ENA (COVERAGE of the assembly manifest; samtools mean depth for single-organism assemblies, MetaBAT2 depth file for bins)"),
     ("genomes.tsv", "fulllength_protein_fraction", "float", "Consensus-error check: fraction of Bakta-predicted proteins whose length is at least 90 % of their best DIAMOND hit in the UniRef90-based protein clusters of the Bakta database v6.0 (Bakta v1.12.0 predictions, DIAMOND v2.1.16; Watson and Warr 2019 criterion); low values indicate frameshift errors in the consensus"),
     ("genomes.tsv", "gunc_clade_separation_score", "float", "Chimerism check: GUNC v1.0.6 maximum clade separation score against proGenomes 2.1 (0 = all contigs assigned to one lineage)"),
     ("genomes.tsv", "gunc_pass", "true/false", "GUNC verdict: false when the clade separation score exceeds 0.45 at any taxonomic level"),
