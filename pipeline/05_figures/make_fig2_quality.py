@@ -24,7 +24,7 @@ number the text or caption states is asserted before plotting; the script stops 
 
 Reads   deposit/genomes.tsv (read depth = column mean_depth, the ENA manifest COVERAGE)
         validation/genome_quality/gtdb_controls_fulllength.tsv
-Writes  paper/figures/fig2_qc_quality.pdf (183 x 118 mm, final size)
+Writes  paper/figures/fig2_qc_quality.pdf (160 x 105 mm, final size)
         /home/velazqal/.claude/jobs/4fe223ea/tmp/fig2_final.png (300 dpi preview)
 
 Run from the repo root, in the `drep` conda env:
@@ -52,7 +52,7 @@ OUT_PDF = "paper/figures/fig2_qc_quality.pdf"
 OUT_PNG = "/home/velazqal/.claude/jobs/4fe223ea/tmp/fig2_final.png"
 
 MM = 1 / 25.4
-FIG_W_MM, FIG_H_MM = 183, 118
+FIG_W_MM, FIG_H_MM = 160, 105   # the manuscript's \textwidth (A4, 2.5 cm margins)
 
 # ---------------------------------------------------------------------------------------------
 # data
@@ -213,15 +213,15 @@ REF = "#7A7A7A"        # GTDB reference line
 matplotlib.rcParams.update({
     "pdf.fonttype": 42, "ps.fonttype": 42,
     "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"],
-    # one size per role: tick labels 6.5 pt, axis titles 7 pt, keys and annotations 6.5 pt
-    "font.size": 6.5, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
-    "legend.fontsize": 6.5,
+    # one size per role: tick labels 7 pt, axis titles 8 pt, keys, counts and annotations 7 pt
+    "font.size": 7, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+    "legend.fontsize": 7,
     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.minor.size": 0, "ytick.minor.size": 0,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.edgecolor": INK, "text.color": INK, "axes.labelcolor": INK,
     "xtick.color": INK, "ytick.color": INK,
-    "savefig.bbox": None,   # keep the page at exactly 183 x 118 mm
+    "savefig.bbox": None,   # keep the page at exactly 160 x 105 mm
 })
 
 
@@ -231,7 +231,12 @@ def add_axes(fig, left, bottom, width, height):
 
 
 def letter(fig, x_mm, text):
-    fig.text(x_mm / FIG_W_MM, 1 - 1.0 / FIG_H_MM, text, fontsize=8, fontweight="bold", va="top", ha="left")
+    fig.text(x_mm / FIG_W_MM, 1 - 1.0 / FIG_H_MM, text, fontsize=LETTER_PT, fontweight="bold", va="top",
+             ha="left")
+
+
+LETTER_PT = 9          # panel letters
+ANNOT_PT = 7           # keys, in-bar counts, n row, reference-line label
 
 
 # ---------------------------------------------------------------------------------------------
@@ -272,7 +277,7 @@ def axfrac(fwd, v, lo, hi):
 
 
 BRK_HALF_MM, BRK_RISE_MM, BRK_GAP_MM = 0.75, 1.3, 0.55   # '//' glyph: half-run, half-rise, half-gap
-A_TICK_PAD = 5.5                                           # pt; keeps tick labels clear of the glyphs
+A_TICK_PAD = 6.5                                          # pt; keeps tick labels clear of the glyphs
 
 
 def break_mark(ax, where, axis):
@@ -387,7 +392,7 @@ def panel_b(ax):
     rng = np.random.default_rng(2)
     ax.axhline(m_ctrl, color=REF, ls=(0, (4, 2)), lw=0.8, zorder=2)
     # label at the right end of the line, outside the axes
-    ax.text(1.02, m_ctrl, "GTDB\nreferences", transform=ax.get_yaxis_transform(), fontsize=6.5, color=SOFT,
+    ax.text(1.02, m_ctrl, "GTDB\nreferences", transform=ax.get_yaxis_transform(), fontsize=ANNOT_PT, color=SOFT,
             ha="left", va="center", linespacing=1.05, clip_on=False)
     jit = rng.uniform(-0.3, 0.3, N)
     xpos = np.full(N, np.nan)
@@ -405,27 +410,27 @@ def panel_b(ax):
         q1, q3 = np.percentile(frac[sel], [25, 75])
         ax.vlines(i, q1, q3, color="black", lw=1.2, zorder=3, path_effects=halo)
         ax.scatter([i], [bin_med[i]], s=14, c="black", edgecolors="white", lw=0.5, zorder=4)
-    ax.set_xlim(-0.55, 3.55)
+    ax.set_xlim(-0.5, 3.5)
     ax.set_ylim(*B_YLIM)
     ax.set_xticks(range(4))
     ax.set_xticklabels(STRATUM_LABELS)
     ax.tick_params(axis="x", length=0)
     ax.set_yticks([0.6, 0.7, 0.8, 0.9, 1.0])
     ax.set_yticklabels(["0.6", "0.7", "0.8", "0.9", "1.0"])
-    ax.set_xlabel("read depth", labelpad=13)
+    ax.set_xlabel("read depth", labelpad=14)
     ax.set_ylabel("full-length proteins (fraction)", labelpad=2)
     # n per stratum, one row under the tick labels
     tr = ax.get_xaxis_transform()
     for i, n in enumerate(bin_n):
-        ax.text(i, -0.068, str(n), transform=tr, ha="center", va="top", fontsize=6.5, color=SOFT)
+        ax.text(i, -0.085, str(n), transform=tr, ha="center", va="top", fontsize=ANNOT_PT, color=SOFT)
 
 
 # ---------------------------------------------------------------------------------------------
 # panel c: topology in five classes, 100 % bars per deposit type
 # ---------------------------------------------------------------------------------------------
 
-A_LEFT_MM, B_RIGHT_MM = 18.0, 169.0   # a's plot-area left edge (= panel c bar start), b's right edge
-C_KEY_MM = 37.0                        # panel c key column plus its gap, at the figure's right edge
+A_LEFT_MM, B_RIGHT_MM = 20.0, 146.0   # a's plot-area left edge (= panel c bar start), b's right edge
+C_KEY_MM = 40.0                       # panel c key column plus its gap, at the figure's right edge
 C_W_MM = FIG_W_MM - C_KEY_MM - A_LEFT_MM   # width of the panel c bars
 MIN_INSIDE_MM = 2.8   # narrower segments get their count outside the bar
 
@@ -449,7 +454,7 @@ def panel_c(ax, fig, key_xy):
         for s in segs:
             if s not in narrow:
                 k, n, l0, w = s
-                ax.text(l0 + w / 2, y, str(n), ha="center", va="center", fontsize=6.5, color=TOPO_TXT[k])
+                ax.text(l0 + w / 2, y, str(n), ha="center", va="center", fontsize=ANNOT_PT, color=TOPO_TXT[k])
         up = y == 1
         edge = y + h / 2 if up else y - h / 2
         sgn = 1 if up else -1
@@ -461,7 +466,7 @@ def panel_c(ax, fig, key_xy):
             ha, dx = ("right", 0.6) if pair_left else (("left", -0.6) if pair_right else ("center", 0))
             ax.plot([xc, xc], [edge + sgn * 0.02, edge + sgn * 0.10], color=SOFT, lw=0.5)
             ax.text(xc + dx, edge + sgn * 0.12, str(n), ha=ha, va="bottom" if up else "top",
-                    fontsize=6.5, color=INK)
+                    fontsize=ANNOT_PT, color=INK)
     ax.set_yticks(ys)
     ax.set_yticklabels([b[1] for b in bars], linespacing=1.1)
     ax.tick_params(axis="y", length=0, pad=2)
@@ -481,19 +486,21 @@ def build(pdf=OUT_PDF, png=OUT_PNG):
     fig = plt.figure(figsize=(FIG_W_MM * MM, FIG_H_MM * MM))
     # top row: a (scatter + marginals + key row) and b share the x-axis baseline and the top line
     # bottom row: c, bars from a's plot-area left edge, class key column to their right
-    base, top = 46.0, FIG_H_MM - 7.0
-    ax_a = add_axes(fig, A_LEFT_MM, base, 60.5, 52.0)
-    hx_a = add_axes(fig, A_LEFT_MM, base + 53.5, 60.5, top - base - 53.5)
-    hy_a = add_axes(fig, A_LEFT_MM + 63.5, base, 12.5, 52.0)
-    ax_b = add_axes(fig, 114.0, base, B_RIGHT_MM - 114.0, top - base)
-    c_base, c_h = 9.0, 15.0
+    base, top = 47.0, FIG_H_MM - 7.5
+    a_w, a_h = 52.0, 39.0                 # scatter plot area
+    b_left = 103.0
+    ax_a = add_axes(fig, A_LEFT_MM, base, a_w, a_h)
+    hx_a = add_axes(fig, A_LEFT_MM, base + a_h + 1.5, a_w, top - base - a_h - 1.5)
+    hy_a = add_axes(fig, A_LEFT_MM + a_w + 3.0, base, 11.0, a_h)
+    ax_b = add_axes(fig, b_left, base, B_RIGHT_MM - b_left, top - base)
+    c_base, c_h = 10.0, 16.0
     ax_c = add_axes(fig, A_LEFT_MM, c_base, C_W_MM, c_h)
     panel_a(ax_a, hx_a, hy_a)
     panel_b(ax_b)
-    panel_c(ax_c, fig, ((A_LEFT_MM + C_W_MM + 4.0) / FIG_W_MM, (c_base + c_h / 2) / FIG_H_MM))
+    panel_c(ax_c, fig, ((A_LEFT_MM + C_W_MM + 3.0) / FIG_W_MM, (c_base + c_h / 2) / FIG_H_MM))
     letter(fig, 0.5, "a")
-    letter(fig, 103.0, "b")
-    fig.text(0.5 / FIG_W_MM, (c_base + c_h + 6.5) / FIG_H_MM, "c", fontsize=8, fontweight="bold",
+    letter(fig, 89.0, "b")
+    fig.text(0.5 / FIG_W_MM, (c_base + c_h + 7.0) / FIG_H_MM, "c", fontsize=LETTER_PT, fontweight="bold",
              va="top", ha="left")
     if pdf:
         os.makedirs(os.path.dirname(pdf), exist_ok=True)

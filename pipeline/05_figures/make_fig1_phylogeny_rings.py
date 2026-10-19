@@ -30,6 +30,9 @@ from matplotlib.patches import Patch, Wedge
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_fig1_phylogeny as base   # tree, rooting, layout, track parsing, typography
 
+plt.rcParams["font.sans-serif"] = ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"]
+plt.rcParams["font.size"] = 7        # all text 7 pt, legend titles 8 pt (set below)
+
 OUT_PDF = "paper/figures/fig1_phylogeny.pdf"        # the paper's Fig. 1
 OUT_PNG = "results/figures/fig1_phylogeny.png"       # raster preview
 
@@ -148,9 +151,9 @@ def main():
 
     pos, step, scale, _start = base.layout(tree)
 
-    fig_w, fig_h = 7.1, 4.6
+    fig_w, fig_h = 160 / 25.4, 160 / 25.4 / 1.515   # paper \textwidth, built unscaled; aspect of the earlier 7.1 x 4.6 in build
     fig = plt.figure(figsize=(fig_w, fig_h))
-    ax = fig.add_axes([0.33, 0.0, 0.67, 1.0])   # tree to the right, clear of the legend column
+    ax = fig.add_axes([0.345, 0.0, 0.655, 1.0])   # tree to the right, clear of the legend column
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -194,16 +197,16 @@ def main():
     y = 0.95
     for title, handles in blocks:
         leg = lax.legend(handles=handles, title=title, loc="upper left", bbox_to_anchor=(0.0, y),
-                         frameon=False, alignment="left", fontsize=6.8, handlelength=1.0,
+                         frameon=False, alignment="left", fontsize=7, handlelength=1.0,
                          handleheight=0.7, handletextpad=0.5, labelspacing=0.18, borderaxespad=0.0,
-                         borderpad=0.0, title_fontproperties={"size": 7.2, "weight": "bold"})
+                         borderpad=0.0, title_fontproperties={"size": 8, "weight": "bold"})
         lax.add_artist(leg)
         fig.canvas.draw()
         y = leg.get_window_extent().transformed(lax.transAxes.inverted()).y0 - 0.035
 
     for out, kw in ((OUT_PDF, {}), (OUT_PNG, {"dpi": 200})):
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        fig.savefig(out, bbox_inches="tight", pad_inches=0.05, **kw)
+        fig.savefig(out, **kw)   # no tight bbox: the page size stays exactly 160 mm wide
         print(f"wrote {out}")
     plt.close(fig)
 
