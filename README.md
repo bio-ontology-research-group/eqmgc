@@ -1,6 +1,6 @@
 # Rub' al-Khali Pangenome Reference (RAK-PR)
 
-> **722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert**  
+> **722 HQ/MQ bacterial genomes from the Rub' al-Khali desert**  
 > Data paper — genome catalogue, pangenome graphs, and read-classification benchmark
 
 This repository is the **active pipeline** for processing new assemblies and maintaining the RAK-PR catalogue. The QC metrics of earlier processing rounds are already folded into `inputs.tsv`, `catalogue.tsv` and `data/all_qc_results.tsv`.
@@ -46,7 +46,7 @@ eqmgc/
 ├── README.md
 ├── config.sh                    ← site paths (databases, reads, scratch, conda); sourced by every script
 ├── inputs.tsv                   ← all input assemblies + pipeline status
-├── catalogue.tsv                ← passing genomes (HQ + NC + MQ)
+├── catalogue.tsv                ← passing genomes (HQ + MQ)
 │
 ├── data/
 │   ├── all_qc_results.tsv       ← all 1301 processed genomes (pass + fail) with full metrics
@@ -105,7 +105,7 @@ eqmgc/
 | `batch` | Source batch label (`enrichment`, `isolates`, `soil`) |
 | `status` | `pending` → `running` → `qc_complete` / `lq` |
 
-### `catalogue.tsv` — passing genomes (HQ + NC + MQ)
+### `catalogue.tsv` — passing genomes (HQ + MQ)
 
 | Column | Description |
 |---|---|
@@ -117,7 +117,7 @@ eqmgc/
 | `busco_complete` | BUSCO completeness (%) |
 | `busco_duplicated` | BUSCO duplicated (%) |
 | `gtdb_taxonomy` | GTDB-Tk classification string |
-| `quality_tier` | `HQ`, `NC`, or `MQ` |
+| `quality_tier` | `HQ` or `MQ` |
 
 ### `data/all_qc_results.tsv` — all processed genomes
 
@@ -130,13 +130,12 @@ Same columns as catalogue.tsv plus `has_16S`, `has_23S`, `has_5S`, `n_trnas`, an
 | Tier | CheckM2 Completeness | CheckM2 Contamination | BUSCO Completeness | rRNA genes | tRNAs |
 |---|---|---|---|---|---|
 | **HQ** | ≥ 90% | ≤ 5% | ≥ 90% | 16S + 23S + 5S | ≥ 18 |
-| **NC** | ≥ 90% | ≤ 5% | ≥ 90% | incomplete | — |
 | **MQ** | ≥ 50% | ≤ 10% | ≥ 50% | — | — |
 | **LQ** | otherwise | — | — | — | — |
 
-NC (near-complete) genomes pass CheckM2 and BUSCO thresholds but are missing one or more rRNA genes or have fewer than 18 tRNAs. They are included in the catalogue alongside HQ and MQ genomes.
+Genomes that pass the HQ completeness and contamination thresholds but miss an rRNA gene or the tRNA criterion are MQ.
 
-**Current catalogue: 722 genomes — HQ: 521, NC: 4, MQ: 197**
+**Current catalogue: 722 genomes — HQ: 521, MQ: 201**
 
 ---
 

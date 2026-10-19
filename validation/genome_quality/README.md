@@ -82,8 +82,7 @@ genomes below 0.5) is adequate for the test across the catalogue.
 | group | n | median full-length fraction | min | max |
 |---|---|---|---|---|
 | HQ | 521 | 0.943 | 0.685 | 0.982 |
-| NC | 4 | 0.920 | 0.906 | 0.973 |
-| MQ | 197 | 0.853 | 0.552 | 0.982 |
+| MQ | 201 | 0.855 | 0.552 | 0.982 |
 | hifiasm 0.25.0 | 202 | 0.944 | | |
 | Flye 2.9.5 | 343 | 0.926 | | |
 | Flye 2.9.1 | 177 | 0.943 | | |
@@ -97,7 +96,7 @@ The ten lowest values (0.55 to 0.62) are all MQ enrichment bins with 52 to 84 % 
 median depth of 4.3x. All stratified figures are recomputed by `03_score.py` into `summary.md`. Reading: the unpolished consensus of well-covered genomes carries no detectable
 frameshift burden; residual errors concentrate in low-depth MQ bins, which the tier already flags.
 Lineage novelty does not drive it: HQ genomes in GTDB-matched clusters 0.943 (n = 439) vs unmatched
-0.946 (n = 82); MQ 0.851 vs 0.859. Per-genome values: `fulllength_per_genome.tsv`.
+0.946 (n = 82); MQ 0.853 vs 0.859. Per-genome values: `fulllength_per_genome.tsv`.
 
 Control (step 4): the GTDB r226 representative genome of the species of each of the 112 catalogue
 representatives with an exact GTDB species match, Prodigal 2.6.3 proteins, same search: median 0.951, range 0.682 to 0.988, 88 % at

@@ -775,7 +775,7 @@ DICTIONARY = [
     ("genomes.tsv", "cultivation_track", "string", "pure-culture isolation | selective enrichment | thermophilic isolation"),
     ("genomes.tsv", "source_culture", "string", "Alias of the culture the genome was recovered from (join key into cultures.tsv sample_name)"),
     ("genomes.tsv", "parent_environmental_sample", "string", "Environmental sample the culture derives from (join key into sites_environments.tsv sample_id)"),
-    ("genomes.tsv", "quality_tier", "string", "MIMAG tier: HQ (high-quality), NC (near-complete), MQ (medium-quality); rule in the deposit README"),
+    ("genomes.tsv", "quality_tier", "string", "MIMAG tier: HQ (high-quality), MQ (medium-quality); rule in the deposit README"),
     ("genomes.tsv", "checkm2_completeness", "float", "CheckM2 v1.0.2 completeness (%)"),
     ("genomes.tsv", "checkm2_contamination", "float", "CheckM2 v1.0.2 contamination (%)"),
     ("genomes.tsv", "busco_complete", "float", "BUSCO v5.8.3 complete single-copy markers (%), lineage chosen from the GTDB placement"),
@@ -975,7 +975,7 @@ One row per catalogue genome; the hub that joins the other records
 ({tracks['selective enrichment']} from selective enrichment,
 {tracks['pure-culture isolation']} from pure-culture isolation,
 {tracks['thermophilic isolation']} from thermophilic isolation;
-{tiers['HQ']} HQ, {tiers['NC']} NC, {tiers['MQ']} MQ). Columns: identifier,
+{tiers['HQ']} HQ, {tiers['MQ']} MQ). Columns: identifier,
 cultivation track, source culture, parent environmental sample, MIMAG tier,
 CheckM2 v1.0.2 completeness and contamination, BUSCO v5.8.3 completeness and
 duplication, rRNA genes (barrnap v0.9), tRNA gene count and the number of
@@ -989,8 +989,7 @@ BioSample, run and assembly accessions.
 
 MIMAG tier rule (completeness under both CheckM2 and BUSCO, contamination under
 CheckM2): HQ = completeness ≥ 90 %, contamination ≤ 5 %, all three rRNA genes
-and tRNAs for ≥ 18 of the 20 standard amino acids (`n_trna_aa`); NC = the same
-completeness and contamination thresholds without the rRNA or tRNA criterion;
+and tRNAs for ≥ 18 of the 20 standard amino acids (`n_trna_aa`);
 MQ = completeness ≥ 50 % and contamination ≤ 10 %. {c['n_trna_pass']} of the
 {c['genomes']} genomes satisfy the tRNA criterion.
 

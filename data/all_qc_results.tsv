@@ -224,7 +224,7 @@ D13_ont.11	enrichment	11.91	0.1	9.3	0.0	0	0	0	1	0	d__Bacteria;p__Pseudomonadota;
 D13_ont.12	enrichment	31.75	1.15	23.9	1.0	1	1	1	29	16	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Bacillus_AB;s__Bacillus_AB infantis	LQ
 D13_ont.13	enrichment	62.69	0.48	55.1	0.8	1	1	1	62	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_B;f__DSM-18226;g__Cytobacillus;s__Cytobacillus firmus_B	MQ
 D13_ont.14	enrichment	3.23	0.0	0.0	0.0	0	0	0	0	0	Unclassified Bacteria	LQ
-D13_ont.15	enrichment	99.98	0.74	92.1	1.0	1	1	0	57	20	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Rhodocyclaceae;g__Azonexus;s__	NC
+D13_ont.15	enrichment	99.98	0.74	92.1	1.0	1	1	0	57	20	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Rhodocyclaceae;g__Azonexus;s__	MQ
 D13_ont.16	enrichment	87.89	2.43	79.4	0.3	1	1	1	66	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_D;f__Amphibacillaceae;g__Virgibacillus;s__Virgibacillus salarius	MQ
 D13_ont.17	enrichment	91.41	4.56	90.5	0.3	1	1	1	80	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Azospirillales;f__Azospirillaceae;g__Azospirillum;s__	HQ
 D13_ont.18	enrichment	7.83	0.0	0.0	0.0	0	0	0	0	0	Unclassified	LQ
@@ -760,7 +760,7 @@ MO-1.11	enrichment	56.33	2.25	48.7	0.4	1	1	1	38	17	d__Bacteria;p__Pseudomonadota
 MO-1.12	enrichment	100.0	72.07	99.1	88.8	1	1	1	92	20	Unclassified Bacteria	LQ
 MO-1.13	enrichment	27.66	0.08	20.1	0.0	0	0	0	6	5	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Tepidamorphaceae;g__Tepidamorphus;s__	LQ
 MO-1.14	enrichment	99.95	0.15	87.7	0.6	1	1	1	50	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Stappia;s__Stappia indica_A	MQ
-MO-1.15	enrichment	99.04	0.01	95.1	0.3	1	0	1	52	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor rhodophyticola	NC
+MO-1.15	enrichment	99.04	0.01	95.1	0.3	1	0	1	52	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Nitratireductor;s__Nitratireductor rhodophyticola	MQ
 MO-1.16	enrichment	87.69	1.11	83.7	0.3	0	0	0	54	18	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__	MQ
 MO-1.17	enrichment	99.99	1.83	95.0	1.8	1	1	1	106	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_G;g__Bacillus_A;s__Bacillus_A anthracis	HQ
 MO-1.18	enrichment	33.4	0.1	25.8	0.1	0	0	0	18	12	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__;s__	LQ
@@ -771,7 +771,7 @@ MO-1.21	enrichment	100.0	0.61	97.9	0.4	1	1	1	55	20	d__Bacteria;p__Actinomycetota
 MO-1.3	enrichment	100.0	0.02	98.9	0.0	1	1	1	51	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Xanthobacteraceae;g__Rhodopseudomonas;s__Rhodopseudomonas pentothenatexigens	HQ
 MO-1.4	enrichment	99.99	0.11	99.6	0.1	1	1	1	109	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici	HQ
 MO-1.5	enrichment	15.18	3.29	0.0	0.0	0	0	0	1	1	Unclassified	LQ
-MO-1.6	enrichment	99.91	0.08	98.5	0.0	1	1	0	48	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Devosiaceae;g__Devosia;s__Devosia salina	NC
+MO-1.6	enrichment	99.91	0.08	98.5	0.0	1	1	0	48	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Devosiaceae;g__Devosia;s__Devosia salina	MQ
 MO-1.7	enrichment	100.0	0.09	99.7	0.1	1	1	1	69	20	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E khazarica	HQ
 MO-1.8	enrichment	99.84	0.35	85.8	0.1	1	1	1	45	20	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae;g__Castellaniella;s__Castellaniella denitrificans	MQ
 MO-1.9	enrichment	95.42	0.23	79.8	0.6	1	1	1	53	20	d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Stappiaceae;g__Pannonibacter;s__Pannonibacter anstelovis	MQ
@@ -993,7 +993,7 @@ NaB-P-1.4	enrichment	100.0	0.29	99.6	0.5	1	1	1	86	20	d__Bacteria;p__Bacillota;c_
 NaB-P-1.5	enrichment	100.0	0.09	99.1	0.1	1	1	1	67	20	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae	HQ
 NaB-P-2.1	enrichment	100.0	0.09	99.1	0.1	1	1	1	67	20	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Pseudomonas_E;s__Pseudomonas_E rhodesiae	HQ
 NaB-P-3.1	enrichment	13.51	0.34	4.3	0.0	0	0	0	26	17	Unclassified Bacteria	LQ
-NaB-P-3.2	enrichment	99.99	0.24	99.5	0.2	1	0	1	96	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici	NC
+NaB-P-3.2	enrichment	99.99	0.24	99.5	0.2	1	0	1	96	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici	MQ
 NaB-P-3.3	enrichment	100.0	0.1	99.0	0.3	1	1	1	84	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus haynesii	HQ
 NaB-P-4.1	enrichment	99.98	0.11	99.6	0.1	1	1	1	109	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales_A;f__Planococcaceae;g__Lysinibacillus;s__Lysinibacillus capsici	HQ
 NaB-P-4.2	enrichment	100.0	0.27	98.2	0.5	1	1	1	85	20	d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_B;s__Paenibacillus_B aquistagni	HQ

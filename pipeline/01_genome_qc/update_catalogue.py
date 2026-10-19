@@ -4,10 +4,10 @@ Final pipeline step — called after 07_combine_metrics.sh completes.
 
 For a given genome_id:
   1. Read results/qc/{genome_id}/combined_quality_report.tsv
-  2. Update inputs.tsv: running → qc_complete  (HQ/NC/MQ)
+  2. Update inputs.tsv: running → qc_complete  (HQ/MQ)
                         running → lq            (LQ)
   3. Append to results/all_qc_results.tsv (all genomes, pass or fail)
-  4. If HQ/NC/MQ: append a new row to catalogue.tsv
+  4. If HQ/MQ: append a new row to catalogue.tsv
 
 Usage: python3 update_catalogue.py <genome_id>
 """
@@ -53,7 +53,7 @@ busco_complete   = row.get("busco_complete", "")
 busco_duplicated = row.get("busco_duplicated", "")
 taxonomy         = row.get("gtdb_taxonomy", "").strip()
 
-passing = quality_tier in ("HQ", "NC", "MQ")
+passing = quality_tier in ("HQ", "MQ")
 new_status = "qc_complete" if passing else "lq"
 
 print(f"Genome:  {GENOME_ID}")

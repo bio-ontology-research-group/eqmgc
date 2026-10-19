@@ -171,7 +171,7 @@ the class of the referenced site individuals) are defined in the companion TBox 
 | `RAK_2000200` | hasCompleteness | `RAK_0001007` | `xsd:double` |  |
 | `RAK_2000201` | hasContamination | `RAK_0001008` | `xsd:double` |  |
 | `RAK_2000202` | hasBUSCOCompleteness | `RAK_0001009` | `xsd:double` |  |
-| `RAK_2000203` | hasQualityTier | `RAK_0001003` | `xsd:string` | values: HQ, MQ, NC |
+| `RAK_2000203` | hasQualityTier | `RAK_0001003` | `xsd:string` | values: HQ, MQ |
 | `RAK_2000206` | hasMeanDepthOfCoverage | `RAK_0001016` | `xsd:double` |  |
 | `RAK_2000210` | hasGTDBClassification | `RAK_0001022` | `xsd:string` |  |
 | `RAK_2000211` | hasNCBITaxonSource | `obo:OBI_0100026` | `xsd:string` |  |
@@ -489,7 +489,7 @@ Source: `assemblies.tsv` (ASSEMBLY_TYPE column determines path).
 | `sio:SIO_000339` | BinningProcess | isSpecifiedBy → `RAK_S000003` (MetaBat2) |
 | `sio:SIO_000232` | Genome / MAG | isOutputOf → assembly or binning process |
 | `sio:SIO_000244` | Genome / MAG | isDerivedFrom → organism (`RAK_6400001+`) and → culture sample (shortcut) |
-| `rak:RAK_2000203` | Genome / MAG | hasQualityTier ("HQ"/"MQ"/"NC") |
+| `rak:RAK_2000203` | Genome / MAG | hasQualityTier ("HQ"/"MQ") |
 | `rdfs:seeAlso` | Genome / MAG | `https://www.ebi.ac.uk/ena/browser/view/{GCA (isolates) or ERZ (MAGs, metagenome assemblies)}` |
 | `rdf:type` | Organism (`RAK_6400001+`) | `obo:NCBITaxon_{id}` |
 | `rdfs:label` | Organism | "Organism of {genome_id}" |

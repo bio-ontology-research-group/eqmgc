@@ -5,7 +5,7 @@ pipeline. Useful for both human contributors and AI coding assistants.
 
 ## What this repo is
 
-The active processing pipeline for the Rub' al-Khali Pangenome Reference (RAK-PR), a Scientific Data resource paper assembling 722 HQ/NC/MQ bacterial genomes from the Rub' al-Khali desert.
+The active processing pipeline for the Rub' al-Khali Pangenome Reference (RAK-PR), a Scientific Data resource paper assembling 722 HQ/MQ bacterial genomes from the Rub' al-Khali desert.
 
 The repo contains four logically separate workstreams that share metadata but are run independently:
 
@@ -66,10 +66,10 @@ Key invariants:
 Both are TSVs at the repo root:
 
 - **`inputs.tsv`** — every input assembly with `status ∈ {pending, running, qc_complete, lq}`. The pipeline reads `pending` and writes back `qc_complete` or `lq`. **Gitignored** because it contains site-specific paths; `inputs.tsv.example` is the template.
-- **`catalogue.tsv`** — passing genomes only (HQ + NC + MQ). Tracked. Used as the input to dereplication, phylogeny, pangenome, and KG generators.
+- **`catalogue.tsv`** — passing genomes only (HQ + MQ). Tracked. Used as the input to dereplication, phylogeny, pangenome, and KG generators.
 - **`data/all_qc_results.tsv`** — superset of catalogue.tsv (includes LQ), with the full per-genome metrics. Use this for QC stats, not catalogue.tsv.
 
-Quality tiers (MIMAG + BUSCO): HQ/NC/MQ thresholds are encoded in `pipeline/01_genome_qc/07_combine_metrics.sh`. NC = passes CheckM2/BUSCO but missing rRNAs/tRNAs; still included in the catalogue.
+Quality tiers (MIMAG + BUSCO): HQ/MQ thresholds are encoded in `pipeline/01_genome_qc/07_combine_metrics.sh`. A genome at the HQ completeness and contamination thresholds that misses an rRNA gene or the tRNA criterion is MQ.
 
 ## Conda environments
 

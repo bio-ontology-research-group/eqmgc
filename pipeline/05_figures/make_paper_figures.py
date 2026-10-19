@@ -110,6 +110,8 @@ def load_merge():
 # === figure 2 builder ===
 # ============================================================================
 
+# SUPERSEDED: Fig. 2 is now built by make_fig2_quality.py (four panels). This builder still writes
+# paper/figures/fig2_qc_quality.pdf when main() runs; rerun make_fig2_quality.py afterwards.
 def build_fig2(cat):
     """Genome QC scatter: tier-coloured points with MIMAG threshold guides.
 
@@ -180,6 +182,8 @@ def build_fig2(cat):
 
 # ============================================================================
 # === figure 3 builder ===
+# SUPERSEDED by make_fig3_utility.py (paper/figures/fig3_reference_utility.pdf).
+# Kept while the .tex still cites fig3_kraken_classification.pdf.
 # ============================================================================
 
 def build_fig3(merge):

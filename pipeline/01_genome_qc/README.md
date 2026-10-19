@@ -41,8 +41,8 @@ python3 pipeline/01_genome_qc/update_catalogue.py <genome_id>               # pe
 (release 226). `envs/busco.yml`: BUSCO 5.8.3.
 
 Tiers (`07_combine_metrics.sh`): HQ = completeness ≥ 90 %, contamination ≤ 5 %, BUSCO ≥ 90 %,
-5S + 16S + 23S present, tRNAs for ≥ 18 of the 20 amino acids; NC = HQ thresholds without the
-rRNA/tRNA condition; MQ = completeness ≥ 50 %, contamination ≤ 10 %; LQ otherwise.
+5S + 16S + 23S present, tRNAs for ≥ 18 of the 20 amino acids; MQ = completeness ≥ 50 % (CheckM2
+and BUSCO), contamination ≤ 10 %; LQ otherwise.
 
 ## Outputs
 
@@ -51,6 +51,6 @@ rRNA/tRNA condition; MQ = completeness ≥ 50 %, contamination ≤ 10 %; LQ othe
 | `results/batches/batch_<timestamp>/{checkm2,gtdbtk,staging}/` | batch-level CheckM2 and GTDB-Tk results |
 | `results/qc/<genome_id>/{busco,rrna,trna}/`, `combined_quality_report.tsv` | per-genome results and tier |
 | `data/all_qc_results.tsv` | one row per processed genome, all tiers |
-| `catalogue.tsv` | passing genomes (HQ, NC, MQ); `inputs.tsv` status updated |
+| `catalogue.tsv` | passing genomes (HQ, MQ); `inputs.tsv` status updated |
 
 `update_catalogue.py` is the only writer of `inputs.tsv`, `catalogue.tsv` and `data/all_qc_results.tsv`.

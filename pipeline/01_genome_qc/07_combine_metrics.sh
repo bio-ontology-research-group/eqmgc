@@ -1,9 +1,8 @@
 #!/bin/bash
 # Combine CheckM2, GTDB-Tk, BUSCO, rRNA, and tRNA results
-# Quality tiers (MIMAG):
+# Quality tiers (MIMAG, completeness required under both CheckM2 and BUSCO):
 #   HQ : completeness >=90%, contamination <=5%, all 3 rRNAs present, tRNAs for >=18 of the 20 standard amino acids
-#   NC : completeness >=90%, contamination <=5%  (missing rRNA/tRNA — near-complete)
-#   MQ : completeness >=50%, contamination <=10%
+#   MQ : completeness >=50%, contamination <=10% (includes HQ-threshold genomes missing an rRNA or the tRNA criterion)
 #   LQ : everything else
 #
 # Usage: bash 07_combine_metrics.sh <genome_id> <batch_dir>
@@ -149,7 +148,7 @@ def assign_quality(r):
     if c >= 90 and x <= 5 and bc >= 90:
         rrna_ok = r['has_16S'] == 1 and r['has_23S'] == 1 and r['has_5S'] == 1
         trna_ok = r['n_trna_aa'] >= 18   # MIMAG: tRNAs for at least 18 of the 20 standard amino acids
-        return 'HQ' if (rrna_ok and trna_ok) else 'NC'
+        return 'HQ' if (rrna_ok and trna_ok) else 'MQ'
     elif c >= 50 and x <= 10 and bc >= 50:
         return 'MQ'
     return 'LQ'

@@ -128,8 +128,12 @@ def main():
     # control: GTDB r226 representatives of the shared species (04_gtdb_control.sh), same measure
     ctrl_list = OUT / "gtdb_controls.tsv"
     ctrl_hits = WORK / "controls" / "hits"
-    if ctrl_list.exists() and ctrl_hits.is_dir():
-        crows = []
+    ctrl_tracked = REPO / "validation/genome_quality/gtdb_controls_fulllength.tsv"
+    crows = []
+    if ctrl_list.exists() and not ctrl_hits.is_dir() and ctrl_tracked.exists():
+        # intermediates already deleted: the tracked control table is the record
+        crows = list(csv.DictReader(open(ctrl_tracked), delimiter="\t"))
+    elif ctrl_list.exists() and ctrl_hits.is_dir():
         for r in csv.DictReader(open(ctrl_list), delimiter="\t"):
             hits = ctrl_hits / f"{r['gtdb_accession']}.tsv"; faa = WORK / "controls" / "proteins" / f"{r['gtdb_accession']}.faa"
             if not hits.exists() or not faa.exists():
@@ -143,16 +147,16 @@ def main():
             crows.append({"species": r["species"], "gtdb_accession": r["gtdb_accession"], "n_proteins": n_prot,
                           "n_with_hit": len(best), "n_full_length": n_full,
                           "frac_full_length": round(n_full / len(best), 4) if best else ""})
-        if crows:
-            with open(OUT / "gtdb_controls_fulllength.tsv", "w", newline="") as fh:
-                w = csv.DictWriter(fh, fieldnames=list(crows[0].keys()), delimiter="\t", lineterminator="\n"); w.writeheader(); w.writerows(crows)
-            vals = [float(c["frac_full_length"]) for c in crows if c["frac_full_length"] != ""]
-            hq_matched = [float(r["frac_full_length"]) for r in rows if r["quality_tier"] == "HQ" and r["frac_full_length"] != ""]
-            lines += ["## Control: GTDB r226 representatives of the shared species", "",
-                      f"{len(vals)} reference genomes, same proteins-vs-PSC measure (Prodigal 2.6.3 predictions): "
-                      f"median {statistics.median(vals):.3f}, range {min(vals):.3f}-{max(vals):.3f}; "
-                      f"{100 * sum(v >= 0.9 for v in vals) / len(vals):.0f} % at or above 0.90. "
-                      f"RAK-PR HQ genomes: median {statistics.median(hq_matched):.3f}.", ""]
+    if crows:
+        with open(OUT / "gtdb_controls_fulllength.tsv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(crows[0].keys()), delimiter="\t", lineterminator="\n"); w.writeheader(); w.writerows(crows)
+        vals = [float(c["frac_full_length"]) for c in crows if c["frac_full_length"] != ""]
+        hq_matched = [float(r["frac_full_length"]) for r in rows if r["quality_tier"] == "HQ" and r["frac_full_length"] != ""]
+        lines += ["## Control: GTDB r226 representatives of the shared species", "",
+                  f"{len(vals)} reference genomes, same proteins-vs-PSC measure (Prodigal 2.6.3 predictions): "
+                  f"median {statistics.median(vals):.3f}, range {min(vals):.3f}-{max(vals):.3f}; "
+                  f"{100 * sum(v >= 0.9 for v in vals) / len(vals):.0f} % at or above 0.90. "
+                  f"RAK-PR HQ genomes: median {statistics.median(hq_matched):.3f}.", ""]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

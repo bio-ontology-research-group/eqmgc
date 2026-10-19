@@ -291,7 +291,7 @@ datatype_properties:
     label: hasQualityTier
     domain: RAK_0001003
     range: "xsd:string"
-    allowed_values: [HQ, MQ, NC]
+    allowed_values: [HQ, MQ]
 
   - id: RAK_2000206
     label: hasMeanDepthOfCoverage
