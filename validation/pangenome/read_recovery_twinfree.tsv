@@ -1,0 +1,50 @@
+cluster_id	heldout_id	ani_to_rep	n_twins_removed	rep_is_twin	n_members_used	n_nontwin_members_used	comparable	lin_gated_pct	multi_gated_pct_original	multi_gated_pct_twinfree	note
+SC_001	C-28.6	0.9992	11	true	1	1	false	99.61	99.61	96.14	rerun without 11 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_002	MO-4.4	0.9902	2	false	3	3	true	91.44	100.00	91.48	rerun without 2 twin(s)
+SC_004	C-10.1	1.0000	5	true	0	0	false	100.00	100.00	NA	rerun without 5 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_005	C-21.1	1.0000	4	true	0	0	false	99.98	99.98	NA	rerun without 4 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_007	C-29.8	0.9992	4	true	1	1	false	99.84	99.85	89.33	rerun without 4 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_008	C-10.5	0.9990	2	true	2	2	false	99.87	99.87	99.87	rerun without 2 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_010	C-23.10	0.9993	4	true	0	0	false	99.94	99.94	NA	rerun without 4 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_013	C-2.2	1.0000	5	true	0	0	false	100.00	100.00	NA	rerun without 5 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_019	Hp-1.3	0.9866	0	false	9	9	true	91.04	97.42	97.42	no twins; original value
+SC_020	D13_ont.22	0.9994	7	true	0	0	false	98.83	98.82	NA	rerun without 7 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_023	Ht-22.1	0.9977	0	false	7	7	true	99.69	99.68	99.68	no twins; original value
+SC_024	C-9.4	0.9977	2	true	1	1	false	98.57	98.60	92.29	rerun without 2 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_025	D11_ont.9	0.9883	0	false	4	4	true	91.39	96.64	96.64	no twins; original value
+SC_026	C-21.3	0.9824	0	false	16	16	true	91.06	94.92	94.92	no twins; original value
+SC_029	D16_pb.5	0.9903	2	false	1	1	true	93.04	99.97	93.04	rerun without 2 twin(s); only the representative is left, members arm equals representative arm
+SC_031	Ht-34.2	0.9891	0	false	15	15	true	89.80	89.86	89.86	no twins; original value
+SC_032	C-26.2	0.9986	0	false	18	18	true	99.72	99.72	99.72	no twins; original value
+SC_034	C-12.1	1.0000	12	true	0	0	false	99.30	100.00	NA	rerun without 12 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_046	D13_ont.7	0.9998	8	true	0	0	false	99.90	99.91	NA	rerun without 8 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_047	MR59-28	0.9918	0	false	3	3	true	94.06	94.75	94.75	no twins; original value
+SC_048	MR59-25	0.9502	1	false	4	4	true	81.05	100.00	85.87	rerun without 1 twin(s)
+SC_049	D23_ont.21	0.9932	0	false	5	5	true	96.21	96.90	96.90	no twins; original value
+SC_050	MO-4.5	0.9990	13	true	3	3	false	99.61	99.76	99.71	rerun without 13 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_051	D8_pb.10	0.9992	13	true	1	1	false	99.45	99.47	65.02	rerun without 13 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_053	C-20.3	0.9967	0	false	3	3	true	97.52	97.52	97.52	no twins; original value
+SC_054	MR60-13	0.9475	0	false	83	83	true	73.12	99.46	99.46	no twins; original value
+SC_058	Ht-12.2	0.9985	1	false	3	3	true	99.52	99.98	99.52	rerun without 1 twin(s)
+SC_059	MO-3.1	0.9505	5	false	23	23	true	77.12	99.91	89.18	rerun without 5 twin(s)
+SC_065	D10_ont.2	0.9964	0	false	4	4	true	97.16	97.18	97.18	no twins; original value
+SC_066	MO-5.6	0.9926	0	false	3	3	true	94.39	94.47	94.47	no twins; original value
+SC_067	NaB-1.4	0.9996	7	true	1	1	false	99.95	99.95	98.44	rerun without 7 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_082	MO-1.16	0.9993	5	true	0	0	false	99.91	99.93	NA	rerun without 5 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_088	MR59-32	0.9698	2	false	1	1	true	78.26	100.00	78.26	rerun without 2 twin(s); only the representative is left, members arm equals representative arm
+SC_094	MR59-47	0.9909	0	false	4	4	true	95.57	98.55	98.55	no twins; original value
+SC_103	MR59-52.2	0.9764	2	false	9	9	true	86.67	100.00	94.22	rerun without 2 twin(s)
+SC_104	D3_ont.9	1.0000	8	true	0	0	false	100.00	100.00	NA	rerun without 8 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_105	MR59-3	0.9999	5	true	0	0	false	99.25	99.25	NA	rerun without 5 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_106	D11_ont.27	0.9914	8	false	9	9	true	88.91	100.00	88.91	rerun without 8 twin(s)
+SC_115	D16_ont.17	0.9933	0	false	23	23	true	89.15	94.90	94.90	no twins; original value
+SC_118	MR59-7	0.9909	2	false	1	1	true	87.82	100.00	87.82	rerun without 2 twin(s); only the representative is left, members arm equals representative arm
+SC_122	MR59-50	1.0000	3	true	0	0	false	100.00	100.00	NA	rerun without 3 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_123	C-30.2	0.9993	12	true	3	3	false	99.93	99.93	99.93	rerun without 12 twin(s); representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_125	MO-7.3	0.9900	0	false	15	15	true	91.52	98.25	98.25	no twins; original value
+SC_129	D1_7	0.9909	0	false	8	8	true	93.84	98.53	98.53	no twins; original value
+SC_134	D13_pb.6	0.9999	3	true	0	0	false	100.00	100.00	NA	rerun without 3 twin(s); no non-twin member left; representative is a twin (excluded from the members set; representative arm is same-strain)
+SC_136	MR60-5	0.9854	0	false	8	8	true	91.46	96.37	96.37	no twins; original value
+SC_139	MR60-9	0.9670	0	false	8	8	true	56.79	61.78	61.78	no twins; original value; rerun as control 61.78 (matches)
+SC_155	Hp-2.6	0.9891	0	false	11	11	true	92.60	95.42	95.42	no twins; original value
+SC_166	D1_3.2	0.9902	0	false	28	28	true	95.47	97.66	97.66	no twins; original value

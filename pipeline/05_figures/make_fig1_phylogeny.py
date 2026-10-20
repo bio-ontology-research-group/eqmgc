@@ -83,7 +83,7 @@ MARKER_SIZE = {"s": 2.6, "o": 2.8, "*": 5.0}  # points (star drawn larger: its a
 LEGEND_MARKER = 4.0      # points, symbol handles in the legend
 ITOL_SHAPE = {"1": "s", "2": "o", "3": "*"}   # iTOL symbol codes: rectangle, circle, star
 
-# Typography identical to Figs. 2 and 3 (pipeline/05_figures/make_paper_figures.py).
+# Typography: Liberation Sans 7/8 pt, as in make_fig2_quality.py and make_fig3_utility.py.
 matplotlib.rcParams.update({
     "pdf.fonttype": 42,          # embed TrueType fonts (no Type-3)
     "ps.fonttype": 42,

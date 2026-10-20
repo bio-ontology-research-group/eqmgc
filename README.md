@@ -58,7 +58,7 @@ eqmgc/
 │   ├── 02_dereplication/        ← dRep at 95% ANI
 │   ├── 03_phylogeny/            ← GTDB-Tk MSA, IQ-TREE, iTOL tracks
 │   ├── 04_pangenome/            ← PGGB graph per species cluster, staged for the deposit
-│   ├── 05_figures/              ← paper Figs 2-3 from repo tables
+│   ├── 05_figures/              ← paper Figs 1-3 from repo tables
 │   ├── 06_deposit/              ← assembles the Zenodo data deposit
 │   └── utils/                   ← taxonomy and metadata helpers (see README "Utilities")
 │

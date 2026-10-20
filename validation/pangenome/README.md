@@ -50,6 +50,35 @@ clusters better by ≥1 pp). Exemplars, single / multi-FASTA / graph: SC_059 (ho
 the graph matches the multi-FASTA of the same members to within 0.1 pp — construction is lossless
 with respect to read recovery, but read recovery does not by itself support a graph-structure claim.
 
+### Members arm without same-strain twins
+
+Decision: the members arm is also reported without the hold-out's same-strain twins, the exclusion the
+placement test applies (`validation/reference_utility/supplemented_exclusions.tsv`, reasons
+`identical_strain_of_holdout*`, skani ANI >= 99.9 %, and `duplicate_of_holdout*`, same culture). A twin
+in the members multi-FASTA makes the arm trivial. Change: `read_recovery/06_members_twinfree.sh` removes
+the twins (the representative too when it is one) from the N−1 members and repeats only the members arm
+with the reads, minimap2 parameters and identity gate of `02_recover_one_cluster.sh`; it regenerates the
+reads with the same wgsim command and seed and checks that the representative-arm gated count equals the
+original run. Clusters without twins keep the original value; a cluster whose remaining members are all
+twins is NA. A cluster is `comparable` (representative arm vs twin-free members arm) when its
+representative is not a twin and at least one non-twin member remains; where only the representative
+remains, the members arm equals the representative arm. Table: `read_recovery_twinfree.tsv` (tracked
+here; also in results).
+
+Result (reported in the paper, §5.4 and Fig. 3b): 29 of the 49 clusters are comparable; the other 20
+have a twin representative, and 12 clusters have no member left. Representative median 91.46 %, twin-free members 95.42 %; the 12 hold-outs
+below 0.990 ANI 88.24 % and 94.57 %, the 17 at or above 94.39 % and 97.18 %; SC_054 unchanged at
+73.12 % and 99.46 %. The full-set numbers above stay as the record of the original run; the graph
+comparison (−0.01 pp) is reported on the full member sets, where it compares two forms of the same
+sequences.
+
+```bash
+mkdir -p logs/read_recovery
+ONLY=<comma-separated clusters with twins, plus one without as a control> \
+  sbatch --array=1-<n> validation/pangenome/read_recovery/06_members_twinfree.sh
+python3 validation/pangenome/read_recovery/07_collect_twinfree.py
+```
+
 ## Variant-calling test (exploratory, not reported)
 
 `variant_calling/` asks the same question for variant calls, on the same hold-outs and the same
