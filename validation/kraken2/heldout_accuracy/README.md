@@ -5,8 +5,17 @@ rule can only add species labels, so it says nothing about whether the labels ar
 supplies the accuracy half with reads of known origin: the simulated reads of the 49 held-out genomes
 (`validation/reference_utility/01_simulate_holdout_reads.sh`) are classified against the GTDB r226
 index and against the RAK-PR representative database, merged per read with the same rule as the real
-libraries, and every read is scored against the species and genus of its origin. The hold-outs are
-absent from both databases by construction (the RAK-PR database holds the 171 representatives only).
+libraries, and every read is scored against the species and genus of its origin. The hold-out genomes
+are absent from both databases (the RAK-PR database holds the 171 representatives only), but in 20 of
+the 49 clusters the representative is the same strain as the hold-out (at least 99.9 % ANI; column
+`rep_is_twin` of `validation/pangenome/read_recovery_twinfree.tsv`), so the database holds the
+hold-out's own strain. Decision (2026-10-19): the result is reported on the other 29 clusters, the rule
+the read-recovery test applies; the all-49 table below is the record of the full run.
+
+Reported (29 clusters, pooled over reads; the paper, §5.2 and Fig. 3a): species named in GTDB (24)
+69.42 % → 73.38 %, wrong 4.04 → 4.10 %, unclassified 3.20 → 2.31 %; species absent from GTDB (5)
+0.00 % → 11.22 %, wrong 6.02 → 6.09 %, unclassified 7.24 → 2.07 %. Clusters with a same-strain
+representative score higher (named 80.11 → 86.06 %, absent 0 → 30.48 %), which is the leakage.
 
 ## Steps
 
@@ -23,7 +32,7 @@ absent from both databases by construction (the RAK-PR database holds the 171 re
 | `per_readset.tsv` (here, tracked; also in results) | one row per cluster x seed x arm: counts and rates |
 | `results/validation/kraken2/heldout_accuracy/summary.md` | medians and paired gains per stratum, pooled counts |
 
-## Results (49 hold-outs x 3 seeds, 40.4 M read pairs; Kraken2 2.1.3, GTDB r226 index + 171-representative database)
+## Full run, all 49 clusters including same-strain representatives (49 hold-outs x 3 seeds, 40.4 M read pairs; Kraken2 2.1.3, GTDB r226 index + 171-representative database)
 
 Pooled over reads; paired gain is the per-cluster median (seeds pooled per cluster).
 
@@ -42,5 +51,5 @@ Reading: the merge rule adds species labels (and genus-or-better labels for read
 unclassified) without raising the wrong rate, so the label-yield gain measured on the real libraries
 (`../`) is not bought with misclassification. The accuracy gain is bounded by Kraken2's lowest common
 ancestor: reads of a novel species that share k-mers with GTDB members of the genus stop at the genus,
-which is why species accuracy for species absent from GTDB reaches only 23 % even with the species node
-present. Per read set: `per_readset.tsv`; strata: `summary.md` under results.
+which is why species accuracy for species absent from GTDB stays low (11 % on the 29 clusters) even with
+the species node present. Per read set: `per_readset.tsv`; strata: `summary.md` under results.

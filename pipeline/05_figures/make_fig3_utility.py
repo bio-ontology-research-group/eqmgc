@@ -5,7 +5,9 @@ Two panels side by side, 160 x 65 mm (the manuscript's \\textwidth): a 82 mm, b 
 left-aligned label column (bold group headers, row labels indented) and its plot area starts after it.
   a  species level: correct placement (minimap2) and species-level accuracy (Kraken2) of held-out reads,
      GTDB alone (grey) against GTDB plus the catalogue (navy), pooled by stratum (all 49 species, 36 named
-     in GTDB, 13 absent from GTDB); dumbbells with both values printed at their ends.
+     in GTDB, 13 absent from GTDB); dumbbells with both values printed at their ends. The two Kraken2 rows
+     use only the 29 clusters whose representative is a different strain from the hold-out
+     (rep_is_twin == false; 24 named in GTDB, 5 absent).
   b  strain level, twin-free rerun: reads of the held-out member recovered at identity >= 0.90 against
      the representative alone (grey) and the remaining members as a linear multi-FASTA with the hold-out's
      own strain (identical or duplicate genomes) removed (navy). Only the 29 comparable hold-outs of the
@@ -102,7 +104,13 @@ ALL = pd.Series(True, index=place.index)
 P = {(s, a): pooled(place, PLACE_CLASSES, m, "arm", a)
      for s, m in (("all", ALL), ("named", place["named"]), ("absent", ~place["named"]))
      for a in ("external", "supplemented")}
-K = {(s, a): pooled(kh, KRAKEN_CLASSES, m, "arm", a)
+_tf = pd.read_csv(TWINFREE_TSV, sep="\t")
+DIFF_STRAIN = set(_tf.loc[_tf["rep_is_twin"].astype(str).str.lower() == "false", "cluster_id"])
+assert len(DIFF_STRAIN) == 29, f"expected 29 clusters whose representative is a different strain, got {len(DIFF_STRAIN)}"
+kh["diff_strain"] = kh["cluster"].isin(DIFF_STRAIN)
+N_K_NAMED = kh[kh["diff_strain"] & kh["named"]]["cluster"].nunique()
+N_K_ABSENT = kh[kh["diff_strain"] & ~kh["named"]]["cluster"].nunique()
+K = {(s, a): pooled(kh, KRAKEN_CLASSES, m & kh["diff_strain"], "arm", a)
      for s, m in (("named", kh["named"]), ("absent", ~kh["named"])) for a in ("gtdb", "merged")}
 
 
@@ -156,14 +164,15 @@ assert near(prec("all", "external"), 97.91) and near(prec("all", "supplemented")
     f"precision {prec('all', 'external'):.3f} / {prec('all', 'supplemented'):.3f}, text says 97.91 / 99.22"
 
 assert len(kh) == 294, f"expected 294 Kraken2 held-out rows (49 x 3 x 2), got {len(kh)}"
+assert (N_K_NAMED, N_K_ABSENT) == (24, 5), f"expected 24 named + 5 absent clusters among the 29, got {N_K_NAMED} + {N_K_ABSENT}"
 for (s, a, cls), target in {
-        ("named", "gtdb", "species"): 72.58, ("named", "merged", "species"): 77.13,
-        ("absent", "gtdb", "species"): 0.00, ("absent", "merged", "species"): 22.52,
-        ("named", "gtdb", "wrong"): 3.54, ("named", "merged", "wrong"): 3.58,
-        ("absent", "gtdb", "wrong"): 13.72, ("absent", "merged", "wrong"): 13.76,
-        ("named", "gtdb", "unclassified"): 3.00, ("named", "merged", "unclassified"): 1.65,
-        ("absent", "gtdb", "unclassified"): 12.07, ("absent", "merged", "unclassified"): 0.89}.items():
-    assert near(K[(s, a)][cls], target), f"Kraken2 {s} {a} {cls}: {K[(s, a)][cls]:.3f} %, text says {target} %"
+        ("named", "gtdb", "species"): 69.42, ("named", "merged", "species"): 73.38,
+        ("absent", "gtdb", "species"): 0.00, ("absent", "merged", "species"): 11.22,
+        ("named", "gtdb", "wrong"): 4.04, ("named", "merged", "wrong"): 4.10,
+        ("absent", "gtdb", "wrong"): 6.02, ("absent", "merged", "wrong"): 6.09,
+        ("named", "gtdb", "unclassified"): 3.20, ("named", "merged", "unclassified"): 2.31,
+        ("absent", "gtdb", "unclassified"): 7.24, ("absent", "merged", "unclassified"): 2.07}.items():
+    assert near(K[(s, a)][cls], target, 0.006), f"Kraken2 {s} {a} {cls}: {K[(s, a)][cls]:.3f} %, text says {target} %"
 assert K[("absent", "gtdb")]["species"] == 0, "GTDB alone must label no read of an absent species at species rank"
 
 assert len(y_ext) == 551 and len(y_sup) == 551 and set(y_ext.index) == set(y_sup.index), "expected 551 libraries in both yield tables"
@@ -183,11 +192,11 @@ assert (kraken_gain >= 0).all(), "a Kraken2 test library has a negative species-
 ROWS_A = [("all species (49)", P[("all", "external")]["correct"], P[("all", "supplemented")]["correct"]),
           ("named in GTDB (36)", P[("named", "external")]["correct"], P[("named", "supplemented")]["correct"]),
           ("absent from GTDB (13)", P[("absent", "external")]["correct"], P[("absent", "supplemented")]["correct"]),
-          ("named in GTDB (36)", K[("named", "gtdb")]["species"], K[("named", "merged")]["species"]),
-          ("absent from GTDB (13)", K[("absent", "gtdb")]["species"], K[("absent", "merged")]["species"])]
+          (f"named in GTDB ({N_K_NAMED})", K[("named", "gtdb")]["species"], K[("named", "merged")]["species"]),
+          (f"absent from GTDB ({N_K_ABSENT})", K[("absent", "gtdb")]["species"], K[("absent", "merged")]["species"])]
 for (_, lo, hi), (t_lo, t_hi) in zip(ROWS_A, [(77.05, 86.76), (89.24, 92.28), (44.62, 72.06),
-                                              (72.58, 77.13), (0.0, 22.52)]):
-    assert near(lo, t_lo) and near(hi, t_hi), f"dumbbell {lo:.2f} -> {hi:.2f}, text says {t_lo} -> {t_hi}"
+                                              (69.42, 73.38), (0.0, 11.22)]):
+    assert near(lo, t_lo, 0.006) and near(hi, t_hi, 0.006), f"dumbbell {lo:.2f} -> {hi:.2f}, text says {t_lo} -> {t_hi}"
 
 # ============================================================================
 # data and assertions, panel b (twin-free read recovery: members exclude the hold-out's own strain;
