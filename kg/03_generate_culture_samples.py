@@ -126,7 +126,7 @@ def main():
     for i, name in enumerate(sorted(medium_term_of), start=500001):   # RAK_6500001+
         mu, _ = micro_uri(medium_term_of[name])
         if mu is None:
-            raise SystemExit(f"culture_medium {name!r} has no MICRO term")
+            raise SystemExit(f"culture_medium {name!r} has no MicrO class")
         m = RAK[f"RAK_6{i:06d}"]
         medium_iri[name] = m
         g.add((m, RDF.type, OWL.NamedIndividual))

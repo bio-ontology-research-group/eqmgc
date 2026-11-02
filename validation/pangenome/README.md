@@ -1,10 +1,10 @@
 # Pangenome graph utility — validation
 
-Three reported tests of the 61 released within-species pangenome graphs (`deposit/pangenome_graphs/`:
-GFA, bubble VCF, decomposed VCF, params, stats): round-trip, read recovery and mapping uniqueness.
+Three reported tests of the 61 released within-species pangenome graphs (top level of `deposit/`:
+`graphs.tar`, `vcf.tar`, `pggb_params.yml`, `pangenome_graphs.tsv`): round-trip, read recovery and mapping uniqueness.
 The three tests are reported in Technical Validation ("Pangenome graphs", restored 2026-10-07). The
-variant-content summary is reported in Data Records and ships in the deposit as
-`pangenome_graphs/variant_stats.tsv` (2026-10-07, PI email item 16). The variant-calling test is
+variant-content summary is reported in Data Records and ships in the deposit, with the graph
+statistics and the mapping-uniqueness results, as `pangenome_graphs.tsv` (one row per graph). The variant-calling test is
 **exploratory and not reported in the paper** (PI decision 2026-09-16: the descriptor validates
 reference utility, not downstream calling) and is stale (see its section). The SNV concordance check
 below, reported in Technical Validation, compares the released decomposed VCFs with assembly-to-assembly
@@ -102,7 +102,7 @@ repeated for the current ones; its results were removed. The scripts are kept as
 ## Variant content of the released graphs
 
 `01_variant_stats.py` reads the staged VCFs (`results/pangenome/release/`, the source of the deposit's
-`vcf.tar`) and `graph_stats.tsv` and writes one row per
+`vcf.tar`) and the staged `graph_stats.tsv` and writes one row per
 cluster: SNP and indel counts from the decomposed VCF, SV count and size spectrum from the bubble
 VCF (≥ 50 bp), accessory fraction (graph sequence content minus representative length, over graph
 content) and a Heaps-style fit of graph content against member count across the 61 clusters.

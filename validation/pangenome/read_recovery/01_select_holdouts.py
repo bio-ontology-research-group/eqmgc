@@ -10,7 +10,7 @@ RUN names the output set, so a re-selection does not overwrite an earlier one.
 EXCLUDE skips cluster ids (comma-separated) — use it to leave clusters whose
 worker is still running untouched, since the work dir is keyed by cluster id.
 IDX overrides the cluster table (default results/pangenome/qualifying_clusters.tsv,
-the upstream source; byte-identical to deposit/pangenome_graphs/cluster_index.tsv).
+the upstream source of the deposit's graph clusters).
 
 Run from the repo root.
 Writes results/validation/pangenome/${RUN}_holdouts.tsv

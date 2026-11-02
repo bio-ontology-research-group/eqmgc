@@ -52,7 +52,7 @@ for m in tbox sites_env_samples cultures dna_extraction assemblies drep_clusters
     [ "$OUT/rakpr_$m.ttl" -nt "$MERGED" ] && STALE=1
 done
 if [ ! -s "$MERGED" ] || [ "$STALE" -eq 1 ]; then
-    echo "Merging 6 modules into $MERGED ..."
+    echo "Merging 6 modules into ${MERGED#"$REPO"/} ..."
     java -jar "$ROBOT" merge \
         --catalog "$SCRIPT_DIR/catalog-v001.xml" \
         --input "$OUT/rakpr_tbox.ttl" \
@@ -68,7 +68,7 @@ fi
 echo "════════════════════════════════════════════════════════════════════"
 echo "RAK-PR competency queries — ROBOT 1.9.10 / Jena ARQ"
 echo "Started: $(date)"
-echo "Merged graph: $MERGED ($(du -h "$MERGED" | cut -f1))"
+echo "Merged graph: ${MERGED#"$REPO"/} ($(du -h "$MERGED" | cut -f1))"
 echo "════════════════════════════════════════════════════════════════════"
 printf "%-36s %8s %8s %-22s %s\n" "Query" "Rows" "Expected" "Sum check" "Result"
 printf "%-36s %8s %8s %-22s %s\n" "─────" "────" "────────" "─────────" "──────"
@@ -97,6 +97,6 @@ for q in "$QUERIES"/*.rq; do
 done
 
 echo
-echo "Results in $RESULTS/"
+echo "Results in ${RESULTS#"$REPO"/}/"
 echo "Finished: $(date)"
 exit $FAILED

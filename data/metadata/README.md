@@ -83,7 +83,7 @@ One row per isolate culture. Submitted to ENA under checklist ERC000011 (default
 | `env_local_scale` | — | ENVO habitat feature term |
 | `env_medium` | — | ENVO material term |
 | `culture_medium` | — | Full culture medium name |
-| `culture_medium_term` | — | MICRO ontology term for culture medium |
+| `culture_medium_term` | — | MicrO class of the culture medium (`MICRO:` CURIE) |
 | `derived_from` | sample_derived_from | ENA BioSample accession of source env sample |
 | `ena_accession` | — | ENA BioSample accession (assigned post-registration) |
 | `note` | — | Flags (e.g. possible mixed culture) |
@@ -195,9 +195,9 @@ LQ genomes with no reliable taxonomy are assigned `"Bacterium"` and have no stra
 
 ---
 
-## MICRO ontology terms for culture media
+## MicrO classes for culture media
 
-| Medium | MICRO term | MICRO ID |
+| Medium | MicrO label | MicrO CURIE |
 |---|---|---|
 | Tryptic Soy Broth (TSB) | tryptic soy broth | MICRO:0000113 |
 | Luria-Bertani (LB) | LB medium | MICRO:0000562 |

@@ -85,7 +85,6 @@ declare -a PLAN=(
 echo "════════════════════════════════════════════════════════════════════"
 echo "RAK-PR ShEx validation — Apache Jena 4.10"
 echo "Started: $(date)"
-echo "Repo:    $REPO"
 echo "════════════════════════════════════════════════════════════════════"
 
 OVERALL_FAIL=0

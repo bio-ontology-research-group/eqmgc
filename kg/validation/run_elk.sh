@@ -72,7 +72,7 @@ status=$?
 echo
 if [ $status -eq 0 ]; then
     echo "RESULT: CONSISTENT  (no unsatisfiable classes; ELK exit 0)"
-    echo "Inferred ontology: $INFERRED ($(du -h "$INFERRED" | cut -f1))"
+    echo "Inferred ontology: ${INFERRED#"$REPO"/} ($(du -h "$INFERRED" | cut -f1))"
 else
     echo "RESULT: INCONSISTENT  (ROBOT/ELK exit $status — see stderr for the offending axiom)"
 fi

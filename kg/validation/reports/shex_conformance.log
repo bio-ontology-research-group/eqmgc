@@ -1,7 +1,6 @@
 ════════════════════════════════════════════════════════════════════
 RAK-PR ShEx validation — Apache Jena 4.10
-Started: Sun Nov  1 04:59:58 PM +03 2026
-Repo:    /ibex/project/c2014/alelopezv/eqmgc
+Started: Mon Nov  2 11:43:51 AM +03 2026
 ════════════════════════════════════════════════════════════════════
 Module                 Result          Passed       Failed
 ──────     ────── ────── ──────
@@ -15,4 +14,4 @@ assemblies             CONFORM           9337            0
 ──────     ────── ────── ──────
 TOTAL                                   12575            0
 
-Finished: Sun Nov  1 05:02:55 PM +03 2026
+Finished: Mon Nov  2 11:46:17 AM +03 2026

@@ -9,7 +9,7 @@ from the repo root.
 
 - `results/pangenome/inputs/<CLUSTER>/` — the PanSN member bundles the released graphs were built from
 - `results/drep/data_tables/Ndb.csv` — pairwise ANI, used to pick the held-out member
-- `deposit/pangenome_graphs/` — the released graphs, for cluster membership
+- `results/pangenome/qualifying_clusters.tsv` — the released graphs' clusters, for cluster membership
 
 ## Design
 

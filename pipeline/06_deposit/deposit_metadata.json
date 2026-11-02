@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Cultured bacterial genomes, pangenome graphs and a knowledge graph from the Rub' al-Khali",
+    "creators": [
+      {"name": "Lopez-Velazquez, Alejandra", "affiliation": "King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia"},
+      {"name": "Hoehndorf, Robert", "affiliation": "King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia"}
+    ],
+    "description": "This dataset accompanies the Scientific Data paper \"Cultured bacterial genomes, pangenome graphs and a knowledge graph from the Rub' al-Khali\" (Rub' al-Khali Pangenome Reference, RAK-PR). It packages, in 22 files, the project-wide tables, the phylogeny of the species representatives, the pangenome graphs, the knowledge-graph modules and the Kraken2 taxonomy extension that ENA does not host. Raw sequencing reads, primary assemblies and metagenome-assembled bins for the 722 catalogue genomes are at ENA under study PRJEB111735; the Illumina soil metagenomes used for the read-classification benchmark are under study PRJEB125153. Contents: seven joined tables (catalogue genomes, species clusters, cultures, environmental source samples, sequencing runs, contigs, soil metagenome libraries) with a data dictionary of every column; the maximum-likelihood tree of the 171 species representatives and its bac120 marker alignment; 61 species-level PGGB pangenome graphs with a table of graph, variant and mapping-uniqueness statistics, their VCFs and layout images, bundled by type; two tables that place the 171 species representatives in a GTDB release 226 Kraken2 taxonomy; the list of GTDB genomes used as the external reference in the placement test; and the knowledge graph (a TBox extension and five ABox modules in Turtle, with ShEx shapes and validation outputs), which extends the Rub' al-Khali knowledge graph in the same namespace. README.md describes every file and MANIFEST.tsv gives the size and SHA-256 of every file and of every archive member. The code that produced this deposit is in the GitHub repository bio-ontology-research-group/eqmgc. Cite the paper when re-using any part of this dataset.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "bacterial genomes",
+      "pangenome graphs",
+      "knowledge graph",
+      "Rub' al-Khali",
+      "desert microbiome",
+      "Scientific Data"
+    ],
+    "related_identifiers": [
+      {"identifier": "https://github.com/bio-ontology-research-group/eqmgc", "relation": "isCompiledBy", "resource_type": "software", "scheme": "url"},
+      {"identifier": "https://www.ebi.ac.uk/ena/browser/view/PRJEB111735", "relation": "isSupplementTo", "resource_type": "dataset", "scheme": "url"},
+      {"identifier": "https://www.ebi.ac.uk/ena/browser/view/PRJEB125153", "relation": "references", "resource_type": "dataset", "scheme": "url"},
+      {"identifier": "10.5281/zenodo.23134167", "relation": "references", "resource_type": "dataset", "scheme": "doi"}
+    ]
+  }
+}

@@ -95,10 +95,9 @@ def main():
                 cov[r[key].replace("_assembly", "")] = float(r["COVERAGE"])
     single = {r["ASSEMBLYNAME"].replace("_assembly", "") for r in csv.DictReader(open(REPO / "data/metadata/ena_submission/assemblies.tsv"), delimiter="\t")}
     taxmap = {r["genome"]: r["match_type"] for r in csv.DictReader(open(REPO / "results/validation/kraken2/custom_db/genome_taxid_map.tsv"), delimiter="\t")}
-    g2rep = {}
-    for r in csv.DictReader(open(REPO / "deposit/drep_clusters.tsv"), delimiter="\t"):
-        for m in r["member_genome_ids"].split(","):
-            g2rep[m] = r["representative_genome_id"]
+    deposit_genomes = list(csv.DictReader(open(REPO / "deposit/genomes.tsv"), delimiter="\t"))
+    rep_of_cluster = {r["drep_species_cluster"]: r["genome_id"] for r in deposit_genomes if r["is_representative"] == "true"}
+    g2rep = {r["genome_id"]: rep_of_cluster[r["drep_species_cluster"]] for r in deposit_genomes}
     scored = [r for r in rows if r["frac_full_length"] != "" and r["genome_id"] in cov]
     f = [float(r["frac_full_length"]) for r in scored]
     lines += ["## Stratified (quoted in Technical Validation §5.1)", ""]

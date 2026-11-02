@@ -15,8 +15,12 @@ Layout produced:
                SC_NNN.decomposed.vcf     (atomic-variant decomposition)
     viz/       SC_NNN.draw.png           (linear layout image)
     params/    SC_NNN.params.yml         (exact PGGB invocation)
-    graph_stats.tsv
-    cluster_index.tsv
+    graph_stats.tsv                      (per-graph statistics, as written by 04_collect_stats.py)
+    cluster_index.tsv                    (the 61 graph clusters and their members)
+
+pipeline/06_deposit/build_zenodo_deposit.py packs graphs/, vcf/ and viz/ into graphs.tar,
+vcf.tar and viz.tar.gz, one pggb_params.yml from params/, and merges graph_stats.tsv with the
+variant and mapping-uniqueness results into pangenome_graphs.tsv.
 
 Run after 04_collect_stats.py. Idempotent: rerun replaces destination files.
 """
@@ -98,17 +102,9 @@ def main():
 
         n_ok += 1
 
-    # graph_stats.tsv with gfa_path = the GFA's member name in the deposit's graphs.tar
-    with open(STATS_IN, newline="") as fh_in, \
-         open(RELEASE / "graph_stats.tsv", "w", newline="") as fh_out:
-        r = csv.reader(fh_in, delimiter="\t")
-        w = csv.writer(fh_out, delimiter="\t")
-        header = next(r)
-        w.writerow(header)
-        for row in r:
-            if len(row) >= 4 and row[3] == "OK":
-                row[2] = f"{row[0]}.gfa.gz"
-            w.writerow(row)
+    # Per-graph statistics, unchanged; the deposit builder merges them into pangenome_graphs.tsv
+    # (without gfa_path: graphs.tar members are named SC_NNN.gfa.gz)
+    shutil.copy2(STATS_IN, RELEASE / "graph_stats.tsv")
 
     # Cluster membership manifest without the Slurm array index (internal to
     # 03_sbatch_pggb.sh; meaningless in the public record)

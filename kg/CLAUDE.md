@@ -128,7 +128,7 @@ Two tracks: GTDB-Tk annotates the genome/MAG; the NCBI taxon types the organism 
   `isDerivedFrom` to the culture (shortcut), so every genome has two `isDerivedFrom` objects
 - The taxon types the organism because a bacterium has a taxon and a sequence record does not (PI review O11a,
   2026-10-06; until then the genome itself was typed `obo:NCBITaxon_<id>`)
-- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226), not independently determined — captured via `rak:RAK_2000211 hasNCBITaxonSource` (xsd:string) on the organism; domain `obo:OBI_0100026` organism, the OBI class under which NCBITaxon organisms are placed
+- NCBITaxon classification is **predicted/mapped from GTDB** (majority-vote on `bac120_metadata.tsv` r226 for named species; the generic "Genus sp." node from the ENA taxonomy service for genus-level placements), not independently determined — captured via `rak:RAK_2000211 hasNCBITaxonSource` (xsd:string) on the organism; domain `obo:OBI_0100026` organism, the OBI class under which NCBITaxon organisms are placed
 - No TBox existential axioms: the required links are checked by the ShEx shapes (OrganismShape, two `isDerivedFrom` on genomes)
 - 722 organisms typed, one per genome (the type sat on the genome itself from 2026-08-31 to 2026-10-06); the 64 novel taxids come from `taxids_received.tsv`
 
@@ -309,14 +309,15 @@ wrappers are edited without knowing them:
 3. **Path canonicalisation through filesystem symlinks**: Java's `Paths.get()`
    keeps absolute paths as typed but resolves relative paths through symlinks.
    The schema BASE IRI and the shape-map shape IRIs must match exactly or every
-   lookup fails with "No such shape". Both sides therefore use one canonical form:
-   `kg/validation/run_*.sh` take `REPO="$BASE_DIR"` from `config.sh`, which computes it
-   with `pwd -P`, and `build_shape_maps.py` uses `Path(__file__).resolve()`; both yield
-   the physical `/ibex/project/...` form. Do not replace either with a plain `dirname`
-   or a relative path — under sbatch, `$0` resolves to a SLURM spool path, and a
-   `/ibex/scratch/...` string would no longer match the shape maps.
-   **Rebuild the shape maps (`python3 kg/validation/build_shape_maps.py`) whenever
-   `BASE_DIR` changes**; the `*.shexmap` files are gitignored and hold that string.
+   lookup fails with "No such shape". `build_shape_maps.py` therefore writes shape IRIs
+   relative to the map (`<../shex/<file>.shex#Shape>`), which Jena resolves against the
+   map file's location, and `kg/validation/run_*.sh` pass both the `.shex` and the
+   `.shexmap` file as absolute paths under one `REPO="$BASE_DIR"` (from `config.sh`, a
+   physical `pwd -P` path), so both sides resolve to the same string. Do not pass one of
+   the two as a relative path or through a different mount: under sbatch, `$0` resolves
+   to a SLURM spool path. The relative form also keeps site paths out of the maps and
+   resolves the same way in the deposit archive (`knowledge_graph/validation/` next to
+   `knowledge_graph/shex/`).
 
 After these fixes the 7-module ShEx validation finishes in ~13 s at 12 GB heap
 (`sbatch kg/validation/run_validation.sh`, 16 GB SBATCH allocation).

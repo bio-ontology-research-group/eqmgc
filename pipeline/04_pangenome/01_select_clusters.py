@@ -14,8 +14,8 @@ Writes:
 Cluster id convention: SC_001 .. SC_171 are stable labels (kg/05_generate_drep_clusters.py
 and the KG's RAK_7500001+ IRI range follow this index). A first run numbers the clusters by
 representative genome filename. To keep the ids of an earlier index when the representatives
-change, set PRIOR_CLUSTER_INDEX=<earlier cluster_index.tsv> (the released one ships in the
-deposit as pangenome_graphs/cluster_index.tsv): ids are reused by dRep secondary_cluster label,
+change, set PRIOR_CLUSTER_INDEX=<earlier cluster_index.tsv> (or the deposit's species_clusters.tsv,
+which carries the released ids): ids are reused by dRep secondary_cluster label,
 which is valid only when the clustering itself is unchanged; member counts are checked and any
 mismatch aborts. The released ids were assigned this way.
 
@@ -69,11 +69,12 @@ def main() -> int:
     if prior:
         with open(prior, newline="") as fh:
             for row in csv.DictReader(fh, delimiter="\t"):
-                if int(row["n_members"]) != len(cluster_members.get(row["secondary_cluster"], [])):
-                    print(f"ERROR: cluster {row['secondary_cluster']} differs in membership from {prior}",
+                secondary = row.get("secondary_cluster") or row["drep_secondary_cluster"]
+                if int(row["n_members"]) != len(cluster_members.get(secondary, [])):
+                    print(f"ERROR: cluster {secondary} differs in membership from {prior}",
                           file=sys.stderr)
                     return 1
-                cluster_id_of[row["secondary_cluster"]] = row["cluster_id"]
+                cluster_id_of[secondary] = row["cluster_id"]
         if set(cluster_id_of) != set(cluster_members):
             print(f"ERROR: cluster set differs from {prior}", file=sys.stderr)
             return 1

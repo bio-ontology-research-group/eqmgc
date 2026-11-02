@@ -38,7 +38,7 @@ BINNING_SW = "MetaBat2"
 TAX_MARKER = "GTDB-Tk 2.6.1, GTDB r226"
 COUNTRY    = "Saudi Arabia"
 FALLBACK_TAXID  = "1869227"
-FALLBACK_SCINAME = "Bacterium"
+FALLBACK_SCINAME = "bacterium"
 
 # ERC000050 assembly quality permitted values
 AQ_SINGLE = ("Single contiguous sequence without gaps or ambiguities with a "

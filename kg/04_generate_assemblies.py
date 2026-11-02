@@ -444,10 +444,10 @@ def load_ncbi_taxids():
 
     Routing per schema.yml / kg/CLAUDE.md: clone-or-isolate genomes take tax_id
     from cultures_ena.tsv (join on sample_alias); MAGs from binned_biosamples.tsv
-    (join on sample_alias == genome_id). cultures_ena.tsv still carries the
-    pre-registration pool taxids for the 64 novel strains (it was never updated
-    after ENA created the taxa), so taxids_received.tsv overrides it -- that file
-    holds the ENA-registered taxid per alias, verified against the live taxonomy.
+    (join on sample_alias == genome_id). For the 64 novel strains
+    taxids_received.tsv overrides it -- that file holds the ENA-registered taxid
+    per alias, verified against the live taxonomy (cultures_ena.tsv now mirrors
+    the live records too, via 07_modify_biosamples.py --refresh-from-ena).
     """
     iso_tax = {a: (t, NCBI_SOURCE_GTDB)
                for a, t in _read_ena_sheet(CULTURES_ENA, "sample_alias", "tax_id").items()}

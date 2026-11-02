@@ -52,10 +52,7 @@ for r in csv.DictReader(open("data/metadata/ena_submission/mags.tsv"), delimiter
     src[r["genome_id"]] = r["sample_alias"]
 missing = [g for g in (r["genome_id"] for r in csv.DictReader(open("catalogue.tsv"), delimiter="\t")) if g not in src]
 assert not missing, f"no culture alias for {missing[:5]}"
-g2c = {}
-for r in csv.DictReader(open("deposit/drep_clusters.tsv"), delimiter="\t"):
-    for m in r["member_genome_ids"].split(","):
-        g2c[m] = r["cluster_id"]
+g2c = {r["genome_id"]: r["drep_species_cluster"] for r in csv.DictReader(open("deposit/genomes.tsv"), delimiter="\t")}
 hold = {(src[h], c): h for h, c in truth.items()}            # (culture, cluster) -> hold-out
 rows, excluded = [], set()
 for h, c in sorted(truth.items()):
@@ -93,10 +90,7 @@ truth, members, skani, thr, excl_tsv, excl_ids = sys.argv[1:]
 thr = float(thr)
 cluster_of_holdout = {r["cluster"]: r["heldout"] for r in csv.DictReader(open(truth), delimiter="\t")}
 path2id = dict(line.rstrip("\n").split("\t")[::-1] for line in open(members))
-g2c = {}
-for r in csv.DictReader(open("deposit/drep_clusters.tsv"), delimiter="\t"):
-    for m in r["member_genome_ids"].split(","):
-        g2c[m] = r["cluster_id"]
+g2c = {r["genome_id"]: r["drep_species_cluster"] for r in csv.DictReader(open("deposit/genomes.tsv"), delimiter="\t")}
 new = []
 for r in csv.DictReader(open(skani), delimiter="\t"):
     c = os.path.basename(r["Query_file"]).replace(".fa", ""); g = path2id[r["Ref_file"]]
@@ -132,9 +126,9 @@ import csv, sys
 from pathlib import Path
 excl = set(Path(sys.argv[1]).read_text().split())
 clusters = {}
-for r in csv.DictReader(open("deposit/drep_clusters.tsv"), delimiter="\t"):
-    mem = r["member_genome_ids"].split(",")
-    clusters[r["cluster_id"]] = (len(mem), sum(m not in excl for m in mem))
+for r in csv.DictReader(open("deposit/genomes.tsv"), delimiter="\t"):
+    n, k = clusters.get(r["drep_species_cluster"], (0, 0))
+    clusters[r["drep_species_cluster"]] = (n + 1, k + (r["genome_id"] not in excl))
 with open(sys.argv[2], "w") as fh:
     fh.write("cluster\tn_members\tn_local_kept\n")
     for c, (n, k) in sorted(clusters.items()):

@@ -42,6 +42,7 @@ and conformant; ELK consistent; six competency queries at their expected values 
 156 with 543 MAGs · 179 · 3 with 321 measurements · 6 with 722 genomes). Step 3 finishes in
 about 15 s with a 12 GB heap; `run_all.sh` in about 6 min.
 
-The path handling is deliberate: Jena resolves shape-map IRIs by string, so
-`build_shape_maps.py` (`Path(__file__).resolve()`) and the run scripts (`BASE_DIR`, a physical
-path from `config.sh`) must produce the same repository path.
+The path handling is deliberate: Jena matches shape-map IRIs by string. `build_shape_maps.py`
+writes them relative to the map (`<../shex/<file>.shex#Shape>`), Jena resolves them against the
+map's location, and the run scripts pass the `.shex` and `.shexmap` files under one `BASE_DIR`
+(a physical path from `config.sh`), so both sides give the same IRI and the maps carry no site path.

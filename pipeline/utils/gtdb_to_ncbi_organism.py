@@ -17,7 +17,7 @@ Resolution hierarchy (applied in order):
      (Bacillus_A → Bacillus).
   3. Family bacterium: when no genus taxid is found, look for a
      "Familyname bacterium" NCBI entry for the GTDB family.
-  4. Fallback: taxid 1869227 ("Bacterium").
+  4. Fallback: taxid 1869227 ("bacterium", NCBI's name).
 
 Requires:
   resources/gtdb_mappings/bac120_metadata.tsv
@@ -49,7 +49,7 @@ from collections import Counter, defaultdict
 from typing import Optional
 
 FALLBACK_TAXID = "1869227"
-FALLBACK_NAME  = "Bacterium"
+FALLBACK_NAME  = "bacterium"
 ENA_TAXONOMY   = "https://www.ebi.ac.uk/ena/taxonomy/rest"
 
 

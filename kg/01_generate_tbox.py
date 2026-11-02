@@ -57,6 +57,7 @@ def main():
     g.add((ont, RDFS.label, Literal("RAK-PR TBox extension")))
     g.add((ont, OWL.imports, URIRef(meta["companion_tbox"])))
     g.add((ont, OWL.versionInfo, Literal(meta["version"])))
+    g.add((ont, OWL.versionIRI, URIRef(f"{meta['namespace']}rakpr/v{meta['version']}/")))   # companion pattern kb/v3.0.1/
     g.add((ont, DCTERMS.modified, Literal(meta["modified"], datatype=XSD.date)))
     g.add((ont, DCTERMS.description, Literal(
         f"Extends the Rub' al-Khali knowledge graph TBox {meta['companion_tbox_version']}.")))

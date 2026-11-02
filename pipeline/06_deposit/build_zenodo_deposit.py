@@ -6,38 +6,46 @@ Assembles the complete, upload-ready Zenodo deposit in one flat directory
 record has no folders and holds at most 100 files, so every file sits at the top
 level and grouped artefacts ship as archives:
 
-  genomes.tsv, sites_environments.tsv, cultures.tsv, drep_clusters.tsv,
-  metagenome_libraries.tsv, contig_topology.tsv   joined tabular records
+  genomes.tsv, species_clusters.tsv, cultures.tsv, sites_environments.tsv,
+  sequencing_runs.tsv, contig_topology.tsv, metagenome_libraries.tsv
+                                                  joined tabular records
+  representatives_tree.nwk, representatives_bac120_msa.fasta.gz
+                                                  phylogeny of the 171 representatives
+  pangenome_graphs.tsv, pggb_params.yml,
+  graphs.tar, vcf.tar, viz.tar.gz                 per-species pangenome graphs
+  kraken2_genome_taxids.tsv, kraken2_new_taxa.tsv representatives in the GTDB Kraken2 taxonomy
+  validation_external_reference_manifest.tsv.gz   external reference of the placement test
   knowledge_graph.tar.gz      knowledge_graph/ (TBox + 5 ABox Turtle modules,
                               IRI registry, schema PDF, shex/, validation/)
-  cluster_index.tsv, graph_stats.tsv, variant_stats.tsv, pggb_params.yml,
-  graphs.tar, vcf.tar, viz.tar.gz                 per-species pangenome graphs
-  kraken2_reference.tar.gz    kraken2_reference/ (representative-to-taxid map,
-                              augmented names.dmp and nodes.dmp)
   DATA_DICTIONARY.tsv, LICENSE, README.md, MANIFEST.tsv
 
 Steps performed:
-  1. Build the six tabular records by joining the raw repository tables.
-  2. Archive the knowledge-graph artefacts into knowledge_graph.tar.gz and
+  1. Build the seven tabular records by joining the raw repository tables.
+  2. Copy the representatives' tree and alignment with tip names set to genome_id.
+  3. Archive the knowledge-graph artefacts into knowledge_graph.tar.gz and
        count their triples, individuals and classes with rdflib.
-  3. Package the staged per-cluster pangenome artefacts from
+  4. Package the staged per-cluster pangenome artefacts from
        ``results/pangenome/release/`` into three archives by type, next to
-       the summary tables and one shared pggb_params.yml.
-  4. Archive the Kraken2 reference extension into kraken2_reference.tar.gz.
-  5. Write DATA_DICTIONARY.tsv (every column of every table), LICENSE
+       pangenome_graphs.tsv and one shared pggb_params.yml.
+  5. Write the Kraken2 taxonomy extension as two tables (no GTDB file is shipped)
+       and the compressed external-reference manifest.
+  6. Write DATA_DICTIONARY.tsv (every column of every table), LICENSE
        (CC BY 4.0), the deposit README with counts computed from the files
        just written, and MANIFEST.tsv (SHA-256 of every file and of every
        archive member, written last).
 
 Inputs (read-only):
     data/all_qc_results.tsv, catalogue.tsv, data/metadata/*.tsv,
-    data/metadata/ena_submission/{assemblies,mags,cultures_ena}.tsv,
+    data/metadata/ena_submission/{assemblies,mags,cultures_ena,reads_runs}.tsv,
     results/drep/data_tables/{Cdb,Wdb}.csv,
     results/pangenome/cluster_index.tsv,
     results/pangenome/release/   (produced by pipeline/04_pangenome/05_stage_for_deposit.py)
+    results/phylogeny/iqtree/{eqmgc_reps.treefile,user_msa.fasta}   (pipeline/03_phylogeny/02_iqtree.sh)
+    results/validation/pangenome/variant_content_cluster_stats.tsv, validation/pangenome/mapping_uniqueness_results.tsv
     results/validation/kraken2/custom_db/{genome_taxid_map.tsv,taxonomy/names.dmp,taxonomy/nodes.dmp}
-                                 (produced by validation/kraken2/02_build_eq_db.sh)
-    kg/output/rakpr_*.ttl, kg/shex/*.shex, kg/IRI_REGISTRY.md, kg/RAKPR_KG_schema.pdf
+                                 (produced by validation/kraken2/02_build_eq_db.sh), validation/kraken2/gtdb_index_manifest.tsv
+    results/validation/reference_utility/external_reference_manifest.tsv, validation/reference_utility/external_reference_manifest.md5
+    kg/output/rakpr_*.ttl, kg/shex/*.shex, kg/IRI_REGISTRY.md, kg/RAKPR_KG_schema.pdf, kg/validation/reports/
     pipeline/06_deposit/LICENSE_CC-BY-4.0.txt
 
 Usage (from the repo root, in the ``kg`` conda environment for rdflib):
@@ -51,6 +59,7 @@ anything else, so MANIFEST.tsv always describes exactly the record.
 from __future__ import annotations
 import argparse
 import csv
+import gzip
 import hashlib
 import os
 import re
@@ -78,16 +87,24 @@ EXPECTED_ENV_SAMPLES = 36
 EXPECTED_CULTURES = 326
 EXPECTED_CLUSTERS = 171
 EXPECTED_GRAPHS = 61
+# Hard counts: the build stops when one of these differs
+EXPECTED_RUNS = 349
+EXPECTED_REFERENCE_GENOMES = 136_646
+EXPECTED_NEW_SPECIES_NODES = 59
+EXPECTED_NEW_GENUS_NODES = 8
 
 # Every file of the record; the output directory holds these and nothing else
 KG_ARCHIVE = "knowledge_graph.tar.gz"
-KRAKEN_ARCHIVE = "kraken2_reference.tar.gz"
-PANGENOME_FILES = ("cluster_index.tsv", "graph_stats.tsv", "variant_stats.tsv", "pggb_params.yml",
-                   "graphs.tar", "vcf.tar", "viz.tar.gz")
-OWNED_FILES = ("genomes.tsv", "sites_environments.tsv", "cultures.tsv",
-               "drep_clusters.tsv", "metagenome_libraries.tsv", "contig_topology.tsv",
-               KG_ARCHIVE, *PANGENOME_FILES, KRAKEN_ARCHIVE,
-               "DATA_DICTIONARY.tsv", "LICENSE", "MANIFEST.tsv", "README.md")
+TREE_FILE = "representatives_tree.nwk"
+MSA_FILE = "representatives_bac120_msa.fasta.gz"
+REFERENCE_MANIFEST = "validation_external_reference_manifest.tsv.gz"
+PANGENOME_FILES = ("pangenome_graphs.tsv", "pggb_params.yml", "graphs.tar", "vcf.tar", "viz.tar.gz")
+KRAKEN_FILES = ("kraken2_genome_taxids.tsv", "kraken2_new_taxa.tsv")
+OWNED_FILES = ("README.md", "DATA_DICTIONARY.tsv", "MANIFEST.tsv", "LICENSE",
+               "genomes.tsv", "species_clusters.tsv", "cultures.tsv", "sites_environments.tsv",
+               "sequencing_runs.tsv", "contig_topology.tsv", "metagenome_libraries.tsv",
+               TREE_FILE, MSA_FILE, *PANGENOME_FILES, *KRAKEN_FILES, REFERENCE_MANIFEST, KG_ARCHIVE)
+EXPECTED_FILES = 22
 
 KG_MODULES = [
     "rakpr_tbox.ttl",
@@ -247,6 +264,7 @@ def derive_cultivation_track(batch: str) -> str:
         "isolate": "pure-culture isolation",
         "enrichment": "selective enrichment",
         "soil": "thermophilic isolation",
+        "thermophilic": "thermophilic isolation",
     }.get(batch, batch)
 
 
@@ -387,8 +405,8 @@ def load_ena_scientific_names() -> dict[str, str]:
     cultures_ena.tsv reflects the live BioSamples, including the batch-1 MODIFY
     that replaced metagenome taxids with species-level ones for the five
     enrichments that turned out to be single organisms. The metadata_*.tsv
-    sheets were never updated, so they still say "soil metagenome" for those
-    five and would ship a deposit that contradicts ENA.
+    sheets now carry the same names (07_modify_biosamples.py --refresh-from-ena),
+    so this is a guard: it changes nothing unless a sheet drifts from ENA again.
     Layout: line 1 is the ENA checklist banner, line 2 the header, line 3 #units.
     """
     lines = (REPO_ROOT / "data" / "metadata" / "ena_submission"
@@ -474,32 +492,178 @@ def build_cultures_tsv() -> tuple[list[dict], dict]:
     return out, dna_stats
 
 
-CLUSTER_COLS = ["cluster_id", "drep_secondary_cluster",
-                "representative_genome_id", "n_members", "member_genome_ids"]
+CLUSTER_COLS = ["cluster_id", "drep_secondary_cluster", "representative", "n_members", "has_graph"]
 
 
-def build_drep_clusters_tsv() -> list[dict]:
-    """One row per dRep species cluster (171), with representative + member count."""
+def build_species_clusters_tsv(genomes: list[dict]) -> list[dict]:
+    """One row per dRep species cluster (171): representative, member count and whether a
+    pangenome graph was built. The member list is not repeated: it is genomes.tsv
+    drep_species_cluster, asserted here to agree with dRep. The cluster index adds only the
+    graph flag (`qualifies`); the released graph members are asserted to equal the dRep members."""
     g2c, c2r, sc_for_c = load_drep_membership()
-
-    members: dict[str, list[str]] = defaultdict(list)
+    members: dict[str, set[str]] = defaultdict(set)
     for gid, sec in g2c.items():
-        members[sec].append(gid)
+        members[sec].add(gid)
+    by_cluster: dict[str, set[str]] = defaultdict(set)
+    for g in genomes:
+        by_cluster[g["drep_species_cluster"]].add(g["genome_id"])
+    index = {r["cluster_id"]: r for r in read_tsv(REPO_ROOT / "results" / "pangenome" / "cluster_index.tsv")}
+    graphs = {r["cluster_id"]: r for r in read_tsv(REPO_ROOT / "results" / "pangenome" / "release" / "cluster_index.tsv")}
 
     out = []
     for secondary_cluster, sc_id in sc_for_c.items():
-        rep = c2r.get(secondary_cluster, "")
-        mems = sorted(members.get(secondary_cluster, []))
+        rep = c2r[secondary_cluster]
+        mems = members[secondary_cluster]
+        if by_cluster[sc_id] != mems:
+            raise ValueError(f"{sc_id}: genomes.tsv members differ from dRep Cdb.csv")
+        if index[sc_id]["representative_genome_id"] != rep or int(index[sc_id]["n_members"]) != len(mems):
+            raise ValueError(f"{sc_id}: cluster_index.tsv disagrees with dRep on representative or size")
+        has_graph = index[sc_id]["qualifies"] == "yes"
+        if has_graph != (sc_id in graphs):
+            raise ValueError(f"{sc_id}: qualifies flag and released graphs disagree")
+        if has_graph and (set(graphs[sc_id]["member_genome_ids"].split(",")) != mems
+                          or graphs[sc_id]["representative_genome_id"] != rep):
+            raise ValueError(f"{sc_id}: graph members differ from the dRep cluster")
         out.append({
             "cluster_id": sc_id,
             "drep_secondary_cluster": secondary_cluster,
-            "representative_genome_id": rep,
+            "representative": rep,
             "n_members": len(mems),
-            "member_genome_ids": ",".join(mems),
+            "has_graph": "true" if has_graph else "false",
         })
     out.sort(key=lambda r: r["cluster_id"])
-    write_tsv(DEPOSIT_DIR / "drep_clusters.tsv", out, CLUSTER_COLS)
+    if len(out) != EXPECTED_CLUSTERS or set(by_cluster) != {r["cluster_id"] for r in out}:
+        raise ValueError(f"{len(out)} species clusters, expected {EXPECTED_CLUSTERS} matching genomes.tsv")
+    if sum(r["n_members"] for r in out) != len(genomes):
+        raise ValueError("species cluster sizes do not sum to the genome count")
+    reps = {g["genome_id"] for g in genomes if g["is_representative"] == "true"}
+    if reps != {r["representative"] for r in out}:
+        raise ValueError("genomes.tsv is_representative differs from the cluster representatives")
+    if sum(r["has_graph"] == "true" for r in out) != EXPECTED_GRAPHS:
+        raise ValueError(f"has_graph = true for {sum(r['has_graph'] == 'true' for r in out)} clusters, expected {EXPECTED_GRAPHS}")
+    write_tsv(DEPOSIT_DIR / "species_clusters.tsv", out, CLUSTER_COLS)
     return out
+
+
+RUN_COLS = ["ena_run_accession", "ena_experiment_accession", "run_alias", "source_culture",
+            "cultivation_track", "ena_biosample_accession", "platform", "instrument", "flow_cell",
+            "library_kit", "library_source", "basecall_model", "ena_assembly_accession"]
+RUN_RENAME = {"sample_alias": "source_culture", "ena_accession": "ena_biosample_accession"}
+RUN_DROPPED = {"fastq_path", "md5", "track"}
+UNDEPOSITED_ASSEMBLIES = {"MR59-59"}   # the one primary assembly not deposited at ENA
+
+
+def build_sequencing_runs_tsv(cultures: list[dict]) -> list[dict]:
+    """One row per ENA sequencing run (349) from reads_runs.tsv, without the local read path and
+    checksum, plus the ENA accession of the primary assembly built from the run (assemblies.tsv,
+    joined on the run accession): GCA for a single-organism assembly, ERZ for a metagenome assembly."""
+    sub = REPO_ROOT / "data" / "metadata" / "ena_submission"
+    runs = read_tsv(sub / "reads_runs.tsv")
+    expected_src = set(RUN_COLS) - {"cultivation_track", "ena_assembly_accession"} - set(RUN_RENAME.values())
+    expected_src |= set(RUN_RENAME) | RUN_DROPPED
+    if set(runs[0].keys()) != expected_src:
+        raise ValueError(f"reads_runs.tsv columns changed: {sorted(set(runs[0].keys()) ^ expected_src)}")
+    asm = read_tsv(sub / "assemblies.tsv")
+    by_run = {a["RUN_REF"]: a for a in asm}
+    if len(by_run) != len(asm):
+        raise ValueError("assemblies.tsv RUN_REF is not unique")
+    culture_names = {c["sample_name"] for c in cultures}
+
+    out = []
+    for r in runs:
+        a = by_run.pop(r["ena_run_accession"])
+        if a["sample_alias"] != r["sample_alias"]:
+            raise ValueError(f"{r['ena_run_accession']}: run and assembly name different cultures")
+        if r["sample_alias"] not in culture_names:
+            raise ValueError(f"{r['ena_run_accession']}: culture {r['sample_alias']} not in cultures.tsv")
+        acc = a["ena_assembly_accession"]
+        prefix = {"clone or isolate": "GCA_", "primary metagenome": "ERZ"}[a["ASSEMBLY_TYPE"]]
+        if not (acc.startswith(prefix) or (not acc and a["sample_alias"] in UNDEPOSITED_ASSEMBLIES)):
+            raise ValueError(f"{a['ASSEMBLYNAME']}: {a['ASSEMBLY_TYPE']} with accession '{acc}'")
+        row = {RUN_RENAME.get(k, k): v for k, v in r.items() if k not in RUN_DROPPED}
+        row["cultivation_track"] = derive_cultivation_track(r["track"])
+        row["ena_assembly_accession"] = acc
+        out.append(row)
+    if by_run:
+        raise ValueError(f"assemblies without a run in reads_runs.tsv: {sorted(by_run)[:5]}")
+    if len(out) != EXPECTED_RUNS or len({r["ena_run_accession"] for r in out}) != EXPECTED_RUNS:
+        raise ValueError(f"{len(out)} sequencing runs, expected {EXPECTED_RUNS} unique")
+    if sum(not r["ena_assembly_accession"] for r in out) != len(UNDEPOSITED_ASSEMBLIES):
+        raise ValueError("unexpected runs without an assembly accession")
+    out.sort(key=lambda r: r["ena_run_accession"])
+    write_tsv(DEPOSIT_DIR / "sequencing_runs.tsv", out, RUN_COLS)
+    return out
+
+
+TIP_RE = re.compile(r"(?<=[(,])([^():,;\[\]]+)(?=:)")
+
+
+def write_gzip(dst: Path, data: bytes) -> None:
+    """gzip with no file name and a zero timestamp, so the bytes depend on the content only."""
+    with dst.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz:
+        gz.write(data)
+
+
+def stage_phylogeny(genomes: list[dict]) -> dict:
+    """The IQ-TREE maximum-likelihood tree of the representatives and its input alignment
+    (GTDB-Tk bac120 MSA), with tip and sequence names set to genomes.tsv genome_id: dRep names
+    single-organism assemblies <alias>_assembly, the catalogue uses the bare alias. Only labels
+    change; topology, branch lengths and support values are asserted to be byte-identical."""
+    src = REPO_ROOT / "results" / "phylogeny" / "iqtree"
+    reps = {g["genome_id"] for g in genomes if g["is_representative"] == "true"}
+
+    def rename(name: str) -> str:
+        return name[:-len("_assembly")] if name.endswith("_assembly") else name
+
+    tree = (src / "eqmgc_reps.treefile").read_text()
+    tips = TIP_RE.findall(tree)
+    new_tree = TIP_RE.sub(lambda m: rename(m.group(1)), tree)
+    new_tips = TIP_RE.findall(new_tree)
+    if len(new_tips) != EXPECTED_CLUSTERS or set(new_tips) != reps or len(set(new_tips)) != len(new_tips):
+        raise ValueError(f"tree tips ({len(new_tips)}) do not equal the {len(reps)} representatives")
+    if TIP_RE.sub("", tree) != TIP_RE.sub("", new_tree) or "_assembly" in new_tree:
+        raise ValueError("tree changed beyond tip labels")
+    n_renamed = sum(t != rename(t) for t in tips)
+    (DEPOSIT_DIR / TREE_FILE).write_text(new_tree)
+
+    msa_lines = (src / "user_msa.fasta").read_text().splitlines()
+    out_lines, names, lengths, seq_len = [], [], [], 0
+    for line in msa_lines:
+        if line.startswith(">"):
+            if names:
+                lengths.append(seq_len)
+            names.append(rename(line[1:].strip()))
+            out_lines.append(">" + names[-1])
+            seq_len = 0
+        else:
+            seq_len += len(line.strip())
+            out_lines.append(line)
+    lengths.append(seq_len)
+    if set(names) != reps or len(names) != len(reps) or len(set(lengths)) != 1:
+        raise ValueError(f"alignment: {len(names)} sequences, lengths {sorted(set(lengths))}")
+    write_gzip(DEPOSIT_DIR / MSA_FILE, ("\n".join(out_lines) + "\n").encode())
+    return {"n_tips": len(new_tips), "n_renamed": n_renamed, "msa_columns": lengths[0]}
+
+
+def stage_reference_manifest() -> int:
+    """The GTDB release 226 genome list of the external-reference placement test, checked against
+    the MD5 recorded when the reference was frozen, then gzipped."""
+    src = REPO_ROOT / "results" / "validation" / "reference_utility" / "external_reference_manifest.tsv"
+    recorded = (REPO_ROOT / "validation" / "reference_utility" / "external_reference_manifest.md5"
+                ).read_text().splitlines()[0].split()[0]
+    data = src.read_bytes()
+    if hashlib.md5(data).hexdigest() != recorded:
+        raise ValueError(f"{src.name} MD5 differs from external_reference_manifest.md5")
+    rows = read_tsv(src)
+    if len(rows) != EXPECTED_REFERENCE_GENOMES or len({r["accession"] for r in rows}) != len(rows):
+        raise ValueError(f"{len(rows)} external reference genomes, expected {EXPECTED_REFERENCE_GENOMES} unique")
+    if list(rows[0].keys()) != REFERENCE_COLS:
+        raise ValueError(f"{src.name} columns {list(rows[0].keys())} != {REFERENCE_COLS}")
+    write_gzip(DEPOSIT_DIR / REFERENCE_MANIFEST, data)
+    return len(rows)
+
+
+REFERENCE_COLS = ["accession", "gtdb_taxonomy", "source_file", "bytes", "md5"]
 
 
 LIBRARY_COLS = ["library_id", "ena_study", "ena_biosample", "ena_experiment", "ena_run", "n_runs",
@@ -628,8 +792,8 @@ def flat(paths: list[Path]) -> list[tuple[Path, str]]:
 
 PARAMS_PATH_KEYS = ("input-fasta", "output-dir", "temp-dir")
 PARAMS_PER_CLUSTER = {
-    "n-haplotypes": "# per cluster: n_members in cluster_index.tsv",
-    "deconstruct": "# per cluster: <representative_genome_id>:50 (cluster_index.tsv)",
+    "n-haplotypes": "# per cluster: n_members in pangenome_graphs.tsv",
+    "deconstruct": "# per cluster: <representative>:50 (pangenome_graphs.tsv)",
 }
 
 
@@ -643,7 +807,7 @@ def write_pggb_params(params_dir: Path, dst: Path, n_graphs: int, version: str) 
 
     The 61 per-cluster files written by PGGB differ only in the three site paths
     and in the two per-cluster values (haplotype count, VCF reference path),
-    both of which cluster_index.tsv carries. Assert that, then ship one file."""
+    both of which pangenome_graphs.tsv carries. Assert that, then ship one file."""
     files = sorted(params_dir.glob("SC_*.params.yml"))
     reference = _params_invariant_lines(files[0])
     for p in files[1:]:
@@ -651,7 +815,7 @@ def write_pggb_params(params_dir: Path, dst: Path, n_graphs: int, version: str) 
             raise ValueError(f"{p.name} differs from {files[0].name} beyond paths and per-cluster values")
     out = [f"# PGGB v{version} invocation shared by all {n_graphs} pangenome graphs in this deposit,",
            f"# as recorded by PGGB in each run's params.yml. Site-specific input, output and",
-           f"# temporary paths removed; the two per-cluster values are in cluster_index.tsv."]
+           f"# temporary paths removed; the two per-cluster values are in pangenome_graphs.tsv."]
     for line in files[0].read_text().splitlines():
         key = line.strip().split(":")[0]
         if key in PARAMS_PATH_KEYS:
@@ -669,10 +833,9 @@ def stage_pangenome_graphs() -> dict:
     Zenodo accepts at most 100 files per record, so the per-cluster artefacts
     ship as one archive per type: graphs.tar (gzipped GFA members), vcf.tar
     (bgzip-compressed VCF members, cached in release/vcf_bgzip/) and viz.tar.gz
-    (PNG members); the three summary tables stay loose and one pggb_params.yml
-    replaces the 61 identical per-cluster files. graph_stats.tsv gfa_path must
-    name the graphs.tar member exactly. Returns counts and the archive member
-    lists for the manifest."""
+    (PNG members); pangenome_graphs.tsv holds one row per graph and one
+    pggb_params.yml replaces the 61 identical per-cluster files. Returns counts
+    and the archive member lists for the manifest."""
     src_root = REPO_ROOT / "results" / "pangenome" / "release"
     if not src_root.exists():
         raise FileNotFoundError(
@@ -681,15 +844,9 @@ def stage_pangenome_graphs() -> dict:
         )
     dst_root = DEPOSIT_DIR
 
-    for name in ("cluster_index.tsv", "graph_stats.tsv"):
-        shutil.copy2(src_root / name, dst_root / name)
-    variant_stats = REPO_ROOT / "results" / "validation" / "pangenome" / "variant_content_cluster_stats.tsv"
-    if not variant_stats.exists():
-        raise FileNotFoundError(f"missing {variant_stats}; run validation/pangenome/01_variant_stats.py")
-    shutil.copy2(variant_stats, dst_root / "variant_stats.tsv")
-    index = read_tsv(dst_root / "cluster_index.tsv", strip_cr=False)
-    stats = read_tsv(dst_root / "graph_stats.tsv", strip_cr=False)
+    index = read_tsv(src_root / "cluster_index.tsv", strip_cr=False)
     clusters = [r["cluster_id"] for r in index]
+    graph_rows = build_pangenome_graphs_tsv(src_root, index)
 
     def _require(paths: list[Path]) -> list[Path]:
         missing = [p for p in paths if not p.exists()]
@@ -700,11 +857,8 @@ def stage_pangenome_graphs() -> dict:
     archives: dict[str, list[tuple[str, int, str]]] = {}
     gfas = _require([src_root / "graphs" / f"{c}.gfa.gz" for c in clusters])
     archives["graphs.tar"] = write_archive(dst_root / "graphs.tar", flat(gfas), "w")
-    gfa_members = {m[0] for m in archives["graphs.tar"]}
-    bad = [r["cluster_id"] for r in stats if r["status"] == "OK" and r["gfa_path"] not in gfa_members]
-    if bad:
-        raise ValueError(f"graph_stats.tsv gfa_path is not a graphs.tar member for {bad[:5]}; "
-                         "rerun pipeline/04_pangenome/05_stage_for_deposit.py")
+    if {m[0] for m in archives["graphs.tar"]} != {f"{r['cluster_id']}.gfa.gz" for r in graph_rows}:
+        raise ValueError("graphs.tar members differ from the pangenome_graphs.tsv clusters")
 
     cache = src_root / "vcf_bgzip"
     cache.mkdir(exist_ok=True)
@@ -730,8 +884,7 @@ def stage_pangenome_graphs() -> dict:
     return {
         "n_files": len(PANGENOME_FILES),
         "n_graphs": len(gfas),
-        "n_index": len(index),
-        "n_stats_ok": sum(1 for r in stats if r["status"] == "OK"),
+        "n_rows": len(graph_rows),
         "genomes_covered": sum(sizes),
         "min_members": sizes[0],
         "max_members": sizes[-1],
@@ -739,6 +892,66 @@ def stage_pangenome_graphs() -> dict:
         "archives": archives,
         "vcf_bytes": sum(m[1] for m in archives["vcf.tar"]),
     }
+
+
+GRAPH_STATS_COLS = ["n_segments", "n_links", "n_paths", "total_sequence_bp", "max_segment_bp"]
+VARIANT_COLS = ["rep_length_bp", "accessory_frac", "snps", "indels", "svs", "sv_bp_total", "sv_max_bp",
+                "svs_top", "svs_top_le1mb", "svs_top_gt1mb"]
+UNIQUENESS_RENAME = {"member_id": "query_genome_id", "ani_to_rep": "query_ani_to_representative",
+                     "member_source": "query_selection", "n_reads": "query_n_reads"}
+UNIQUENESS_METRICS = [f"{ref}_{m}" for ref in ("rep", "multi", "graph")
+                      for m in ("mapped_pct", "recovered_pct", "mapq20_pct", "rec_mapq20_pct", "mapq0_pct")]
+UNIQUENESS_COLS = [*UNIQUENESS_RENAME.values(), *UNIQUENESS_METRICS,
+                   "graph_minus_rep_pp", "graph_minus_multi_pp"]
+GRAPH_COLS = ["cluster_id", "n_members", "representative", *GRAPH_STATS_COLS, *VARIANT_COLS, *UNIQUENESS_COLS]
+
+
+def build_pangenome_graphs_tsv(src_root: Path, index: list[dict]) -> list[dict]:
+    """One row per released graph (61): graph statistics (04_collect_stats.py), variant content
+    (validation/pangenome/01_variant_stats.py) and the mapping-uniqueness test
+    (validation/pangenome/mapping_uniqueness/). The three sources must agree on the clusters,
+    their sizes and representatives; status (all OK) and gfa_path (graphs.tar members are
+    SC_NNN.gfa.gz) are dropped, and the graph sequence length is kept once."""
+    stats = {r["cluster_id"]: r for r in read_tsv(src_root / "graph_stats.tsv", strip_cr=False)}
+    vpath = REPO_ROOT / "results" / "validation" / "pangenome" / "variant_content_cluster_stats.tsv"
+    if not vpath.exists():
+        raise FileNotFoundError(f"missing {vpath}; run validation/pangenome/01_variant_stats.py")
+    variants = {r["cluster_id"]: r for r in read_tsv(vpath)}
+    upath = REPO_ROOT / "validation" / "pangenome" / "mapping_uniqueness_results.tsv"
+    uniqueness = {r["cluster_id"]: r for r in read_tsv(upath)}
+    ids = [r["cluster_id"] for r in index]
+    if not (len(ids) == EXPECTED_GRAPHS and set(ids) == set(stats) == set(variants) == set(uniqueness)):
+        raise ValueError("graph statistics, variant and mapping-uniqueness tables cover different clusters")
+    expected_u = {"cluster_id", "n_members", "rep_id", *UNIQUENESS_RENAME, *UNIQUENESS_METRICS,
+                  "graph_minus_rep_pp", "graph_minus_multi_pp"}
+    for table, name, expected in (
+            (uniqueness, upath.name, expected_u),
+            (variants, vpath.name, {"cluster_id", "n_members", "graph_seq_bp", *VARIANT_COLS}),
+            (stats, "graph_stats.tsv", {"cluster_id", "n_members", "gfa_path", "status", *GRAPH_STATS_COLS})):
+        if set(next(iter(table.values()))) != expected:
+            raise ValueError(f"{name} columns changed")
+
+    out = []
+    for r in index:
+        c = r["cluster_id"]
+        s, v, u = stats[c], variants[c], uniqueness[c]
+        if s["status"] != "OK":
+            raise ValueError(f"{c}: graph status {s['status']}")
+        if not (r["n_members"] == s["n_members"] == v["n_members"] == u["n_members"]):
+            raise ValueError(f"{c}: n_members differs between the cluster index and the result tables")
+        if u["rep_id"] != r["representative_genome_id"] or u["member_id"] == u["rep_id"]:
+            raise ValueError(f"{c}: mapping-uniqueness representative or query member wrong")
+        if u["member_id"] not in r["member_genome_ids"].split(","):
+            raise ValueError(f"{c}: query member {u['member_id']} not in the graph")
+        if v["graph_seq_bp"] != s["total_sequence_bp"]:
+            raise ValueError(f"{c}: graph sequence length differs between graph and variant statistics")
+        row = {"cluster_id": c, "n_members": r["n_members"], "representative": r["representative_genome_id"]}
+        row.update({k: s[k] for k in GRAPH_STATS_COLS})
+        row.update({k: v[k] for k in VARIANT_COLS})
+        row.update({UNIQUENESS_RENAME.get(k, k): u[k] for k in u if k not in ("cluster_id", "n_members", "rep_id")})
+        out.append(row)
+    write_tsv(DEPOSIT_DIR / "pangenome_graphs.tsv", out, GRAPH_COLS)
+    return out
 
 
 def pggb_version_from_params(params_dir: Path) -> str:
@@ -758,34 +971,120 @@ def pggb_version_from_params(params_dir: Path) -> str:
     return versions.pop()
 
 
-def stage_kraken2_reference() -> dict:
-    """Archive the representative-to-taxid map and the augmented taxonomy dump
-    into kraken2_reference.tar.gz (members under kraken2_reference/). Returns
-    counts and the archive member list for the manifest."""
-    entries = []
-    for rel in ("genome_taxid_map.tsv", "taxonomy/names.dmp", "taxonomy/nodes.dmp"):
-        src = CUSTOM_DB / rel
-        if not src.exists():
-            raise FileNotFoundError(f"missing Kraken2 reference file: {src}")
-        entries.append((src, f"kraken2_reference/{Path(rel).name}"))
-    members = write_archive(DEPOSIT_DIR / KRAKEN_ARCHIVE, entries, "w:gz")
+KRAKEN_TAXID_COLS = ["genome_id", "taxid", "scientific_name", "assignment_class"]
+KRAKEN_NEW_TAXA_COLS = ["taxid", "parent_taxid", "rank", "name"]
+GTDB_INDEX_MANIFEST = REPO_ROOT / "validation" / "kraken2" / "gtdb_index_manifest.tsv"
+
+
+def gtdb_taxonomy_md5() -> dict[str, str]:
+    """MD5 of names.dmp, nodes.dmp and hash.k2d of the GTDB release 226 Kraken2 index, as recorded
+    by validation/kraken2/12_index_manifest.sh."""
+    lines = [l for l in GTDB_INDEX_MANIFEST.read_text().splitlines() if l and not l.startswith("#")]
+    rows = list(csv.DictReader(lines, delimiter="\t"))
+    md5 = {r["file"]: r["md5"] for r in rows if r["file"] in ("names.dmp", "nodes.dmp", "hash.k2d")}
+    if len(md5) != 3:
+        raise ValueError(f"{GTDB_INDEX_MANIFEST.name} lacks names.dmp, nodes.dmp or hash.k2d")
+    return md5
+
+
+def stage_kraken2_extension(genomes: list[dict]) -> dict:
+    """The representatives' place in the GTDB release 226 Kraken2 taxonomy, as two tables and no
+    GTDB file: kraken2_genome_taxids.tsv (one taxid per representative) and kraken2_new_taxa.tsv
+    (the nodes 02_build_eq_db.sh appended to names.dmp / nodes.dmp). The appended block is the
+    tail of the augmented files; the lines before it must reproduce the GTDB files by MD5."""
     rows = read_tsv(CUSTOM_DB / "genome_taxid_map.tsv", strip_cr=False)
+    reps = {g["genome_id"] for g in genomes if g["is_representative"] == "true"}
+    if len(rows) != EXPECTED_CLUSTERS or {r["genome"] for r in rows} != reps:
+        raise ValueError("genome_taxid_map.tsv does not list exactly the species representatives")
     types = Counter(r["match_type"] for r in rows)
-    n_new_nodes = (types.get("novel_species_under_genus", 0)
-                   + 2 * types.get("novel_genus_under_family", 0))
+    new_species = {r["taxid"] for r in rows if r["match_type"] != "species_exact"}
+    n_new = len(new_species) + types["novel_genus_under_family"]
+
+    base_md5 = gtdb_taxonomy_md5()
+    tails = {}
+    for name in ("names.dmp", "nodes.dmp"):
+        lines = (CUSTOM_DB / "taxonomy" / name).read_bytes().splitlines(keepends=True)
+        if hashlib.md5(b"".join(lines[:-n_new])).hexdigest() != base_md5[name]:
+            raise ValueError(f"augmented {name} minus its last {n_new} lines is not the GTDB {name} of "
+                             f"{GTDB_INDEX_MANIFEST.name}")
+        tails[name] = [[c.strip() for c in l.decode().rstrip("\n").split("|")] for l in lines[-n_new:]]
+    names = {t[0]: (t[1], t[3]) for t in tails["names.dmp"]}
+    new = []
+    for t in tails["nodes.dmp"]:
+        taxid, parent, rank = t[0], t[1], t[2]
+        name, name_class = names[taxid]
+        if name_class != "scientific name":
+            raise ValueError(f"appended names.dmp line for {taxid} is not a scientific name")
+        new.append({"taxid": taxid, "parent_taxid": parent, "rank": rank, "name": name})
+    if set(names) != {r["taxid"] for r in new} or len(new) != n_new:
+        raise ValueError("appended names.dmp and nodes.dmp lines cover different taxids")
+    ranks = Counter(r["rank"] for r in new)
+    if ranks != {"species": EXPECTED_NEW_SPECIES_NODES, "genus": EXPECTED_NEW_GENUS_NODES}:
+        raise ValueError(f"appended nodes by rank {dict(ranks)}, expected {EXPECTED_NEW_SPECIES_NODES} "
+                         f"species and {EXPECTED_NEW_GENUS_NODES} genus")
+    if {r["taxid"] for r in new if r["rank"] == "species"} != new_species:
+        raise ValueError("new species nodes differ from the novel representatives' taxids")
+    genus_new = {r["taxid"] for r in new if r["rank"] == "genus"}
+    novel_genus_parents = {next(n["parent_taxid"] for n in new if n["taxid"] == r["taxid"])
+                           for r in rows if r["match_type"] == "novel_genus_under_family"}
+    if novel_genus_parents != genus_new:
+        raise ValueError("new genus nodes are not the parents of the novel-genus representatives")
+    by_taxid = {r["taxid"]: r for r in new}
+    for r in rows:
+        if r["taxid"] in by_taxid and by_taxid[r["taxid"]]["name"] != r["species_name"]:
+            raise ValueError(f"{r['genome']}: map name differs from the appended names.dmp line")
+
+    out = [{"genome_id": r["genome"], "taxid": r["taxid"], "scientific_name": r["species_name"],
+            "assignment_class": r["match_type"]} for r in rows]
+    out.sort(key=lambda r: r["genome_id"])
+    write_tsv(DEPOSIT_DIR / "kraken2_genome_taxids.tsv", out, KRAKEN_TAXID_COLS)
+    new.sort(key=lambda r: int(r["taxid"]))
+    write_tsv(DEPOSIT_DIR / "kraken2_new_taxa.tsv", new, KRAKEN_NEW_TAXA_COLS)
+    shared = {t: sorted(r["genome_id"] for r in out if r["taxid"] == t)
+              for t, n in Counter(r["taxid"] for r in out).items() if n > 1}
     return {
-        "members": members,
-        "n_representatives": len(rows),
-        "n_species_exact": types.get("species_exact", 0),
-        "n_novel_species": types.get("novel_species_under_genus", 0),
-        "n_novel_genus": types.get("novel_genus_under_family", 0),
-        "n_new_nodes": n_new_nodes,
+        "n_representatives": len(out),
+        "n_species_exact": types["species_exact"],
+        "n_novel_species": types["novel_species_under_genus"],
+        "n_novel_genus": types["novel_genus_under_family"],
+        "n_new_nodes": len(new),
+        "n_unique_taxids": len({r["taxid"] for r in out}),
+        "shared": shared,
+        "base_md5": base_md5,
     }
 
 
 # ----------------------------------------------------------------------------
 # Data dictionary, license, README, manifest
 # ----------------------------------------------------------------------------
+
+# Competency-query results archived in knowledge_graph.tar.gz (SPARQL TSV as written by ROBOT:
+# the header carries the query variables, cells are RDF terms in N-Triples syntax)
+KG_RESULTS = "knowledge_graph/validation/"
+KG_RESULT_DICTIONARY = [
+    (KG_RESULTS + "01_genome_quality_summary.tsv", "?genomeId", "RDF literal", "Catalogue genome identifier (genomes.tsv genome_id)"),
+    (KG_RESULTS + "01_genome_quality_summary.tsv", "?completeness", "RDF literal (xsd:double)", "CheckM2 completeness (%)"),
+    (KG_RESULTS + "01_genome_quality_summary.tsv", "?contamination", "RDF literal (xsd:double)", "CheckM2 contamination (%)"),
+    (KG_RESULTS + "01_genome_quality_summary.tsv", "?buscoCompleteness", "RDF literal (xsd:double)", "BUSCO complete single-copy markers (%)"),
+    (KG_RESULTS + "01_genome_quality_summary.tsv", "?tier", "RDF literal", "MIMAG tier (HQ, MQ)"),
+    (KG_RESULTS + "02_drep_clusters.tsv", "?clusterId", "RDF literal", "Species cluster identifier SC_NNN"),
+    (KG_RESULTS + "02_drep_clusters.tsv", "?representativeId", "RDF literal", "Representative genome of the cluster"),
+    (KG_RESULTS + "02_drep_clusters.tsv", "?nMembers", "integer", "Number of member genomes"),
+    (KG_RESULTS + "03_mags_per_metagenome.tsv", "?metasmId", "RDF literal", "Metagenome assembly identifier (<culture>_assembly)"),
+    (KG_RESULTS + "03_mags_per_metagenome.tsv", "?nMags", "integer", "Number of catalogue bins binned from that assembly"),
+    (KG_RESULTS + "04_full_provenance_chain.tsv", "?envSample", "IRI", "Environmental sample individual"),
+    (KG_RESULTS + "04_full_provenance_chain.tsv", "?cultureId", "RDF literal", "Culture alias"),
+    (KG_RESULTS + "04_full_provenance_chain.tsv", "?extractId", "RDF literal", "DNA extract identifier"),
+    (KG_RESULTS + "04_full_provenance_chain.tsv", "?runId", "RDF literal", "Sequencing run alias"),
+    (KG_RESULTS + "04_full_provenance_chain.tsv", "?genomeId", "RDF literal", "Single-organism genome identifier"),
+    (KG_RESULTS + "05_dna_concentration_by_kit.tsv", "?kit", "IRI", "DNA extraction kit individual"),
+    (KG_RESULTS + "05_dna_concentration_by_kit.tsv", "?nMeasurements", "integer", "Number of Qubit concentration values for extracts made with the kit"),
+    (KG_RESULTS + "05_dna_concentration_by_kit.tsv", "?minNgUl", "RDF literal (xsd:double)", "Minimum concentration (ng/uL)"),
+    (KG_RESULTS + "05_dna_concentration_by_kit.tsv", "?meanNgUl", "RDF literal (xsd:double)", "Mean concentration (ng/uL)"),
+    (KG_RESULTS + "05_dna_concentration_by_kit.tsv", "?maxNgUl", "RDF literal (xsd:double)", "Maximum concentration (ng/uL)"),
+    (KG_RESULTS + "06_genome_taxonomy_by_phylum.tsv", "?phylum", "RDF literal", "GTDB phylum parsed from the genome's GTDB-Tk classification"),
+    (KG_RESULTS + "06_genome_taxonomy_by_phylum.tsv", "?nGenomes", "integer", "Number of catalogue genomes in the phylum"),
+]
 
 DICTIONARY = [
     # (file, column, type, description)
@@ -812,11 +1111,11 @@ DICTIONARY = [
     ("genomes.tsv", "gunc_clade_separation_score", "float", "Chimerism check: GUNC v1.0.6 maximum clade separation score against proGenomes 2.1 (0 = all contigs assigned to one lineage)"),
     ("genomes.tsv", "gunc_pass", "true/false", "GUNC verdict: false when the clade separation score exceeds 0.45 at any taxonomic level"),
     ("genomes.tsv", "gtdb_taxonomy", "string", "GTDB-Tk v2.6.1 lineage against GTDB release 226 (d__;p__;c__;o__;f__;g__;s__)"),
-    ("genomes.tsv", "drep_species_cluster", "string", "dRep v3.6.2 95% ANI species cluster (SC_001 to SC_171; join key into drep_clusters.tsv cluster_id)"),
+    ("genomes.tsv", "drep_species_cluster", "string", "dRep v3.6.2 95% ANI species cluster (SC_001 to SC_171; join key into species_clusters.tsv cluster_id); the members of a cluster are the genomes carrying its identifier here"),
     ("genomes.tsv", "is_representative", "true/false", "Genome is the dRep representative of its species cluster"),
     ("genomes.tsv", "same_culture_redundant_with", "string", "Empty for most genomes; for a genome whose culture contributed another genome to the same species cluster (pilot enrichment cultures assembled from two or three sequencing runs), the genome_id of the retained genome of that group (cluster representative, else main-stage assembly, else higher CheckM2 completeness, then lower contamination); all such genomes are kept in the catalogue"),
-    ("genomes.tsv", "ena_biosample_accession", "string", "ENA BioSample of the sequenced culture (ERS)"),
-    ("genomes.tsv", "ena_run_accession", "string", "ENA sequencing run (ERR)"),
+    ("genomes.tsv", "ena_biosample_accession", "string", "ENA BioSample (ERS): of the bin itself for bins, of the culture for single-organism assemblies"),
+    ("genomes.tsv", "ena_run_accession", "string", "ENA sequencing run (ERR) the genome was assembled from (join key into sequencing_runs.tsv)"),
     ("genomes.tsv", "ena_assembly_accession", "string", "ENA accession of the deposited sequence: GCA genome accession for single-organism assemblies, ERZ analysis accession for bins"),
     ("sites_environments.tsv", "sample_id", "string", "Environmental sample identifier <site>-<code>"),
     ("sites_environments.tsv", "site", "string", "Sampling site number (41, 54, 55, 56, 59, 60)"),
@@ -842,18 +1141,31 @@ DICTIONARY = [
     ("cultures.tsv", "env_local_scale", "string", "MIxS local environmental context of the source sample, ENVO term"),
     ("cultures.tsv", "env_medium", "string", "MIxS environmental medium of the source sample, ENVO term"),
     ("cultures.tsv", "culture_medium", "string", "Growth medium as used (name and supplements). Standard media by DSMZ number: R2A 830, NBP 1509, TSB 545, LB 381, marine broth 514; nutrient agar (thermophilic track) with 25 g/L agar; SIM (simulated desert medium) per litre: tryptone 8 g, yeast extract 1.5 g, glucose 0.5 g, soluble starch 0.5 g, sodium pyruvate 0.3 g, casamino acids 0.1 g, NaCl 70 g, Na2SO4 7 g, MgSO4 3 g, K2SO4 1.3 g, CaCl2 1 g, SrSO4 0.01 g, Na2SiO3 0.01 g, H3BO3 0.01 g, NaBr 0.01 g, NH4Cl 5.5 mg, NaNO2 1.5 mg, RbCl 1.5 mg, Li2SO4 1.1 mg, agar 15 g for plates"),
-    ("cultures.tsv", "culture_medium_term", "string", "MICRO ontology term for the base medium"),
+    ("cultures.tsv", "culture_medium_term", "string", "MicrO (Ontology of Prokaryotic Phenotypic and Metabolic Characters) class of the base medium, as a MICRO: CURIE"),
     ("cultures.tsv", "n_dna_extractions", "integer", "Number of DNA extractions of this culture recorded in the knowledge graph"),
     ("cultures.tsv", "dna_extraction_kit", "string", "DNA extraction kit(s), one per extraction, separated by '; '"),
     ("cultures.tsv", "dna_concentration_ng_ul", "string", "Qubit DNA concentration(s) in ng/uL, one per extraction in the same order, separated by '; '; empty where not measured or recorded as TOO HIGH"),
     ("cultures.tsv", "derived_from", "string", "ENA BioSample of the source environmental sample (ERS)"),
     ("cultures.tsv", "ena_accession", "string", "ENA BioSample of the culture (ERS)"),
     ("cultures.tsv", "note", "string", "Assembly outcome note for polymicrobial cultures (number of bins and bins passing QC)"),
-    ("drep_clusters.tsv", "cluster_id", "string", "Species cluster identifier SC_NNN"),
-    ("drep_clusters.tsv", "drep_secondary_cluster", "string", "dRep secondary cluster identifier as written by dRep (primary_secondary)"),
-    ("drep_clusters.tsv", "representative_genome_id", "string", "dRep representative genome (genomes.tsv genome_id)"),
-    ("drep_clusters.tsv", "n_members", "integer", "Number of catalogue genomes in the cluster"),
-    ("drep_clusters.tsv", "member_genome_ids", "string", "Member genome identifiers, comma-separated, sorted"),
+    ("species_clusters.tsv", "cluster_id", "string", "Species cluster identifier SC_NNN (genomes.tsv drep_species_cluster)"),
+    ("species_clusters.tsv", "drep_secondary_cluster", "string", "dRep secondary cluster identifier as written by dRep (primary_secondary)"),
+    ("species_clusters.tsv", "representative", "string", "dRep representative genome (genomes.tsv genome_id); the tip name in representatives_tree.nwk"),
+    ("species_clusters.tsv", "n_members", "integer", "Number of catalogue genomes in the cluster"),
+    ("species_clusters.tsv", "has_graph", "true/false", "A pangenome graph was built for the cluster (three or more members; one row in pangenome_graphs.tsv)"),
+    ("sequencing_runs.tsv", "ena_run_accession", "string", "ENA sequencing run (ERR); join key from genomes.tsv ena_run_accession"),
+    ("sequencing_runs.tsv", "ena_experiment_accession", "string", "ENA experiment (ERX)"),
+    ("sequencing_runs.tsv", "run_alias", "string", "Run alias as submitted to ENA (e.g. MR59-1_ont, D8_pb)"),
+    ("sequencing_runs.tsv", "source_culture", "string", "Alias of the sequenced culture (join key into cultures.tsv sample_name and genomes.tsv source_culture)"),
+    ("sequencing_runs.tsv", "cultivation_track", "string", "pure-culture isolation | selective enrichment | thermophilic isolation"),
+    ("sequencing_runs.tsv", "ena_biosample_accession", "string", "ENA BioSample of the sequenced culture (ERS)"),
+    ("sequencing_runs.tsv", "platform", "string", "Sequencing platform as registered at ENA (OXFORD_NANOPORE, PACBIO_SMRT)"),
+    ("sequencing_runs.tsv", "instrument", "string", "Instrument model"),
+    ("sequencing_runs.tsv", "flow_cell", "string", "ONT flow cell type (empty for PacBio runs)"),
+    ("sequencing_runs.tsv", "library_kit", "string", "Library preparation kit"),
+    ("sequencing_runs.tsv", "library_source", "string", "ENA library source: GENOMIC for the two isolation tracks, METAGENOMIC for selective enrichments"),
+    ("sequencing_runs.tsv", "basecall_model", "string", "ONT basecalling model, several separated by ';' where a run combines basecalls; N/A (HiFi) for PacBio runs"),
+    ("sequencing_runs.tsv", "ena_assembly_accession", "string", "ENA accession of the primary assembly built from this run: GCA genome accession for a single-organism assembly, ERZ analysis accession for a metagenome assembly (the bins of an enrichment are in genomes.tsv); empty for MR59-59, whose assembly was not deposited"),
     ("metagenome_libraries.tsv", "library_id", "string", "Soil metagenome library identifier (the sample column of the Kraken2 benchmark tables)"),
     ("metagenome_libraries.tsv", "ena_study", "string", "ENA study of the reads (PRJEB125153)"),
     ("metagenome_libraries.tsv", "ena_biosample", "string", "ENA BioSample of the soil sample (ERS)"),
@@ -869,37 +1181,53 @@ DICTIONARY = [
     ("contig_topology.tsv", "contig", "string", "Contig name as in the deposited assembly FASTA"),
     ("contig_topology.tsv", "length_bp", "integer", "Contig length in base pairs"),
     ("contig_topology.tsv", "circular", "true/false", "Circular according to the assembler (hifiasm contig-name suffix c; Flye assembly_info circ. = Y)"),
-    ("cluster_index.tsv", "cluster_id", "string", "Species cluster with a pangenome graph (three or more members)"),
-    ("cluster_index.tsv", "secondary_cluster", "string", "dRep secondary cluster identifier"),
-    ("cluster_index.tsv", "n_members", "integer", "Number of genomes in the graph"),
-    ("cluster_index.tsv", "representative_genome_id", "string", "dRep representative; the reference path for the VCF files"),
-    ("cluster_index.tsv", "member_genome_ids", "string", "Genomes in the graph, comma-separated"),
-    ("graph_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
-    ("graph_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
-    ("graph_stats.tsv", "gfa_path", "string", "Member name of the gzipped GFA file in graphs.tar"),
-    ("graph_stats.tsv", "status", "string", "OK when the PGGB run completed and the graph was released"),
-    ("graph_stats.tsv", "n_segments", "integer", "GFA segments (nodes) in the final smoothed graph"),
-    ("graph_stats.tsv", "n_links", "integer", "GFA links (edges)"),
-    ("graph_stats.tsv", "n_paths", "integer", "GFA paths (one per input contig)"),
-    ("graph_stats.tsv", "total_sequence_bp", "integer", "Total segment sequence length (bp)"),
-    ("graph_stats.tsv", "max_segment_bp", "integer", "Longest segment (bp)"),
-    ("variant_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
-    ("variant_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
-    ("variant_stats.tsv", "rep_length_bp", "integer", "Length of the cluster representative genome (bp), the VCF reference"),
-    ("variant_stats.tsv", "graph_seq_bp", "integer", "Total segment sequence length of the graph (bp)"),
-    ("variant_stats.tsv", "accessory_frac", "float", "Graph sequence content beyond the representative length, as a fraction of graph content"),
-    ("variant_stats.tsv", "snps", "integer", "SNPs in the decomposed VCF"),
-    ("variant_stats.tsv", "indels", "integer", "Non-SNP variants shorter than 50 bp in the decomposed VCF"),
-    ("variant_stats.tsv", "svs", "integer", "Alleles of at least 50 bp in the bubble VCF, nested bubbles included"),
-    ("variant_stats.tsv", "sv_bp_total", "integer", "Summed length of those alleles (bp)"),
-    ("variant_stats.tsv", "sv_max_bp", "integer", "Longest such allele (bp)"),
-    ("variant_stats.tsv", "svs_top", "integer", "Top-level (INFO/LV = 0) alleles of at least 50 bp in the bubble VCF"),
-    ("variant_stats.tsv", "svs_top_le1mb", "integer", "Top-level alleles between 50 bp and 1 Mb"),
-    ("variant_stats.tsv", "svs_top_gt1mb", "integer", "Top-level alleles longer than 1 Mb"),
-    ("kraken2_reference/genome_taxid_map.tsv", "genome", "string", "dRep representative genome (genomes.tsv genome_id)"),
-    ("kraken2_reference/genome_taxid_map.tsv", "taxid", "integer", "Taxonomy identifier assigned in the augmented GTDB taxonomy dump"),
-    ("kraken2_reference/genome_taxid_map.tsv", "species_name", "string", "GTDB species name, or the placeholder species name minted for a novel species"),
-    ("kraken2_reference/genome_taxid_map.tsv", "match_type", "string", "species_exact (existing GTDB species taxid) | novel_species_under_genus (new species node) | novel_genus_under_family (new genus and species nodes)"),
+    ("pangenome_graphs.tsv", "cluster_id", "string", "Species cluster with a pangenome graph (species_clusters.tsv cluster_id); member names in graphs.tar, vcf.tar and viz.tar.gz start with it"),
+    ("pangenome_graphs.tsv", "n_members", "integer", "Number of genomes in the graph (the PGGB haplotype count)"),
+    ("pangenome_graphs.tsv", "representative", "string", "dRep representative genome (genomes.tsv genome_id); the reference path of both VCF files"),
+    ("pangenome_graphs.tsv", "n_segments", "integer", "GFA segments (nodes) in the final smoothed graph"),
+    ("pangenome_graphs.tsv", "n_links", "integer", "GFA links (edges)"),
+    ("pangenome_graphs.tsv", "n_paths", "integer", "GFA paths (one per input contig)"),
+    ("pangenome_graphs.tsv", "total_sequence_bp", "integer", "Total segment sequence length of the graph (bp)"),
+    ("pangenome_graphs.tsv", "max_segment_bp", "integer", "Longest segment (bp)"),
+    ("pangenome_graphs.tsv", "rep_length_bp", "integer", "Length of the representative genome (bp), the VCF reference"),
+    ("pangenome_graphs.tsv", "accessory_frac", "float", "Graph sequence content beyond the representative length, as a fraction of graph content"),
+    ("pangenome_graphs.tsv", "snps", "integer", "SNPs in the decomposed VCF"),
+    ("pangenome_graphs.tsv", "indels", "integer", "Non-SNP variants shorter than 50 bp in the decomposed VCF"),
+    ("pangenome_graphs.tsv", "svs", "integer", "Alleles of at least 50 bp in the bubble VCF, nested bubbles included"),
+    ("pangenome_graphs.tsv", "sv_bp_total", "integer", "Summed length of those alleles (bp)"),
+    ("pangenome_graphs.tsv", "sv_max_bp", "integer", "Longest such allele (bp)"),
+    ("pangenome_graphs.tsv", "svs_top", "integer", "Top-level (INFO/LV = 0) alleles of at least 50 bp in the bubble VCF"),
+    ("pangenome_graphs.tsv", "svs_top_le1mb", "integer", "Top-level alleles between 50 bp and 1 Mb"),
+    ("pangenome_graphs.tsv", "svs_top_gt1mb", "integer", "Top-level alleles longer than 1 Mb"),
+    ("pangenome_graphs.tsv", "query_genome_id", "string", "Mapping-uniqueness test: the non-representative member whose simulated reads are mapped (genomes.tsv genome_id)"),
+    ("pangenome_graphs.tsv", "query_ani_to_representative", "float", "dRep ANI of the query member to the representative (fraction)"),
+    ("pangenome_graphs.tsv", "query_selection", "string", "How the query member was chosen: holdout (the member held out in the read-recovery test) | ani_min (in three-member clusters, the member most divergent from the representative)"),
+    ("pangenome_graphs.tsv", "query_n_reads", "integer", "Simulated reads from the query member (wgsim 2 x 150 bp, 20x, 0.5 % error, seed 42); every percentage below is over these reads, counted once per read"),
+    *[("pangenome_graphs.tsv", f"{ref}_{metric}", "float", f"{what}, mapping to {target}")
+      for ref, target in (("rep", "the representative's contigs (minimap2 -ax sr)"),
+                          ("multi", "all members' contigs concatenated (minimap2 -ax sr)"),
+                          ("graph", "the released graph (vg giraffe)"))
+      for metric, what in (("mapped_pct", "% of reads mapped"),
+                           ("recovered_pct", "% of reads recovered (identity >= 0.90 over the aligned block)"),
+                           ("mapq20_pct", "% of reads with mapping quality >= 20"),
+                           ("rec_mapq20_pct", "% of reads both recovered and with mapping quality >= 20"),
+                           ("mapq0_pct", "% of reads mapped with mapping quality 0"))],
+    ("pangenome_graphs.tsv", "graph_minus_rep_pp", "float", "graph_rec_mapq20_pct minus rep_rec_mapq20_pct (percentage points)"),
+    ("pangenome_graphs.tsv", "graph_minus_multi_pp", "float", "graph_rec_mapq20_pct minus multi_rec_mapq20_pct (percentage points)"),
+    ("kraken2_genome_taxids.tsv", "genome_id", "string", "dRep representative genome (genomes.tsv genome_id)"),
+    ("kraken2_genome_taxids.tsv", "taxid", "integer", "Taxid of the genome in the GTDB release 226 Kraken2 taxonomy: an existing GTDB species taxid, or a new node of kraken2_new_taxa.tsv"),
+    ("kraken2_genome_taxids.tsv", "scientific_name", "string", "GTDB species name, or the name of the new species node"),
+    ("kraken2_genome_taxids.tsv", "assignment_class", "string", "species_exact (existing GTDB species taxid) | novel_species_under_genus (new species node under an existing genus) | novel_genus_under_family (new genus node under an existing family and a new species node under it)"),
+    ("kraken2_new_taxa.tsv", "taxid", "integer", "New taxid, numbered after the largest taxid of the GTDB release 226 Kraken2 taxonomy"),
+    ("kraken2_new_taxa.tsv", "parent_taxid", "integer", "Parent node: an existing GTDB genus or family taxid, or a new genus taxid of this table"),
+    ("kraken2_new_taxa.tsv", "rank", "string", "species | genus"),
+    ("kraken2_new_taxa.tsv", "name", "string", "Scientific name of the node (placeholder names built from the representative's genome_id)"),
+    (REFERENCE_MANIFEST, "accession", "string", "GTDB release 226 bacterial representative genome (NCBI assembly accession)"),
+    (REFERENCE_MANIFEST, "gtdb_taxonomy", "string", "GTDB release 226 lineage (d__;p__;c__;o__;f__;g__;s__)"),
+    (REFERENCE_MANIFEST, "source_file", "string", "Path of the genome FASTA within the GTDB-Tk release 226 data package (skani/ directory)"),
+    (REFERENCE_MANIFEST, "bytes", "integer", "Size of that gzipped FASTA file (bytes)"),
+    (REFERENCE_MANIFEST, "md5", "string", "MD5 of that gzipped FASTA file"),
+    *KG_RESULT_DICTIONARY,
 ]
 
 
@@ -908,6 +1236,8 @@ def write_data_dictionary(tables: dict[str, list[str]]) -> int:
     described = defaultdict(list)
     for f, c, _, _ in DICTIONARY:
         described[f].append(c)
+    if set(described) != set(tables):
+        raise ValueError(f"DATA_DICTIONARY files {sorted(set(described) ^ set(tables))} have no table or no rows")
     for fname, cols in tables.items():
         if described[fname] != cols:
             raise ValueError(f"DATA_DICTIONARY out of sync for {fname}:\n"
@@ -954,16 +1284,61 @@ def write_manifest(archives: dict[str, list[tuple[str, int, str]]]) -> tuple[int
     return n_files, len(rows) - n_files
 
 
+def inventory_table(c: dict) -> str:
+    """The file inventory at the top of the README: one line per file of the record."""
+    kg, pg, kr, ph = c["kg"], c["pg"], c["kr"], c["phylo"]
+    rows = [
+        ("README.md", "this description"),
+        ("DATA_DICTIONARY.tsv", f"type and meaning of every column of every table ({c['n_dict']} rows)"),
+        ("MANIFEST.tsv", "size and SHA-256 of every file and of every archive member"),
+        ("LICENSE", "CC BY 4.0"),
+        ("genomes.tsv", f"{c['genomes']} catalogue genomes: quality, taxonomy, species cluster, ENA accessions"),
+        ("species_clusters.tsv", f"{c['clusters']} dRep species clusters: representative, size, graph flag"),
+        ("cultures.tsv", f"{c['cultures']} cultures: organism, source sample, medium, DNA extraction"),
+        ("sites_environments.tsv", f"{c['env_samples']} environmental source samples from six sites"),
+        ("sequencing_runs.tsv", f"{c['runs']} long-read sequencing runs with the ENA accession of the assembly built from each"),
+        ("contig_topology.tsv", f"{fmt(c['contigs'])} contigs: length and circularity"),
+        ("metagenome_libraries.tsv", f"{c['libraries']} soil metagenome libraries of the read-classification benchmark"),
+        (TREE_FILE, f"maximum-likelihood tree of the {ph['n_tips']} representatives (Newick)"),
+        (MSA_FILE, f"its input alignment: GTDB-Tk bac120 concatenated markers, {ph['n_tips']} sequences x {fmt(ph['msa_columns'])} columns"),
+        ("pangenome_graphs.tsv", f"{pg['n_graphs']} pangenome graphs: graph, variant and mapping-uniqueness statistics"),
+        ("pggb_params.yml", f"PGGB v{pg['pggb_version']} invocation shared by all graphs"),
+        ("graphs.tar", f"{pg['n_graphs']} gzipped GFA graphs, SC_NNN.gfa.gz"),
+        ("vcf.tar", f"{2 * pg['n_graphs']} bgzipped VCFs, SC_NNN.vcf.gz and SC_NNN.decomposed.vcf.gz"),
+        ("viz.tar.gz", f"{pg['n_graphs']} graph layout images, SC_NNN.draw.png"),
+        ("kraken2_genome_taxids.tsv", f"taxid of each of the {kr['n_representatives']} representatives in the GTDB release 226 Kraken2 taxonomy"),
+        ("kraken2_new_taxa.tsv", f"the {kr['n_new_nodes']} taxonomy nodes added to that taxonomy"),
+        (REFERENCE_MANIFEST, f"the {fmt(c['reference_genomes'])} GTDB genomes of the external reference in the placement test"),
+        (KG_ARCHIVE, f"knowledge graph: {len(kg['members'])} files (Turtle modules, ShEx shapes, schema, validation outputs)"),
+    ]
+    if [r[0] for r in rows] != list(OWNED_FILES):
+        raise ValueError("README inventory and OWNED_FILES disagree")
+    return "\n".join(["| File | Content |", "|---|---|"] + [f"| `{f}` | {d} |" for f, d in rows])
+
+
 def build_readme(c: dict) -> None:
-    kg, pg, kr, dna = c["kg"], c["pg"], c["kr"], c["dna"]
+    kg, pg, kr, dna, ph = c["kg"], c["pg"], c["kr"], c["dna"], c["phylo"]
     tracks = c["tracks"]
     tiers = c["tiers"]
+    (shared_taxid, shared_genomes), = kr["shared"].items()
+    shared_name = next(r["scientific_name"] for r in c["kraken_rows"] if r["taxid"] == shared_taxid)
     md = f"""# Rub' al-Khali Pangenome Reference (RAK-PR) — data deposit
 
 This deposit accompanies the Scientific Data paper *{PAPER_TITLE}*.
 
+{inventory_table(c)}
+
+**Reading order**: `genomes.tsv` is the hub; every other table joins to it
+(`species_clusters.tsv` on `drep_species_cluster`, `cultures.tsv` on
+`source_culture`, `sites_environments.tsv` on `parent_environmental_sample`,
+`sequencing_runs.tsv` on `ena_run_accession`, `contig_topology.tsv` on
+`genome_id`). `DATA_DICTIONARY.tsv` defines every column. Then the
+phylogeny, the pangenome graphs (`pangenome_graphs.tsv` first), the Kraken2
+taxonomy extension, and the knowledge graph, which holds the same records as
+linked data.
+
 It packages the project-wide tables, the pangenome graphs, the knowledge-graph
-modules and the Kraken2 reference extension that ENA does not host. Raw
+modules and the Kraken2 taxonomy extension that ENA does not host. Raw
 sequencing reads, primary assemblies and metagenome-assembled bins for the
 {c['genomes']} catalogue genomes are at ENA under study
 [`PRJEB111735`](https://www.ebi.ac.uk/ena/browser/view/PRJEB111735); the
@@ -978,14 +1353,13 @@ until that deployment is announced, this deposit is the reference copy.
 
 **License**: [CC BY 4.0](LICENSE). Cite the paper above when re-using any part.
 
-**Layout**: the record is flat. The knowledge graph and the Kraken2 reference
-extension ship as one archive each (`knowledge_graph.tar.gz`,
-`kraken2_reference.tar.gz`; `tar -xzf` unpacks each into the folder of the same
-name), the per-cluster pangenome files as three archives by type (`graphs.tar`,
+**Layout**: the record is flat. The knowledge graph ships as one archive
+(`knowledge_graph.tar.gz`; `tar -xzf` unpacks it into `knowledge_graph/`), the
+per-cluster pangenome files as three archives by type (`graphs.tar`,
 `vcf.tar`, `viz.tar.gz`), and every other file is at the top level.
 
 **Integrity**: `MANIFEST.tsv` lists every file with its size in bytes and
-SHA-256 digest, then every member of the five archives with the archive it sits
+SHA-256 digest, then every member of the four archives with the archive it sits
 in and the size and digest of the member itself; for example,
 `tar -xzOf knowledge_graph.tar.gz knowledge_graph/rakpr_tbox.ttl | sha256sum`
 reproduces the digest of that member. **Columns**: `DATA_DICTIONARY.tsv` defines
@@ -1035,7 +1409,7 @@ One row per culture across the three cultivation tracks
 {c['culture_tracks']['selective enrichment']} enrichments,
 {c['culture_tracks']['thermophilic isolation']} thermophilic): organism and strain
 as registered at ENA, source sample and its environmental descriptors, culture
-medium with its MICRO ontology term, DNA extraction kit and Qubit concentration,
+medium with its MicrO class (`MICRO:` CURIE), DNA extraction kit and Qubit concentration,
 and the ENA BioSample accessions of the culture and of its source sample.
 {dna['n_cultures_multi']} cultures were extracted more than once; their kits and
 concentrations are listed in extraction order, separated by `; `
@@ -1045,11 +1419,23 @@ concentrations are listed in extraction order, separated by `; `
 measured or read above the Qubit range and are left empty here and in the
 knowledge graph.
 
-### `drep_clusters.tsv` — {c['clusters']} rows
+### `species_clusters.tsv` — {c['clusters']} rows
 
 One row per dRep 95 % ANI species cluster: `cluster_id` (`SC_NNN`), the raw dRep
 secondary-cluster identifier, the representative genome, the member count and
-the comma-separated member list.
+`has_graph` ({pg['n_graphs']} clusters with three or more members have a
+pangenome graph). The members of a cluster are the rows of `genomes.tsv` with
+that `drep_species_cluster`; the list is not repeated here.
+
+### `sequencing_runs.tsv` — {c['runs']} rows
+
+One row per long-read sequencing run at ENA: run, experiment and BioSample
+accessions, the sequenced culture, platform, instrument, flow cell, library kit
+and basecalling model, and the ENA accession of the primary assembly built from
+the run ({c['run_gca']} GCA genome accessions for single-organism assemblies,
+{c['run_erz']} ERZ analysis accessions for metagenome assemblies; empty for
+MR59-59, whose assembly was not deposited). The bins of an enrichment carry
+their own accessions in `genomes.tsv`; both tables share `ena_run_accession`.
 
 ### `metagenome_libraries.tsv` — {c['libraries']} rows
 
@@ -1064,6 +1450,18 @@ One row per contig of the {c['genomes']} genomes: length and the assembler's
 circularity flag (hifiasm contig-name suffix `c`; Flye `assembly_info.txt`
 `circ.` = Y). `genomes.tsv` summarises it per genome in `n_contigs`,
 `n_circular_contigs`, `circular_fraction` and `topology`.
+
+---
+
+## Phylogeny of the species representatives
+
+`{TREE_FILE}` is the IQ-TREE v3.0.1 maximum-likelihood tree of the {ph['n_tips']}
+dRep representatives (LG+G+F, 1,000 ultrafast bootstrap replicates; support
+values on the internal nodes), unrooted, in Newick. `{MSA_FILE}` is its input
+alignment: the GTDB-Tk v2.6.1 concatenated alignment of the 120 bacterial marker
+proteins (bac120), {ph['n_tips']} sequences of {fmt(ph['msa_columns'])} aligned
+columns. Tip and sequence names are `genomes.tsv` `genome_id` (the
+`representative` of `species_clusters.tsv`).
 
 ---
 
@@ -1088,7 +1486,7 @@ without unpacking, e.g.
 | `knowledge_graph/rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC and GTDB-Tk annotations, and one organism individual per genome typed by its NCBI taxon | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
 | `knowledge_graph/rakpr_drep_clusters.ttl` | {c['clusters']} species clusters with {c['genomes']} member links | {fmt(kg['per_module']['rakpr_drep_clusters.ttl'])} |
 | `knowledge_graph/shex/*.shex` | {kg['n_shex']} ShEx shape files: sites and environmental samples, cultures, DNA extraction, sequencing, assemblies, species clusters and the study individual | |
-| `knowledge_graph/validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and results | |
+| `knowledge_graph/validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and the six competency-query result tables (`01_*.tsv` to `06_*.tsv`, columns in `DATA_DICTIONARY.tsv`) | |
 | `knowledge_graph/IRI_REGISTRY.md` | Per-entity IRI allocation table | |
 | `knowledge_graph/RAKPR_KG_schema.pdf` | Schema reference: classes, properties, process chains, SPARQL examples | |
 
@@ -1107,36 +1505,63 @@ records the invocation shared by every graph.
 
 | Path | Description |
 |---|---|
-| `cluster_index.tsv` | One row per graph: cluster, dRep identifier, member count, representative, member list |
-| `graph_stats.tsv` | Per-graph segments, links, paths, total sequence and longest segment; `gfa_path` is the graph's member name in `graphs.tar` |
-| `variant_stats.tsv` | Per-graph variant content: SNPs and short variants of the decomposed VCF, structural alleles of the bubble VCF, accessory fraction |
+| `pangenome_graphs.tsv` | One row per graph: member count and representative; segments, links, paths, total sequence and longest segment; variant content (SNPs and short variants of the decomposed VCF, structural alleles of the bubble VCF, accessory fraction); and the mapping-uniqueness test (reads simulated from one non-representative member, mapped to the representative, to all members concatenated and to the graph) |
 | `graphs.tar` | `SC_NNN.gfa.gz`: final smoothed pangenome graph, gzipped GFA 1.0 |
 | `vcf.tar` | `SC_NNN.vcf.gz` (bubble-level VCF against the dRep representative) and `SC_NNN.decomposed.vcf.gz` (atomic-variant decomposition), bgzip-compressed |
 | `viz.tar.gz` | `SC_NNN.draw.png`: linear layout image rendered by odgi |
-| `pggb_params.yml` | PGGB invocation and tool versions shared by all graphs; the per-cluster haplotype count and VCF reference path are the `n_members` and `representative_genome_id` columns of `cluster_index.tsv` |
+| `pggb_params.yml` | PGGB invocation and tool versions shared by all graphs; the per-cluster haplotype count and VCF reference path are the `n_members` and `representative` columns of `pangenome_graphs.tsv` |
 
 To extract one graph without unpacking the archive:
 `tar -xOf graphs.tar SC_011.gfa.gz | gunzip -c > SC_011.gfa`.
 
 ---
 
-## `kraken2_reference.tar.gz` — adding the representatives to a Kraken2 taxonomy
+## Kraken2 taxonomy extension — `kraken2_genome_taxids.tsv`, `kraken2_new_taxa.tsv`
 
-The files needed to place the {kr['n_representatives']} dRep representatives in
-a GTDB release 226 Kraken2 taxonomy, as used for the read-classification
-benchmark in the paper. `tar -xzf kraken2_reference.tar.gz` unpacks
-`kraken2_reference/genome_taxid_map.tsv`, `kraken2_reference/names.dmp` and
-`kraken2_reference/nodes.dmp`. The map assigns one taxid per
-representative: {kr['n_species_exact']} match an existing GTDB species and keep
-its taxid, {kr['n_novel_species']} novel species received a new species node
-under their genus, and {kr['n_novel_genus']} novel genera received a new genus
-node and a species node under their family ({kr['n_novel_species'] + kr['n_novel_genus']}
-new species nodes and {kr['n_novel_genus']} new genus nodes, {kr['n_new_nodes']} in all).
-The two `.dmp` files are the GTDB release 226 Kraken2 taxonomy files with
-those nodes appended; the representative FASTA files are the ENA assemblies
-listed in `genomes.tsv` (`is_representative = true`). The build script
-(`validation/kraken2/02_build_eq_db.sh`) and the per-read merge with a GTDB
-classification are in the code repository.
+The two tables place the {kr['n_representatives']} dRep representatives in the
+GTDB release 226 Kraken2 taxonomy, as used for the read-classification benchmark
+in the paper; no GTDB file is redistributed. `kraken2_genome_taxids.tsv` gives
+one taxid per representative: {kr['n_species_exact']} match an existing GTDB
+species and keep its taxid, {kr['n_novel_species']} novel species received a new
+species node under their genus, and {kr['n_novel_genus']} novel genera received a
+new genus node and a species node under their family. Two representatives,
+{' and '.join(f'`{g}`' for g in shared_genomes)}, fall in the same GTDB species
+(*{shared_name}*, taxid {shared_taxid}), so the table holds
+{kr['n_unique_taxids']} distinct taxids. `kraken2_new_taxa.tsv` lists the
+{kr['n_new_nodes']} added nodes ({kr['n_novel_species'] + kr['n_novel_genus']}
+species, {kr['n_novel_genus']} genus).
+
+The base taxonomy is `names.dmp` (MD5 `{kr['base_md5']['names.dmp']}`) and
+`nodes.dmp` (MD5 `{kr['base_md5']['nodes.dmp']}`) of the GTDB release 226
+Kraken2 index the paper classified against (its `hash.k2d` has MD5
+`{kr['base_md5']['hash.k2d']}`). To rebuild the database of the paper, append one line per row of
+`kraken2_new_taxa.tsv` to each file, in the order of the table, then add the
+representative genomes (the ENA assemblies of the `genomes.tsv` rows with
+`is_representative = true`) with their taxid in the FASTA headers:
+
+```bash
+mkdir -p db/taxonomy && cp <GTDB r226 Kraken2 index>/{{names,nodes}}.dmp db/taxonomy/
+tail -n +2 kraken2_new_taxa.tsv | awk -F'\\t' -v OFS='\\t' '{{print $1,"|",$4,"|","-","|","scientific name","|"}}' >> db/taxonomy/names.dmp
+tail -n +2 kraken2_new_taxa.tsv | awk -F'\\t' -v OFS='\\t' '{{print $1,"|",$2,"|",$3,"|","-","|"}}' >> db/taxonomy/nodes.dmp
+# for each representative: sed "s/^>/>kraken:taxid|<taxid>|/" <genome>.fa > <genome>.k2.fa
+kraken2-build --add-to-library <genome>.k2.fa --db db      # once per representative
+kraken2-build --build --db db
+```
+
+In the paper, reads are classified against this database and against the GTDB
+index, and the two per-read results are merged; the build and merge scripts
+(`validation/kraken2/02_build_eq_db.sh`, `04_merge_perread.py`) are in the code
+repository.
+
+---
+
+## `{REFERENCE_MANIFEST}` — external reference of the placement test
+
+The {fmt(c['reference_genomes'])} GTDB release 226 bacterial representative
+genomes that form the external reference in the paper's placement test, with
+their GTDB lineage, the path of each FASTA file within the GTDB-Tk release 226
+data package, and the file's size and MD5, so the reference can be rebuilt
+exactly from that package.
 
 ---
 
@@ -1148,7 +1573,7 @@ re-use the analysis code, also cite the code repository's Zenodo DOI.
 ## Provenance
 
 Assembled by `pipeline/06_deposit/build_zenodo_deposit.py` in the code
-repository. The six tabular records are joins over the metadata sheets, QC
+repository. The seven tabular records are joins over the metadata sheets, QC
 outputs, ENA submission manifests and dRep tables tracked there; every count in
 this README was computed from the files in this deposit at build time.
 """
@@ -1183,29 +1608,43 @@ def main() -> int:
     genomes = build_genomes_tsv()
     env = build_sites_environments_tsv()
     cultures, dna = build_cultures_tsv()
-    clusters = build_drep_clusters_tsv()
+    clusters = build_species_clusters_tsv(genomes)
+    runs = build_sequencing_runs_tsv(cultures)
     libraries = build_metagenome_libraries_tsv()
     contigs = build_contig_topology_tsv({g["genome_id"] for g in genomes})
+    phylo = stage_phylogeny(genomes)
 
     kg = stage_knowledge_graph()
     pg = stage_pangenome_graphs()
-    kr = stage_kraken2_reference()
+    kr = stage_kraken2_extension(genomes)
+    n_reference = stage_reference_manifest()
 
+    kg_result_tables = {}
+    for member, _, _, _ in KG_RESULT_DICTIONARY:
+        src = REPO_ROOT / "kg" / "validation" / "reports" / Path(member).name
+        kg_result_tables[member] = src.read_text().splitlines()[0].split("\t")
+    archived = {m[0] for m in kg["members"]}
+    if not set(kg_result_tables) <= archived:
+        raise ValueError("a competency-query result table is not in the knowledge-graph archive")
+    unlisted = {m for m in archived if m.endswith(".tsv")} - set(kg_result_tables)
+    if unlisted:
+        raise ValueError(f"knowledge-graph tables without dictionary rows: {sorted(unlisted)}")
     n_dict = write_data_dictionary({
         "genomes.tsv": GENOME_COLS,
         "sites_environments.tsv": ENV_COLS,
         "cultures.tsv": CULTURE_COLS,
-        "drep_clusters.tsv": CLUSTER_COLS,
+        "species_clusters.tsv": CLUSTER_COLS,
+        "sequencing_runs.tsv": RUN_COLS,
         "metagenome_libraries.tsv": LIBRARY_COLS,
         "contig_topology.tsv": CONTIG_COLS,
-        "cluster_index.tsv":
-            list(read_tsv(DEPOSIT_DIR / "cluster_index.tsv", strip_cr=False)[0].keys()),
-        "graph_stats.tsv":
-            list(read_tsv(DEPOSIT_DIR / "graph_stats.tsv", strip_cr=False)[0].keys()),
-        "variant_stats.tsv":
-            list(read_tsv(DEPOSIT_DIR / "variant_stats.tsv", strip_cr=False)[0].keys()),
-        "kraken2_reference/genome_taxid_map.tsv":
-            list(read_tsv(CUSTOM_DB / "genome_taxid_map.tsv", strip_cr=False)[0].keys()),
+        "pangenome_graphs.tsv":
+            list(read_tsv(DEPOSIT_DIR / "pangenome_graphs.tsv", strip_cr=False)[0].keys()),
+        "kraken2_genome_taxids.tsv":
+            list(read_tsv(DEPOSIT_DIR / "kraken2_genome_taxids.tsv", strip_cr=False)[0].keys()),
+        "kraken2_new_taxa.tsv":
+            list(read_tsv(DEPOSIT_DIR / "kraken2_new_taxa.tsv", strip_cr=False)[0].keys()),
+        REFERENCE_MANIFEST: REFERENCE_COLS,
+        **kg_result_tables,
     })
     write_license()
 
@@ -1214,8 +1653,15 @@ def main() -> int:
         "env_samples": len(env),
         "cultures": len(cultures),
         "clusters": len(clusters),
+        "runs": len(runs),
+        "run_gca": sum(r["ena_assembly_accession"].startswith("GCA_") for r in runs),
+        "run_erz": sum(r["ena_assembly_accession"].startswith("ERZ") for r in runs),
         "libraries": len(libraries),
         "contigs": len(contigs),
+        "phylo": phylo,
+        "reference_genomes": n_reference,
+        "n_dict": n_dict,
+        "kraken_rows": read_tsv(DEPOSIT_DIR / "kraken2_genome_taxids.tsv"),
         "test_libraries": sum(r["classification_test_set"] == "1" for r in libraries),
         "tracks": Counter(g["cultivation_track"] for g in genomes),
         "tiers": Counter(g["quality_tier"] for g in genomes),
@@ -1224,11 +1670,12 @@ def main() -> int:
         "kg": kg, "pg": pg, "kr": kr, "dna": dna,
     }
     build_readme(counts)
-    n_manifest, n_members = write_manifest({KG_ARCHIVE: kg["members"], **pg["archives"],
-                                            KRAKEN_ARCHIVE: kr["members"]})
+    n_manifest, n_members = write_manifest({KG_ARCHIVE: kg["members"], **pg["archives"]})
     record = sorted(p.name for p in DEPOSIT_DIR.iterdir())
-    if record != sorted(OWNED_FILES):
-        raise ValueError(f"record files {record} != expected {sorted(OWNED_FILES)}")
+    if record != sorted(OWNED_FILES) or len(record) != EXPECTED_FILES:
+        raise ValueError(f"record files {record} != expected {sorted(OWNED_FILES)} ({EXPECTED_FILES})")
+    if n_manifest != EXPECTED_FILES - 1:
+        raise ValueError(f"MANIFEST.tsv lists {n_manifest} files, expected {EXPECTED_FILES - 1}")
 
     # Sanity checks (warn rather than fail; the raw data may grow over time)
     for name, got, expected in (("genomes", counts["genomes"], EXPECTED_GENOMES),
@@ -1242,7 +1689,10 @@ def main() -> int:
           f"{fmt(kg['individuals'])} individuals, {kg['classes']} classes")
     print(f"[OK] pangenome graphs: {pg['n_files']} files (3 archives); {pg['genomes_covered']} genomes "
           f"in {pg['n_graphs']} graphs; PGGB v{pg['pggb_version']}; bgzipped VCFs {pg['vcf_bytes'] / 1e6:.0f} MB")
-    print(f"[OK] {KRAKEN_ARCHIVE}: {kr['n_representatives']} representatives, {kr['n_new_nodes']} new nodes")
+    print(f"[OK] Kraken2 extension: {kr['n_representatives']} representatives "
+          f"({kr['n_unique_taxids']} taxids), {kr['n_new_nodes']} new nodes")
+    print(f"[OK] sequencing runs: {counts['runs']}; tree: {phylo['n_tips']} tips "
+          f"({phylo['n_renamed']} renamed); external reference: {fmt(n_reference)} genomes")
     print(f"[OK] DATA_DICTIONARY.tsv: {n_dict} columns; MANIFEST.tsv: {n_manifest} files + {n_members} archive members")
     if len(record) > 100:
         print(f"[WARN] {len(record)} files exceeds Zenodo's 100-file limit per record")

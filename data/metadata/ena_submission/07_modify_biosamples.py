@@ -21,6 +21,15 @@ The password may also be supplied as the WEBIN_PASSWORD environment variable.
   # taxon corrections from another table (same three steps, add --targets)
   python 07_modify_biosamples.py --targets taxon_fix.tsv --mode dryrun
 
+  # mirror the live organism back into the local sheets (GET only, submits nothing)
+  python 07_modify_biosamples.py --refresh-from-ena --check            # report differing cells
+  python 07_modify_biosamples.py --refresh-from-ena [--only A,B,...]   # rewrite them
+
+--refresh-from-ena reads TAXON_ID, SCIENTIFIC_NAME and TITLE of every culture BioSample
+(ena_accession of the metadata_*.tsv sheets) and every bin BioSample (mags.tsv) and sets
+cultures_ena.tsv and binned_biosamples.tsv (tax_id, scientific_name, sample_title) and the
+organism column of metadata_*.tsv to them. Idempotent; line endings and field counts are kept.
+
 Inputs : taxids_received.tsv  (sample_alias, ERS, registered_taxon_name, tax_id, submittable)
          or --targets <table>  (sample_alias, ERS, current_scientific_name, new_scientific_name,
                                 new_taxid, submittable); a culture TITLE "<name> <alias>" is
@@ -44,6 +53,9 @@ TAXIDS = HERE / "taxids_received.tsv"
 CULTURES = HERE / "cultures_ena.tsv"
 XML_DIR = HERE / "modify_xml"
 LOG = HERE / "submission_modify_biosamples.log"
+BINNED = HERE / "binned_biosamples.tsv"
+MAGS = HERE / "mags.tsv"
+CULTURE_SHEETS = [HERE.parent / f"metadata_{b}.tsv" for b in ("isolates", "enrichments", "thermophilic")]
 
 WEBIN_USER = "Webin-65194"
 # Private samples are NOT served by the public browser API (404 even with auth);
@@ -195,13 +207,81 @@ def already_ok() -> set[str]:
     return done
 
 
+def _read_sheet(path: Path, header_line: int) -> tuple[str, list[str], list[list[str]]]:
+    """(line terminator, lines split, header) keeping every field, trailing empties included."""
+    with open(path, encoding="utf-8", newline="") as fh:   # newline="" keeps CRLF as found
+        text = fh.read()
+    eol = "\r\n" if "\r\n" in text else "\n"
+    lines = text.split(eol)
+    return eol, lines, lines[header_line].split("\t")
+
+
+def refresh_from_ena(password: str, only: set[str] | None, check: bool) -> int:
+    """Set the local organism fields to the live BioSamples; returns the number of differing cells."""
+    accs = {}   # alias -> ERS
+    for sheet in CULTURE_SHEETS:
+        _, lines, h = _read_sheet(sheet, 0)
+        for ln in lines[1:]:
+            c = ln.split("\t")
+            if len(c) == len(h):
+                accs[c[h.index("sample_name")]] = c[h.index("ena_accession")]
+    with open(MAGS, newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            accs[r["genome_id"]] = r["SAMPLE"]
+    if only:
+        missing = only - set(accs)
+        if missing:
+            sys.exit(f"ERROR: aliases not found: {sorted(missing)}")
+        accs = {a: e for a, e in accs.items() if a in only}
+
+    live = {}
+    for alias, acc in accs.items():
+        s = fetch_current(acc, password)
+        if s is None or s.get("alias") != alias:
+            sys.exit(f"ERROR: could not retrieve {alias} ({acc}) from ENA")
+        live[alias] = {"tax_id": s.findtext("SAMPLE_NAME/TAXON_ID", "").strip(),
+                       "scientific_name": s.findtext("SAMPLE_NAME/SCIENTIFIC_NAME", "").strip(),
+                       "sample_title": s.findtext("TITLE", "").strip()}
+
+    targets = [(CULTURES, 1, "sample_alias", {c: c for c in ("tax_id", "scientific_name", "sample_title")}),
+               (BINNED, 1, "sample_alias", {c: c for c in ("tax_id", "scientific_name", "sample_title")})]
+    targets += [(s, 0, "sample_name", {"organism": "scientific_name"}) for s in CULTURE_SHEETS]
+    total = 0
+    for path, hl, key, cols in targets:
+        eol, lines, h = _read_sheet(path, hl)
+        n = 0
+        for i in range(hl + 1, len(lines)):
+            c = lines[i].split("\t")
+            if len(c) <= h.index(key) or c[h.index(key)] not in live:
+                continue
+            new = live[c[h.index(key)]]
+            for col, field in cols.items():
+                j = h.index(col)
+                if c[j] != new[field]:
+                    print(f"{path.name}\t{c[h.index(key)]}\t{col}\t{c[j]}\t->\t{new[field]}")
+                    c[j] = new[field]
+                    n += 1
+            lines[i] = "\t".join(c)
+        print(f"# {path.name}: {n} differing cells")
+        total += n
+        if n and not check:
+            with open(path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(eol.join(lines))
+    return total
+
+
 def main() -> None:
     global XML_DIR, LOG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--password", default=os.environ.get("WEBIN_PASSWORD"),
                     help="Webin password (or set WEBIN_PASSWORD)")
     ap.add_argument("--mode", choices=["dryrun", "submit"], default="dryrun")
-    ap.add_argument("--only", help="process a single sample_alias (use for the first test submission)")
+    ap.add_argument("--only", help="process these sample_aliases (comma-separated; one alias for the "
+                                   "first test submission)")
+    ap.add_argument("--refresh-from-ena", action="store_true",
+                    help="GET the live BioSamples and rewrite the local organism fields (submits nothing)")
+    ap.add_argument("--check", action="store_true",
+                    help="with --refresh-from-ena: report differing cells, write nothing, exit 1 if any")
     ap.add_argument("--allow-local-rebuild", action="store_true",
                     help="if ENA retrieval fails, rebuild the record from cultures_ena.tsv")
     ap.add_argument("--targets", type=Path, default=TAXIDS,
@@ -211,14 +291,17 @@ def main() -> None:
 
     if not args.password:
         sys.exit("ERROR: no password given (--password or WEBIN_PASSWORD).")
+    only = set(args.only.split(",")) if args.only else None
+    if args.refresh_from_ena:
+        sys.exit(1 if refresh_from_ena(args.password, only, args.check) and args.check else 0)
 
     targets_path = args.targets.resolve()
     if targets_path != TAXIDS:
         XML_DIR = HERE / f"modify_xml_{targets_path.stem}"
         LOG = HERE / f"submission_modify_{targets_path.stem}.log"
     targets = load_targets(targets_path)
-    if args.only:
-        targets = [t for t in targets if t["sample_alias"] == args.only]
+    if only:
+        targets = [t for t in targets if t["sample_alias"] in only]
         if not targets:
             sys.exit(f"ERROR: alias {args.only} not in {targets_path.name}")
 

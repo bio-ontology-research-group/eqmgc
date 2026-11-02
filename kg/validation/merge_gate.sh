@@ -117,7 +117,7 @@ fail |= bool(multi)
 # (4) no non-RAK_ local names minted in the shared namespace
 bad = sorted({str(x).replace(RAK, "rak:") for t in g for x in t
               if isinstance(x, URIRef) and str(x).startswith(RAK) and not re.match(r"RAK_[0-9A-Z]", str(x)[len(RAK):])})
-bad = [b for b in bad if b not in ("rak:", "rak:rakpr")]   # namespace IRI (owl:imports) and our ontology IRI
+bad = [b for b in bad if b not in ("rak:", "rak:rakpr") and not b.startswith("rak:rakpr/v")]   # namespace IRI (owl:imports), our ontology IRI and its owl:versionIRI
 print(f"   non-RAK_ local names in rak: namespace: {len(bad)} {bad[:5]}")
 fail |= bool(bad)
 

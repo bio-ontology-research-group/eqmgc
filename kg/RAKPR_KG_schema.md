@@ -537,7 +537,7 @@ Only created when `gtdb_taxonomy` column in `catalogue.tsv` is non-empty.
 
 A bacterium has a taxon; a genome assembly is a sequence record and does not. Each catalogue genome therefore derives from one organism individual (`RAK_6400001+`, sorted by genome_id), and the NCBI taxon is the `rdf:type` of that organism. The organism derives from the culture sample; the genome keeps its direct `isDerivedFrom` to the culture as a shortcut. `obo:OBI_0100026` (organism), the OBI class under which NCBITaxon organisms are placed, is the domain of `hasNCBITaxonSource`. No TBox existential axioms: the required links are checked by the ShEx shapes (OrganismShape; two `isDerivedFrom` objects on every genome).
 
-NCBI taxids in this catalogue are **predicted by mapping GTDB classifications to closest-relative NCBI taxa** via majority vote on `bac120_metadata.tsv` r226 — not independently determined. All 722 organisms are typed; the 64 novel taxids registered 2026-07-07 come from `taxids_received.tsv`:
+NCBI taxids in this catalogue are **predicted by mapping GTDB classifications to closest-relative NCBI taxa** (majority vote on `bac120_metadata.tsv` r226 for named species; the generic "Genus sp." node from the ENA taxonomy service for genus-level placements) — not independently determined. All 722 organisms are typed; the 64 novel taxids registered 2026-07-07 come from `taxids_received.tsv`:
 
 ```turtle
 rak:RAK_6400511  rdf:type             obo:NCBITaxon_334715 ;
@@ -842,5 +842,5 @@ ORDER BY DESC(?completeness)
 ```bash
 bash kg/run_generators.sh                             # 01, 02, 03, 06, 04, 05 in dependency order
 bash kg/validation/run_all.sh                         # five checks, archived in kg/validation/reports/
-python3 pipeline/06_deposit/build_zenodo_deposit.py   # ships the six modules separately, plus the reports
+python3 pipeline/06_deposit/build_zenodo_deposit.py   # packs the six modules and the reports into knowledge_graph.tar.gz
 ```

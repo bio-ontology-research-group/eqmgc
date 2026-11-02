@@ -37,8 +37,8 @@ reads → [03] RAK-PR database         → per-read output (results/validation/k
 Custom database (`02_build_eq_db.sh`): of the 171 representatives, 112 match a GTDB species exactly
 and keep its taxid; each of the 51 novel species gets a new species node under its genus, and each of
 the 8 novel genera gets a new genus and species node under its family: 59 new species nodes and 8 new
-genus nodes, recorded in `genome_taxid_map.tsv` and shipped with the augmented `names.dmp`/`nodes.dmp`
-in the Zenodo deposit (`kraken2_reference/`). Two separate classifications are merged per read
+genus nodes, recorded in `genome_taxid_map.tsv` and shipped in the Zenodo deposit as
+`kraken2_genome_taxids.tsv` and `kraken2_new_taxa.tsv` (no GTDB file is redistributed). Two separate classifications are merged per read
 instead of rebuilding one merged database (the 645 GB GTDB database is impractical to rebuild); a
 combined index would assign reads by a single lowest common ancestor and could differ. No Bracken:
 classification rate only, no abundance estimation. Metric: species-level classification gain (merged
@@ -83,8 +83,8 @@ build options Kraken2 stored with the index (k 35, l 31, spaced and toggle masks
 nodes, table size) and the size, modification time and MD5 digest of each of its 16 files
 (`hash.k2d` 691,496,649,904 bytes, built 2025-06-01). Custom database: built by `02_build_eq_db.sh`
 from the 171 representatives (`results/validation/kraken2/custom_db/`, 1.2 GB;
-`genome_taxid_map.tsv` and the augmented `names.dmp`/`nodes.dmp` are shipped in the deposit under
-`kraken2_reference/`).
+`genome_taxid_map.tsv` and the nodes appended to `names.dmp`/`nodes.dmp` are shipped in the deposit
+as `kraken2_genome_taxids.tsv` and `kraken2_new_taxa.tsv`).
 
 ## Results
 

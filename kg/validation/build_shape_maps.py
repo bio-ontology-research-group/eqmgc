@@ -14,8 +14,10 @@ Output: kg/validation/<module>.shexmap (one per module).
 from pathlib import Path
 from rdflib import Graph, URIRef, RDF
 
-# Physical path: matches BASE_DIR in config.sh (also computed with `pwd -P`), which
-# the kg/validation/run_*.sh scripts use — so Jena ShEx's shape-map IRI lookups match exactly.
+# Shape IRIs are written relative to the shape map (<../shex/<file>#Shape>); Jena resolves them
+# against the shape map's own location, so they match the schema BASE (the .shex file's location)
+# both in kg/validation/ and in the deposit archive (knowledge_graph/validation/ next to
+# knowledge_graph/shex/), and no site path is written into the maps.
 KG = Path(__file__).resolve().parents[1]
 OUT_DIR = KG / "validation"
 TTL_DIR = KG / "output"
@@ -107,7 +109,7 @@ def main():
                 for s in subjects:
                     if str(s) not in seen:
                         seen.add(str(s))
-                        lines.append(f"<{s}>@<file://{shex_path.absolute()}#{shape_name}>")
+                        lines.append(f"<{s}>@<../shex/{shex_path.name}#{shape_name}>")
             print(f"  {shex_name} / {shape_name}: {len(seen)} instances")
         out_path.write_text("\n".join(lines) + ("\n" if lines else ""))
         print(f"  → {out_path.name} ({len(lines)} lines)")
