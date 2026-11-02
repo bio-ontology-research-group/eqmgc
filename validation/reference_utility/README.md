@@ -18,10 +18,9 @@ one truth. Design as specified by the PI on 2026-09-16 (paper `REVIEW.md`, settl
 | 5 | `sbatch 05_map_arm.sh external` / `supplemented` | minimap2 short-read mapping of all read sets, whole reference indexed in memory (large-memory node), ties retained; then the hit reference contigs, cut into 25 kb windows (20 kb step), aligned to the held-out assemblies (asm20, secondaries kept) = the coordinate projection; windows let a mobile element align onto the hold-out's copy even when its contig as a whole aligns elsewhere |
 | 6 | `python3 06_score_placement.py external` / `supplemented` | per read: correct (every tied best placement projects with >= 90 % of its bases, same orientation, onto the simulated origin or onto a copy of it in the hold-out), ambiguous (ties partly consistent with the origin, or ties to distinct other loci), unscorable (projection undecidable), wrong (incl. placements without homology to the hold-out), filter-failing, unmapped; identity and aligned-fraction gates 0.90 |
 | 7 | `python3 07_compare_arms.py` | paired gain per cluster (seeds nested), per stratum and pooled; the primary endpoint |
-| 8 | `sbatch --array=1-551 ... 08_real_reads_yield.sh subsample`, then `sbatch 08_real_reads_yield.sh external` / `supplemented` | accepted-read and base fractions of a fixed 1 M-pair subsample of each of the 551 real libraries against both arms (yield, not accuracy) |
+| 8 | `sbatch --array=1-550 ... 08_real_reads_yield.sh subsample`, then `sbatch 08_real_reads_yield.sh external` / `supplemented` | accepted-read and base fractions of a fixed 1 M-pair subsample of each of the 550 real libraries (`validation/kraken2/test_550.txt`) against both arms (yield, not accuracy); prints the paired summary |
 | 9 | `sbatch 09_nearest_reference.sh` | skani ANI and aligned fraction of every hold-out to its nearest genome in each arm |
-| 10 | `sbatch 10_catalogue_recruitment.sh` | the real-read subsamples mapped to the 722 catalogue genomes alone; accepted reads per library and genome |
-| 11 | `python3 11_gain_vs_shared_abundance.py` | real-read gain per library against the relative abundance of the 25 species the catalogue shares with the soil MAG catalogue of the companion survey |
+| 10 | `sbatch 10_catalogue_recruitment.sh` | the real-read subsamples mapped to the 722 catalogue genomes alone; accepted reads per library and genome; prints the catalogue share and the most recruiting taxa |
 
 Heavy files live in `$WORK_DIR/reference_utility_work/` (reads, held-out assemblies, reference FASTAs,
 alignments) and are deleted once the tables below exist. Run every command from the repo root.
@@ -44,7 +43,6 @@ alignments) and are deleted once the tables below exist. Run every command from 
 | `<arm>.real_yield.tsv` (here, tracked; also in results) | per library accepted reads and bases on the real-read subsample |
 | `nearest_reference.tsv` (here, tracked; also in results) | per hold-out: nearest genome, ANI and aligned fraction in each arm |
 | `catalogue_recruitment.tsv` (here, tracked; also in results) | per library and catalogue genome: accepted real reads |
-| `gain_vs_shared_abundance.tsv` (here, tracked; also in results) | per library: site, accepted fractions in both arms, gain, summed abundance of the shared species, the two most abundant |
 
 ## Results (49 hold-outs x 3 seeds, 40.4 M read pairs; minimap2 2.28 short-read preset; scoring rules of step 6)
 
@@ -70,18 +68,18 @@ divergent of the 49): 88.9 % correct against GTDB, 95.3 % supplemented, precisio
 reads ambiguous in the supplemented arm. Per-cluster rows: `placement_gain_per_cluster.tsv`; full
 summary: `results/validation/reference_utility/summary.md`.
 
-**Real-read yield (step 8; 1 M read pairs per library, 551 libraries (F5Dr1 has only 530 pairs and is excluded from the Kraken benchmark), same mapper and acceptance rule).**
-Accepted reads as a fraction of the subsample: external median 10.86 % per library (range 0.01 to 64.29 %),
-supplemented 10.97 % (0.01 to 64.48 %); pooled 11.98 % vs 12.15 %, +0.17 pp (+1,746 accepted reads per
-million); paired gain per library median +0.03 pp (IQR 0.01 to 0.08), positive in 545 of 551 libraries,
+**Real-read yield (step 8; 1 M read pairs per library, the 550 libraries of the Kraken test set, same mapper and acceptance rule).**
+Accepted reads as a fraction of the subsample: external median 10.89 % per library (range 0.37 to 64.29 %),
+supplemented 10.98 % (0.68 to 64.48 %); pooled 12.00 % vs 12.18 %, +0.17 pp (+1,749 accepted reads per
+million); paired gain per library median +0.03 pp (IQR 0.01 to 0.08), positive in 545 of 550 libraries,
 largest in three Site 55 libraries (55Sr1 +13.51, S55PRr1 +12.85, 55PRr1 +10.79 pp). Accepted bases rise
-by 1.4 %. The fraction of reads with a primary alignment is unchanged (median 42.7 % in both arms).
+by 1.4 %. The fraction of reads with a primary alignment barely changes (median 42.7 % vs 42.8 %).
 Reading: the cultured organisms are a small part of the soil communities, so the catalogue changes the
 yield of a whole-community mapping little; the simulated hold-outs measure what it adds for reads that do
 come from these species. Per-library table: `<arm>.real_yield.tsv` (tracked here).
 
 **Which catalogue genomes recruit the real reads (step 10).** Mapped to the 722 catalogue genomes
-alone, the subsamples of all 551 libraries place 0.94 % of their reads on the catalogue under the acceptance
+alone, the subsamples of all 550 libraries place 0.94 % of their reads on the catalogue under the acceptance
 rule; the most recruited taxa overall are *Microbacterium* sp001426925 (8.0 % of recruited reads),
 *Streptomyces* sp001865245 (7.7 %), *Modicisalibacter* (7.5 %), *Brevundimonas* (6.3 %), Planococcaceae
 (5.2 %) and *Escherichia coli* (4.6 %); the last two genera are plausible reagent or laboratory
@@ -103,16 +101,5 @@ the hold-out and its duplicate deposits from the same culture and cluster (sibli
 from that culture stay), as specified; identical strains from other cultures would remain in the arm for
 27 hold-outs, which is why step 4 also removes members at >= 99.9 % ANI to their hold-out. Table:
 `nearest_reference.tsv`.
-
-**Where the real-read gain occurs (step 11).** The soil MAG catalogue of the companion survey
-(5,438 species representatives with relative abundance in each library) shares 25 species with the
-cultured catalogue (189 cultured genomes; skani ANI >= 95 %). The summed relative abundance of those 25
-species per library has a median of 0.14 % and is zero in 41 libraries. The real-read gain follows it:
-Spearman rho 0.63 over 550 libraries; median gain +0.003 pp where the shared species are absent, +0.01 pp
-below 0.1 % abundance (n = 235), +0.05 pp at 0.1 to 1 % (n = 285), +0.36 pp at 1 to 5 % (n = 24) and
-+10.8 pp in the five libraries above 5 % (four of them at Site 55, where Halomonadaceae and
-*Modicisalibacter* reach 4 to 15 %; no culture of the catalogue comes from Site 55). Reading: the
-catalogue adds placement where its species occur, and across the survey those species are rare, so
-the pooled yield gain is small. Table: `gain_vs_shared_abundance.tsv`.
 
 The simulated reads are shared with `validation/kraken2/heldout_accuracy/`.

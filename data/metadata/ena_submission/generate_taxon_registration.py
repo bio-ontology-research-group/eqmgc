@@ -34,6 +34,7 @@ GTDB_TO_NCBI_GENUS = {
     "Brevibacillus":      "Brevibacillus",
     "Idiomarina":         "Idiomarina",
     "Rheinheimera":       "Rheinheimera",
+    "Prescottella":       "Rhodococcus (subgen. Prescottella)",
 }
 
 # GTDB family → NCBI family for no-genus cases (GTDB-specific suffixes stripped)

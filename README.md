@@ -193,7 +193,7 @@ All tools run via conda environments defined in `envs/`.
 | Tool | Version | Conda env |
 |---|---|---|
 | hifiasm | 0.25.0 | `conda activate assembly` |
-| Flye | 2.9.5 | `conda activate assembly` |
+| Flye | 2.9.5 (2.9.1 for the 23 pilot-stage assemblies) | `conda activate assembly` |
 | MetaBAT2, minimap2, samtools | see `envs/assembly.yml` | `conda activate assembly` |
 | CheckM2 | 1.0.2 | `conda activate qc` |
 | GTDB-Tk | 2.6.1 | `conda activate gtdbtk` |

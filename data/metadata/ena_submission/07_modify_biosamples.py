@@ -18,9 +18,16 @@ Usage
 
 The password may also be supplied as the WEBIN_PASSWORD environment variable.
 
-Inputs : taxids_received.tsv  (sample_alias, ERS, registered_taxon_name, tax_id)
-Outputs: modify_xml/<alias>.sample.xml, modify_xml/submission.xml
+  # taxon corrections from another table (same three steps, add --targets)
+  python 07_modify_biosamples.py --targets taxon_fix.tsv --mode dryrun
+
+Inputs : taxids_received.tsv  (sample_alias, ERS, registered_taxon_name, tax_id, submittable)
+         or --targets <table>  (sample_alias, ERS, current_scientific_name, new_scientific_name,
+                                new_taxid, submittable); a culture TITLE "<name> <alias>" is
+                                set from the new name (see patch_title)
+Outputs: modify_xml/<alias>.{orig,sample}.xml, modify_xml/submission.xml
          submission_modify_biosamples.log   (alias, status, detail)
+         with --targets <stem>.tsv: modify_xml_<stem>/ and submission_modify_<stem>.log
 """
 from __future__ import annotations
 
@@ -75,9 +82,12 @@ def curl(args: list[str]) -> tuple[int, str]:
     return p.returncode, p.stdout
 
 
-def load_targets() -> list[dict]:
-    with open(TAXIDS) as fh:
+def load_targets(path: Path) -> list[dict]:
+    with open(path) as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
+    for r in rows:   # correction table: map its columns onto the registration ones
+        if "new_taxid" in r:
+            r["tax_id"], r["registered_taxon_name"] = r["new_taxid"], r["new_scientific_name"]
     bad = [r for r in rows if r["tax_id"] in ("", "MISSING") or r["submittable"] != "true"]
     if bad:
         sys.exit(f"ERROR: {len(bad)} rows lack a submittable taxid; refusing to run.")
@@ -156,6 +166,23 @@ def patch_taxon(sample: ET.Element, tax_id: str, sci_name: str) -> tuple[str, st
     return old
 
 
+def patch_title(sample: ET.Element, alias: str, sci_name: str) -> bool:
+    """Culture titles read "<scientific name> <alias>" (the name alone when it already ends with
+    the alias). Only culture records (checklist ERC000011) whose TITLE ends with the alias follow
+    that pattern; bin, enrichment and "Unidentified bacterium (isolate X)" titles are left alone."""
+    title = sample.find("TITLE")
+    checklist = next((a.findtext("VALUE") or "" for a in sample.iter("SAMPLE_ATTRIBUTE")
+                      if a.findtext("TAG") == "ENA-CHECKLIST"), "")
+    if title is None or not title.text or not checklist.startswith("ERC000011") \
+            or not title.text.endswith(alias):
+        return False
+    expected = sci_name if sci_name.endswith(alias) else f"{sci_name} {alias}"
+    if title.text == expected:
+        return False
+    title.text = expected
+    return True
+
+
 def already_ok() -> set[str]:
     if not LOG.exists():
         return set()
@@ -169,6 +196,7 @@ def already_ok() -> set[str]:
 
 
 def main() -> None:
+    global XML_DIR, LOG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--password", default=os.environ.get("WEBIN_PASSWORD"),
                     help="Webin password (or set WEBIN_PASSWORD)")
@@ -176,16 +204,23 @@ def main() -> None:
     ap.add_argument("--only", help="process a single sample_alias (use for the first test submission)")
     ap.add_argument("--allow-local-rebuild", action="store_true",
                     help="if ENA retrieval fails, rebuild the record from cultures_ena.tsv")
+    ap.add_argument("--targets", type=Path, default=TAXIDS,
+                    help="target table (default taxids_received.tsv); another table gets its own "
+                         "modify_xml_<stem>/ and submission_modify_<stem>.log")
     args = ap.parse_args()
 
     if not args.password:
         sys.exit("ERROR: no password given (--password or WEBIN_PASSWORD).")
 
-    targets = load_targets()
+    targets_path = args.targets.resolve()
+    if targets_path != TAXIDS:
+        XML_DIR = HERE / f"modify_xml_{targets_path.stem}"
+        LOG = HERE / f"submission_modify_{targets_path.stem}.log"
+    targets = load_targets(targets_path)
     if args.only:
         targets = [t for t in targets if t["sample_alias"] == args.only]
         if not targets:
-            sys.exit(f"ERROR: alias {args.only} not in {TAXIDS.name}")
+            sys.exit(f"ERROR: alias {args.only} not in {targets_path.name}")
 
     skip = already_ok() if args.mode == "submit" else set()
     if skip:
@@ -220,9 +255,12 @@ def main() -> None:
             sample = build_from_spreadsheet(alias, acc, cultures)
             source = "sheet"
 
+        if source == "ena":
+            ET.ElementTree(sample).write(XML_DIR / f"{alias}.orig.xml", encoding="UTF-8", xml_declaration=True)
         sample.set("alias", alias)
         sample.set("accession", acc)
         old_tid, old_sci = patch_taxon(sample, t["tax_id"], t["registered_taxon_name"])
+        title_patched = patch_title(sample, alias, t["registered_taxon_name"])
 
         sample_set = ET.Element("SAMPLE_SET")
         sample_set.append(sample)
@@ -230,7 +268,8 @@ def main() -> None:
         ET.ElementTree(sample_set).write(xml_path, encoding="UTF-8", xml_declaration=True)
 
         print(f"{alias:<12} {acc:<14} {old_tid + ' ' + old_sci:<38} -> {t['tax_id']} {t['registered_taxon_name']}"
-              + ("" if source == "ena" else "   [rebuilt from sheet]"))
+              + ("" if source == "ena" else "   [rebuilt from sheet]")
+              + (f"   [TITLE -> {sample.findtext('TITLE')}]" if title_patched else ""))
 
         if args.mode == "dryrun":
             continue

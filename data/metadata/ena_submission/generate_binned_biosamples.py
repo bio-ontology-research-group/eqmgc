@@ -77,6 +77,7 @@ GTDB_TO_NCBI_GENUS = {
     "Ectobacillus": "Ectobacillus",
     "Metabacillus": "Metabacillus",
     "Allorhizobium": "Allorhizobium",
+    "Prescottella": "Rhodococcus (subgen. Prescottella)",   # NCBI keeps Prescottella as a subgenus
 }
 
 

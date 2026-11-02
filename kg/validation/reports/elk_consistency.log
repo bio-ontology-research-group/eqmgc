@@ -1,8 +1,8 @@
 ════════════════════════════════════════════════════════════════════
 RAK-PR ELK consistency check — ROBOT 1.9.10 / ELK
-Started: Mon Oct 19 10:44:45 AM +03 2026
+Started: Sun Nov  1 05:02:56 PM +03 2026
 ════════════════════════════════════════════════════════════════════
 
 RESULT: CONSISTENT  (no unsatisfiable classes; ELK exit 0)
 Inferred ontology: /ibex/project/c2014/alelopezv/eqmgc/kg/output/rakpr_inferred.ttl (6.6M)
-Finished: Mon Oct 19 10:45:56 AM +03 2026
+Finished: Sun Nov  1 05:04:26 PM +03 2026

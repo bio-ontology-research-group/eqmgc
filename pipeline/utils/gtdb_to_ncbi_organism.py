@@ -4,9 +4,14 @@ Convert GTDB taxonomy strings to NCBI-compatible organism names and taxids.
 
 Resolution hierarchy (applied in order):
   1. Named species (not a GTDB placeholder): majority-vote NCBI taxid/name for
-     all genomes in the same GTDB species cluster (bac120_metadata).
-  2. Genus sp.: look up NCBI taxid for the genus via "Genus sp." entries in
-     bac120_metadata. The GTDB genus name is first passed through an optional
+     all genomes in the same GTDB species cluster (bac120_metadata), unless
+     that name is a "Genus sp. <strain>" node, which goes to step 2. The
+     taxid is then checked at ENA: the submittable species-rank node under
+     its current name (merged taxids followed, strain nodes walked up).
+  2. Genus sp.: the generic "Genus sp." node (or its "Genus sp. (in: <group>)"
+     form for homonym genera), looked up in the ENA taxonomy REST and taken
+     only if bacterial and submittable; never a "Genus sp. <strain>" node of
+     another lab. The GTDB genus name is first passed through an optional
      genus_map (for explicit GTDB→NCBI renames such as Pararheinheimera →
      Rheinheimera), then the GTDB polyphyletic suffix is stripped
      (Bacillus_A → Bacillus).
@@ -34,14 +39,18 @@ Usage as a script:
 """
 
 import csv
+import json
 import os
 import re
 import sys
+import urllib.parse
+import urllib.request
 from collections import Counter, defaultdict
 from typing import Optional
 
 FALLBACK_TAXID = "1869227"
 FALLBACK_NAME  = "Bacterium"
+ENA_TAXONOMY   = "https://www.ebi.ac.uk/ena/taxonomy/rest"
 
 
 class GtdbToNcbi:
@@ -71,8 +80,9 @@ class GtdbToNcbi:
         # species-level lookups  (gtdb_species_name → majority value)
         sp_taxid_acc:   defaultdict = defaultdict(list)
         sp_name_acc:    defaultdict = defaultdict(list)
-        # genus-level lookup  (ncbi_genus_name → majority taxid)
-        genus_taxid_acc: defaultdict = defaultdict(list)
+        # genus-level lookup: ENA taxonomy, cached per genus (see _generic_node)
+        self._generic_cache: dict = {}
+        self._species_cache: dict = {}   # NCBI taxid → current species node at ENA
         # family-level lookup  (gtdb_family_name → majority taxid)
         family_taxid_acc: defaultdict = defaultdict(list)
 
@@ -94,12 +104,6 @@ class GtdbToNcbi:
                     if org:
                         sp_name_acc[sp].append(org)
 
-                # genus-level: "Genus sp." or "Genus sp. strain" entries
-                if org:
-                    m = re.match(r'^([A-Z][a-z]+)\s+sp\.', org)
-                    if m:
-                        genus_taxid_acc[m.group(1)].append(tid)
-
                 # family-level: exact "Familyname bacterium" (no strain suffix)
                 if fam and org:
                     if re.match(rf'^{re.escape(fam)}\s+bacterium$', org):
@@ -107,7 +111,6 @@ class GtdbToNcbi:
 
         self._sp_to_taxid  = {sp: Counter(v).most_common(1)[0][0] for sp, v in sp_taxid_acc.items()}
         self._sp_to_name   = {sp: Counter(v).most_common(1)[0][0] for sp, v in sp_name_acc.items()}
-        self._genus_to_taxid  = {g: Counter(v).most_common(1)[0][0] for g, v in genus_taxid_acc.items()}
         self._family_to_taxid = {f: Counter(v).most_common(1)[0][0] for f, v in family_taxid_acc.items()}
 
     # ── Public interface ──────────────────────────────────────────────────────
@@ -123,13 +126,18 @@ class GtdbToNcbi:
         # 1. Named species (not a GTDB sp###### placeholder)
         if sp and not self._is_placeholder(sp.split()[-1] if sp.split() else ""):
             if sp in self._sp_to_taxid:
-                return self._sp_to_taxid[sp], self._sp_to_name.get(sp, sp)
+                name = self._sp_to_name.get(sp, sp)
+                if not re.match(r'^\S+ sp\.(\s|$)', name):   # a strain node goes to step 2
+                    node = self._species_node(self._sp_to_taxid[sp])
+                    if node:
+                        return node
 
         # 2. Genus sp. — try in order: explicit map, raw name, suffix-stripped
         if gen:
             for ncbi_gen in self._genus_candidates(gen):
-                if ncbi_gen in self._genus_to_taxid:
-                    return self._genus_to_taxid[ncbi_gen], f"{ncbi_gen} sp."
+                node = self._generic_node(ncbi_gen)
+                if node:
+                    return node
 
         # 3. Family bacterium
         if fam and fam in self._family_to_taxid:
@@ -142,6 +150,48 @@ class GtdbToNcbi:
         return self.resolve(gtdb_taxonomy)[1]
 
     # ── Helpers ───────────────────────────────────────────────────────────────
+
+    def _generic_node(self, genus: str) -> Optional[tuple[str, str]]:
+        """(taxid, name) of the submittable bacterial "Genus sp." node at ENA, or None.
+        Exact "Genus sp." first, else the "Genus sp. (in: <group>)" form (Bacillus →
+        "Bacillus sp. (in: firmicutes)"). Network errors raise; nothing is guessed."""
+        if genus not in self._generic_cache:
+            hits = self._ena(f"scientific-name/{genus} sp.")
+            if not hits:
+                pattern = rf'^{re.escape(genus)} sp\. \(in: [^)]+\)$'
+                hits = [h for x in self._ena(f"suggest-for-submission/{genus} sp. (in")
+                        if re.match(pattern, x["scientificName"])
+                        for h in self._ena(f"tax-id/{x['taxId']}")]
+            ok = [h for h in hits if h.get("submittable") == "true"
+                  and h.get("lineage", "").startswith("Bacteria;")]
+            self._generic_cache[genus] = (ok[0]["taxId"], ok[0]["scientificName"]) if len(ok) == 1 else None
+        return self._generic_cache[genus]
+
+    def _species_node(self, taxid: str) -> Optional[tuple[str, str]]:
+        """(taxid, current name) of the submittable species-rank node for an NCBI taxid, or None.
+        ENA resolves merged taxids (280240 → 141692) and returns the current name (992288 →
+        "Rossellomorea pakistanensis"); a strain node (1236902 "Nocardiopsis baichengensis
+        YIM 90130") is walked up through its binomial, which ENA resolves synonym-aware."""
+        if taxid not in self._species_cache:
+            node = None
+            for h in self._ena(f"tax-id/{taxid}"):
+                if h.get("rank") != "species":
+                    binomial = " ".join(h.get("scientificName", "").split()[:2])
+                    hits = [x for x in self._ena(f"any-name/{binomial}") if x.get("rank") == "species"]
+                    h = hits[0] if len(hits) == 1 else {}
+                if h.get("submittable") == "true" and h.get("lineage", "").startswith("Bacteria;") \
+                        and not re.match(r'^\S+ sp\.(\s|$)', h["scientificName"]):
+                    node = (h["taxId"], h["scientificName"])
+            self._species_cache[taxid] = node
+        return self._species_cache[taxid]
+
+    @staticmethod
+    def _ena(path: str) -> list:
+        url = f"{ENA_TAXONOMY}/{urllib.parse.quote(path)}"
+        with urllib.request.urlopen(url, timeout=60) as r:
+            body = r.read().decode().strip()
+        data = json.loads(body) if body else []
+        return data if isinstance(data, list) else [data]
 
     def _genus_candidates(self, gtdb_genus: str) -> list[str]:
         """

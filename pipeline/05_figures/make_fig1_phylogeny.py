@@ -146,18 +146,25 @@ ROOT_SIDE = {"Bacillota", "Actinomycetota"}   # Terrabacteria; the other side ho
 
 
 def read_tree(phylum):
-    """Tree rooted on the edge that separates ROOT_SIDE phyla (phylum track) from the rest; the run
-    stops if no single edge separates them."""
+    """Tree rooted at the clade that separates ROOT_SIDE phyla (phylum track) from the rest; the run
+    stops if no single edge separates them. Support values are keyed by bipartition before rerooting,
+    because Biopython leaves each confidence on its node while the branch it describes moves."""
     tree = Phylo.read(TREE, "newick")
     for clade in tree.find_clades():
         if clade.branch_length is None:
             clade.branch_length = 0.0
     tips = {t.name for t in tree.get_terminals()}
+    support = {frozenset(t.name for t in c.get_terminals()): c.confidence
+               for c in tree.find_clades() if c.confidence is not None}
     side = {n for n in tips if phylum["data"][n][1] in ROOT_SIDE}
     split = next((c for c in tree.find_clades() if c is not tree.root
                   and {t.name for t in c.get_terminals()} in (side, tips - side)), None)
     assert split is not None, f"no edge separates {sorted(ROOT_SIDE)} from the other phyla"
     tree.root_with_outgroup(split)
+    for c in tree.find_clades():
+        s = frozenset(t.name for t in c.get_terminals())
+        c.confidence = support.get(s, support.get(frozenset(tips) - s))
+    tree.root.confidence = None
     tree.ladderize()
     return tree
 

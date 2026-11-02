@@ -241,7 +241,7 @@ One individual per tool version, linked from process nodes via `sio:SIO_000339` 
 | Module | Generator | Output | Contents |
 |--------|-----------|--------|----------|
 | TBox | `01_generate_tbox.py` | `rakpr_tbox.ttl` | Classes, properties, software individuals |
-| Sites + Env Samples | `02_generate_sites_env_samples.py` | `rakpr_sites_env_samples.ttl` | 36 env samples and 36 sampling processes (5 companion sites referenced by IRI) |
+| Sites + Env Samples | `02_generate_sites_env_samples.py` | `rakpr_sites_env_samples.ttl` | 36 env samples and 36 sampling processes (6 companion sites referenced by IRI) |
 | Culture Samples | `03_generate_culture_samples.py` | `rakpr_cultures.ttl` | 326 cultures + 33 culture media |
 | DNA Extraction | `06_generate_dna_extraction.py` | `rakpr_dna_extraction.ttl` | 342 extracts, 321 Qubit concentration measurements |
 | Assemblies + Runs | `04_generate_assemblies.py` | `rakpr_assemblies.ttl` | 722 genomes + 722 organisms + 349 runs; also declares the study individual `RAK_E000012` and its `isPartOf` link to the umbrella |

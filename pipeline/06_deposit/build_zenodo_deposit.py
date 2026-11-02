@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
 """Build the Zenodo data deposit for the RAK-PR Scientific Data paper.
 
-Assembles the complete, upload-ready Zenodo deposit under ``deposit/`` at the
-repository root. The directory mirrors the layout described in the paper's
-Data Records section and is self-contained: every file Zenodo needs is present
-at a real path inside ``deposit/``.
+Assembles the complete, upload-ready Zenodo deposit in one flat directory
+(``deposit/`` at the repository root by default, ``--out`` otherwise). A Zenodo
+record has no folders and holds at most 100 files, so every file sits at the top
+level and grouped artefacts ship as archives:
+
+  genomes.tsv, sites_environments.tsv, cultures.tsv, drep_clusters.tsv,
+  metagenome_libraries.tsv, contig_topology.tsv   joined tabular records
+  knowledge_graph.tar.gz      knowledge_graph/ (TBox + 5 ABox Turtle modules,
+                              IRI registry, schema PDF, shex/, validation/)
+  cluster_index.tsv, graph_stats.tsv, variant_stats.tsv, pggb_params.yml,
+  graphs.tar, vcf.tar, viz.tar.gz                 per-species pangenome graphs
+  kraken2_reference.tar.gz    kraken2_reference/ (representative-to-taxid map,
+                              augmented names.dmp and nodes.dmp)
+  DATA_DICTIONARY.tsv, LICENSE, README.md, MANIFEST.tsv
 
 Steps performed:
-  1. Build the tabular records (genomes, sites and environmental samples, cultures, clusters, libraries, contigs) by joining the raw repository tables:
-       genomes.tsv, sites_environments.tsv, cultures.tsv, drep_clusters.tsv
-  2. Copy the knowledge-graph artefacts into ``deposit/knowledge_graph/``
-       (TBox + 5 ABox Turtle modules + ShEx shapes + IRI registry + schema PDF)
-       and count their triples, individuals and classes with rdflib.
-  3. Hardlink the staged per-cluster pangenome artefacts from
-       ``results/pangenome/release/`` into ``deposit/pangenome_graphs/``.
-       Hardlinks add zero disk usage on the same filesystem while letting
-       Zenodo see real files for upload.
-  4. Copy the Kraken2 reference extension (representative-to-taxid map and the
-       augmented NCBI-style taxonomy dump) into ``deposit/kraken2_reference/``.
+  1. Build the six tabular records by joining the raw repository tables.
+  2. Archive the knowledge-graph artefacts into knowledge_graph.tar.gz and
+       count their triples, individuals and classes with rdflib.
+  3. Package the staged per-cluster pangenome artefacts from
+       ``results/pangenome/release/`` into three archives by type, next to
+       the summary tables and one shared pggb_params.yml.
+  4. Archive the Kraken2 reference extension into kraken2_reference.tar.gz.
   5. Write DATA_DICTIONARY.tsv (every column of every table), LICENSE
        (CC BY 4.0), the deposit README with counts computed from the files
-       just written, and MANIFEST.tsv (SHA-256 of every file, written last).
+       just written, and MANIFEST.tsv (SHA-256 of every file and of every
+       archive member, written last).
 
 Inputs (read-only):
     data/all_qc_results.tsv, catalogue.tsv, data/metadata/*.tsv,
@@ -34,13 +41,15 @@ Inputs (read-only):
     pipeline/06_deposit/LICENSE_CC-BY-4.0.txt
 
 Usage (from the repo root, in the ``kg`` conda environment for rdflib):
-    python3 pipeline/06_deposit/build_zenodo_deposit.py
+    python3 pipeline/06_deposit/build_zenodo_deposit.py [--out <dir>]
 
-The script is idempotent and re-runnable; the directories it owns inside
-``deposit/`` are cleared and rebuilt on each run.
+The script is idempotent and re-runnable: the files it owns in the output
+directory are replaced on each run, and it stops if that directory holds
+anything else, so MANIFEST.tsv always describes exactly the record.
 """
 
 from __future__ import annotations
+import argparse
 import csv
 import hashlib
 import os
@@ -60,8 +69,8 @@ DEPOSIT_DIR = REPO_ROOT / "deposit"
 CUSTOM_DB = REPO_ROOT / "results" / "validation" / "kraken2" / "custom_db"
 LICENSE_SRC = Path(__file__).resolve().parent / "LICENSE_CC-BY-4.0.txt"
 
-PAPER_TITLE = ("The Rub' al-Khali Pangenome Reference: cultured bacterial genomes, "
-               "variation graphs and a knowledge graph")
+PAPER_TITLE = ("Cultured bacterial genomes, pangenome graphs and a knowledge graph "
+               "from the Rub' al-Khali")
 
 # Expected sizes (sanity-check thresholds, not hard requirements)
 EXPECTED_GENOMES = 722
@@ -70,11 +79,15 @@ EXPECTED_CULTURES = 326
 EXPECTED_CLUSTERS = 171
 EXPECTED_GRAPHS = 61
 
-# Files and directories this script owns inside deposit/
+# Every file of the record; the output directory holds these and nothing else
+KG_ARCHIVE = "knowledge_graph.tar.gz"
+KRAKEN_ARCHIVE = "kraken2_reference.tar.gz"
+PANGENOME_FILES = ("cluster_index.tsv", "graph_stats.tsv", "variant_stats.tsv", "pggb_params.yml",
+                   "graphs.tar", "vcf.tar", "viz.tar.gz")
 OWNED_FILES = ("genomes.tsv", "sites_environments.tsv", "cultures.tsv",
-               "drep_clusters.tsv", "metagenome_libraries.tsv", "contig_topology.tsv", "DATA_DICTIONARY.tsv", "LICENSE",
-               "MANIFEST.tsv", "README.md", "UPLOAD_MANIFEST.txt")
-OWNED_DIRS = ("knowledge_graph", "pangenome_graphs", "kraken2_reference")
+               "drep_clusters.tsv", "metagenome_libraries.tsv", "contig_topology.tsv",
+               KG_ARCHIVE, *PANGENOME_FILES, KRAKEN_ARCHIVE,
+               "DATA_DICTIONARY.tsv", "LICENSE", "MANIFEST.tsv", "README.md")
 
 KG_MODULES = [
     "rakpr_tbox.ttl",
@@ -531,35 +544,30 @@ def build_contig_topology_tsv(genome_ids: set[str]) -> list[dict]:
 
 
 def stage_knowledge_graph() -> dict:
-    """Copy KG TTL files, ShEx shapes, IRI registry and schema PDF into
-    deposit/knowledge_graph/ and count what they contain with rdflib."""
-    dst = DEPOSIT_DIR / "knowledge_graph"
-    if dst.exists():
-        shutil.rmtree(dst)
-    dst.mkdir(parents=True)
-
+    """Archive the KG Turtle modules, IRI registry, schema PDF, ShEx shapes and
+    validation reports into knowledge_graph.tar.gz (members under knowledge_graph/,
+    with shex/ and validation/ subfolders) and count what the modules contain with
+    rdflib. Returns counts and the archive member list for the manifest."""
+    entries: list[tuple[Path, str]] = []
     union = rdflib.Graph()
     per_module: dict[str, int] = {}
     for fname in KG_MODULES:
         src = REPO_ROOT / "kg" / "output" / fname
         if not src.exists():
             raise FileNotFoundError(f"missing KG output: {src}")
-        shutil.copy2(src, dst / fname)
+        entries.append((src, f"knowledge_graph/{fname}"))
         g = rdflib.Graph().parse(src, format="turtle")
         per_module[fname] = len(g)
         union += g
 
-    shutil.copy2(REPO_ROOT / "kg" / "IRI_REGISTRY.md", dst / "IRI_REGISTRY.md")
+    entries.append((REPO_ROOT / "kg" / "IRI_REGISTRY.md", "knowledge_graph/IRI_REGISTRY.md"))
     pdf = REPO_ROOT / "kg" / "RAKPR_KG_schema.pdf"
     if not pdf.exists():
         raise FileNotFoundError(f"missing schema document: {pdf}")
-    shutil.copy2(pdf, dst / "RAKPR_KG_schema.pdf")
+    entries.append((pdf, "knowledge_graph/RAKPR_KG_schema.pdf"))
 
-    shex_dst = dst / "shex"
-    shex_dst.mkdir()
     shex_files = sorted((REPO_ROOT / "kg" / "shex").glob("*.shex"))
-    for src in shex_files:
-        shutil.copy2(src, shex_dst / src.name)
+    entries += [(src, f"knowledge_graph/shex/{src.name}") for src in shex_files]
 
     # Archived validation evidence: shape maps, conformance / reasoner / profile / query logs
     # and the competency results, written by kg/validation/run_all.sh.
@@ -567,13 +575,13 @@ def stage_knowledge_graph() -> dict:
     report_files = sorted(p for p in reports_src.iterdir() if p.is_file()) if reports_src.is_dir() else []
     if not report_files:
         raise FileNotFoundError(f"no validation reports in {reports_src}; run kg/validation/run_all.sh")
-    val_dst = dst / "validation"
-    val_dst.mkdir()
-    for src in report_files:
-        shutil.copy2(src, val_dst / src.name)
+    entries += [(src, f"knowledge_graph/validation/{src.name}") for src in report_files]
+
+    members = write_archive(DEPOSIT_DIR / KG_ARCHIVE, entries, "w:gz")
 
     tbox = rdflib.Graph().parse(REPO_ROOT / "kg" / "output" / "rakpr_tbox.ttl", format="turtle")
     return {
+        "members": members,
         "per_module": per_module,
         "triples": len(union),
         "individuals": len(set(union.subjects(RDF.type, OWL.NamedIndividual))),
@@ -602,14 +610,20 @@ def _tar_member(tarinfo: tarfile.TarInfo) -> tarfile.TarInfo:
     return tarinfo
 
 
-def write_archive(dst: Path, files: list[Path], mode: str) -> list[tuple[str, int, str]]:
-    """Tar the given files flat (basename members) and return (member, bytes, sha256)."""
+def write_archive(dst: Path, entries: list[tuple[Path, str]], mode: str) -> list[tuple[str, int, str]]:
+    """Tar (source file, member name) pairs, file members only, and return
+    (member, bytes, sha256) per member."""
     members = []
     with tarfile.open(dst, mode) as tf:
-        for p in files:
-            tf.add(p, arcname=p.name, filter=_tar_member)
-            members.append((p.name, p.stat().st_size, sha256(p)))
+        for p, arcname in entries:
+            tf.add(p, arcname=arcname, recursive=False, filter=_tar_member)
+            members.append((arcname, p.stat().st_size, sha256(p)))
     return members
+
+
+def flat(paths: list[Path]) -> list[tuple[Path, str]]:
+    """Archive entries named by basename."""
+    return [(p, p.name) for p in paths]
 
 
 PARAMS_PATH_KEYS = ("input-fasta", "output-dir", "temp-dir")
@@ -650,24 +664,22 @@ def write_pggb_params(params_dir: Path, dst: Path, n_graphs: int, version: str) 
 
 
 def stage_pangenome_graphs() -> dict:
-    """Package results/pangenome/release/ into deposit/pangenome_graphs/.
+    """Package results/pangenome/release/ at the top level of the deposit.
 
     Zenodo accepts at most 100 files per record, so the per-cluster artefacts
     ship as one archive per type: graphs.tar (gzipped GFA members), vcf.tar
     (bgzip-compressed VCF members, cached in release/vcf_bgzip/) and viz.tar.gz
-    (PNG members); the two summary tables stay loose and one pggb_params.yml
-    replaces the 61 identical per-cluster files. Returns counts and the archive
-    member lists for the manifest."""
+    (PNG members); the three summary tables stay loose and one pggb_params.yml
+    replaces the 61 identical per-cluster files. graph_stats.tsv gfa_path must
+    name the graphs.tar member exactly. Returns counts and the archive member
+    lists for the manifest."""
     src_root = REPO_ROOT / "results" / "pangenome" / "release"
     if not src_root.exists():
         raise FileNotFoundError(
             f"pangenome release not staged at {src_root}; "
             "run pipeline/04_pangenome/05_stage_for_deposit.py first"
         )
-    dst_root = DEPOSIT_DIR / "pangenome_graphs"
-    if dst_root.exists():
-        shutil.rmtree(dst_root)
-    dst_root.mkdir(parents=True)
+    dst_root = DEPOSIT_DIR
 
     for name in ("cluster_index.tsv", "graph_stats.tsv"):
         shutil.copy2(src_root / name, dst_root / name)
@@ -687,7 +699,12 @@ def stage_pangenome_graphs() -> dict:
 
     archives: dict[str, list[tuple[str, int, str]]] = {}
     gfas = _require([src_root / "graphs" / f"{c}.gfa.gz" for c in clusters])
-    archives["pangenome_graphs/graphs.tar"] = write_archive(dst_root / "graphs.tar", gfas, "w")
+    archives["graphs.tar"] = write_archive(dst_root / "graphs.tar", flat(gfas), "w")
+    gfa_members = {m[0] for m in archives["graphs.tar"]}
+    bad = [r["cluster_id"] for r in stats if r["status"] == "OK" and r["gfa_path"] not in gfa_members]
+    if bad:
+        raise ValueError(f"graph_stats.tsv gfa_path is not a graphs.tar member for {bad[:5]}; "
+                         "rerun pipeline/04_pangenome/05_stage_for_deposit.py")
 
     cache = src_root / "vcf_bgzip"
     cache.mkdir(exist_ok=True)
@@ -701,17 +718,17 @@ def stage_pangenome_graphs() -> dict:
                 with out.open("wb") as fh:
                     subprocess.run([bgzip, "-c", "-@", "4", str(src)], stdout=fh, check=True)
             vcfs.append(out)
-    archives["pangenome_graphs/vcf.tar"] = write_archive(dst_root / "vcf.tar", vcfs, "w")
+    archives["vcf.tar"] = write_archive(dst_root / "vcf.tar", flat(vcfs), "w")
 
     pngs = _require([src_root / "viz" / f"{c}.draw.png" for c in clusters])
-    archives["pangenome_graphs/viz.tar.gz"] = write_archive(dst_root / "viz.tar.gz", pngs, "w:gz")
+    archives["viz.tar.gz"] = write_archive(dst_root / "viz.tar.gz", flat(pngs), "w:gz")
 
     version = pggb_version_from_params(src_root / "params")
     write_pggb_params(src_root / "params", dst_root / "pggb_params.yml", len(clusters), version)
 
     sizes = sorted(int(r["n_members"]) for r in index)
     return {
-        "n_files": 2 + len(archives) + 1,
+        "n_files": len(PANGENOME_FILES),
         "n_graphs": len(gfas),
         "n_index": len(index),
         "n_stats_ok": sum(1 for r in stats if r["status"] == "OK"),
@@ -720,7 +737,7 @@ def stage_pangenome_graphs() -> dict:
         "max_members": sizes[-1],
         "pggb_version": version,
         "archives": archives,
-        "vcf_bytes": sum(m[1] for m in archives["pangenome_graphs/vcf.tar"]),
+        "vcf_bytes": sum(m[1] for m in archives["vcf.tar"]),
     }
 
 
@@ -742,21 +759,22 @@ def pggb_version_from_params(params_dir: Path) -> str:
 
 
 def stage_kraken2_reference() -> dict:
-    """Copy the representative-to-taxid map and the augmented taxonomy dump."""
-    dst = DEPOSIT_DIR / "kraken2_reference"
-    if dst.exists():
-        shutil.rmtree(dst)
-    dst.mkdir(parents=True)
+    """Archive the representative-to-taxid map and the augmented taxonomy dump
+    into kraken2_reference.tar.gz (members under kraken2_reference/). Returns
+    counts and the archive member list for the manifest."""
+    entries = []
     for rel in ("genome_taxid_map.tsv", "taxonomy/names.dmp", "taxonomy/nodes.dmp"):
         src = CUSTOM_DB / rel
         if not src.exists():
             raise FileNotFoundError(f"missing Kraken2 reference file: {src}")
-        shutil.copy2(src, dst / Path(rel).name)
-    rows = read_tsv(dst / "genome_taxid_map.tsv", strip_cr=False)
+        entries.append((src, f"kraken2_reference/{Path(rel).name}"))
+    members = write_archive(DEPOSIT_DIR / KRAKEN_ARCHIVE, entries, "w:gz")
+    rows = read_tsv(CUSTOM_DB / "genome_taxid_map.tsv", strip_cr=False)
     types = Counter(r["match_type"] for r in rows)
     n_new_nodes = (types.get("novel_species_under_genus", 0)
                    + 2 * types.get("novel_genus_under_family", 0))
     return {
+        "members": members,
         "n_representatives": len(rows),
         "n_species_exact": types.get("species_exact", 0),
         "n_novel_species": types.get("novel_species_under_genus", 0),
@@ -801,7 +819,7 @@ DICTIONARY = [
     ("genomes.tsv", "ena_run_accession", "string", "ENA sequencing run (ERR)"),
     ("genomes.tsv", "ena_assembly_accession", "string", "ENA accession of the deposited sequence: GCA genome accession for single-organism assemblies, ERZ analysis accession for bins"),
     ("sites_environments.tsv", "sample_id", "string", "Environmental sample identifier <site>-<code>"),
-    ("sites_environments.tsv", "site", "string", "Sampling site number (41, 50, 52, 59, 60)"),
+    ("sites_environments.tsv", "site", "string", "Sampling site number (41, 54, 55, 56, 59, 60)"),
     ("sites_environments.tsv", "material", "string", "Sampled material (soil, pond water, biofilm, algae, mud, composite)"),
     ("sites_environments.tsv", "collection_date", "date", "Collection date (ISO 8601)"),
     ("sites_environments.tsv", "geo_loc_name", "string", "MIxS geographic location name"),
@@ -851,33 +869,33 @@ DICTIONARY = [
     ("contig_topology.tsv", "contig", "string", "Contig name as in the deposited assembly FASTA"),
     ("contig_topology.tsv", "length_bp", "integer", "Contig length in base pairs"),
     ("contig_topology.tsv", "circular", "true/false", "Circular according to the assembler (hifiasm contig-name suffix c; Flye assembly_info circ. = Y)"),
-    ("pangenome_graphs/cluster_index.tsv", "cluster_id", "string", "Species cluster with a pangenome graph (three or more members)"),
-    ("pangenome_graphs/cluster_index.tsv", "secondary_cluster", "string", "dRep secondary cluster identifier"),
-    ("pangenome_graphs/cluster_index.tsv", "n_members", "integer", "Number of genomes in the graph"),
-    ("pangenome_graphs/cluster_index.tsv", "representative_genome_id", "string", "dRep representative; the reference path for the VCF files"),
-    ("pangenome_graphs/cluster_index.tsv", "member_genome_ids", "string", "Genomes in the graph, comma-separated"),
-    ("pangenome_graphs/graph_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
-    ("pangenome_graphs/graph_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
-    ("pangenome_graphs/graph_stats.tsv", "gfa_path", "string", "Path of the GFA file relative to pangenome_graphs/"),
-    ("pangenome_graphs/graph_stats.tsv", "status", "string", "OK when the PGGB run completed and the graph was released"),
-    ("pangenome_graphs/graph_stats.tsv", "n_segments", "integer", "GFA segments (nodes) in the final smoothed graph"),
-    ("pangenome_graphs/graph_stats.tsv", "n_links", "integer", "GFA links (edges)"),
-    ("pangenome_graphs/graph_stats.tsv", "n_paths", "integer", "GFA paths (one per input contig)"),
-    ("pangenome_graphs/graph_stats.tsv", "total_sequence_bp", "integer", "Total segment sequence length (bp)"),
-    ("pangenome_graphs/graph_stats.tsv", "max_segment_bp", "integer", "Longest segment (bp)"),
-    ("pangenome_graphs/variant_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
-    ("pangenome_graphs/variant_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
-    ("pangenome_graphs/variant_stats.tsv", "rep_length_bp", "integer", "Length of the cluster representative genome (bp), the VCF reference"),
-    ("pangenome_graphs/variant_stats.tsv", "graph_seq_bp", "integer", "Total segment sequence length of the graph (bp)"),
-    ("pangenome_graphs/variant_stats.tsv", "accessory_frac", "float", "Graph sequence content beyond the representative length, as a fraction of graph content"),
-    ("pangenome_graphs/variant_stats.tsv", "snps", "integer", "SNPs in the decomposed VCF"),
-    ("pangenome_graphs/variant_stats.tsv", "indels", "integer", "Non-SNP variants shorter than 50 bp in the decomposed VCF"),
-    ("pangenome_graphs/variant_stats.tsv", "svs", "integer", "Alleles of at least 50 bp in the bubble VCF, nested bubbles included"),
-    ("pangenome_graphs/variant_stats.tsv", "sv_bp_total", "integer", "Summed length of those alleles (bp)"),
-    ("pangenome_graphs/variant_stats.tsv", "sv_max_bp", "integer", "Longest such allele (bp)"),
-    ("pangenome_graphs/variant_stats.tsv", "svs_top", "integer", "Top-level (INFO/LV = 0) alleles of at least 50 bp in the bubble VCF"),
-    ("pangenome_graphs/variant_stats.tsv", "svs_top_le1mb", "integer", "Top-level alleles between 50 bp and 1 Mb"),
-    ("pangenome_graphs/variant_stats.tsv", "svs_top_gt1mb", "integer", "Top-level alleles longer than 1 Mb"),
+    ("cluster_index.tsv", "cluster_id", "string", "Species cluster with a pangenome graph (three or more members)"),
+    ("cluster_index.tsv", "secondary_cluster", "string", "dRep secondary cluster identifier"),
+    ("cluster_index.tsv", "n_members", "integer", "Number of genomes in the graph"),
+    ("cluster_index.tsv", "representative_genome_id", "string", "dRep representative; the reference path for the VCF files"),
+    ("cluster_index.tsv", "member_genome_ids", "string", "Genomes in the graph, comma-separated"),
+    ("graph_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
+    ("graph_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
+    ("graph_stats.tsv", "gfa_path", "string", "Member name of the gzipped GFA file in graphs.tar"),
+    ("graph_stats.tsv", "status", "string", "OK when the PGGB run completed and the graph was released"),
+    ("graph_stats.tsv", "n_segments", "integer", "GFA segments (nodes) in the final smoothed graph"),
+    ("graph_stats.tsv", "n_links", "integer", "GFA links (edges)"),
+    ("graph_stats.tsv", "n_paths", "integer", "GFA paths (one per input contig)"),
+    ("graph_stats.tsv", "total_sequence_bp", "integer", "Total segment sequence length (bp)"),
+    ("graph_stats.tsv", "max_segment_bp", "integer", "Longest segment (bp)"),
+    ("variant_stats.tsv", "cluster_id", "string", "Species cluster identifier"),
+    ("variant_stats.tsv", "n_members", "integer", "Number of genomes in the graph"),
+    ("variant_stats.tsv", "rep_length_bp", "integer", "Length of the cluster representative genome (bp), the VCF reference"),
+    ("variant_stats.tsv", "graph_seq_bp", "integer", "Total segment sequence length of the graph (bp)"),
+    ("variant_stats.tsv", "accessory_frac", "float", "Graph sequence content beyond the representative length, as a fraction of graph content"),
+    ("variant_stats.tsv", "snps", "integer", "SNPs in the decomposed VCF"),
+    ("variant_stats.tsv", "indels", "integer", "Non-SNP variants shorter than 50 bp in the decomposed VCF"),
+    ("variant_stats.tsv", "svs", "integer", "Alleles of at least 50 bp in the bubble VCF, nested bubbles included"),
+    ("variant_stats.tsv", "sv_bp_total", "integer", "Summed length of those alleles (bp)"),
+    ("variant_stats.tsv", "sv_max_bp", "integer", "Longest such allele (bp)"),
+    ("variant_stats.tsv", "svs_top", "integer", "Top-level (INFO/LV = 0) alleles of at least 50 bp in the bubble VCF"),
+    ("variant_stats.tsv", "svs_top_le1mb", "integer", "Top-level alleles between 50 bp and 1 Mb"),
+    ("variant_stats.tsv", "svs_top_gt1mb", "integer", "Top-level alleles longer than 1 Mb"),
     ("kraken2_reference/genome_taxid_map.tsv", "genome", "string", "dRep representative genome (genomes.tsv genome_id)"),
     ("kraken2_reference/genome_taxid_map.tsv", "taxid", "integer", "Taxonomy identifier assigned in the augmented GTDB taxonomy dump"),
     ("kraken2_reference/genome_taxid_map.tsv", "species_name", "string", "GTDB species name, or the placeholder species name minted for a novel species"),
@@ -922,9 +940,9 @@ def write_manifest(archives: dict[str, list[tuple[str, int, str]]]) -> tuple[int
     followed by one row per archive member (path = member name, archive = the
     archive it sits in). Returns (shipped files, archive members)."""
     rows = []
-    for p in sorted(DEPOSIT_DIR.rglob("*")):
-        if p.is_file() and p.name != "MANIFEST.tsv":
-            rows.append((p.relative_to(DEPOSIT_DIR).as_posix(), "", p.stat().st_size, sha256(p)))
+    for p in sorted(DEPOSIT_DIR.iterdir()):
+        if p.name != "MANIFEST.tsv":
+            rows.append((p.name, "", p.stat().st_size, sha256(p)))
     n_files = len(rows)
     for archive, members in archives.items():
         for name, size, digest in members:
@@ -960,10 +978,19 @@ until that deployment is announced, this deposit is the reference copy.
 
 **License**: [CC BY 4.0](LICENSE). Cite the paper above when re-using any part.
 
+**Layout**: the record is flat. The knowledge graph and the Kraken2 reference
+extension ship as one archive each (`knowledge_graph.tar.gz`,
+`kraken2_reference.tar.gz`; `tar -xzf` unpacks each into the folder of the same
+name), the per-cluster pangenome files as three archives by type (`graphs.tar`,
+`vcf.tar`, `viz.tar.gz`), and every other file is at the top level.
+
 **Integrity**: `MANIFEST.tsv` lists every file with its size in bytes and
-SHA-256 digest, then every member of the three pangenome archives with the
-archive it sits in. **Columns**: `DATA_DICTIONARY.tsv` defines every column of
-every table in this deposit (type and meaning).
+SHA-256 digest, then every member of the five archives with the archive it sits
+in and the size and digest of the member itself; for example,
+`tar -xzOf knowledge_graph.tar.gz knowledge_graph/rakpr_tbox.ttl | sha256sum`
+reproduces the digest of that member. **Columns**: `DATA_DICTIONARY.tsv` defines
+every column of every table in this deposit (type and meaning); a table inside
+an archive is named by its member path.
 
 ---
 
@@ -996,7 +1023,7 @@ MQ = completeness ≥ 50 % and contamination ≤ 10 %. {c['n_trna_pass']} of the
 ### `sites_environments.tsv` — {c['env_samples']} rows
 
 Environmental source samples from the six Rub' al-Khali sampling sites
-(41, 50, 52, 59, 60): material, collection date, coordinates, MIxS/ENVO
+(41, 54, 55, 56, 59, 60): material, collection date, coordinates, MIxS/ENVO
 descriptors and the ENA BioSample accession. `sample_id` is the join key from
 `genomes.tsv` (`parent_environmental_sample`) and `cultures.tsv`
 (`env_sample_name`).
@@ -1040,33 +1067,36 @@ circularity flag (hifiasm contig-name suffix `c`; Flye `assembly_info.txt`
 
 ---
 
-## `knowledge_graph/` — RAK-PR knowledge graph
+## `knowledge_graph.tar.gz` — RAK-PR knowledge graph
 
 A TBox extension and five ABox modules in Turtle, {fmt(kg['triples'])} asserted
 triples over {fmt(kg['individuals'])} named individuals, with the ShEx shapes
 used to validate them and the schema documentation. Same namespace
 (`https://rubalkhali.science/kb/`, prefix `rak:`) as the Rub' al-Khali knowledge
 graph; the TBox imports the companion TBox and the modules merge into that
-graph without IRI collisions.
+graph without IRI collisions. `tar -xzf knowledge_graph.tar.gz` unpacks the
+{len(kg['members'])} files below into `knowledge_graph/`; one module can be read
+without unpacking, e.g.
+`tar -xzOf knowledge_graph.tar.gz knowledge_graph/rakpr_tbox.ttl > rakpr_tbox.ttl`.
 
-| File | Contents | Triples |
+| Member | Contents | Triples |
 |---|---|---|
-| `rakpr_tbox.ttl` | TBox extension: {kg['classes']} classes, {kg['object_properties']} object and {kg['datatype_properties']} datatype properties, software individuals | {fmt(kg['per_module']['rakpr_tbox.ttl'])} |
-| `rakpr_sites_env_samples.ttl` | 6 sampling sites (reused) and {c['env_samples']} environmental samples | {fmt(kg['per_module']['rakpr_sites_env_samples.ttl'])} |
-| `rakpr_cultures.ttl` | {c['cultures']} cultures and their cultivation processes, and the 33 culture media (individuals typed by their MicrO class) | {fmt(kg['per_module']['rakpr_cultures.ttl'])} |
-| `rakpr_dna_extraction.ttl` | {dna['n_extractions']} DNA extracts, {dna['n_with_concentration']} Qubit concentration measurements | {fmt(kg['per_module']['rakpr_dna_extraction.ttl'])} |
-| `rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC and GTDB-Tk annotations, and one organism individual per genome typed by its NCBI taxon | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
-| `rakpr_drep_clusters.ttl` | {c['clusters']} species clusters with {c['genomes']} member links | {fmt(kg['per_module']['rakpr_drep_clusters.ttl'])} |
-| `shex/*.shex` | {kg['n_shex']} ShEx shape files: sites and environmental samples, cultures, DNA extraction, sequencing, assemblies, species clusters and the study individual | |
-| `validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and results | |
-| `IRI_REGISTRY.md` | Per-entity IRI allocation table | |
-| `RAKPR_KG_schema.pdf` | Schema reference: classes, properties, process chains, SPARQL examples | |
+| `knowledge_graph/rakpr_tbox.ttl` | TBox extension: {kg['classes']} classes, {kg['object_properties']} object and {kg['datatype_properties']} datatype properties, software individuals | {fmt(kg['per_module']['rakpr_tbox.ttl'])} |
+| `knowledge_graph/rakpr_sites_env_samples.ttl` | 6 sampling sites (reused) and {c['env_samples']} environmental samples | {fmt(kg['per_module']['rakpr_sites_env_samples.ttl'])} |
+| `knowledge_graph/rakpr_cultures.ttl` | {c['cultures']} cultures and their cultivation processes, and the 33 culture media (individuals typed by their MicrO class) | {fmt(kg['per_module']['rakpr_cultures.ttl'])} |
+| `knowledge_graph/rakpr_dna_extraction.ttl` | {dna['n_extractions']} DNA extracts, {dna['n_with_concentration']} Qubit concentration measurements | {fmt(kg['per_module']['rakpr_dna_extraction.ttl'])} |
+| `knowledge_graph/rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC and GTDB-Tk annotations, and one organism individual per genome typed by its NCBI taxon | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
+| `knowledge_graph/rakpr_drep_clusters.ttl` | {c['clusters']} species clusters with {c['genomes']} member links | {fmt(kg['per_module']['rakpr_drep_clusters.ttl'])} |
+| `knowledge_graph/shex/*.shex` | {kg['n_shex']} ShEx shape files: sites and environmental samples, cultures, DNA extraction, sequencing, assemblies, species clusters and the study individual | |
+| `knowledge_graph/validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and results | |
+| `knowledge_graph/IRI_REGISTRY.md` | Per-entity IRI allocation table | |
+| `knowledge_graph/RAKPR_KG_schema.pdf` | Schema reference: classes, properties, process chains, SPARQL examples | |
 
 ---
 
-## `pangenome_graphs/` — per-species pangenome graphs
+## Pangenome graphs — per-species PGGB graphs
 
-{pg['n_graphs']} species-level variation graphs built with PGGB v{pg['pggb_version']},
+{pg['n_graphs']} species-level pangenome graphs built with PGGB v{pg['pggb_version']},
 one per dRep cluster with three or more members ({pg['min_members']} to
 {pg['max_members']} genomes; {pg['genomes_covered']} of the {c['genomes']} catalogue
 genomes are in a graph). Each cluster has a GFA 1.0 graph, a bubble-level VCF
@@ -1078,7 +1108,7 @@ records the invocation shared by every graph.
 | Path | Description |
 |---|---|
 | `cluster_index.tsv` | One row per graph: cluster, dRep identifier, member count, representative, member list |
-| `graph_stats.tsv` | Per-graph segments, links, paths, total sequence and longest segment |
+| `graph_stats.tsv` | Per-graph segments, links, paths, total sequence and longest segment; `gfa_path` is the graph's member name in `graphs.tar` |
 | `variant_stats.tsv` | Per-graph variant content: SNPs and short variants of the decomposed VCF, structural alleles of the bubble VCF, accessory fraction |
 | `graphs.tar` | `SC_NNN.gfa.gz`: final smoothed pangenome graph, gzipped GFA 1.0 |
 | `vcf.tar` | `SC_NNN.vcf.gz` (bubble-level VCF against the dRep representative) and `SC_NNN.decomposed.vcf.gz` (atomic-variant decomposition), bgzip-compressed |
@@ -1090,17 +1120,19 @@ To extract one graph without unpacking the archive:
 
 ---
 
-## `kraken2_reference/` — adding the representatives to a Kraken2 taxonomy
+## `kraken2_reference.tar.gz` — adding the representatives to a Kraken2 taxonomy
 
 The files needed to place the {kr['n_representatives']} dRep representatives in
 a GTDB release 226 Kraken2 taxonomy, as used for the read-classification
-benchmark in the paper. `genome_taxid_map.tsv` assigns one taxid per
+benchmark in the paper. `tar -xzf kraken2_reference.tar.gz` unpacks
+`kraken2_reference/genome_taxid_map.tsv`, `kraken2_reference/names.dmp` and
+`kraken2_reference/nodes.dmp`. The map assigns one taxid per
 representative: {kr['n_species_exact']} match an existing GTDB species and keep
 its taxid, {kr['n_novel_species']} novel species received a new species node
 under their genus, and {kr['n_novel_genus']} novel genera received a new genus
 node and a species node under their family ({kr['n_novel_species'] + kr['n_novel_genus']}
 new species nodes and {kr['n_novel_genus']} new genus nodes, {kr['n_new_nodes']} in all).
-`names.dmp` and `nodes.dmp` are the GTDB release 226 Kraken2 taxonomy files with
+The two `.dmp` files are the GTDB release 226 Kraken2 taxonomy files with
 those nodes appended; the representative FASTA files are the ENA assemblies
 listed in `genomes.tsv` (`is_representative = true`). The build script
 (`validation/kraken2/02_build_eq_db.sh`) and the per-read merge with a GTDB
@@ -1128,11 +1160,23 @@ this README was computed from the files in this deposit at build time.
 # ----------------------------------------------------------------------------
 
 def main() -> int:
+    global DEPOSIT_DIR
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", type=Path, default=DEPOSIT_DIR,
+                    help="output directory (default: deposit/ at the repository root)")
+    DEPOSIT_DIR = ap.parse_args().out.resolve()
+
     if DEPOSIT_DIR.exists():
-        # Clean only the files / subdirs we own; never touch unrelated content.
+        # Replace only the files we own; anything else would be uploaded without a manifest row,
+        # so stop before deleting anything.
+        foreign = sorted(p.name for p in DEPOSIT_DIR.iterdir()
+                         if not (p.name in OWNED_FILES and p.is_file()))
+        if foreign:
+            raise SystemExit(f"{DEPOSIT_DIR} holds entries this build does not own: {foreign}; "
+                             "remove them or pass another --out")
         for fname in OWNED_FILES:
             f = DEPOSIT_DIR / fname
-            if f.exists():
+            if f.is_file():
                 f.unlink()
     DEPOSIT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1154,14 +1198,14 @@ def main() -> int:
         "drep_clusters.tsv": CLUSTER_COLS,
         "metagenome_libraries.tsv": LIBRARY_COLS,
         "contig_topology.tsv": CONTIG_COLS,
-        "pangenome_graphs/cluster_index.tsv":
-            list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "cluster_index.tsv", strip_cr=False)[0].keys()),
-        "pangenome_graphs/graph_stats.tsv":
-            list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "graph_stats.tsv", strip_cr=False)[0].keys()),
-        "pangenome_graphs/variant_stats.tsv":
-            list(read_tsv(DEPOSIT_DIR / "pangenome_graphs" / "variant_stats.tsv", strip_cr=False)[0].keys()),
+        "cluster_index.tsv":
+            list(read_tsv(DEPOSIT_DIR / "cluster_index.tsv", strip_cr=False)[0].keys()),
+        "graph_stats.tsv":
+            list(read_tsv(DEPOSIT_DIR / "graph_stats.tsv", strip_cr=False)[0].keys()),
+        "variant_stats.tsv":
+            list(read_tsv(DEPOSIT_DIR / "variant_stats.tsv", strip_cr=False)[0].keys()),
         "kraken2_reference/genome_taxid_map.tsv":
-            list(read_tsv(DEPOSIT_DIR / "kraken2_reference" / "genome_taxid_map.tsv", strip_cr=False)[0].keys()),
+            list(read_tsv(CUSTOM_DB / "genome_taxid_map.tsv", strip_cr=False)[0].keys()),
     })
     write_license()
 
@@ -1180,7 +1224,11 @@ def main() -> int:
         "kg": kg, "pg": pg, "kr": kr, "dna": dna,
     }
     build_readme(counts)
-    n_manifest, n_members = write_manifest(pg["archives"])
+    n_manifest, n_members = write_manifest({KG_ARCHIVE: kg["members"], **pg["archives"],
+                                            KRAKEN_ARCHIVE: kr["members"]})
+    record = sorted(p.name for p in DEPOSIT_DIR.iterdir())
+    if record != sorted(OWNED_FILES):
+        raise ValueError(f"record files {record} != expected {sorted(OWNED_FILES)}")
 
     # Sanity checks (warn rather than fail; the raw data may grow over time)
     for name, got, expected in (("genomes", counts["genomes"], EXPECTED_GENOMES),
@@ -1190,16 +1238,16 @@ def main() -> int:
                                 ("pangenome graphs", pg["n_graphs"], EXPECTED_GRAPHS)):
         marker = "OK" if got == expected else "WARN"
         print(f"[{marker}] {name}: {got} (expected {expected})")
-    print(f"[OK] knowledge_graph: {kg['n_files']} files; {fmt(kg['triples'])} triples, "
+    print(f"[OK] {KG_ARCHIVE}: {len(kg['members'])} members; {fmt(kg['triples'])} triples, "
           f"{fmt(kg['individuals'])} individuals, {kg['classes']} classes")
-    print(f"[OK] pangenome_graphs: {pg['n_files']} files (3 archives); {pg['genomes_covered']} genomes "
+    print(f"[OK] pangenome graphs: {pg['n_files']} files (3 archives); {pg['genomes_covered']} genomes "
           f"in {pg['n_graphs']} graphs; PGGB v{pg['pggb_version']}; bgzipped VCFs {pg['vcf_bytes'] / 1e6:.0f} MB")
-    print(f"[OK] kraken2_reference: {kr['n_representatives']} representatives, {kr['n_new_nodes']} new nodes")
+    print(f"[OK] {KRAKEN_ARCHIVE}: {kr['n_representatives']} representatives, {kr['n_new_nodes']} new nodes")
     print(f"[OK] DATA_DICTIONARY.tsv: {n_dict} columns; MANIFEST.tsv: {n_manifest} files + {n_members} archive members")
-    if n_manifest > 100:
-        print(f"[WARN] {n_manifest} files exceeds Zenodo's 100-file limit per record")
-    print(f"\nDeposit written to: {DEPOSIT_DIR}")
-    print("Layout: " + ", ".join(sorted(p.name for p in DEPOSIT_DIR.iterdir())))
+    if len(record) > 100:
+        print(f"[WARN] {len(record)} files exceeds Zenodo's 100-file limit per record")
+    print(f"\nDeposit written to: {DEPOSIT_DIR} ({len(record)} files)")
+    print("Layout: " + ", ".join(record))
     return 0
 
 

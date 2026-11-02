@@ -22,7 +22,7 @@ text quotes is asserted before plotting; the script stops if the data drift.
 Reads   validation/reference_utility/*.tsv, validation/kraken2/heldout_accuracy/per_readset.tsv,
         validation/kraken2/kraken_summary_551.tsv, validation/pangenome/read_recovery_twinfree.tsv
 Writes  paper/figures/fig3_reference_utility.pdf (160 x 65 mm, final size)
-        /home/velazqal/.claude/jobs/4fe223ea/tmp/fig3_final.png (300 dpi preview)
+        results/figures/fig3_reference_utility.png (300 dpi preview)
 
 Run from the repo root, in the drep environment (-s skips the user site, whose dateutil breaks pandas):
   /home/velazqal/miniconda3/envs/drep/bin/python3 -s pipeline/05_figures/make_fig3_utility.py
@@ -52,7 +52,7 @@ KRAKEN_HELDOUT_TSV = "validation/kraken2/heldout_accuracy/per_readset.tsv"
 KRAKEN_REAL_TSV = "validation/kraken2/kraken_summary_551.tsv"
 TWINFREE_TSV = "validation/pangenome/read_recovery_twinfree.tsv"
 OUT_PDF = "paper/figures/fig3_reference_utility.pdf"
-OUT_PNG = "/home/velazqal/.claude/jobs/4fe223ea/tmp/fig3_final.png"
+OUT_PNG = "results/figures/fig3_reference_utility.png"
 FONT_DIR = "/usr/share/fonts/liberation-sans"
 SUBSAMPLE_READS = 2_000_000          # 1 M read pairs per library (08_real_reads_yield.sh)
 SITE55 = ["55Sr1", "S55PRr1", "55PRr1"]
@@ -81,8 +81,7 @@ kh["named"] = kh["match_type"] == "species_exact"
 
 
 def load_yield(path):
-    y = pd.read_csv(path, sep="\t", header=None, names=["library", "mapped", "accepted", "accepted_bases"])
-    y = y[y["library"] != "library"]                     # header line is sorted into the body by 08
+    y = pd.read_csv(path, sep="\t")
     return y.set_index("library")["accepted"].astype(int)
 
 
@@ -175,10 +174,10 @@ for (s, a, cls), target in {
     assert near(K[(s, a)][cls], target, 0.006), f"Kraken2 {s} {a} {cls}: {K[(s, a)][cls]:.3f} %, text says {target} %"
 assert K[("absent", "gtdb")]["species"] == 0, "GTDB alone must label no read of an absent species at species rank"
 
-assert len(y_ext) == 551 and len(y_sup) == 551 and set(y_ext.index) == set(y_sup.index), "expected 551 libraries in both yield tables"
-pool_ext = 100 * y_ext.sum() / (SUBSAMPLE_READS * 551)
-pool_sup = 100 * y_sup.sum() / (SUBSAMPLE_READS * 551)
-assert near(pool_ext, 11.98) and near(pool_sup, 12.15), f"pooled yield {pool_ext:.3f} -> {pool_sup:.3f} %, text says 11.98 -> 12.15"
+assert len(y_ext) == 550 and len(y_sup) == 550 and set(y_ext.index) == set(y_sup.index), "expected 550 libraries in both yield tables"
+pool_ext = 100 * y_ext.sum() / (SUBSAMPLE_READS * 550)
+pool_sup = 100 * y_sup.sum() / (SUBSAMPLE_READS * 550)
+assert near(pool_ext, 12.00) and near(pool_sup, 12.18), f"pooled yield {pool_ext:.3f} -> {pool_sup:.3f} %, text says 12.00 -> 12.18"
 assert near(yield_gain.median(), 0.03), f"median yield gain {yield_gain.median():.4f} pp, text says 0.03"
 s55 = yield_gain.loc[SITE55]
 assert near(s55.min(), 10.8, 0.05) and near(s55.max(), 13.5, 0.05) and yield_gain.nlargest(3).index.isin(SITE55).all(), \
@@ -233,7 +232,7 @@ assert rr["cluster_id"].iloc[DIV_IDX[0]] == "SC_054", "SC_054 must be the lowest
 assert min(rep.min(), mem.min()) >= 50, "panel b axis starts at 50 %"
 Q_NEAR = {arm: np.percentile(v[NEAR_IDX], [25, 50, 75]) for arm, v in (("rep", rep), ("mem", mem))}
 
-print("assertions passed: 49 = 36/11/2 clusters, placement and Kraken2 pooled rates, 551 + 550 libraries, "
+print("assertions passed: 49 = 36/11/2 clusters, placement and Kraken2 pooled rates, 550 + 550 libraries, "
       "twin-free read recovery 29 = 12 + 17 comparable, medians 88.235/94.57, 94.39/97.18, 91.46/95.42, "
       "SC_054 73.12 -> 99.46")
 print(f"panel b: divergent representative median {med_div:.4f} %; ANI >= 99 % medians "

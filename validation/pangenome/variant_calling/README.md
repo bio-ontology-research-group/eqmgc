@@ -24,7 +24,7 @@ Design (per cluster with ≥4 members; hold-out = most divergent member, from
 |---|---|---|
 | Truth | minimap2 2.28 `-cx asm10 --cs`, paftools.js `call -l 1000 -L 1000` | held-out assembly vs representative; evaluable region = representative bases covered by exactly one held-out contig |
 | Reads | wgsim | 2×150 bp, 20×, 0.5 % error, seed 42 (identical to the read-recovery test) |
-| Arm L | minimap2 `-ax sr`, bcftools 1.23.1 `mpileup -q 5 | call --ploidy 1 -mv` | single linear representative |
+| Arm L | minimap2 `-ax sr`, bcftools 1.23 `mpileup -q 5 | call --ploidy 1 -mv` | single linear representative |
 | Graph | pggb (`-p 90 -s 5000 -k 23`) on the N−1 members, vg 1.76.1 `autoindex -w giraffe`, `giraffe`, `gbwt --set-reference <rep>` | same recipe and reads as the read-recovery test |
 | Arm G0 | vg `pack -Q 5`, `snarls`, `call -d 1 -S <rep>` on the un-augmented graph | genotyping only: only alleles carried by the N−1 members can be called |
 | Arm G | vg `convert -p`, `augment -m 4 -q 5 -Q 5`, `pack -Q 5`, `snarls`, `call -d 1` on the representative paths | discovery + genotyping: the graph is augmented with the read alignments |
@@ -98,7 +98,7 @@ site list), `07_sbatch_sv_control.sh` (SLURM array over every cluster with `eval
 `SKIP=`, `FORCE=`), `08_sv_control_score.py` -> `results/validation/pangenome/variant_calling/sv_control/`
 `sv_control_results.tsv` + `sv_control_summary.md`. `COLLECT.md` has the collection command.
 Versions: Delly 2.6.0, bcftools 1.24 / htslib 1.24 (conda env `delly`); minimap2 2.28 and wgsim from
-`mapping`, as in the main test (which used bcftools 1.23.1 from `pggb`).
+`mapping`, as in the main test (which used bcftools 1.23 from `pggb`).
 
 Result on the same 48 clusters (4,150 truth SVs >= 50 bp, 3,412 shared with another member).
 Recall on shared SVs, pooled TP/3,412 and per-cluster median: L 87 (0.0255, median 0.023);

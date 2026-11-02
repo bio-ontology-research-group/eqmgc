@@ -3,7 +3,7 @@
 Metadata files for cultured isolates, enrichment samples, and thermophilic isolates collected from the Rub' al Khali, Saudi Arabia.
 
 - **Sites 41, 59, 60** — desert oasis and saline pan sites (March 2023)
-- **Sites 54, 55, 56** — aeolian lake (54) and two saline pans (55, 56; Site 56 with two separate collection points, a soil biocrust and a dune); sites of the fifth expedition, source of the thermophilic soil isolates (October 2025; the four collection points were first recorded against Sites 50 and 52 and corrected to the Trip 5 field sheet on 2026-10-18)
+- **Sites 54, 55, 56** — aeolian lake (54), saline pan (55) and soil biocrust and dune (56, two collection points); sites of the fifth expedition, source of the thermophilic soil isolates (October 2025)
 
 Four reference TSV files, the soil metagenome library table `wgs_libraries.tsv`, and an `ena_submission/` subfolder for the ENA submission spreadsheets and scripts.
 
@@ -33,7 +33,7 @@ One row per unique environmental sample. All culture-derived samples link back v
 | Column | Description | Example |
 |---|---|---|
 | `sample_id` | Unique sample identifier | `59-MR-WR1`, `EQ-C1-D`, `60-G` |
-| `site` | Collection site number | `59`, `50` |
+| `site` | Collection site number | `59`, `54` |
 | `material` | Sample material type | `Pond water`, `Soil`, `Composite (water, mud, biofilm)` |
 | `collection_date` | ISO 8601 date | `2023-03-20`, `2025-10-14` |
 | `geo_loc_name` | NCBI-formatted location | `Saudi Arabia: Rub' al Khali, Site 59` |
@@ -174,7 +174,7 @@ ENA-formatted tables and the scripts of the completed submission; see
 - Env samples use **GSC MIxS miscellaneous (ERC000025)** to capture structured ENVO context
 - Cultures use **ENA default sample checklist (ERC000011)** — proper category for cultured organisms
 - All cultures link to their source env sample via `sample_derived_from` (ENA accession)
-- For "X sp." organisms, the submittable taxid is `X sp. (in: firmicutes)` — NOT the genus taxid (which may resolve to non-bacterial homonyms like insect Bacillus)
+- For "X sp." organisms, the submittable taxid is the "X sp." node, or `X sp. (in: <group>)` for homonym genera (Bacillus: `Bacillus sp. (in: firmicutes)`) — NOT the genus taxid (which may resolve to non-bacterial homonyms like insect Bacillus)
 
 ---
 
@@ -182,8 +182,8 @@ ENA-formatted tables and the scripts of the completed submission; see
 
 NCBI requires organism names from NCBI Taxonomy, not GTDB. Names are assigned using `pipeline/utils/gtdb_to_ncbi_organism.py`, which applies the following hierarchy:
 
-1. **Known species** — NCBI majority-vote name from GTDB species cluster (>=50% of genomes in `bac120_metadata.tsv`)
-2. **Novel species, known genus** — `"{genus} sp."` (GTDB suffix stripped: `Pseudomonas_E` -> `Pseudomonas`)
+1. **Known species** — NCBI majority-vote name from GTDB species cluster (>=50% of genomes in `bac120_metadata.tsv`), unless that name is a `"Genus sp. <strain>"` node, which goes to step 2
+2. **Novel species, known genus** — the generic `"{genus} sp."` node, or its `"{genus} sp. (in: <group>)"` form for homonym genera, looked up in the ENA taxonomy service and taken only if bacterial and submittable; never another lab's `"{genus} sp. <strain>"` node (GTDB suffix stripped first: `Pseudomonas_E` -> `Pseudomonas`)
 3. **Novel genus, known family** — `"{family} bacterium"`
 4. **Mixed culture or unresolvable** — `"Bacterium"`
 

@@ -45,7 +45,9 @@ def find_one(d: Path, pattern: str):
 
 
 def gzip_copy(src: Path, dst: Path):
-    """Stream-gzip src into dst."""
+    """Stream-gzip src into dst; skipped when dst is newer than src, so a rerun keeps the archive bytes."""
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return
     with open(src, "rb") as r, gzip.open(dst, "wb", compresslevel=6) as w:
         shutil.copyfileobj(r, w, length=1024 * 1024)
 
@@ -96,7 +98,7 @@ def main():
 
         n_ok += 1
 
-    # Rewrite graph_stats with deposit-relative GFA paths
+    # graph_stats.tsv with gfa_path = the GFA's member name in the deposit's graphs.tar
     with open(STATS_IN, newline="") as fh_in, \
          open(RELEASE / "graph_stats.tsv", "w", newline="") as fh_out:
         r = csv.reader(fh_in, delimiter="\t")
@@ -105,7 +107,7 @@ def main():
         w.writerow(header)
         for row in r:
             if len(row) >= 4 and row[3] == "OK":
-                row[2] = f"graphs/{row[0]}.gfa.gz"
+                row[2] = f"{row[0]}.gfa.gz"
             w.writerow(row)
 
     # Cluster membership manifest without the Slurm array index (internal to

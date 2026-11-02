@@ -67,6 +67,8 @@ kg/RUN_LOG.md
 # BioSample MODIFY operational artifacts (receipts + review preview; the
 # tracked record is 07_modify_biosamples.py + taxids_received.tsv)
 data/metadata/ena_submission/modify_xml/
+data/metadata/ena_submission/modify_xml_taxon_fix*/
+data/metadata/ena_submission/*.dryrun.txt
 data/metadata/ena_submission/modify_preview.tsv
 data/metadata/ena_submission/modify_xml_projname/
 data/metadata/ena_submission/modify_projname_preview.tsv
