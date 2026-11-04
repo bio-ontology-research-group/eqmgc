@@ -9,6 +9,7 @@ level and grouped artefacts ship as archives:
   genomes.tsv, species_clusters.tsv, cultures.tsv, sites_environments.tsv,
   sequencing_runs.tsv, contig_topology.tsv, metagenome_libraries.tsv
                                                   joined tabular records
+  genomes_failed_qc.tsv                           QC metrics of the genomes below the thresholds
   representatives_tree.nwk, representatives_bac120_msa.fasta.gz
                                                   phylogeny of the 171 representatives
   pangenome_graphs.tsv, pggb_params.yml,
@@ -20,7 +21,7 @@ level and grouped artefacts ship as archives:
   DATA_DICTIONARY.tsv, LICENSE, README.md, MANIFEST.tsv
 
 Steps performed:
-  1. Build the seven tabular records by joining the raw repository tables.
+  1. Build the eight tabular records by joining the raw repository tables.
   2. Copy the representatives' tree and alignment with tip names set to genome_id.
   3. Archive the knowledge-graph artefacts into knowledge_graph.tar.gz and
        count their triples, individuals and classes with rdflib.
@@ -89,6 +90,7 @@ EXPECTED_CLUSTERS = 171
 EXPECTED_GRAPHS = 61
 # Hard counts: the build stops when one of these differs
 EXPECTED_RUNS = 349
+EXPECTED_FAILED_QC = 579
 EXPECTED_REFERENCE_GENOMES = 136_646
 EXPECTED_NEW_SPECIES_NODES = 59
 EXPECTED_NEW_GENUS_NODES = 8
@@ -101,10 +103,11 @@ REFERENCE_MANIFEST = "validation_external_reference_manifest.tsv.gz"
 PANGENOME_FILES = ("pangenome_graphs.tsv", "pggb_params.yml", "graphs.tar", "vcf.tar", "viz.tar.gz")
 KRAKEN_FILES = ("kraken2_genome_taxids.tsv", "kraken2_new_taxa.tsv")
 OWNED_FILES = ("README.md", "DATA_DICTIONARY.tsv", "MANIFEST.tsv", "LICENSE",
-               "genomes.tsv", "species_clusters.tsv", "cultures.tsv", "sites_environments.tsv",
-               "sequencing_runs.tsv", "contig_topology.tsv", "metagenome_libraries.tsv",
+               "genomes.tsv", "genomes_failed_qc.tsv", "species_clusters.tsv", "cultures.tsv",
+               "sites_environments.tsv", "sequencing_runs.tsv", "contig_topology.tsv",
+               "metagenome_libraries.tsv",
                TREE_FILE, MSA_FILE, *PANGENOME_FILES, *KRAKEN_FILES, REFERENCE_MANIFEST, KG_ARCHIVE)
-EXPECTED_FILES = 22
+EXPECTED_FILES = 23
 
 KG_MODULES = [
     "rakpr_tbox.ttl",
@@ -383,6 +386,64 @@ def build_genomes_tsv() -> list[dict]:
     write_tsv(DEPOSIT_DIR / "genomes.tsv", out, GENOME_COLS)
     print(f"        parent_environmental_sample resolved for {n_env_resolved}/{len(out)} genomes")
     return out
+
+
+FAILED_QC_COLS = [
+    "genome_id", "cultivation_track", "source_culture",
+    "checkm2_completeness", "checkm2_contamination",
+    "busco_complete", "busco_duplicated",
+    "has_16S", "has_23S", "has_5S", "n_trnas", "n_trna_aa",
+    "failed_criteria",
+]
+
+# The MQ floor of pipeline/01_genome_qc/07_combine_metrics.sh; a genome below it on any criterion is LQ
+FAILED_QC_CRITERIA = ("checkm2_completeness<50", "checkm2_contamination>10", "busco_complete<50")
+
+
+def failed_qc_criteria(r: dict) -> list[str]:
+    busco = float(r["busco_complete"]) if r.get("busco_complete") else 0.0  # missing BUSCO counts as 0, as in the tier rule
+    hits = (float(r["checkm2_completeness"]) < 50, float(r["checkm2_contamination"]) > 10, busco < 50)
+    return [c for c, hit in zip(FAILED_QC_CRITERIA, hits) if hit]
+
+
+def build_genomes_failed_qc_tsv(genome_ids: set[str], culture_names: set[str]) -> tuple[list[dict], Counter]:
+    """One row per assembled genome below the catalogue thresholds (LQ in all_qc_results.tsv): QC metrics
+    and the criteria it fails. Genome ids are the QC ids; the source culture is the id's stem, or for a
+    D-series bin the culture of its sequencing library (DNA_extraction.tsv run_aliases)."""
+    qc = read_tsv(REPO_ROOT / "data" / "all_qc_results.tsv")
+    library_culture = {}
+    for r in read_tsv(REPO_ROOT / "data" / "metadata" / "DNA_extraction.tsv"):
+        for alias in r["run_aliases"].split(","):
+            library_culture[alias.strip()] = r["sample_name"]
+    out, per_criterion = [], Counter()
+    for r in qc:
+        if r.get("quality_tier") != "LQ":
+            if failed_qc_criteria(r):
+                raise ValueError(f"{r['genome_id']} is {r['quality_tier']} but fails {failed_qc_criteria(r)}")
+            continue
+        criteria = failed_qc_criteria(r)
+        if not criteria:
+            raise ValueError(f"{r['genome_id']} is LQ but fails no threshold")
+        per_criterion.update(criteria)
+        gid = r["genome_id"]
+        stem = gid.rsplit(".", 1)[0] if "." in gid else gid
+        row = {c: r.get(c, "") for c in FAILED_QC_COLS}
+        row.update({
+            "cultivation_track": derive_cultivation_track(r.get("batch", "")),
+            "source_culture": library_culture.get(stem, stem),
+            "failed_criteria": ";".join(criteria),
+        })
+        out.append(row)
+    if len(out) != EXPECTED_FAILED_QC:
+        raise ValueError(f"genomes_failed_qc.tsv: {len(out)} rows, expected {EXPECTED_FAILED_QC}")
+    ids = {r["genome_id"] for r in out}
+    if len(ids) != len(out) or ids & genome_ids or len(out) + len(genome_ids) != len(qc):
+        raise ValueError("failed-QC genomes and genomes.tsv do not partition all_qc_results.tsv")
+    unknown = sorted({r["source_culture"] for r in out} - culture_names)
+    if unknown:
+        raise ValueError(f"failed-QC source cultures not in cultures.tsv: {unknown[:5]}")
+    write_tsv(DEPOSIT_DIR / "genomes_failed_qc.tsv", out, FAILED_QC_COLS)
+    return out, per_criterion
 
 
 ENV_COLS = [
@@ -1117,6 +1178,19 @@ DICTIONARY = [
     ("genomes.tsv", "ena_biosample_accession", "string", "ENA BioSample (ERS): of the bin itself for bins, of the culture for single-organism assemblies"),
     ("genomes.tsv", "ena_run_accession", "string", "ENA sequencing run (ERR) the genome was assembled from (join key into sequencing_runs.tsv)"),
     ("genomes.tsv", "ena_assembly_accession", "string", "ENA accession of the deposited sequence: GCA genome accession for single-organism assemblies, ERZ analysis accession for bins"),
+    ("genomes_failed_qc.tsv", "genome_id", "string", "Identifier of a genome below the catalogue thresholds, same convention as genomes.tsv genome_id (culture alias for single-organism assemblies, <assembly>.<bin> for bins)"),
+    ("genomes_failed_qc.tsv", "cultivation_track", "string", "pure-culture isolation | selective enrichment | thermophilic isolation"),
+    ("genomes_failed_qc.tsv", "source_culture", "string", "Alias of the culture the genome was recovered from (join key into cultures.tsv sample_name)"),
+    ("genomes_failed_qc.tsv", "checkm2_completeness", "float", "CheckM2 v1.0.2 completeness (%)"),
+    ("genomes_failed_qc.tsv", "checkm2_contamination", "float", "CheckM2 v1.0.2 contamination (%)"),
+    ("genomes_failed_qc.tsv", "busco_complete", "float", "BUSCO v5.8.3 complete single-copy markers (%), lineage chosen from the GTDB placement"),
+    ("genomes_failed_qc.tsv", "busco_duplicated", "float", "BUSCO v5.8.3 duplicated single-copy markers (%)"),
+    ("genomes_failed_qc.tsv", "has_16S", "0/1", "16S rRNA gene detected by barrnap v0.9"),
+    ("genomes_failed_qc.tsv", "has_23S", "0/1", "23S rRNA gene detected by barrnap v0.9"),
+    ("genomes_failed_qc.tsv", "has_5S", "0/1", "5S rRNA gene detected by barrnap v0.9"),
+    ("genomes_failed_qc.tsv", "n_trnas", "integer", "tRNA genes predicted by tRNAscan-SE v2.0.12 (all isotypes)"),
+    ("genomes_failed_qc.tsv", "n_trna_aa", "integer", "Standard amino acids (of 20) with at least one predicted tRNA; fMet counts as Met and Ile2 as Ile"),
+    ("genomes_failed_qc.tsv", "failed_criteria", "string", "Catalogue thresholds the genome fails, semicolon-separated: checkm2_completeness<50, checkm2_contamination>10, busco_complete<50 (a genome failing any one is excluded)"),
     ("sites_environments.tsv", "sample_id", "string", "Environmental sample identifier <site>-<code>"),
     ("sites_environments.tsv", "site", "string", "Sampling site number (41, 54, 55, 56, 59, 60)"),
     ("sites_environments.tsv", "material", "string", "Sampled material (soil, pond water, biofilm, algae, mud, composite)"),
@@ -1293,6 +1367,7 @@ def inventory_table(c: dict) -> str:
         ("MANIFEST.tsv", "size and SHA-256 of every file and of every archive member"),
         ("LICENSE", "CC BY 4.0"),
         ("genomes.tsv", f"{c['genomes']} catalogue genomes: quality, taxonomy, species cluster, ENA accessions"),
+        ("genomes_failed_qc.tsv", f"{c['failed_qc']} genomes that failed the catalogue thresholds: QC metrics and failed criteria"),
         ("species_clusters.tsv", f"{c['clusters']} dRep species clusters: representative, size, graph flag"),
         ("cultures.tsv", f"{c['cultures']} cultures: organism, source sample, medium, DNA extraction"),
         ("sites_environments.tsv", f"{c['env_samples']} environmental source samples from six sites"),
@@ -1320,6 +1395,7 @@ def build_readme(c: dict) -> None:
     kg, pg, kr, dna, ph = c["kg"], c["pg"], c["kr"], c["dna"], c["phylo"]
     tracks = c["tracks"]
     tiers = c["tiers"]
+    fc = c["failed_criteria"]
     (shared_taxid, shared_genomes), = kr["shared"].items()
     shared_name = next(r["scientific_name"] for r in c["kraken_rows"] if r["taxid"] == shared_taxid)
     md = f"""# Rub' al-Khali Pangenome Reference (RAK-PR) — data deposit
@@ -1332,7 +1408,9 @@ This deposit accompanies the Scientific Data paper *{PAPER_TITLE}*.
 (`species_clusters.tsv` on `drep_species_cluster`, `cultures.tsv` on
 `source_culture`, `sites_environments.tsv` on `parent_environmental_sample`,
 `sequencing_runs.tsv` on `ena_run_accession`, `contig_topology.tsv` on
-`genome_id`). `DATA_DICTIONARY.tsv` defines every column. Then the
+`genome_id`). `genomes_failed_qc.tsv` lists the genomes left out of the
+catalogue and joins to `cultures.tsv` on `source_culture`.
+`DATA_DICTIONARY.tsv` defines every column. Then the
 phylogeny, the pangenome graphs (`pangenome_graphs.tsv` first), the Kraken2
 taxonomy extension, and the knowledge graph, which holds the same records as
 linked data.
@@ -1393,6 +1471,17 @@ CheckM2): HQ = completeness ≥ 90 %, contamination ≤ 5 %, all three rRNA gene
 and tRNAs for ≥ 18 of the 20 standard amino acids (`n_trna_aa`);
 MQ = completeness ≥ 50 % and contamination ≤ 10 %. {c['n_trna_pass']} of the
 {c['genomes']} genomes satisfy the tRNA criterion.
+
+### `genomes_failed_qc.tsv` — {c['failed_qc']} rows
+
+One row per assembled genome below the catalogue thresholds (MQ floor:
+completeness ≥ 50 % under CheckM2 and BUSCO, contamination ≤ 10 % under CheckM2);
+these genomes are not in `genomes.tsv`. Columns:
+identifier, cultivation track, source culture, the CheckM2, BUSCO, rRNA and tRNA
+metrics of `genomes.tsv`, and `failed_criteria`, the thresholds each genome fails
+(`checkm2_completeness<50` {fc['checkm2_completeness<50']},
+`checkm2_contamination>10` {fc['checkm2_contamination>10']},
+`busco_complete<50` {fc['busco_complete<50']}; a genome can fail more than one).
 
 ### `sites_environments.tsv` — {c['env_samples']} rows
 
@@ -1608,6 +1697,8 @@ def main() -> int:
     genomes = build_genomes_tsv()
     env = build_sites_environments_tsv()
     cultures, dna = build_cultures_tsv()
+    failed_qc, failed_criteria = build_genomes_failed_qc_tsv({g["genome_id"] for g in genomes},
+                                                             {r["sample_name"] for r in cultures})
     clusters = build_species_clusters_tsv(genomes)
     runs = build_sequencing_runs_tsv(cultures)
     libraries = build_metagenome_libraries_tsv()
@@ -1631,6 +1722,7 @@ def main() -> int:
         raise ValueError(f"knowledge-graph tables without dictionary rows: {sorted(unlisted)}")
     n_dict = write_data_dictionary({
         "genomes.tsv": GENOME_COLS,
+        "genomes_failed_qc.tsv": FAILED_QC_COLS,
         "sites_environments.tsv": ENV_COLS,
         "cultures.tsv": CULTURE_COLS,
         "species_clusters.tsv": CLUSTER_COLS,
@@ -1650,6 +1742,8 @@ def main() -> int:
 
     counts = {
         "genomes": len(genomes),
+        "failed_qc": len(failed_qc),
+        "failed_criteria": failed_criteria,
         "env_samples": len(env),
         "cultures": len(cultures),
         "clusters": len(clusters),

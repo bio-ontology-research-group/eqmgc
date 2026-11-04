@@ -1,7 +1,7 @@
 # Zenodo data deposit
 
-Assembles the upload-ready deposit as one flat directory of 22 files (`deposit/` by default,
-`--out <dir>` otherwise): seven joined tables, the representatives' tree and alignment, the released
+Assembles the upload-ready deposit as one flat directory of 23 files (`deposit/` by default,
+`--out <dir>` otherwise): seven joined tables, the QC metrics of the genomes below the catalogue thresholds, the representatives' tree and alignment, the released
 pangenome graphs with one statistics table, the Kraken2 taxonomy extension as two tables, the
 external-reference manifest of the placement test, the knowledge-graph archive, a data dictionary,
 the CC BY 4.0 license, a SHA-256 manifest and the deposit README with every count computed at build
@@ -45,6 +45,7 @@ All at the top level of the output directory.
 | file | content |
 |---|---|
 | `genomes.tsv`, `species_clusters.tsv`, `cultures.tsv`, `sites_environments.tsv`, `sequencing_runs.tsv`, `contig_topology.tsv`, `metagenome_libraries.tsv` | joined tables; `species_clusters.tsv` = dRep clusters + `has_graph` (members are `genomes.tsv` `drep_species_cluster`, asserted against dRep); `sequencing_runs.tsv` = `reads_runs.tsv` without local paths and checksums, plus the primary assembly's ENA accession joined on the run |
+| `genomes_failed_qc.tsv` | the 579 LQ genomes of `data/all_qc_results.tsv`: CheckM2, BUSCO, rRNA and tRNA metrics and `failed_criteria` (thresholds of `pipeline/01_genome_qc/07_combine_metrics.sh` they fail); source culture from the id stem or, for D-series bins, `DNA_extraction.tsv` `run_aliases`; asserted to partition `all_qc_results.tsv` with `genomes.tsv` |
 | `representatives_tree.nwk`, `representatives_bac120_msa.fasta.gz` | IQ-TREE tree and its input alignment with tip and sequence names set to `genome_id` (`<alias>_assembly` → `<alias>`); the build asserts 171/171 names and an otherwise byte-identical tree |
 | `pangenome_graphs.tsv` | one row per graph: graph statistics + variant content + mapping-uniqueness results, asserted to agree on clusters, sizes and representatives |
 | `graphs.tar`, `vcf.tar`, `viz.tar.gz` | per-cluster gzipped GFAs, bgzip-compressed VCFs (cached in `results/pangenome/release/vcf_bgzip/`) and PNGs, members named `SC_NNN.<ext>` |
@@ -64,7 +65,7 @@ exceeds that. `bgzip` is taken from PATH or from `$CONDA_BASE/envs/pggb/bin`.
 
 `zenodo_upload.py` sends `deposit/` to a Zenodo draft with a reserved DOI (legacy deposit API) and
 never publishes. The upload set is every `MANIFEST.tsv` file row (archive members excluded) plus
-`MANIFEST.tsv`: 22 files, each checked against its MANIFEST SHA-256 locally and against Zenodo's MD5
+`MANIFEST.tsv`: 23 files, each checked against its MANIFEST SHA-256 locally and against Zenodo's MD5
 after upload; reruns skip files already in the draft. Metadata come from `deposit_metadata.json`.
 The token is read from `~/.zenodo_token` (scope `deposit:write`, `chmod 600`) and never printed. The
 tool stops if the file is missing. `--sandbox` (token `~/.zenodo_sandbox_token`) is kept for
