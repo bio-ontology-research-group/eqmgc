@@ -36,8 +36,14 @@ def main():
             continue
         row = {"cluster": cluster, "match_type": ext[cluster][seeds[0]]["match_type"], "n_seeds": len(seeds),
                "n_reads_per_seed": ext[cluster][seeds[0]]["n_reads"]}
+        def metric(table, s, m):
+            r = table[cluster][s]
+            if m == "precision":   # correct over correct, wrong and ambiguous placements
+                d = int(r["correct"]) + int(r["wrong"]) + int(r["ambiguous"])
+                return int(r["correct"]) / d if d else 0.0
+            return float(r[m] or 0)
         for m in METRICS:
-            e = [float(ext[cluster][s][m] or 0) for s in seeds]; u = [float(sup[cluster][s][m] or 0) for s in seeds]
+            e = [metric(ext, s, m) for s in seeds]; u = [metric(sup, s, m) for s in seeds]
             gains = [100 * (b - a) for a, b in zip(e, u)]
             row[f"external_{m}"] = round(statistics.mean(e), 5); row[f"supplemented_{m}"] = round(statistics.mean(u), 5)
             row[f"gain_pp_{m}"] = round(statistics.mean(gains), 3)
@@ -66,7 +72,8 @@ def main():
                          f"{statistics.median(g):+.2f} [{min(g):+.2f}, {max(g):+.2f}] |")
         pooled = {}
         for arm in ("external", "supplemented"):
-            n = sum(r[f"{arm}_n_reads"] for r in sel); c = sum(r[f"{arm}_correct"] for r in sel); w_ = sum(r[f"{arm}_wrong"] for r in sel)
+            n = sum(r[f"{arm}_n_reads"] for r in sel); c = sum(r[f"{arm}_correct"] for r in sel)
+            w_ = sum(r[f"{arm}_wrong"] for r in sel) + sum(r[f"{arm}_ambiguous"] for r in sel)   # precision: ambiguous placements count as errors
             pooled[arm] = (c, w_, n)
         ce, we, ne = pooled["external"]; cs, ws, ns = pooled["supplemented"]
         lines += ["", f"Pooled: external {ce:,}/{ne:,} correct ({100 * ce / ne:.2f} %, precision {100 * ce / max(ce + we, 1):.2f} %); "

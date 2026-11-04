@@ -53,9 +53,9 @@ as a fraction of all simulated reads, pooled over read sets; paired gain is the 
 
 | stratum | clusters | external | external + RAK-PR | pooled gain | median paired gain [min, max] | precision ext / supp |
 |---|---|---|---|---|---|---|
-| species in GTDB | 36 | 89.24 % | 92.28 % | +3.05 pp | +2.22 [-1.16, +9.36] | 98.65 / 99.27 % |
-| species absent from GTDB | 13 | 44.62 % | 72.06 % | +27.44 pp | +25.08 [-0.70, +81.67] | 94.13 / 99.06 % |
-| all | 49 | 77.05 % | 86.76 % | +9.71 pp (+97,063 per million reads) | +2.60 | 97.91 / 99.22 % |
+| species in GTDB | 36 | 89.24 % | 92.28 % | +3.05 pp | +2.22 [-1.16, +9.36] | 97.90 / 97.15 % |
+| species absent from GTDB | 13 | 44.62 % | 72.06 % | +27.44 pp | +25.08 [-0.70, +81.67] | 92.92 / 98.02 % |
+| all | 49 | 77.05 % | 86.76 % | +9.71 pp (+97,063 per million reads) | +2.60 | 97.08 / 97.35 % |
 
 Verdicts pooled, external vs supplemented: wrong 1.65 % vs 0.68 %; ambiguous 0.67 % vs 1.69 %;
 unscorable 0.12 % vs 0.07 %; filter-failing 8.32 % vs 3.76 %; unmapped 12.19 % vs 7.05 %. Within the
@@ -64,7 +64,7 @@ no local member left and gain nothing. Eight clusters have a negative gain, all 
 -1.16, SC_082 -0.70, SC_166 -0.41, SC_059 -0.09, the rest within -0.01). Of the 12 clusters without local
 members, SC_005, SC_010 and SC_020 gain exactly 0, SC_082 -0.70, SC_104 +0.45,
 SC_105 +0.05 and the other six within ±0.01. SC_054 (hold-out at 94.75 % ANI to its representative, the most
-divergent of the 49): 88.9 % correct against GTDB, 95.3 % supplemented, precision 97.6 to 99.9 %, 4 % of
+divergent of the 49): 88.9 % correct against GTDB, 95.3 % supplemented, precision 96.9 to 95.7 %, 4 % of
 reads ambiguous in the supplemented arm. Per-cluster rows: `placement_gain_per_cluster.tsv`; full
 summary: `results/validation/reference_utility/summary.md`.
 

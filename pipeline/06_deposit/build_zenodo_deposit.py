@@ -1596,7 +1596,7 @@ records the invocation shared by every graph.
 |---|---|
 | `pangenome_graphs.tsv` | One row per graph: member count and representative; segments, links, paths, total sequence and longest segment; variant content (SNPs and short variants of the decomposed VCF, structural alleles of the bubble VCF, accessory fraction); and the mapping-uniqueness test (reads simulated from one non-representative member, mapped to the representative, to all members concatenated and to the graph) |
 | `graphs.tar` | `SC_NNN.gfa.gz`: final smoothed pangenome graph, gzipped GFA 1.0 |
-| `vcf.tar` | `SC_NNN.vcf.gz` (bubble-level VCF against the dRep representative) and `SC_NNN.decomposed.vcf.gz` (atomic-variant decomposition), bgzip-compressed |
+| `vcf.tar` | `SC_NNN.vcf.gz` (bubble-level VCF against the dRep representative) and `SC_NNN.decomposed.vcf.gz` (atomic-variant decomposition), bgzip-compressed. Bubble alleles longer than about 1 Mb mark regions the graph left unresolved between near-identical members or between circular contigs with different start positions; they are not single structural variants |
 | `viz.tar.gz` | `SC_NNN.draw.png`: linear layout image rendered by odgi |
 | `pggb_params.yml` | PGGB invocation and tool versions shared by all graphs; the per-cluster haplotype count and VCF reference path are the `n_members` and `representative` columns of `pangenome_graphs.tsv` |
 

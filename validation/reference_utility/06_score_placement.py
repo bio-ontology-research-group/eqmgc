@@ -24,7 +24,7 @@ Two projected loci on the same held-out contig overlapping by at least half a re
 projection that collapses into an insertion of the alignment (target span below half the query span)
 is no projection.
 Endpoints per read set and pooled, GTDB-matched and unmatched clusters separately: correct fraction of
-all simulated reads, correct base fraction, precision = correct / (correct + wrong).
+all simulated reads, correct base fraction, precision = correct / (correct + wrong + ambiguous).
 
 Usage:  python3 06_score_placement.py external|supplemented
 Reads:  $WORK_DIR/reference_utility_work/<arm>.bam, <arm>.projection.paf
@@ -215,7 +215,7 @@ def main():
                      "unscorable": c["unscorable"], "filter_failing": c["filter_failing"], "unmapped": c["unmapped"],
                      "correct_frac": round(c["correct"] / tot, 5),
                      "correct_base_frac": round(bases[readset][0] / bases[readset][1], 5),
-                     "precision": round(c["correct"] / (c["correct"] + c["wrong"]), 5) if c["correct"] + c["wrong"] else ""})
+                     "precision": round(c["correct"] / (c["correct"] + c["wrong"] + c["ambiguous"]), 5) if c["correct"] + c["wrong"] + c["ambiguous"] else ""})
     with open(OUT / f"{arm}.per_readset.tsv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n"); w.writeheader(); w.writerows(rows)
     print(f"{arm}: {len(rows)} read sets scored -> {OUT / f'{arm}.per_readset.tsv'}")

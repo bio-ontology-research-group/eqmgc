@@ -114,7 +114,7 @@ K = {(s, a): pooled(kh, KRAKEN_CLASSES, m & kh["diff_strain"], "arm", a)
 
 
 def prec(s, a):
-    return 100 * P[(s, a)]["correct"] / (P[(s, a)]["correct"] + P[(s, a)]["wrong"])
+    return 100 * P[(s, a)]["correct"] / (P[(s, a)]["correct"] + P[(s, a)]["wrong"] + P[(s, a)]["ambiguous"])
 
 
 # ============================================================================
@@ -159,8 +159,8 @@ for (s, a, cls), target in {
         ("all", "external", "ambiguous"): 0.67, ("all", "supplemented", "ambiguous"): 1.69,
         ("all", "external", "unmapped"): 12.19, ("all", "supplemented", "unmapped"): 7.05}.items():
     assert near(P[(s, a)][cls], target), f"placement {s} {a} {cls}: {P[(s, a)][cls]:.3f} %, text says {target} %"
-assert near(prec("all", "external"), 97.91) and near(prec("all", "supplemented"), 99.22), \
-    f"precision {prec('all', 'external'):.3f} / {prec('all', 'supplemented'):.3f}, text says 97.91 / 99.22"
+assert near(prec("all", "external"), 97.08) and near(prec("all", "supplemented"), 97.35), \
+    f"precision {prec('all', 'external'):.3f} / {prec('all', 'supplemented'):.3f}, text says 97.08 / 97.35"
 
 assert len(kh) == 294, f"expected 294 Kraken2 held-out rows (49 x 3 x 2), got {len(kh)}"
 assert (N_K_NAMED, N_K_ABSENT) == (24, 5), f"expected 24 named + 5 absent clusters among the 29, got {N_K_NAMED} + {N_K_ABSENT}"
