@@ -62,6 +62,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -81,6 +82,11 @@ LICENSE_SRC = Path(__file__).resolve().parent / "LICENSE_CC-BY-4.0.txt"
 
 PAPER_TITLE = ("Cultured bacterial genomes, pangenome graphs and a knowledge graph "
                "from the Rub' al-Khali")
+# DOI reserved for the Zenodo record (results/zenodo_state.zenodo.org.json); the
+# record version is read from deposit_metadata.json so the two cannot drift.
+RECORD_DOI = "10.5281/zenodo.23880198"
+RECORD_VERSION = json.loads(
+    (Path(__file__).resolve().parent / "deposit_metadata.json").read_text())["metadata"]["version"]
 
 # Expected sizes (sanity-check thresholds, not hard requirements)
 EXPECTED_GENOMES = 722
@@ -718,13 +724,17 @@ def stage_reference_manifest() -> int:
     rows = read_tsv(src)
     if len(rows) != EXPECTED_REFERENCE_GENOMES or len({r["accession"] for r in rows}) != len(rows):
         raise ValueError(f"{len(rows)} external reference genomes, expected {EXPECTED_REFERENCE_GENOMES} unique")
-    if list(rows[0].keys()) != REFERENCE_COLS:
-        raise ValueError(f"{src.name} columns {list(rows[0].keys())} != {REFERENCE_COLS}")
-    write_gzip(DEPOSIT_DIR / REFERENCE_MANIFEST, data)
+    if list(rows[0].keys()) != REFERENCE_SOURCE_COLS:
+        raise ValueError(f"{src.name} columns {list(rows[0].keys())} != {REFERENCE_SOURCE_COLS}")
+    # The GTDB lineage column stays out of the deposit (GTDB data are CC BY-SA); the
+    # accession identifies each genome in GTDB release 226.
+    lines = ["\t".join(REFERENCE_COLS)] + ["\t".join(r[c] for c in REFERENCE_COLS) for r in rows]
+    write_gzip(DEPOSIT_DIR / REFERENCE_MANIFEST, ("\n".join(lines) + "\n").encode())
     return len(rows)
 
 
-REFERENCE_COLS = ["accession", "gtdb_taxonomy", "source_file", "bytes", "md5"]
+REFERENCE_SOURCE_COLS = ["accession", "gtdb_taxonomy", "source_file", "bytes", "md5"]
+REFERENCE_COLS = ["accession", "source_file", "bytes", "md5"]
 
 
 LIBRARY_COLS = ["library_id", "ena_study", "ena_biosample", "ena_experiment", "ena_run", "n_runs",
@@ -1193,13 +1203,13 @@ DICTIONARY = [
     ("genomes_failed_qc.tsv", "failed_criteria", "string", "Catalogue thresholds the genome fails, semicolon-separated: checkm2_completeness<50, checkm2_contamination>10, busco_complete<50 (a genome failing any one is excluded)"),
     ("sites_environments.tsv", "sample_id", "string", "Environmental sample identifier <site>-<code>"),
     ("sites_environments.tsv", "site", "string", "Sampling site number (41, 54, 55, 56, 59, 60)"),
-    ("sites_environments.tsv", "material", "string", "Sampled material (soil, pond water, biofilm, algae, mud, composite)"),
+    ("sites_environments.tsv", "material", "string", "Sampled material: Sediment | Biofilm | Soil | Surface soil | Deep soil | Rhizosphere soil | Saline soil | Saline sediment | Pond water | Algae | Composite (water, mud, biofilm)"),
     ("sites_environments.tsv", "collection_date", "date", "Collection date (ISO 8601)"),
     ("sites_environments.tsv", "geo_loc_name", "string", "MIxS geographic location name"),
     ("sites_environments.tsv", "lat_lon", "string", "MIxS latitude and longitude, decimal degrees"),
     ("sites_environments.tsv", "env_broad_scale", "string", "MIxS broad-scale environmental context, ENVO term"),
     ("sites_environments.tsv", "env_local_scale", "string", "MIxS local environmental context, ENVO term"),
-    ("sites_environments.tsv", "env_medium", "string", "MIxS environmental medium, ENVO term (empty where not assigned)"),
+    ("sites_environments.tsv", "env_medium", "string", "MIxS environmental medium, ENVO term"),
     ("sites_environments.tsv", "ena_accession", "string", "ENA BioSample of the environmental sample (ERS)"),
     ("cultures.tsv", "sample_name", "string", "Culture alias (join key for genomes.tsv source_culture)"),
     ("cultures.tsv", "cultivation_track", "string", "pure-culture isolation | selective enrichment | thermophilic isolation"),
@@ -1207,7 +1217,7 @@ DICTIONARY = [
     ("cultures.tsv", "strain", "string", "Strain designation registered at ENA (empty where the sample was registered without one)"),
     ("cultures.tsv", "collection_date", "date", "Collection date of the source environmental sample (ISO 8601)"),
     ("cultures.tsv", "geo_loc_name", "string", "MIxS geographic location name of the source sample"),
-    ("cultures.tsv", "lat_lon", "string", "MIxS latitude and longitude of the source sample"),
+    ("cultures.tsv", "lat_lon", "string", "MIxS latitude and longitude of the source sample; trailing zeros can differ from sites_environments.tsv, so compare numerically"),
     ("cultures.tsv", "isolation_source", "string", "Free-text isolation source as registered at ENA"),
     ("cultures.tsv", "env_sample_name", "string", "Source environmental sample (join key into sites_environments.tsv sample_id)"),
     ("cultures.tsv", "enrichment_name", "string", "Enrichment culture identifier <site>-<code> (selective-enrichment rows only; empty otherwise)"),
@@ -1240,7 +1250,7 @@ DICTIONARY = [
     ("sequencing_runs.tsv", "library_source", "string", "ENA library source: GENOMIC for the two isolation tracks, METAGENOMIC for selective enrichments"),
     ("sequencing_runs.tsv", "basecall_model", "string", "ONT basecalling model, several separated by ';' where a run combines basecalls; N/A (HiFi) for PacBio runs"),
     ("sequencing_runs.tsv", "ena_assembly_accession", "string", "ENA accession of the primary assembly built from this run: GCA genome accession for a single-organism assembly, ERZ analysis accession for a metagenome assembly (the bins of an enrichment are in genomes.tsv); empty for MR59-59, whose assembly was not deposited"),
-    ("metagenome_libraries.tsv", "library_id", "string", "Soil metagenome library identifier (the sample column of the Kraken2 benchmark tables)"),
+    ("metagenome_libraries.tsv", "library_id", "string", "Soil metagenome library identifier (the sample column of the Kraken2 benchmark tables archived with the code)"),
     ("metagenome_libraries.tsv", "ena_study", "string", "ENA study of the reads (PRJEB125153)"),
     ("metagenome_libraries.tsv", "ena_biosample", "string", "ENA BioSample of the soil sample (ERS)"),
     ("metagenome_libraries.tsv", "ena_experiment", "string", "ENA experiment accession(s) (ERX); two values separated by ';' where a library was sequenced twice"),
@@ -1297,7 +1307,6 @@ DICTIONARY = [
     ("kraken2_new_taxa.tsv", "rank", "string", "species | genus"),
     ("kraken2_new_taxa.tsv", "name", "string", "Scientific name of the node (placeholder names built from the representative's genome_id)"),
     (REFERENCE_MANIFEST, "accession", "string", "GTDB release 226 bacterial representative genome (NCBI assembly accession)"),
-    (REFERENCE_MANIFEST, "gtdb_taxonomy", "string", "GTDB release 226 lineage (d__;p__;c__;o__;f__;g__;s__)"),
     (REFERENCE_MANIFEST, "source_file", "string", "Path of the genome FASTA within the GTDB-Tk release 226 data package (skani/ directory)"),
     (REFERENCE_MANIFEST, "bytes", "integer", "Size of that gzipped FASTA file (bytes)"),
     (REFERENCE_MANIFEST, "md5", "string", "MD5 of that gzipped FASTA file"),
@@ -1364,7 +1373,7 @@ def inventory_table(c: dict) -> str:
     rows = [
         ("README.md", "this description"),
         ("DATA_DICTIONARY.tsv", f"type and meaning of every column of every table ({c['n_dict']} rows)"),
-        ("MANIFEST.tsv", "size and SHA-256 of every file and of every archive member"),
+        ("MANIFEST.tsv", "size and SHA-256 of every other file and of every archive member"),
         ("LICENSE", "CC BY 4.0"),
         ("genomes.tsv", f"{c['genomes']} catalogue genomes: quality, taxonomy, species cluster, ENA accessions"),
         ("genomes_failed_qc.tsv", f"{c['failed_qc']} genomes that failed the catalogue thresholds: QC metrics and failed criteria"),
@@ -1401,6 +1410,7 @@ def build_readme(c: dict) -> None:
     md = f"""# Rub' al-Khali Pangenome Reference (RAK-PR) — data deposit
 
 This deposit accompanies the Scientific Data paper *{PAPER_TITLE}*.
+Version {RECORD_VERSION}, DOI [{RECORD_DOI}](https://doi.org/{RECORD_DOI}).
 
 {inventory_table(c)}
 
@@ -1410,7 +1420,9 @@ This deposit accompanies the Scientific Data paper *{PAPER_TITLE}*.
 `sequencing_runs.tsv` on `ena_run_accession`, `contig_topology.tsv` on
 `genome_id`). `genomes_failed_qc.tsv` lists the genomes left out of the
 catalogue and joins to `cultures.tsv` on `source_culture`.
-`DATA_DICTIONARY.tsv` defines every column. Then the
+`DATA_DICTIONARY.tsv` defines every column. Genome, culture and sample
+identifiers are laboratory aliases; site, material and cultivation track are
+given by the columns, not by the identifier. Then the
 phylogeny, the pangenome graphs (`pangenome_graphs.tsv` first), the Kraken2
 taxonomy extension, and the knowledge graph, which holds the same records as
 linked data.
@@ -1436,8 +1448,8 @@ until that deployment is announced, this deposit is the reference copy.
 per-cluster pangenome files as three archives by type (`graphs.tar`,
 `vcf.tar`, `viz.tar.gz`), and every other file is at the top level.
 
-**Integrity**: `MANIFEST.tsv` lists every file with its size in bytes and
-SHA-256 digest, then every member of the four archives with the archive it sits
+**Integrity**: `MANIFEST.tsv` (columns `path`, `archive`, `bytes`, `sha256`)
+lists every other file with its size in bytes and SHA-256 digest, then every member of the four archives with the archive it sits
 in and the size and digest of the member itself; for example,
 `tar -xzOf knowledge_graph.tar.gz knowledge_graph/rakpr_tbox.ttl | sha256sum`
 reproduces the digest of that member. **Columns**: `DATA_DICTIONARY.tsv` defines
@@ -1575,7 +1587,7 @@ without unpacking, e.g.
 | `knowledge_graph/rakpr_assemblies.ttl` | sequencing runs, assemblies and bins for the {c['genomes']} genomes with QC and GTDB-Tk annotations, and one organism individual per genome typed by its NCBI taxon | {fmt(kg['per_module']['rakpr_assemblies.ttl'])} |
 | `knowledge_graph/rakpr_drep_clusters.ttl` | {c['clusters']} species clusters with {c['genomes']} member links | {fmt(kg['per_module']['rakpr_drep_clusters.ttl'])} |
 | `knowledge_graph/shex/*.shex` | {kg['n_shex']} ShEx shape files: sites and environmental samples, cultures, DNA extraction, sequencing, assemblies, species clusters and the study individual | |
-| `knowledge_graph/validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and the six competency-query result tables (`01_*.tsv` to `06_*.tsv`, columns in `DATA_DICTIONARY.tsv`) | |
+| `knowledge_graph/validation/` | {kg['n_reports']} archived validation outputs: shape maps, ShEx conformance, ELK consistency, OWL profile reports, merge gate, competency-query logs and the six competency-query result tables (`01_*.tsv` to `06_*.tsv`, columns in `DATA_DICTIONARY.tsv`); paths under `kg/` inside the logs refer to the code repository | |
 | `knowledge_graph/IRI_REGISTRY.md` | Per-entity IRI allocation table | |
 | `knowledge_graph/RAKPR_KG_schema.pdf` | Schema reference: classes, properties, process chains, SPARQL examples | |
 
@@ -1602,6 +1614,10 @@ records the invocation shared by every graph.
 
 To extract one graph without unpacking the archive:
 `tar -xOf graphs.tar SC_011.gfa.gz | gunzip -c > SC_011.gfa`.
+
+Graph paths and VCF contig names follow the PanSN convention
+`<genome_id>#1#<contig>`, with `genome_id` as in `genomes.tsv` and `contig` as
+in `contig_topology.tsv`; VCF sample columns are `genome_id` values.
 
 ---
 
@@ -1648,21 +1664,21 @@ repository.
 
 The {fmt(c['reference_genomes'])} GTDB release 226 bacterial representative
 genomes that form the external reference in the paper's placement test, with
-their GTDB lineage, the path of each FASTA file within the GTDB-Tk release 226
-data package, and the file's size and MD5, so the reference can be rebuilt
-exactly from that package.
+the path of each FASTA file within the GTDB-Tk release 226 data package and the
+file's size and MD5, so the reference can be rebuilt exactly from that package.
 
 ---
 
 ## How to cite
 
-Cite the paper above and this Zenodo deposit (DOI on the record page). If you
+Cite the paper above and this Zenodo deposit
+(version {RECORD_VERSION}, https://doi.org/{RECORD_DOI}). If you
 re-use the analysis code, also cite the code repository's Zenodo DOI.
 
 ## Provenance
 
 Assembled by `pipeline/06_deposit/build_zenodo_deposit.py` in the code
-repository. The seven tabular records are joins over the metadata sheets, QC
+repository. The eight tabular records are joins over the metadata sheets, QC
 outputs, ENA submission manifests and dRep tables tracked there; every count in
 this README was computed from the files in this deposit at build time.
 """

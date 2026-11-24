@@ -1,4 +1,4 @@
 HermiT (OWL 2 DL) consistency check — ROBOT 1.9.10, robot reason --reasoner hermit
 Input: same merge as elk_consistency.log (RAK-PR TBox + ABox + companion TBox + SIO)
-Run: 2026-10-08 10:43, -Xmx48g
+Run: 2026-11-24 17:30, -Xmx48g
 RESULT: CONSISTENT (HermiT exit 0; no unsatisfiable classes)
