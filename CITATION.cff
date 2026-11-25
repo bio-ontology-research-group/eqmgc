@@ -14,11 +14,12 @@ keywords:
   - Rub' al-Khali
   - desert microbiome
 authors:
-  # author-controlled: replace with the final author list and ORCIDs before release
   - family-names: "Lopez-Velazquez"
     given-names: "Alejandra"
     affiliation: "King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia"
-  - name: "Bio-Ontology Research Group, KAUST"
+  - family-names: "Hoehndorf"
+    given-names: "Robert"
+    affiliation: "King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia"
 preferred-citation:
   type: article
   title: "Cultured bacterial genomes, pangenome graphs and a knowledge graph from the Rub' al-Khali"
