@@ -28,7 +28,7 @@ meta:
 # These are defined in rubalkhali.owl (companion TBox). RAK-PR generators
 # reference them directly by IRI — they are NOT redefined here.
 # All parent IDs verified against the live companion TBox (v3.0.1, merge_gate.sh 2026-10-06) and
-#   /ibex/scratch/projects/c2014/alelopezv/repos/empty-quarter-ecology-data/ontology/rubalkhali.owl
+#   ontology/rubalkhali.owl of the companion repository (empty-quarter-ecology-data)
 # ─────────────────────────────────────────────────────────────────────────────
 
 companion_reuse:

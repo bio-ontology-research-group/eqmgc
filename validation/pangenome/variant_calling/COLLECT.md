@@ -7,8 +7,8 @@ SC_054 is excluded — its main-test job 51385914 was still running.
 The scoring command (re-run after adding clusters; ~5 min, it re-reads every arm's VCF):
 
 ```bash
-cd /ibex/scratch/projects/c2014/alelopezv/eqmgc
-squeue -u velazqal -n sv_control                     # empty = finished
+cd "$BASE_DIR"                                       # repository root
+squeue -u "$USER" -n sv_control                     # empty = finished
 ls -d results/validation/pangenome/variant_calling/sv_control/SC_*/Dg.vcf.gz | wc -l   # expect 48
 python3 validation/pangenome/variant_calling/08_sv_control_score.py
 ```
@@ -19,7 +19,7 @@ summary lists any cluster with `eval.json` but no `sv_control` output, so a part
 visible rather than silently averaged away.
 
 Re-run a failed cluster (work dir is kept on failure at
-`/ibex/user/velazqal/sv_control_work/<CLUSTER>`):
+`$WORK_DIR/sv_control_work/<CLUSTER>`):
 
 ```bash
 ONLY="SC_XXX" FORCE=1 bash validation/pangenome/variant_calling/07_sbatch_sv_control.sh

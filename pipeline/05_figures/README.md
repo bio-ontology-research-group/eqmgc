@@ -1,6 +1,6 @@
 # Paper figures
 
-Draws the three paper figures from tracked tables only: the phylogeny of the representatives (Fig. 1)
+Draws the three paper figures from the tables listed under Inputs: the phylogeny of the representatives (Fig. 1)
 from the IQ-TREE tree and the four annotation tracks written by `pipeline/03_phylogeny/`; genome
 quality, consensus accuracy and topology (Fig. 2) from the deposit; the catalogue as a reference
 (Fig. 3) from the validation tables. The Fig. 2 and Fig. 3 scripts assert every number the paper
@@ -17,7 +17,7 @@ text width (160 mm). Run from the repo root in the `drep` env with `python3 -s`.
 
 ```bash
 python3 -s pipeline/05_figures/make_fig1_phylogeny_rings.py   # Fig. 1; Biopython; tree + the four iTOL tracks of pipeline/03_phylogeny/
-python3 -s pipeline/05_figures/make_fig1_phylogeny.py         # archive of the earlier tip-symbol design (results/figures/fig1_phylogeny_symbols.*)
+python3 -s pipeline/05_figures/make_fig1_phylogeny.py         # shared module imported by the rings script; run alone it draws the earlier tip-symbol design (results/figures/fig1_phylogeny_symbols.*)
 python3 -s pipeline/05_figures/make_fig2_quality.py           # Fig. 2; asserts the section 5.1 numbers; FIG2_PALETTE switches palettes for previews
 python3 -s pipeline/05_figures/make_fig3_utility.py           # Fig. 3; asserts the section 5.2 to 5.4 numbers; FIG3_PREVIEW writes a preview only
 ```

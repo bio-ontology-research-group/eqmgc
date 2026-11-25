@@ -25,7 +25,7 @@ number the text or caption states is asserted before plotting; the script stops 
 Reads   deposit/genomes.tsv (read depth = column mean_depth, the ENA manifest COVERAGE)
         validation/genome_quality/gtdb_controls_fulllength.tsv
 Writes  paper/figures/fig2_qc_quality.pdf (160 x 105 mm, final size)
-        /home/velazqal/.claude/jobs/4fe223ea/tmp/fig2_final.png (300 dpi preview)
+        results/figures/fig2_qc_quality.png (300 dpi preview)
 
 Run from the repo root, in the `drep` conda env:
   python3 -s pipeline/05_figures/make_fig2_quality.py
@@ -49,7 +49,7 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 GENOMES_TSV = "deposit/genomes.tsv"
 CONTROLS_TSV = "validation/genome_quality/gtdb_controls_fulllength.tsv"
 OUT_PDF = "paper/figures/fig2_qc_quality.pdf"
-OUT_PNG = "/home/velazqal/.claude/jobs/4fe223ea/tmp/fig2_final.png"
+OUT_PNG = "results/figures/fig2_qc_quality.png"
 
 MM = 1 / 25.4
 FIG_W_MM, FIG_H_MM = 160, 105   # the manuscript's \textwidth (A4, 2.5 cm margins)
@@ -186,7 +186,7 @@ DEFAULT_PALETTE = "npg_forest"
 PAL = PALETTES[PALETTE_NAME or DEFAULT_PALETTE]
 if PALETTE_NAME:
     OUT_PDF = None
-    OUT_PNG = f"/home/velazqal/.claude/jobs/4fe223ea/tmp/fig2_pal_{PALETTE_NAME}.png"
+    OUT_PNG = f"results/figures/fig2_pal_{PALETTE_NAME}.png"
 
 HQ_COL = PAL["hq"]     # HQ in every panel
 MQ_COL = PAL["mq"]     # MQ in every panel

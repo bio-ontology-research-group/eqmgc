@@ -25,7 +25,7 @@ Writes  paper/figures/fig3_reference_utility.pdf (160 x 65 mm, final size)
         results/figures/fig3_reference_utility.png (300 dpi preview)
 
 Run from the repo root, in the drep environment (-s skips the user site, whose dateutil breaks pandas):
-  /home/velazqal/miniconda3/envs/drep/bin/python3 -s pipeline/05_figures/make_fig3_utility.py
+  python3 -s pipeline/05_figures/make_fig3_utility.py
 """
 
 import os

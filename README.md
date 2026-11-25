@@ -28,7 +28,7 @@ Functional annotation (Bakta, eggNOG, DRAM) runs externally in a separate folder
 | Genome assemblies, reads, MAGs | ENA study [`PRJEB111735`](https://www.ebi.ac.uk/ena/browser/view/PRJEB111735) |
 | Curated data deposit (joined tables, representatives' phylogeny, knowledge graph, pangenome graphs, Kraken2 taxonomy extension, data dictionary, SHA-256 manifest) | Zenodo [10.5281/zenodo.23880198](https://doi.org/10.5281/zenodo.23880198) |
 | Knowledge graph | Turtle modules in the Zenodo deposit; loading into the rubalkhali.science SPARQL endpoint pending |
-| Code snapshot (this repository) | Zenodo DOI minted automatically on each GitHub release |
+| Code snapshot (this repository) | archived on Zenodo at release (DOI pending) |
 
 This repository contains the **analysis code**. End-user research data (joined per-genome table, knowledge-graph Turtle files, pangenome GFAs) live in the Zenodo data deposit. Raw sequencing data, primary assemblies, and metagenome-assembled bins are at ENA.
 
@@ -63,7 +63,7 @@ eqmgc/
 │   └── utils/                   ← taxonomy and metadata helpers (see README "Utilities")
 │
 ├── validation/                  ← one folder per test of the catalogue; outputs mirror it under results/validation/
-│   ├── kraken2/                 ← read-classification benchmark, scripts 01-11; heldout_accuracy/
+│   ├── kraken2/                 ← read-classification benchmark, scripts 01-12; heldout_accuracy/
 │   ├── pangenome/               ← graph correctness and reuse tests, one folder per test (variant_calling/ is exploratory)
 │   ├── reference_utility/       ← external-reference placement test (Technical Validation §5.3)
 │   └── genome_quality/          ← consensus-error check of the assemblies
