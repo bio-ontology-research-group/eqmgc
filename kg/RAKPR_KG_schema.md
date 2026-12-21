@@ -391,7 +391,7 @@ rak:RAK_6200001
     rak:RAK_2000204  rak:RAK_6500021 .            # hasCultureMedium → medium individual
 
 rak:RAK_6500021
-    rdf:type  obo:MICRO_0002437 ;                 # supplemented M9 medium
+    rdf:type  <http://purl.obolibrary.org/obo/MicrO.owl/MICRO_0002437> ;                 # supplemented M9 medium
     rdfs:label  "M9 minimal medium supplemented with 20 mM sucrose" .
 ```
 
