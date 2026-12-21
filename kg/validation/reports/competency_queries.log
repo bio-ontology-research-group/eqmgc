@@ -1,7 +1,12 @@
+Merging 6 modules into kg/output/rakpr_merged.ttl ...
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.github.benmanes.caffeine.base.UnsafeAccess (file:/data/empty-quarter-releases/rakpr-kgfix-20261221/kg/validation/robot.jar)
+WARNING: Please consider reporting this to the maintainers of class com.github.benmanes.caffeine.base.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 ════════════════════════════════════════════════════════════════════
 RAK-PR competency queries — ROBOT 1.9.10 / Jena ARQ
-Started: Mon Nov  2 11:47:39 AM +03 2026
-Merged graph: kg/output/rakpr_merged.ttl (5.5M)
+Started: Mon Dec 21 03:37:15 PM +03 2026
+Merged graph: kg/output/rakpr_merged.ttl (5.6M)
 ════════════════════════════════════════════════════════════════════
 Query                                    Rows Expected Sum check              Result
 ─────                      ──── ──────── ───────── ──────
@@ -13,4 +18,4 @@ Query                                    Rows Expected Sum check              Re
 06_genome_taxonomy_by_phylum                6        6 nGenomes=722/722       OK
 
 Results in kg/validation/cq_results/
-Finished: Mon Nov  2 11:52:33 AM +03 2026
+Finished: Mon Dec 21 03:37:42 PM +03 2026

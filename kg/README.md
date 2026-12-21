@@ -105,7 +105,7 @@ bash   kg/validation/run_elk.sh            # 2. ELK logical consistency (ROBOT 1
 bash   kg/validation/run_competency.sh     # 3. SPARQL competency questions
 ```
 
-Expected: 85,272 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
+Expected: 85,210 triples, 12,622 individuals, 12,575 shape-mapped and conformant, ELK consistent
 (details in `kg/validation/README.md`).
 
 ### Merge for Zenodo deposit
@@ -128,7 +128,7 @@ cat kg/output/rakpr_tbox.ttl \
 
 | Item | Value |
 |---|---|
-| Files | the six modules of § Output Files (not `rakpr_merged.ttl` / `rakpr_inferred.ttl`): 85,272 triples, 12,622 named individuals |
+| Files | the six modules of § Output Files (not `rakpr_merged.ttl` / `rakpr_inferred.ttl`): 85,210 triples, 12,622 named individuals |
 | Endpoint | `https://rubalkhali.science/sparql` (Virtuoso) |
 | Named graph | `https://rubalkhali.science/graph/rakpr/1.0.0` — separate from the companion graph `…/graph/asserted/3.0.1` |
 | Ontology | `rak:rakpr`, versionInfo `1.0.0`, versionIRI `https://rubalkhali.science/kb/rakpr/v1.0.0/` (companion pattern `kb/v3.0.1/`), `owl:imports rak:` |
@@ -153,9 +153,9 @@ Post-load checks (prefixes as in the paper's prefix table):
 
 | Query | Expected |
 |---|---|
-| `SELECT (COUNT(*) AS ?n) WHERE { GRAPH <https://rubalkhali.science/graph/rakpr/1.0.0> { ?s ?p ?o } }` | 85,272 |
+| `SELECT (COUNT(*) AS ?n) FROM <https://rubalkhali.science/graph/rakpr/1.0.0> WHERE { ?s ?p ?o }` | 85,210 |
 | `SELECT (COUNT(DISTINCT ?g) AS ?n) WHERE { VALUES ?c { rak:RAK_0001003 rak:RAK_0001004 } ?g a ?c }` | 722 (179 assemblies + 543 MAGs) |
-| `ASK { rak:RAK_E000012 a sio:SIO_001080 }` | true |
+| `ASK { rak:RAK_E000012 a sio:SIO_001066 }` | true |
 | Usage Notes Listing 1 (MR59-38 provenance) | 1 row: `RAK_1000059`, 59-MR-MD2, TSB, Nanobind HT CBB, MR59-38_ont, 100.0 / 92.4 / 2.19, HQ |
 | Usage Notes Listing 2 (cross-graph calcium) | 6 rows; Site 60: 487 genomes, 12 soil samples, mean Ca 1.97 |
 

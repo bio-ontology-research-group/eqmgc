@@ -215,7 +215,7 @@ to keep individuals aligned with the companion KG vocabulary.
 
 | SIO ID | Label | Used for |
 |--------|-------|---------|
-| `SIO_001080` | study | `RAK_E000012` (RAK-PR BioProject PRJEB111735). The companion KG owns the sibling study individuals `RAK_E000010` (Rub' al-Khali umbrella, PRJEB104209) and `RAK_E000011` (amplicon study). |
+| `SIO_001066` | study | `RAK_E000012` (RAK-PR BioProject PRJEB111735). The companion KG owns the sibling study individuals `RAK_E000010` (Rub' al-Khali umbrella, PRJEB104209) and `RAK_E000011` (amplicon study). |
 
 ## Software specification individuals
 

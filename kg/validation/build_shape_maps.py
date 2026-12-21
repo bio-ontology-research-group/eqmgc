@@ -74,7 +74,7 @@ PLAN = [
         ("ReadsDatasetShape",  [RAK + "RAK_0000063"]),
     ]),
     ("rakpr_assemblies.ttl", "study.shex", [
-        ("StudyShape", [SIO + "SIO_001080"]),
+        ("StudyShape", [SIO + "SIO_001066"]),
     ]),
     ("rakpr_drep_clusters.ttl", "drep_clusters.shex", [
         ("dRepClusterShape",    [RAK + "RAK_0001010"]),

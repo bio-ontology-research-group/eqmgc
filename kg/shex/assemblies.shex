@@ -39,7 +39,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rdf:type [rak:RAK_0001005] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    sio:SIO_000230 IRI + ;                           # hasInput → reads dataset(s)
+    sio:SIO_000230 IRI ;                             # hasInput → exactly one reads dataset
     (   sio:SIO_000229 @<#GenomeAssemblyShape>        # hasOutput → isolate assembly
       | sio:SIO_000229 @<#MetagenomeAssemblyShape>    # hasOutput → metagenome draft
     ) ;

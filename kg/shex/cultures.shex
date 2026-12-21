@@ -44,7 +44,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
 
 # 3. Culture medium: one individual per distinct medium, typed by its MicrO class
 <#CultureMediumShape> IRI EXTRA rdf:type {
-    rdf:type [micro:~] ;                   # obo:MICRO_* class
+    rdf:type [micro:~ <http://purl.obolibrary.org/obo/MicrO.owl/MICRO_>~] ;   # MicrO class (obo/MICRO_* or obo/MicrO.owl/MICRO_*)
     rdf:type IRI * ;
     rdfs:label LITERAL ;                   # medium name as recorded in the metadata
 }

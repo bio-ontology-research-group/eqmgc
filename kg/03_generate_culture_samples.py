@@ -62,9 +62,16 @@ MEDIUM_NOTES = {
 }
 
 
+# MicrO mints its DSMZ-medium classes under obo/MicrO.owl/ and its other classes under obo/.
+# Checked against OLS4 on 2026-12-21 for every MicrO term of the culture tables.
+MICRO_OWL_PATH_IDS = {"0002437"}          # DSMZ Medium 450 (supplemented M9 medium)
+
+
 def micro_uri(term_str):
     m = re.search(r"MICRO:(\d+)", term_str)
     if m:
+        if m.group(1) in MICRO_OWL_PATH_IDS:
+            return URIRef(f"http://purl.obolibrary.org/obo/MicrO.owl/MICRO_{m.group(1)}"), m.group(1)
         return OBO[f"MICRO_{m.group(1)}"], m.group(1)
     return None, None
 

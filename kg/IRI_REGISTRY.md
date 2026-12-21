@@ -87,9 +87,9 @@ share the same `rak:` namespace.
 
 | IRI         | Class       | Label                                     | ENA accession   |
 |-------------|-------------|-------------------------------------------|-----------------|
-| RAK_E000010 | sio:SIO_001080 | Rub' al-Khali umbrella project         | PRJEB104209 (companion-asserted) |
-| RAK_E000011 | sio:SIO_001080 | Rub' al-Khali 16S amplicon study       | PRJEB106069 (companion-asserted) |
-| RAK_E000012 | sio:SIO_001080 | RAK-PR whole-genome sequencing study    | PRJEB111735     |
+| RAK_E000010 | sio:SIO_001066 | Rub' al-Khali umbrella project         | PRJEB104209 (companion-asserted) |
+| RAK_E000011 | sio:SIO_001066 | Rub' al-Khali 16S amplicon study       | PRJEB106069 (companion-asserted) |
+| RAK_E000012 | sio:SIO_001066 | RAK-PR whole-genome sequencing study    | PRJEB111735     |
 
 `RAK_E000012` is emitted by gen 04 and linked via `sio:SIO_000068` (isPartOf) to
 `RAK_E000010`. The umbrella individual is referenced by IRI only — its type/label is

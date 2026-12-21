@@ -7,13 +7,13 @@ PREFIX sio:  <http://semanticscience.org/resource/>
 PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 
 # RAK-PR study individual (RAK_E000012, PRJEB111735), part of the Rub' al-Khali
-# umbrella study (RAK_E000010, PRJEB104209). The class sio:SIO_001080 is used
+# umbrella study (RAK_E000010, PRJEB104209). The class sio:SIO_001066 is used
 # directly (companion-reused; see schema.yml companion_reuse.sio_direct).
 #
 # Jena ShEx 4.10 bug: `IRI ?` raises spurious "Cardinality violation min=1: 0"
 # when the data has 0 occurrences. Workaround: use `*`. See assemblies.shex header.
 <#StudyShape> IRI EXTRA rdf:type {
-    rdf:type [sio:SIO_001080] ;           # study
+    rdf:type [sio:SIO_001066] ;           # study
     rdf:type IRI * ;
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;            # ENA BioProject accession (PRJEB…)

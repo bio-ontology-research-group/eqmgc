@@ -64,8 +64,8 @@ companion_reuse:
   # SIO classes used directly on RAK-PR ABox individuals (no RAK-PR subclass).
   # These are not redefined in the RAK-PR TBox; gen 01 does NOT emit class axioms for them.
   sio_direct:
-    - { id: "sio:SIO_001080", label: "study",
-        use: "Class of the RAK-PR study individual RAK_E000012 (PRJEB111735). Companion uses same class for RAK_E000010 umbrella and RAK_E000011 amplicon study." }
+    - { id: "sio:SIO_001066", label: "study",
+        use: "Class of the RAK-PR study individual RAK_E000012 (PRJEB111735). The companion graph types RAK_E000010 (umbrella) and RAK_E000011 (amplicon study) with the same class from release 3.2.0 on." }
 
   # OBO classes used directly on RAK-PR ABox individuals (not declared in the RAK-PR TBox; gen 01 emits nothing).
   obo_direct:
@@ -463,13 +463,13 @@ process_chains:
   study_membership:
     description: >
       RAK-PR study individual (RAK_E000012, PRJEB111735) declared once at the top of gen 04 main().
-      Class sio:SIO_001080 (study; companion-reused via companion_reuse.sio_direct).
+      Class sio:SIO_001066 (study).
       Linked to the Rub' al-Khali umbrella study (RAK_E000010, PRJEB104209) via sio:SIO_000068 (isPartOf).
       The umbrella individual is referenced by IRI only — its type/label is asserted by the companion KG,
       not re-asserted in the RAK-PR graph. Reads datasets, assemblies, and MAGs do not currently link to
       RAK_E000012 explicitly — membership is recoverable via shared `rak:` namespace and the umbrella graph.
     individual: RAK_E000012
-    class: "sio:SIO_001080"          # study
+    class: "sio:SIO_001066"          # study
     isPartOf: RAK_E000010             # companion umbrella (PRJEB104209)
     dc_identifier: "PRJEB111735"
     rdfs_seeAlso: "https://identifiers.org/bioproject/PRJEB111735"

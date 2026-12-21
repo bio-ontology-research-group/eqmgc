@@ -480,7 +480,7 @@ def add_ncbi_taxon(g, genome, organism, culture, genome_id, entry):
     return 1
 
 
-def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
+def add_isolate_assembly(g, row, run_of_accession, qc_index, maps, culture_map,
                          iso_tax, tax_counter):
     sample_alias = row["sample_alias"].strip()
     assemblyname = row["ASSEMBLYNAME"].strip()
@@ -502,7 +502,7 @@ def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
                                      sample_alias, iso_tax.get(sample_alias))
 
     add_assembly_process(g, assemblyname, program,
-                         sample_to_runs.get(sample_alias, []), gn, maps)
+                         [run_of_accession[row["RUN_REF"].strip()]], gn, maps)
 
     if sample_alias in qc_index:
         add_qc(g, sample_alias, qc_index[sample_alias], gn, maps)
@@ -512,7 +512,7 @@ def add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
             add_taxonomy(g, sample_alias, gtdb, gn, maps)
 
 
-def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
+def add_metagenome_assembly(g, row, run_of_accession, parent_to_mags, mag_index,
                              qc_index, maps, culture_map, mag_tax, tax_counter):
     sample_alias = row["sample_alias"].strip()
     assemblyname = row["ASSEMBLYNAME"].strip()
@@ -531,7 +531,7 @@ def add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags, mag_index,
         g.add((ma, SIO["SIO_000244"], cs))       # isDerivedFrom
 
     add_assembly_process(g, assemblyname, program,
-                         sample_to_runs.get(sample_alias, []), ma, maps)
+                         [run_of_accession[row["RUN_REF"].strip()]], ma, maps)
 
     mags_for_asm = parent_to_mags.get(assemblyname, [])
     if not mags_for_asm:
@@ -583,7 +583,7 @@ def main():
     rakpr_study = RAK["RAK_E000012"]
     umbrella    = RAK["RAK_E000010"]
     g.add((rakpr_study, RDF.type, OWL.NamedIndividual))
-    g.add((rakpr_study, RDF.type, SIO["SIO_001080"]))   # study
+    g.add((rakpr_study, RDF.type, SIO["SIO_001066"]))   # study
     g.add((rakpr_study, RDFS.label, Literal("RAK-PR whole-genome sequencing study")))
     g.add((rakpr_study, DC["identifier"], Literal("PRJEB111735")))
     g.add((rakpr_study, RDFS.seeAlso, URIRef("https://identifiers.org/bioproject/PRJEB111735")))
@@ -609,9 +609,12 @@ def main():
             mag_index[gid] = row
             parent_to_mags[parent].append(gid)
 
-    sample_to_runs = defaultdict(list)
+    # Each assembly was built from exactly one run, named by its RUN_REF (ENA run accession).
+    # A culture can have several runs (ONT and PacBio, or repeated ONT), so the link goes
+    # through the run accession and never through the culture.
+    run_of_accession = {}
     for row in runs:
-        sample_to_runs[row["sample_alias"].strip()].append(row["run_alias"].strip())
+        run_of_accession[row["ena_run_accession"].strip()] = row["run_alias"].strip()
         add_sequencing_run(g, row, maps, dna_extract_map)
 
     isolate_count = metagenome_count = 0
@@ -625,11 +628,11 @@ def main():
                 undeposited.append(row["ASSEMBLYNAME"].strip())
                 continue
             if row["ASSEMBLY_TYPE"].strip() == "clone or isolate":
-                add_isolate_assembly(g, row, sample_to_runs, qc_index, maps, culture_map,
+                add_isolate_assembly(g, row, run_of_accession, qc_index, maps, culture_map,
                                      iso_tax, tax_counter)
                 isolate_count += 1
             else:
-                add_metagenome_assembly(g, row, sample_to_runs, parent_to_mags,
+                add_metagenome_assembly(g, row, run_of_accession, parent_to_mags,
                                         mag_index, qc_index, maps, culture_map,
                                         mag_tax, tax_counter)
                 metagenome_count += 1
