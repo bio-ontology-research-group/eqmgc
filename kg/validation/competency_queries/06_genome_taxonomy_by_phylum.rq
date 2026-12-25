@@ -15,7 +15,7 @@ PREFIX dc:   <http://purl.org/dc/elements/1.1/>
 SELECT ?phylum (COUNT(?genome) AS ?nGenomes)
 WHERE {
     ?taxProc a rak:RAK_0001021 ;             # taxonomy assignment process
-             sio:SIO_000291 ?genome ;        # hasTarget → genome
+             sio:SIO_000230 ?genome ;        # hasInput → genome
              sio:SIO_000229 ?annotation .    # hasOutput → annotation
     ?annotation a rak:RAK_0001022 ;
                 rak:RAK_2000210 ?gtdbString . # hasGTDBClassification (full string)

@@ -1,6 +1,6 @@
 ════════════════════════════════════════════════════════════════════
 RAK-PR ShEx validation — Apache Jena 4.10
-Started: Mon Dec 21 03:36:44 PM +03 2026
+Started: Fri Dec 25 07:19:07 PM +03 2026
 ════════════════════════════════════════════════════════════════════
 Module                 Result          Passed       Failed
 ──────     ────── ────── ──────
@@ -14,4 +14,4 @@ assemblies             CONFORM           9337            0
 ──────     ────── ────── ──────
 TOTAL                                   12575            0
 
-Finished: Mon Dec 21 03:37:03 PM +03 2026
+Finished: Fri Dec 25 07:19:26 PM +03 2026

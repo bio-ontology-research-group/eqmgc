@@ -300,7 +300,7 @@ def add_qc(g, genome_id, qc_row, genome_iri, maps):
     g.add((qp, RDF.type, OWL.NamedIndividual))
     g.add((qp, RDF.type, RAK["RAK_0001006"]))
     g.add((qp, RDFS.label, Literal(f"Quality assessment of {genome_id}")))
-    g.add((qp, SIO["SIO_000291"], genome_iri))     # hasTarget → bearer (genome / MAG)
+    g.add((qp, SIO["SIO_000230"], genome_iri))     # hasInput → bearer (genome / MAG)
     g.add((qp, SIO["SIO_000339"], SW_CHECKM2))     # isSpecifiedBy → CheckM2
     g.add((qp, SIO["SIO_000339"], SW_BUSCO))       # isSpecifiedBy → BUSCO
 
@@ -406,7 +406,7 @@ def add_taxonomy(g, genome_id, gtdb_taxonomy, genome_iri, maps):
     g.add((tp, RDF.type, OWL.NamedIndividual))
     g.add((tp, RDF.type, RAK["RAK_0001021"]))
     g.add((tp, RDFS.label, Literal(f"Taxonomy assignment for {genome_id}")))
-    g.add((tp, SIO["SIO_000291"], genome_iri))   # hasTarget → genome
+    g.add((tp, SIO["SIO_000230"], genome_iri))   # hasInput → genome
     g.add((tp, SIO["SIO_000339"], SW_GTDBTK))    # isSpecifiedBy → GTDB-Tk
     g.add((tp, SIO["SIO_000229"], ta))           # hasOutput → taxonomy annotation
     g.add((ta, SIO["SIO_000232"], tp))           # isOutputOf → taxonomy process

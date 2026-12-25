@@ -27,7 +27,7 @@ Functional annotation (Bakta, eggNOG, DRAM) runs externally in a separate folder
 | Paper | Scientific Data (DOI pending) |
 | Genome assemblies, reads, MAGs | ENA study [`PRJEB111735`](https://www.ebi.ac.uk/ena/browser/view/PRJEB111735) |
 | Curated data deposit (joined tables, representatives' phylogeny, knowledge graph, pangenome graphs, Kraken2 taxonomy extension, data dictionary, SHA-256 manifest) | Zenodo [10.5281/zenodo.23880198](https://doi.org/10.5281/zenodo.23880198) |
-| Knowledge graph | Turtle modules in the Zenodo deposit; loading into the rubalkhali.science SPARQL endpoint pending |
+| Knowledge graph | version 1.0.1, served at <https://rubalkhali.science/sparql> in the named graph `https://rubalkhali.science/graph/rakpr/1.0.1`; Turtle modules in the Zenodo deposit |
 | Code snapshot (this repository) | archived on Zenodo at release (DOI pending) |
 
 This repository contains the **analysis code**. End-user research data (joined per-genome table, knowledge-graph Turtle files, pangenome GFAs) live in the Zenodo data deposit. Raw sequencing data, primary assemblies, and metagenome-assembled bins are at ENA.

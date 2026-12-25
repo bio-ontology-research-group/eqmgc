@@ -40,7 +40,7 @@ header-includes:
 # Project Overview
 
 The **Rub' al-Khali Pangenome Reference (RAK-PR)** is a curated collection of
-high-quality bacterial and archaeal genomes assembled from environmental metagenomes
+high- and medium-quality bacterial genomes assembled from environmental metagenomes
 and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 
 | Dataset | Count |
@@ -56,9 +56,9 @@ and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 | dRep species clusters (95% ANI) | 171 |
 
 The KG is generated with Python + rdflib, uses the `rak:` namespace shared with the
-companion RAK data paper, and is built to load into the companion graph; it is not yet loaded on the
-public endpoint, and `kg/validation/merge_gate.sh` and `run_elk.sh` check the merge against the live
-companion TBox (v3.0.1).
+companion RAK data paper, and is served at `https://rubalkhali.science/sparql` in the named graph
+`https://rubalkhali.science/graph/rakpr/1.0.1`; `kg/validation/merge_gate.sh` and `run_elk.sh` check the merge against the live
+companion TBox (v3.3.0).
 All 6 sites are modeled in both KGs; the shared namespace means companion site IRIs
 are reused directly — no `owl:sameAs` needed (see Module 1).
 
@@ -141,7 +141,7 @@ Only `RAK_0001003` direct instances and `RAK_0001004` MAGs are QC targets; metag
 | `RAK_0001013` | PacBio sequencing run | `RAK_0000066` |  |
 | `RAK_0001014` | cultivation process | `sio:SIO_000006` |  |
 | `RAK_0001018` | binning process | `sio:SIO_000667` | Takes metagenome assembly as input; outputs one or more MAGs; isSpecifiedBy MetaBat2 |
-| `RAK_0001021` | taxonomy assignment process | `sio:SIO_000667` | Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasTarget genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0001022) |
+| `RAK_0001021` | taxonomy assignment process | `sio:SIO_000667` | Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasInput genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0001022) |
 | `RAK_0001022` | taxonomy annotation | `sio:SIO_001183` | Output of RAK_0001021. A statement about the genome's GTDB classification (NOT a quality of the genome). The full GTDB string is carried on rak:RAK_2000210 (hasGTDBClassification, xsd:string); rdfs:label is a human-readable name. Re-parented from sio:SIO_000475 (biological quality) on 2026-05-10 — annotation is fundamentally an informational entity, not a property of the organism. |
 | `RAK_0001025` | genome completeness measurement value | `sio:SIO_000070` |  |
 | `RAK_0001007` | CheckM2 completeness measurement value | `RAK_0001025` |  |
@@ -196,7 +196,7 @@ the class of the referenced site individuals) are defined in the companion TBox 
 | `SIO_000230` | hasInput | Process → input material |
 | `SIO_000229` | hasOutput | Process → output material or value |
 | `SIO_000232` | isOutputOf | Material/value → process |
-| `SIO_000291` | hasTarget | Sampling process → site; QC, taxonomy and concentration processes → genome or DNA extract |
+| `SIO_000061` | isLocatedIn | Sampling process → site |
 | `SIO_000339` | isSpecifiedBy | Process → software specification |
 | `SIO_000244` | isDerivedFrom | Provenance shortcut |
 | `SIO_000132` | hasParticipant | Concentration measurement process → Qubit device |
@@ -288,10 +288,9 @@ the companion KG and are not repeated in RAK-PR modules.
 
 ```turtle
 rak:RAK_P509001  rdf:type  owl:NamedIndividual , rak:RAK_0000024 ;   # sampling process
-                 sio:SIO_000291  rak:RAK_1000041 ;                   # hasTarget -> companion site
+                 sio:SIO_000061  rak:RAK_1000041 ;                   # isLocatedIn -> companion site
                  sio:SIO_000229  rak:RAK_6100001 .                   # hasOutput -> env sample
 
-rak:RAK_6100001  sio:SIO_000244  rak:RAK_1000041 .                   # isDerivedFrom -> companion site
 ```
 
 ## Sampling processes
@@ -302,10 +301,9 @@ One sampling process individual per environmental sample, linking the companion 
 
 | Property | Value |
 |----------|-------|
-| `sio:SIO_000291` | hasTarget → companion site individual (companion pattern) |
+| `sio:SIO_000061` | isLocatedIn → companion site individual (companion pattern) |
 | `sio:SIO_000229` | hasOutput → env sample |
 | `sio:SIO_000232` | (on env sample) isOutputOf → sampling process |
-| `sio:SIO_000244` | (on env sample) isDerivedFrom → site (shortcut) |
 
 ## Environmental Samples
 
@@ -330,7 +328,6 @@ ENVO annotations from the TSV (columns `env_broad_scale`, `env_local_scale`, `en
 | `rak:RAK_2000209` | `envo:XXXXXXX` — hasEnvMedium (skipped if blank) |
 | `dc:identifier` | sample_id |
 | `rdfs:seeAlso` | `https://identifiers.org/biosample/{ERS}` |
-| `sio:SIO_000244` | `rak:RAK_1000{site}` — isDerivedFrom companion site |
 | `dc:date` | collection_date |
 
 \newpage
@@ -421,7 +418,7 @@ DNAExtract ─hasAttribute→ ConcentrationQuality (RAK_0000043) ─hasMeasureme
 | `rak:RAK_2000014` | ExtractionProcess | usesDNAExtractionKit → kit individual |
 | `sio:SIO_000232` | DNAExtract | isOutputOf → extraction process |
 | `sio:SIO_000244` | DNAExtract | isDerivedFrom → culture sample (shortcut) |
-| `sio:SIO_000291` | ConcentrationMeasProcess | hasTarget → DNA extract |
+| `sio:SIO_000230` | ConcentrationMeasProcess | hasInput → DNA extract |
 | `sio:SIO_000132` | ConcentrationMeasProcess | hasParticipant → Qubit (`RAK_0001023`) |
 | `sio:SIO_000229` | ConcentrationMeasProcess | hasOutput → concentration value (`RAK_0000044`, `RAK_4105001+`) |
 | `rak:RAK_2000015` | ConcentrationValue | hasDNAConcentration `xsd:double`; `sio:SIO_000221` → `obo:UO_0010050` (ng/µL) |
@@ -506,7 +503,7 @@ Metagenome assemblies (`RAK_0001017`) are not QC targets.
 
 | Property | Value |
 |----------|-------|
-| `sio:SIO_000291` | hasTarget → genome (`RAK_0001003`) or MAG (`RAK_0001004`) |
+| `sio:SIO_000230` | hasInput → genome (`RAK_0001003`) or MAG (`RAK_0001004`) |
 | `sio:SIO_000229` | hasOutput → QC value nodes (`RAK_4100001+`, `RAK_4101001+`, `RAK_4102001+`) |
 | `sio:SIO_000339` | isSpecifiedBy → `RAK_S000004` (CheckM2), `RAK_S000005` (BUSCO) |
 
@@ -524,7 +521,7 @@ Only created when `gtdb_taxonomy` column in `catalogue.tsv` is non-empty.
 
 | Property | On | Value |
 |----------|----|-------|
-| `sio:SIO_000291` | TaxonomyProcess | hasTarget → genome (`RAK_0001003`) or MAG (`RAK_0001004`) |
+| `sio:SIO_000230` | TaxonomyProcess | hasInput → genome (`RAK_0001003`) or MAG (`RAK_0001004`) |
 | `sio:SIO_000339` | TaxonomyProcess | isSpecifiedBy → `RAK_S000006` (GTDB-Tk 2.6.1) |
 | `sio:SIO_000229` | TaxonomyProcess | hasOutput → taxonomy annotation (`RAK_0001022`) |
 | `rdfs:label` | TaxAnnotation (`RAK_0001022`) | human-readable name, e.g. "GTDB classification of C-1.1" |
@@ -570,7 +567,7 @@ rak:RAK_7200042  rdf:type rak:RAK_0001003 ;
     sio:SIO_000008 rak:RAK_4103511 , rak:RAK_5100511 , rak:RAK_5101511 , rak:RAK_5102511 .
 
 rak:RAK_P505511  rdf:type rak:RAK_0001006 ;
-    sio:SIO_000291 rak:RAK_7200042 ;
+    sio:SIO_000230 rak:RAK_7200042 ;
     sio:SIO_000339 rak:RAK_S000004 , rak:RAK_S000005 ;
     sio:SIO_000229 rak:RAK_4100511 , rak:RAK_4101511 , rak:RAK_4102511 .
 
@@ -671,7 +668,7 @@ rak:RAK_P505001  sio:SIO_000229  rak:RAK_4100001 .        # process hasOutput va
 rak:RAK_4100001  sio:SIO_000232  rak:RAK_P505001 .        # value isOutputOf process
 
 # Process → Target (1)
-rak:RAK_P505001  sio:SIO_000291  rak:RAK_7400001 .        # process hasTarget target
+rak:RAK_P505001  sio:SIO_000230  rak:RAK_7400001 .        # process hasInput target
 
 # Numeric payload + unit on the VALUE only (2)
 rak:RAK_4100001  rak:RAK_2000200  "100.0"^^xsd:double .   # hasCompleteness
@@ -709,7 +706,7 @@ The KG passes five checks, run in order by `kg/validation/run_all.sh` (bash or s
 
 ## Merge gate
 
-`merge_gate.sh` fetches the live companion TBox (v3.0.1) and SIO 1.61, checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
+`merge_gate.sh` fetches the companion TBox (v3.3.0), including the axioms it places on SIO properties, and SIO 1.64 (pinned by commit), checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
 
 ## Structural conformance (ShEx)
 
@@ -754,7 +751,7 @@ ShEx catches *structural* regressions (missing predicates, cardinality violation
 
 # SPARQL Examples
 
-## HQ genomes with taxonomy and source site (isDerivedFrom shortcut)
+## HQ genomes with taxonomy and source site (through the sampling process)
 
 ```sparql
 PREFIX rak: <https://rubalkhali.science/kb/>
@@ -767,11 +764,11 @@ WHERE {
           sio:SIO_000244 ?culture .
   ?culture a ?ct .
   ?taxproc a rak:RAK_0001021 ;
-           sio:SIO_000291 ?genome ;
+           sio:SIO_000230 ?genome ;
            sio:SIO_000229 ?annotation .
   ?annotation rak:RAK_2000210 ?taxonomy .
   ?culture sio:SIO_000244 ?envSample .
-  ?envSample sio:SIO_000244 ?site .
+  ?sampling sio:SIO_000229 ?envSample ; sio:SIO_000061 ?site .
 }
 ORDER BY ?taxonomy
 ```
@@ -807,7 +804,7 @@ PREFIX sio: <http://semanticscience.org/resource/>
 SELECT ?cluster ?rep ?completeness ?coverage
 WHERE {
   ?rep rak:RAK_2000205 ?cluster .
-  ?qp  sio:SIO_000291 ?rep .
+  ?qp  sio:SIO_000230 ?rep .
   ?cv  a rak:RAK_0001007 ; rak:RAK_2000200 ?completeness ; sio:SIO_000232 ?qp .
   ?rep sio:SIO_000008 ?cov .
   ?cov a rak:RAK_0001016 ; rak:RAK_2000206 ?coverage .

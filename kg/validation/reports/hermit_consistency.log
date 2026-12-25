@@ -1,4 +1,8 @@
 HermiT (OWL 2 DL) consistency check — ROBOT 1.9.10, robot reason --reasoner hermit
 Input: same merge as elk_consistency.log (RAK-PR TBox + ABox + companion TBox + SIO)
-Run: 2026-12-21 15:37, -Xmx48g
+Run: 2026-12-25 19:20, -Xmx300g
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.github.benmanes.caffeine.base.UnsafeAccess (file:/data/empty-quarter-releases/rakpr-1.0.1-20261225/kg/validation/robot.jar)
+WARNING: Please consider reporting this to the maintainers of class com.github.benmanes.caffeine.base.UnsafeAccess
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 RESULT: CONSISTENT (HermiT exit 0; no unsatisfiable classes)

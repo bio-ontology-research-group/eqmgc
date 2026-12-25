@@ -102,7 +102,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
 # 6. Genome quality assessment process (canonical measurement pattern;
 #    bearer = GenomeAssembly or MAG, NOT MetagenomeAssembly)
 #
-#    hasTarget points to a node satisfying QCTargetShape (single shape that
+#    hasInput points to a node satisfying QCTargetShape (single shape that
 #    accepts either rak:RAK_0001003 or rak:RAK_0001004). Avoids the
 #    same-predicate OneOf alternation that Jena ShEx 4.10 cannot validate
 #    efficiently — same family of issue as the Value↔Quality cycle. The
@@ -112,7 +112,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rdf:type [rak:RAK_0001006] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    sio:SIO_000291 @<#QCTargetShape> ;               # hasTarget → genome assembly OR MAG (type-discriminated)
+    sio:SIO_000230 @<#QCTargetShape> ;               # hasInput → genome assembly OR MAG (type-discriminated)
     sio:SIO_000229 @<#QCValueShape> + ;              # hasOutput → 1+ QC values
     sio:SIO_000339 IRI + ;                           # isSpecifiedBy → CheckM2 and/or BUSCO software
 }
@@ -178,7 +178,7 @@ PREFIX uo:   <http://purl.obolibrary.org/obo/UO_>
     rdf:type [rak:RAK_0001021] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    sio:SIO_000291 IRI ;                             # hasTarget → genome or MAG
+    sio:SIO_000230 IRI ;                             # hasInput → genome or MAG
     sio:SIO_000339 IRI ;                             # isSpecifiedBy → GTDB-Tk (RAK_S000006)
     sio:SIO_000229 @<#TaxAnnotationShape> ;          # hasOutput → taxonomy annotation
 }

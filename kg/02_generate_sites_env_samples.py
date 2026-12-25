@@ -121,10 +121,9 @@ def main():
             g.add((sp, RDF.type, OWL.NamedIndividual))
             g.add((sp, RDF.type, RAK["RAK_0000024"]))
             g.add((sp, RDFS.label, Literal(f"Sampling process for {sample_id}")))
-            g.add((sp, SIO["SIO_000291"], site_iri))   # hasTarget → site (companion pattern)
+            g.add((sp, SIO["SIO_000061"], site_iri))   # isLocatedIn → site (companion pattern)
             g.add((sp, SIO["SIO_000229"], es))          # hasOutput → env sample
             g.add((es, SIO["SIO_000232"], sp))          # isOutputOf → sampling process
-            g.add((es, SIO["SIO_000244"], site_iri))    # isDerivedFrom → site (shortcut)
 
         date = row.get("collection_date", "").strip()
         if date:

@@ -117,7 +117,7 @@ Culture samples (`RAK_0001001`/`RAK_0001002`) are NOT annotated with NCBITaxon.
 Two tracks: GTDB-Tk annotates the genome/MAG; the NCBI taxon types the organism individual derived from the culture.
 
 **GTDB (process chain with provenance)** — primary classifier
-- `TaxonomyProcess (RAK_0001021 ← sio:SIO_000667)` `hasTarget → genome`, `isSpecifiedBy → RAK_S000006` (GTDB-Tk 2.6.1)
+- `TaxonomyProcess (RAK_0001021 ← sio:SIO_000667)` `hasInput → genome`, `isSpecifiedBy → RAK_S000006` (GTDB-Tk 2.6.1)
 - `hasOutput → TaxAnnotation (RAK_0001022 ← sio:SIO_001183 statement)`
 - The full GTDB taxonomy string lives on `rak:RAK_2000210 hasGTDBClassification` (xsd:string); `rdfs:label` is a human-readable name
 - `RAK_0001022` re-parented from `sio:SIO_000475` (biological quality) → `sio:SIO_001183` (statement) on 2026-05-10: the annotation is an *informational entity* (a record), not a *quality* of the genome
@@ -180,7 +180,7 @@ counters. Cross-generator maps in `output/maps/` must match between generators.
 
 ### Companion site reuse
 The 6 sampling sites are companion individuals (`RAK_1000041` …, typed and located by the
-companion). RAK-PR references them only as objects (`hasTarget`, `isDerivedFrom`) and emits no
+companion). RAK-PR references them only as objects (`isLocatedIn`) and emits no
 site, label or coordinate triples of its own.
 
 ### Coverage values
@@ -210,7 +210,7 @@ DNA concentration measurements follow the **canonical 4-individual measurement s
 
 Numeric value (`RAK_2000015 hasDNAConcentration`, xsd:double) and unit (`UO_0010050` ng/µL) are
 on the **value individual only**, never on the quality. Bidirectional edges between every pair
-(bearer↔quality, quality↔value, process↔value) and `process hasTarget bearer`. Device:
+(bearer↔quality, quality↔value, process↔value) and `process hasInput bearer`. Device:
 **Qubit fluorometer (`RAK_0001023`)** linked via `hasParticipant` on the process — dsDNA-specific,
 more accurate than Nanodrop for sequencing libraries. Samples with "TOO HIGH" Qubit readings
 have empty concentration (not substituted with Nanodrop): D3_6, R2_10, S1_9.
@@ -231,9 +231,9 @@ individual (the parent classes are inferred via `rdfs:subClassOf`).
 
 ### Sampling process chain
 Sampling: `RAK_0000024` (companion class, reused). Process individuals at `RAK_P509001+`,
-sorted by sample_id. Pattern: `samplingProc hasTarget→Site` (NOT `hasInput`; matches companion
-convention — sampling does not consume the site). `samplingProc hasOutput→EnvSample`.
-`isDerivedFrom` retained as shortcut on the env sample.
+sorted by sample_id. Pattern: `samplingProc isLocatedIn→Site` (NOT `hasInput`; matches companion
+convention — the site is where sampling happens). `samplingProc hasOutput→EnvSample`. The sample has no `isDerivedFrom` link to
+the site: it comes from material there, not from the site.
 
 ### QC measurement pattern (canonical 4-individual split)
 Genome QC values (CheckM2 completeness, BUSCO completeness, contamination) follow the
@@ -258,7 +258,7 @@ Four individuals per measurement: target (genome) / quality / value / process.
   added SIO_001054 to enable the canonical pattern's property chain under ELK)
 
 Per measurement, gen 04 emits 12 triples (3 class assertions + 4 bidirectional edge
-pairs + hasTarget) plus the numeric value + unit on the value individual. The QC process
+pairs + hasInput) plus the numeric value + unit on the value individual. The QC process
 is attached to its software via `isSpecifiedBy → CheckM2 / BUSCO` (software-as-specification
 convention, matching the rest of the KG; the `hasParticipant` edge that was previously
 also emitted has been dropped). Both directions of every bidirectional pair are asserted
@@ -323,7 +323,7 @@ After these fixes the 7-module ShEx validation finishes in ~13 s at 12 GB heap
 (`sbatch kg/validation/run_validation.sh`, 16 GB SBATCH allocation).
 
 ### Same-predicate OneOf alternations in ShEx
-`(sio:SIO_000291 @<#A> | sio:SIO_000291 @<#B>)` triggers a combinatorial search
+`(sio:SIO_000230 @<#A> | sio:SIO_000230 @<#B>)` triggers a combinatorial search
 in Jena ShEx 4.10 that scales poorly. Pattern used in RAK-PR for QC process
 targets (genome assembly or MAG): replace with a single shape ref to a thin
 union shape (`<#QCTargetShape>`) that enumerates the accepted `rdf:type` values.
@@ -353,7 +353,7 @@ shape-map focus, so the union shape only needs the type discriminator.
 
 ## Related resources
 
-The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v3.0.1) is described in the
+The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v3.3.0) is described in the
 companion data paper and served live at:
 
 - Namespace: `https://rubalkhali.science/kb/` (shared with RAK-PR)

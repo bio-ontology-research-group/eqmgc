@@ -49,7 +49,7 @@ PREFIX obo:   <http://purl.obolibrary.org/obo/>
     rdf:type [rak:RAK_0000041] ;
     rdf:type IRI * ;
     rdfs:label LITERAL ;
-    sio:SIO_000291 @<#DNAExtractShape> ;              # hasTarget → DNA extract (bearer)
+    sio:SIO_000230 @<#DNAExtractShape> ;              # hasInput → DNA extract (bearer)
     sio:SIO_000132 [rak:RAK_D000104] ;                # hasParticipant → Qubit fluorometer instance
     sio:SIO_000229 @<#ConcentrationValueShape> ;      # hasOutput → concentration value
 }

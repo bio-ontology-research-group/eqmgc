@@ -28,7 +28,6 @@ PREFIX envo: <http://purl.obolibrary.org/obo/ENVO_>
     rdfs:label LITERAL ;
     dc:identifier xsd:string ;            # sample_id (ENA accession on seeAlso URL)
     rdfs:seeAlso IRI * ;                  # https://identifiers.org/biosample/{ERS}
-    sio:SIO_000244 IRI ;                  # isDerivedFrom → companion site (RAK_1000xxx)
     rak:RAK_2000207 IRI * ;               # hasEnvBroadScale → ENVO IRI
     rak:RAK_2000208 IRI * ;               # hasEnvLocalScale → ENVO IRI
     rak:RAK_2000209 IRI * ;               # hasEnvMedium → ENVO IRI

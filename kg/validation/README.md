@@ -25,8 +25,8 @@ The merged graph (RAK-PR + companion TBox + SIO) is inside OWL 2 DL and outside 
 reasons recorded in `reports/owl_profile_EL_merged.txt`: the 3,209 measurement values typed
 `xsd:double` (EL has no double datatype) and SIO's inverse, symmetric, cardinality and union axioms.
 ELK ignores those axioms, so its consistency result covers the EL fragment. `HERMIT=1 bash
-kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run over the same merge (about 40 min, 48 GB);
-`reports/hermit_consistency.log` records the 2026-11-24 run: consistent.
+kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run over the same merge (about 45 min; run with `HERMIT_MEM=300g`, 48 GB is too little);
+`reports/hermit_consistency.log` records the 2026-12-25 run: consistent.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ kg/validation/run_all.sh` adds a HermiT (OWL 2 DL) run over the same merge (abou
 
 ## Expected result
 
-85,210 triples and 12,622 individuals across the six modules; 12,575 individuals shape-mapped
+85,174 triples and 12,622 individuals across the six modules; 12,575 individuals shape-mapped
 and conformant; ELK consistent; six competency queries at their expected values (722 · 171 ·
 156 with 543 MAGs · 179 · 3 with 321 measurements · 6 with 722 genomes). Step 3 finishes in
 about 15 s with a 12 GB heap; `run_all.sh` in about 6 min.

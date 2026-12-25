@@ -8,7 +8,7 @@
 #   - Change a process chain topology → edit process_chains + update shex/ manually
 #   - IRI conventions → edit iri_conventions + update generator functions
 #
-# Shared namespace with the companion Rub' al-Khali KG (TBox v3.0.1, https://rubalkhali.science/sparql):
+# Shared namespace with the companion Rub' al-Khali KG (TBox v3.3.0, https://rubalkhali.science/sparql):
 #   RAK-PR classes:    RAK_0001000–RAK_0001099
 #   RAK-PR properties: RAK_2000200–RAK_2000299
 #   Companion classes occupy RAK_0000001–RAK_0000591 (with gaps) and RAK_0010001+; properties ≤ RAK_2000098.
@@ -18,16 +18,18 @@ meta:
   namespace: "https://rubalkhali.science/kb/"
   prefix: "rak"
   ontology_iri: "https://rubalkhali.science/kb/rakpr"
-  version: "1.0.0"
-  modified: "2026-10-18"
+  version: "1.0.1"
+  modified: "2026-12-25"
   companion_tbox: "https://rubalkhali.science/kb/"
-  companion_tbox_version: "v3.0.1 (live versionIRI on 2026-10-06; release 3.0.1 serves TBox, imports and ABox in one named graph)"
+  companion_tbox_version: "v3.3.0 (release of December 2026; TBox, imports and ABox share one named graph)"
+  sio_version: "1.64"
+  sio_commit: "36eb02dd700c79c9f39a372a8851c3cec2625fec"   # versioned SIO addresses redirect to the latest release, so SIO is pinned by commit
 
 # ─────────────────────────────────────────────────────────────────────────────
 # COMPANION CLASSES REUSED IN RAK-PR
 # These are defined in rubalkhali.owl (companion TBox). RAK-PR generators
 # reference them directly by IRI — they are NOT redefined here.
-# All parent IDs verified against the live companion TBox (v3.0.1, merge_gate.sh 2026-10-06) and
+# All parent IDs verified against the companion TBox (v3.3.0, merge_gate.sh 2026-12-25) and
 #   ontology/rubalkhali.owl of the companion repository (empty-quarter-ecology-data)
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -35,7 +37,7 @@ companion_reuse:
 
   classes:
     - { id: RAK_0000002, label: "sampling site",                         parent: "sio:SIO_000019",
-        use: "Class of the companion site individuals in site_iris (sampling hasTarget, sample isDerivedFrom); RAK-PR never asserts it" }
+        use: "Class of the companion site individuals in site_iris (sampling isLocatedIn); RAK-PR never asserts it" }
     - { id: RAK_0000020, label: "surface soil sample",                   parent: "sio:SIO_001050" }
     - { id: RAK_0000021, label: "deep soil sample",                      parent: "sio:SIO_001050" }
     - { id: RAK_0000022, label: "rhizosphere sample",                    parent: "sio:SIO_001050" }
@@ -48,7 +50,7 @@ companion_reuse:
     - { id: RAK_0000052, label: "PowerSoil Pro DNA Extraction Kit",      parent: "RAK_0000050"    }
     - { id: RAK_0000063, label: "FASTQ Dataset",                         parent: "sio:SIO_000089" }
     - { id: RAK_0000066, label: "sequencing process",                    parent: "sio:SIO_000006" }
-    - { id: RAK_0000309, label: "DNA extraction process",                parent: ["sio:SIO_000006", "sio:SIO_000994"],
+    - { id: RAK_0000309, label: "DNA extraction process",                parent: ["sio:SIO_000006", "sio:SIO_000999"],
         use: "Class of the 342 DNA extraction process individuals (RAK_P507001+)" }
 
   # Companion site IRIs (site number = IRI suffix in the companion; referenced by IRI only,
@@ -82,7 +84,7 @@ companion_reuse:
   # Companion datatype properties reused
   datatype_properties:
     - { id: RAK_2000015, label: "has DNA concentration", parent: "sio:SIO_000300",
-        domain: "sio:SIO_000300",
+        domain: "sio:SIO_000070",
         use: "Numerical DNA concentration value (ng/µL) on the concentration measurement value individual" }
 
   # SIO properties (used by reference, never redefined):
@@ -91,12 +93,11 @@ companion_reuse:
   #   SIO_000132 hasParticipant (also parent of RAK_2000014)
   #   SIO_000068 isPartOf (used on RAK_E000012 → RAK_E000010 umbrella)
   #   SIO_000215 isMeasurementValueOf | SIO_000216 hasMeasurementValue
-  #   SIO_000291 hasTarget | SIO_000011 isAttributeOf | SIO_000008 hasAttribute
+  #   SIO_000061 isLocatedIn (process → site) | SIO_000011 isAttributeOf | SIO_000008 hasAttribute
   #   SIO_000059 hasMember | SIO_000221 hasUnit
 
-  # ⚠️  Do NOT reuse RAK_0000071–0073: conflicting axioms in deployed KG
-  #     (update_rubalkhali_ontology.groovy vs generate_qc_abox.groovy).
-  #     PI informed 2026-05-05; awaiting resolution from companion developer.
+  # RAK_0000070/71 are workflows (plans). Executions are RAK_0000079 (bioinformatic workflow run) and
+  # RAK_0000080 (16S amplicon processing run); RAK-PR processes are executions and use their own classes.
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CLASSES
@@ -173,8 +174,8 @@ classes:
   # RAK_0000070 "bioinformatic workflow" is an information content entity (sio:SIO_000127) and
   # cannot parent a process under SIO's object/process disjointness.
   # Wet-lab processes (cultivation) use SIO_000006 (process) directly.
-  # Sequencing runs reuse companion RAK_0000066 (Sequencing Process ← SIO_000994).
-  # DNA extraction reuses companion RAK_0000309 (DNA extraction process ← SIO_000006 + SIO_000994).
+  # Sequencing runs reuse companion RAK_0000066 (Sequencing Process ← SIO_000006).
+  # DNA extraction reuses companion RAK_0000309 (DNA extraction process ← SIO_000006 + SIO_000999 procedure execution).
 
   - id: RAK_0001005
     label: genome assembly process
@@ -205,7 +206,7 @@ classes:
   - id: RAK_0001021
     label: taxonomy assignment process
     parent: "sio:SIO_000667"        # software execution
-    note: Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasTarget genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0001022)
+    note: Assigns GTDB-Tk taxonomy to a quality-passing genome or MAG; hasInput genome; isSpecifiedBy GTDB-Tk; hasOutput taxonomy annotation (RAK_0001022)
 
   - id: RAK_0001022
     label: taxonomy annotation
@@ -477,9 +478,8 @@ process_chains:
   sampling:
     description: Site → environmental sample via sampling process (RAK_P509001+, sorted by sample_id)
     process: RAK_0000024            # sampling process (companion, reused); ABox individuals RAK_P509001+
-    hasTarget: site (RAK_0000002)   # companion site individual; SIO_000291 (companion pattern)
+    isLocatedIn: site (RAK_0000002) # companion site individual; SIO_000061 (companion pattern)
     hasOutput: env_sample           # typed as RAK_0000020–0022 (companion) or SIO_001050; SIO_000229
-    isDerivedFrom: site             # shortcut on env_sample; SIO_000244
 
   cultivation:
     description: Environmental sample → culture sample
@@ -507,7 +507,7 @@ process_chains:
     concentration_measurement:
       process: RAK_0000041          # DNA concentration measurement process (companion)
       device: RAK_0001023           # Qubit fluorometer (RAK-PR; dsDNA-specific, more accurate than Nanodrop for sequencing)
-      hasTarget: dna_extract (RAK_0000040)    # sio:SIO_000291
+      hasInput: dna_extract (RAK_0000040)     # sio:SIO_000230
       hasParticipant: RAK_0001023             # sio:SIO_000132
       output_class: PATO_0000033             # concentration (PATO ontology; companion pattern)
       output_property: RAK_2000015           # hasDNAConcentration → xsd:double
@@ -535,7 +535,7 @@ process_chains:
         output: genome_assembly (RAK_0001003)
       - process: RAK_0001006
         isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
-        input: genome_assembly (RAK_0001003)   # hasTarget
+        input: genome_assembly (RAK_0001003)   # hasInput
         output: qc_values (RAK_0001007/008/009)
       - coverage: genome_assembly (RAK_0001003) hasAttribute coverage_value (RAK_0001016)
         note: direct attribute (sio:SIO_000008); source = COVERAGE column in assemblies.tsv; NOT output of QC process
@@ -553,7 +553,7 @@ process_chains:
         output: mag (RAK_0001004)   # one or more per metagenome assembly
       - process: RAK_0001006
         isSpecifiedBy: CheckM2 1.0.2, BUSCO 5.8.3
-        input: mag (RAK_0001004)    # hasTarget
+        input: mag (RAK_0001004)    # hasInput
         output: qc_values (RAK_0001007/008/009)
       - coverage: mag (RAK_0001004) hasAttribute coverage_value (RAK_0001016)
         note: direct attribute (sio:SIO_000008); source = COVERAGE column in mags.tsv; NOT output of QC process
@@ -564,7 +564,7 @@ process_chains:
     organism: "organism (obo:NCBITaxon_<id>) sio:SIO_000244 culture_sample; genome sio:SIO_000244 organism; RAK_2000211 on the organism"
     process: RAK_0001021
     isSpecifiedBy: GTDB-Tk 2.6.1 (RAK_S000006)
-    hasTarget: genome_assembly (RAK_0001003) or mag (RAK_0001004)
+    hasInput: genome_assembly (RAK_0001003) or mag (RAK_0001004)
     output: taxonomy_annotation (RAK_0001022)   # RAK_2000210 = full GTDB taxonomy string; rdfs:label = readable name
     source_column: gtdb_taxonomy in catalogue.tsv
     condition: only created when gtdb_taxonomy is non-empty
@@ -593,7 +593,7 @@ data_sources:
       "Deep soil":        RAK_0000021    # companion class reused
       "Rhizosphere soil": RAK_0000022    # companion class reused
       default:            "sio:SIO_001050"  # sediment, pond water, biofilm, algae, composite, saline*
-    isDerivedFrom: "companion site individual (RAK_1xxxxxx)"
+    isLocatedIn: "companion site individual (RAK_1xxxxxx), asserted on the sampling process that outputs the sample"
 
   culture_samples_isolate:
     file: data/metadata/metadata_isolates.tsv

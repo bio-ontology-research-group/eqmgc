@@ -30,7 +30,7 @@
       {"identifier": "https://github.com/bio-ontology-research-group/eqmgc", "relation": "isCompiledBy", "resource_type": "software", "scheme": "url"},
       {"identifier": "https://www.ebi.ac.uk/ena/browser/view/PRJEB111735", "relation": "isSupplementTo", "resource_type": "dataset", "scheme": "url"},
       {"identifier": "https://www.ebi.ac.uk/ena/browser/view/PRJEB125153", "relation": "references", "resource_type": "dataset", "scheme": "url"},
-      {"identifier": "10.5281/zenodo.23134168", "relation": "references", "resource_type": "dataset", "scheme": "doi"}
+      {"identifier": "10.5281/zenodo.25635592", "relation": "references", "resource_type": "dataset", "scheme": "doi"}
     ]
   }
 }

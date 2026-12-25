@@ -133,7 +133,7 @@ processes link to the Qubit via `sio:SIO_000132`.
 
 Retired: `RAK_0001026` (DNA extraction process), replaced on 2026-10-18 by the companion class `RAK_0000309`; not to be reassigned.
 
-Companion KG (TBox v3.0.1, live 2026-10-06): classes RAK_0000001–RAK_0000591 (with gaps; QC ladder at
+Companion KG (TBox v3.3.0): classes RAK_0000001–RAK_0000591 (with gaps; QC ladder at
 RAK_0000200–0000224, XRF at 0000100–0000191 and 0000500–0000591, controls staged at 0000300–0000323),
 taxonomy classes RAK_0010001+, properties RAK_2000001–RAK_2000098. Individual blocks never overlap RAK-PR's
 (companion values/qualities/processes sit below RAK_4100001 / RAK_5100001 / RAK_P500001).

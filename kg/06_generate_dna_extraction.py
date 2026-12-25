@@ -155,7 +155,7 @@ def main():
         g.add((cp_iri, RDF.type, RAK["RAK_0000041"]))
         g.add((cp_iri, RDFS.label,
                Literal(f"DNA concentration measurement for {eid}")))
-        g.add((cp_iri, SIO["SIO_000291"], extract_iri))     # hasTarget → bearer
+        g.add((cp_iri, SIO["SIO_000230"], extract_iri))     # hasInput → bearer
         g.add((cp_iri, SIO["SIO_000132"], QUBIT))           # hasParticipant → Qubit
 
         # Quality (BFO-realist: the disposition that inheres in the bearer)
