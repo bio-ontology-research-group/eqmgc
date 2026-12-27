@@ -1433,9 +1433,9 @@ sequencing reads, primary assemblies and metagenome-assembled bins for the
 {c['genomes']} catalogue genomes are at ENA under study
 [`PRJEB111735`](https://www.ebi.ac.uk/ena/browser/view/PRJEB111735); the
 Illumina soil metagenomes used for the read-classification benchmark are under
-study `PRJEB125153`. The knowledge-graph modules are built to load into the
+study `PRJEB125153`. The knowledge-graph modules are also served at the
 Rub' al-Khali SPARQL endpoint at [rubalkhali.science](https://rubalkhali.science/);
-until that deployment is announced, this deposit is the reference copy.
+this deposit is the archived copy.
 
 **Code that produced this deposit**: GitHub repository
 [`bio-ontology-research-group/eqmgc`](https://github.com/bio-ontology-research-group/eqmgc)
