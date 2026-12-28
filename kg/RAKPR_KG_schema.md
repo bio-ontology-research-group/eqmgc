@@ -58,7 +58,7 @@ and cultured isolates from the Rub' al Khali desert, Saudi Arabia.
 The KG is generated with Python + rdflib, uses the `rak:` namespace shared with the
 companion RAK data paper, and is served at `https://rubalkhali.science/sparql` in the named graph
 `https://rubalkhali.science/graph/rakpr/1.0.1`; `kg/validation/merge_gate.sh` and `run_elk.sh` check the merge against the live
-companion TBox (v3.3.0).
+companion TBox (v3.3.1).
 All 6 sites are modeled in both KGs; the shared namespace means companion site IRIs
 are reused directly — no `owl:sameAs` needed (see Module 1).
 
@@ -706,7 +706,7 @@ The KG passes five checks, run in order by `kg/validation/run_all.sh` (bash or s
 
 ## Merge gate
 
-`merge_gate.sh` fetches the companion TBox (v3.3.0), including the axioms it places on SIO properties, and SIO 1.64 (pinned by commit), checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
+`merge_gate.sh` fetches the companion TBox (v3.3.1), including the axioms it places on SIO properties, and SIO 1.64 (pinned by commit), checks that every reused IRI exists and that no RAK-PR term clashes with a companion term.
 
 ## Structural conformance (ShEx)
 

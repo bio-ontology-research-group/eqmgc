@@ -353,7 +353,7 @@ shape-map focus, so the union shape only needs the type discriminator.
 
 ## Related resources
 
-The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v3.3.0) is described in the
+The base Rub' al-Khali knowledge graph that RAK-PR extends (TBox v3.3.1) is described in the
 companion data paper and served live at:
 
 - Namespace: `https://rubalkhali.science/kb/` (shared with RAK-PR)

@@ -16,7 +16,7 @@ same SIO upper ontology, same `rak:` namespace — but as independent Turtle fil
 | `obo:` | `http://purl.obolibrary.org/obo/` (MicrO, PATO, UO, NCBITaxon terms) |
 
 RAK-PR classes occupy `RAK_0001000`–`RAK_0001099`, properties `RAK_2000200`–`RAK_2000299`.
-The companion KG (TBox v3.3.0) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
+The companion KG (TBox v3.3.1) uses classes up to `RAK_0000591` plus `RAK_0010001+` and
 properties up to `RAK_2000098`; `kg/validation/merge_gate.sh` checks the two sides never overlap.
 
 ---
@@ -130,8 +130,8 @@ cat kg/output/rakpr_tbox.ttl \
 |---|---|
 | Files | the six modules of § Output Files (not `rakpr_merged.ttl` / `rakpr_inferred.ttl`): 85,174 triples, 12,622 named individuals |
 | Endpoint | `https://rubalkhali.science/sparql` (Virtuoso) |
-| Named graph | `https://rubalkhali.science/graph/rakpr/1.0.1` — separate from the companion graph `…/graph/asserted/3.3.0` |
-| Ontology | `rak:rakpr`, versionInfo `1.0.1`, versionIRI `https://rubalkhali.science/kb/rakpr/v1.0.1/` (companion pattern `kb/v3.3.0/`), `owl:imports rak:` |
+| Named graph | `https://rubalkhali.science/graph/rakpr/1.0.1` — separate from the companion graph `…/graph/asserted/3.3.1` |
+| Ontology | `rak:rakpr`, versionInfo `1.0.1`, versionIRI `https://rubalkhali.science/kb/rakpr/v1.0.1/` (companion pattern `kb/v3.3.1/`), `owl:imports rak:` |
 
 Why a separate graph: the companion release graph stays as published, RAK-PR is replaced with one `CLEAR GRAPH`, and
 `merge_gate.sh` keeps working (it snapshots every `RAK_00…` term in the graph holding the companion header, so RAK-PR terms
