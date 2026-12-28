@@ -13,5 +13,5 @@
     {"identifier": "https://www.ebi.ac.uk/ena/browser/view/PRJEB111735", "relation": "isSupplementTo", "resource_type": "dataset"},
     {"identifier": "https://rubalkhali.science/", "relation": "isSupplementTo", "resource_type": "dataset"}
   ],
-  "version": "1.0.0-rc1"
+  "version": "1.0.0"
 }

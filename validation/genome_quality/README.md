@@ -37,6 +37,8 @@ every gene, which Bakta locus tags do not carry, so it runs on the genome FASTA,
 | 5 | `python3 05_topology.py` | contig count and circular-contig count per genome from the assembler flags; checks the ENA chromosome lists |
 | 6 | `bash 06_gunc.sh download`, then `sbatch 06_gunc.sh` | GUNC database (13 GB, deleted after step 7), then GUNC on every genome FASTA |
 | 7 | `python3 07_gunc_summary.py` | per-genome GUNC table and pass rates by tier and deposit type |
+| 8 | `sbatch --array=1-37 08_prodigal_catalogue.sh` | Prodigal proteins of all 722 catalogue genomes (20 genomes per task) and their best DIAMOND hits in the same database |
+| 9 | `python3 09_score_one_caller.py` | full-length protein fraction under Prodigal for HQ, MQ and the GTDB references, at or above 0.90 and within 0.90-1.10 of the best-hit length (`one_caller_per_genome.tsv`, `one_caller_summary.md`) |
 
 Intermediates in `$WORK_DIR/genome_quality_work/` (proteins, hits, GUNC database and outputs), deleted once the tables below are tracked.
 

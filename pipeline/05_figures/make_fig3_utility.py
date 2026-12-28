@@ -19,7 +19,7 @@ Set FIG3_ALIGN=R for labels right-aligned to the axis, FIG3_PREVIEW=<png> for a 
 The panels carry no explanatory text; n, medians and definitions go in the caption. Every number the
 text quotes is asserted before plotting; the script stops if the data drift.
 
-Reads   validation/reference_utility/*.tsv, validation/kraken2/heldout_accuracy/per_readset.tsv,
+Reads   validation/reference_utility/*.tsv, validation/kraken2/heldout_accuracy/per_readset_own_species.tsv,
         validation/kraken2/kraken_summary_551.tsv, validation/pangenome/read_recovery_twinfree.tsv
 Writes  paper/figures/fig3_reference_utility.pdf (160 x 65 mm, final size)
         results/figures/fig3_reference_utility.png (300 dpi preview)
@@ -48,12 +48,12 @@ NEAREST_TSV = f"{RU}/nearest_reference.tsv"
 COMPOSITION_TSV = f"{RU}/supplemented_composition.tsv"
 PLACE_TSV = {"external": f"{RU}/external.per_readset.tsv", "supplemented": f"{RU}/supplemented.per_readset.tsv"}
 YIELD_TSV = {"external": f"{RU}/external.real_yield.tsv", "supplemented": f"{RU}/supplemented.real_yield.tsv"}
-KRAKEN_HELDOUT_TSV = "validation/kraken2/heldout_accuracy/per_readset.tsv"
+KRAKEN_HELDOUT_TSV = "validation/kraken2/heldout_accuracy/per_readset_own_species.tsv"
 KRAKEN_REAL_TSV = "validation/kraken2/kraken_summary_551.tsv"
 TWINFREE_TSV = "validation/pangenome/read_recovery_twinfree.tsv"
 OUT_PDF = "paper/figures/fig3_reference_utility.pdf"
 OUT_PNG = "results/figures/fig3_reference_utility.png"
-FONT_DIR = "/usr/share/fonts/liberation-sans"
+FONT_DIR = os.environ.get("FONT_DIR", "/usr/share/fonts/liberation-sans")
 SUBSAMPLE_READS = 2_000_000          # 1 M read pairs per library (08_real_reads_yield.sh)
 SITE55 = ["55Sr1", "S55PRr1", "55PRr1"]
 
@@ -75,9 +75,9 @@ PLACE_CLASSES = ["correct", "wrong", "ambiguous", "unscorable", "filter_failing"
 place = pd.concat([pd.read_csv(p, sep="\t") for p in PLACE_TSV.values()], ignore_index=True)
 place["named"] = place["match_type"] == "species_exact"
 
-KRAKEN_CLASSES = ["species", "genus", "higher", "wrong", "unclassified"]
+KRAKEN_CLASSES = ["species", "other_species", "genus", "higher", "wrong", "unclassified"]
 kh = pd.read_csv(KRAKEN_HELDOUT_TSV, sep="\t")
-kh["named"] = kh["match_type"] == "species_exact"
+kh["named"] = kh["species_in_gtdb"].astype(str).str.lower() == "true"   # the hold-out's own species
 
 
 def load_yield(path):
@@ -162,10 +162,11 @@ for (s, a, cls), target in {
 assert near(prec("all", "external"), 97.08) and near(prec("all", "supplemented"), 97.35), \
     f"precision {prec('all', 'external'):.3f} / {prec('all', 'supplemented'):.3f}, text says 97.08 / 97.35"
 
-assert len(kh) == 294, f"expected 294 Kraken2 held-out rows (49 x 3 x 2), got {len(kh)}"
+assert len(kh) == 441, f"expected 441 Kraken2 held-out rows (49 x 3 seeds x 3 arms), got {len(kh)}"
 assert (N_K_NAMED, N_K_ABSENT) == (24, 5), f"expected 24 named + 5 absent clusters among the 29, got {N_K_NAMED} + {N_K_ABSENT}"
 for (s, a, cls), target in {
-        ("named", "gtdb", "species"): 69.42, ("named", "merged", "species"): 73.38,
+        ("named", "gtdb", "species"): 75.11, ("named", "merged", "species"): 78.64,
+        ("named", "gtdb", "other_species"): 13.25, ("named", "merged", "other_species"): 14.06,
         ("absent", "gtdb", "species"): 0.00, ("absent", "merged", "species"): 11.22,
         ("named", "gtdb", "wrong"): 4.04, ("named", "merged", "wrong"): 4.10,
         ("absent", "gtdb", "wrong"): 6.02, ("absent", "merged", "wrong"): 6.09,
@@ -194,7 +195,7 @@ ROWS_A = [("all species (49)", P[("all", "external")]["correct"], P[("all", "sup
           (f"named in GTDB ({N_K_NAMED})", K[("named", "gtdb")]["species"], K[("named", "merged")]["species"]),
           (f"absent from GTDB ({N_K_ABSENT})", K[("absent", "gtdb")]["species"], K[("absent", "merged")]["species"])]
 for (_, lo, hi), (t_lo, t_hi) in zip(ROWS_A, [(77.05, 86.76), (89.24, 92.28), (44.62, 72.06),
-                                              (69.42, 73.38), (0.0, 11.22)]):
+                                              (75.11, 78.64), (0.0, 11.22)]):
     assert near(lo, t_lo, 0.006) and near(hi, t_hi, 0.006), f"dumbbell {lo:.2f} -> {hi:.2f}, text says {t_lo} -> {t_hi}"
 
 # ============================================================================
@@ -212,6 +213,7 @@ for col in ("ani_to_rep", "lin_gated_pct", "multi_gated_pct_twinfree"):
     assert rr[col].notna().all(), f"comparable hold-outs: missing values in {col}"
 
 ani = 100 * rr["ani_to_rep"].to_numpy()
+CLUSTER_ID = rr["cluster_id"].to_numpy()
 rep = rr["lin_gated_pct"].to_numpy()
 mem = rr["multi_gated_pct_twinfree"].to_numpy()
 div = ani < 99.0
@@ -378,7 +380,7 @@ def panel_a(fig):
 # b: divergent hold-outs one row each (by ANI), near-identical ones as two strips
 # ============================================================================
 def panel_b(fig):
-    left = 16.0                          # room for the y title left of the row-label column
+    left = 24.0                          # room for the y title left of the row-label column
     w = B_W - left - 2.5
     ax = add_axes(fig, B_X0 + left, BASE, w, TOP - BASE)
     ys = 1.0 + np.arange(len(DIV_IDX))           # the 12 divergent hold-outs, one row each
@@ -401,15 +403,15 @@ def panel_b(fig):
         ax.plot([m, m], [y - 0.42, y + 0.42], color="black", lw=1.0, zorder=5, solid_capstyle="butt")
     ax.spines["left"].set_visible(False)
     ax.set_yticks([])
-    items = [(0.0, f"{len(DIV_IDX)} hold-outs", True)] + [(y, f"{ani[i]:.1f}", False) for y, i in zip(ys, DIV_IDX)] \
+    items = [(0.0, f"{len(DIV_IDX)} hold-outs", True)] + [(y, f"{CLUSTER_ID[i]}  {ani[i]:.2f}", False) for y, i in zip(ys, DIV_IDX)] \
         + [(y_hdr, f"{len(NEAR_IDX)} hold-outs", True), (y_strip[0], "rep.", False), (y_strip[1], "members", False)]
     # y title rotated in the slot's left margin, left of the label column so the column keeps one left edge
-    left = label_column(fig, ax, B_X0, B_X0 + B_W - 2.5, items, col_mm=COL_MM + 3.5)
+    left = label_column(fig, ax, B_X0, B_X0 + B_W - 2.5, items, col_mm=COL_MM + 11.5)
     from matplotlib.transforms import blended_transform_factory
-    fig.text((B_X0 + 0.5) / FIG_W_MM, (ys[0] + ys[-1]) / 2, "ANI to representative (%)", rotation=90,
+    fig.text((B_X0 + 0.5) / FIG_W_MM, (ys[0] + ys[-1]) / 2, "cluster, ANI to representative (%)", rotation=90,
              transform=blended_transform_factory(fig.transFigure, ax.transData), ha="left", va="center",
              fontsize=8)
-    key(fig, B_X0 + COL_MM + 3.5, [(GREY, "representative alone"), (NAVY, "remaining members")])
+    key(fig, B_X0 + COL_MM + 11.5, [(GREY, "representative alone"), (NAVY, "remaining members")])
 
 
 def build(pdf=OUT_PDF, png=OUT_PNG):

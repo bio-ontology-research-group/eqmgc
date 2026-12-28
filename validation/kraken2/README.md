@@ -72,6 +72,10 @@ reference-utility test, three seeds) against the same two databases and applies 
 scoring every read against its true species and genus. It supplies the accuracy result this benchmark
 cannot (see its README).
 
+`control_index/` builds an index of the same structure from GTDB genomes alone (the GTDB representative
+of each of the 112 named species) and measures how much of the species-level gain a sparse second index
+yields without catalogue sequence, on the hold-out reads and on a subsample of the 550 libraries.
+
 ## Versions and index identity
 
 `envs/kraken2.yml`: Kraken2 2.1.3. GTDB release 226.

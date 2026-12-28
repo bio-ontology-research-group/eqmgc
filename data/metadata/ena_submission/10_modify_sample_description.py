@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MODIFY the DESCRIPTION of the two BioSamples whose medium was recorded as "Simulated Medium A (SIM-A)".
 
-The label had no documented meaning and the isolation protocol uses one simulated desert medium (SIM), so
+The label had no documented meaning and the isolation protocol uses one Simulated Medium (SIM), so
 the metadata tables were relabelled on 2026-10-05 and the ENA records follow. ENA MODIFY replaces the whole
 sample record, so the current record is retrieved from the Webin drop-box, only DESCRIPTION is changed, and
 the record is submitted back. The two targets are the Site 59 algae isolates sample11 and sample12.

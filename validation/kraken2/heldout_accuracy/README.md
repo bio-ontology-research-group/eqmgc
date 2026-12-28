@@ -12,17 +12,25 @@ the 49 clusters the representative is the same strain as the hold-out (at least 
 hold-out's own strain. Decision (2026-10-19): the result is reported on the other 29 clusters, the rule
 the read-recovery test applies; the all-49 table below is the record of the full run.
 
-Reported (29 clusters, pooled over reads; the paper, §5.2 and Fig. 3a): species named in GTDB (24)
-69.42 % → 73.38 %, wrong 4.04 → 4.10 %, unclassified 3.20 → 2.31 %; species absent from GTDB (5)
-0.00 % → 11.22 %, wrong 6.02 → 6.09 %, unclassified 7.24 → 2.07 %. Clusters with a same-strain
-representative score higher (named 80.11 → 86.06 %, absent 0 → 30.48 %), which is the leakage.
+Reported (29 clusters, pooled over reads; the paper, §5.2 and Fig. 3a): every read is scored against
+the GTDB species of its own hold-out genome (`03_score_own_species.py`), so the hold-outs of the two
+clusters that merge GTDB species (SC_054 *Bacillus haynesii*, SC_059 *Bacillus_A anthracis*) are
+correct only under their own species. Species named in GTDB (24): species accuracy 75.11 % → 78.64 %
+(control index 77.66 %), another species of the right genus 13.25 → 14.06 %, outside the genus lineage
+4.04 → 4.10 %, unclassified 3.20 → 2.31 %, species precision 81.55 → 81.46 %. Species absent from
+GTDB (5): 0.00 % → 11.22 % (control index 0), outside the lineage 6.02 → 6.09 %, unclassified
+7.24 → 2.07 %. Full tables, the tally by merge component and the two merged clusters:
+`summary_own_species.md`, `per_readset_own_species.tsv`, `merge_components.tsv`. The control index is
+described in `../control_index/`. `02_score.py` and `per_readset.tsv` are the earlier scoring against
+the species of the cluster representative, kept as the record of that run.
 
 ## Steps
 
 | step | command | what it does |
 |---|---|---|
 | 1 | `sbatch --partition=largemem --mem=1000G 01_classify.sh [readset list]` | concatenates the read sets (names prefixed `<cluster>.s<seed>|`), one Kraken2 run per database (the GTDB index needs about 700 GB; the scheduler places requests below 1 TB on ordinary nodes, so ask for 1 TB on the large-memory partition) |
-| 2 | `python3 02_score.py` | merge rule per read; verdict species / genus / higher / wrong / unclassified; per read set and pooled, matched and unmatched clusters separately |
+| 2 | `python3 03_score_own_species.py` (after `../control_index/02_classify_heldout.sh` for the control arm) | truth = the hold-out's own GTDB species; verdicts species / other species of the genus / genus / higher / wrong / unclassified; merge components |
+| 2a | `python3 02_score.py` | merge rule per read; verdict species / genus / higher / wrong / unclassified; per read set and pooled, matched and unmatched clusters separately |
 
 ## Outputs
 
